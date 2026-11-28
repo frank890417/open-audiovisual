@@ -10,18 +10,18 @@
 // What exists for it is the frame generator (graySequence, drawGrayFrame). The chapter's roadmap lists the rest.
 // Docs: https://openaudiovisual.com/docs/align/
 
-export { ALIGN_FORMAT, CONTRACT, LayoutError, validateLayout, normalizeLayout, findLayout, identityLayout, scaleArt } from './layout.js?v=7229c5d3';
-export { computeMapping, blitPlan, composePlan, composeArtCanvas, artView, desktopToArt, artToDesktop, cellIdAt, analyzeOverlaps, blendWeight, vendorPlacements } from './mapping.js?v=7229c5d3';
-export { rowLabel, cellSizeFor, cellAt, cellRect, eachCell } from './cells.js?v=7229c5d3';
-export { ALIGN_PATTERNS, BAR_VARIANTS, drawPattern, withTile, highlightCell, drawOutputs } from './patterns.js?v=7229c5d3';
-export { grayEncode, grayDecode, bitsFor, graySequence, grayBitAt, decodeGrayBits, grayRuns, channelPlan, drawGrayFrame, frameLabel } from './structured-light.js?v=7229c5d3';
-export { normalizeAlignArgs } from './control.js?v=7229c5d3';
-export { createBlitter } from './three-blit.js?v=7229c5d3';
-export { CALIBRATION_FORMAT, CAL_CONTRACT, defaultZone, normalizeZone, normalizeCalibration, squareToQuad, warpPoint, featherAt, zoneGrid, rotateZone, quadOk } from './warp.js?v=7229c5d3';
-export { createWarpRenderer } from './warp-gl.js?v=7229c5d3';
-export { PATTERN_SOURCES, drawSource, createPatternTexture } from './pattern-texture.js?v=7229c5d3';
-export { createCalStore } from './cal-store.js?v=7229c5d3';
-export { createAlignUI } from './align-ui.js?v=7229c5d3';
-export { drawChart } from './chart.js?v=7229c5d3';
-export { drawIdent, drawIdentBase, drawIdentLive } from './ident.js?v=7229c5d3';
-export { zoneToRoom, roomToZone, outputsFromAlign } from './bridge.js?v=7229c5d3';
+export { ALIGN_FORMAT, CONTRACT, LayoutError, validateLayout, normalizeLayout, findLayout, identityLayout, scaleArt } from './layout.js?v=847fd9c1';
+export { computeMapping, blitPlan, composePlan, composeArtCanvas, artView, desktopToArt, artToDesktop, cellIdAt, analyzeOverlaps, blendWeight, vendorPlacements } from './mapping.js?v=847fd9c1';
+export { rowLabel, cellSizeFor, cellAt, cellRect, eachCell } from './cells.js?v=847fd9c1';
+export { ALIGN_PATTERNS, BAR_VARIANTS, drawPattern, withTile, highlightCell, drawOutputs } from './patterns.js?v=847fd9c1';
+export { grayEncode, grayDecode, bitsFor, graySequence, grayBitAt, decodeGrayBits, grayRuns, channelPlan, drawGrayFrame, frameLabel } from './structured-light.js?v=847fd9c1';
+export { normalizeAlignArgs } from './control.js?v=847fd9c1';
+export { createBlitter } from './three-blit.js?v=847fd9c1';
+export { CALIBRATION_FORMAT, CAL_CONTRACT, defaultZone, normalizeZone, normalizeCalibration, squareToQuad, warpPoint, featherAt, zoneGrid, rotateZone, quadOk } from './warp.js?v=847fd9c1';
+export { createWarpRenderer } from './warp-gl.js?v=847fd9c1';
+export { PATTERN_SOURCES, drawSource, createPatternTexture } from './pattern-texture.js?v=847fd9c1';
+export { createCalStore } from './cal-store.js?v=847fd9c1';
+export { createAlignUI } from './align-ui.js?v=847fd9c1';
+export { drawChart } from './chart.js?v=847fd9c1';
+export { drawIdent, drawIdentBase, drawIdentLive } from './ident.js?v=847fd9c1';
+export { zoneToRoom, roomToZone, outputsFromAlign } from './bridge.js?v=847fd9c1';
