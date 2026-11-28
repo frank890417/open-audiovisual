@@ -39,6 +39,13 @@ before it was generalized.)
   on a real projector: still to be tried
 - [ ] automatic alignment with a camera: capture, decode, the camera ↔ projector correspondence, a solved mesh, a measured
   blend ([what is not built yet](align.md#what-is-not-built-yet))
+  - first on synthetic photos (a rendered wall, known warp, the decoded mesh compared with the truth), then on a real projector and camera
+- [ ] mesh, feather and masks from an align calibration inside the output window (`@openav/output` reads the four corners today)
+- [ ] sound arranged like a session: tracks, clips, automation, EQ and outputs per channel in one file, played by plain Web Audio
+  on the show's clock (`@openav/arrangement`; the format is agreed, the player is not started)
+- [ ] small things known and not fixed: in example 28 the guide card covers the left of the DMX monitor at 1440 px wide; a finger
+  that starts on the on-screen controller cannot scroll the page; the out-bridge's serial sink opens ports on macOS only; no
+  helper builds the bridge's safe values from a DMX patch (position channels are listed as `"hold"` by hand)
 
 ## So that nobody rebuilds this layer
 
