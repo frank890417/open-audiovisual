@@ -10,7 +10,7 @@
 // changes and SMPTE time division, and returns a take whose events are the
 // signals a keyboard playing that file would have published.
 
-import { normalizeTake, midiEventsOf, signalsOfMidi } from './take.js?v=40df065c';
+import { normalizeTake, midiEventsOf, signalsOfMidi } from './take.js?v=638f96c8';
 
 const vlq = (n) => {
   n = Math.max(0, Math.round(n));

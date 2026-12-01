@@ -6,10 +6,10 @@
 // full panic() sends 2,000-odd messages on 16 channels, and TouchDesigner's MIDI In CHOP would grow a channel for each one.
 // window.oavWebMidi is there for devtools and scripted checks, like window.openav in the examples.
 
-import { Midi } from '../../packages/midi/index.js?v=40df065c';
-import { Surface } from '../../packages/surface/index.js?v=40df065c';
-import { isVirtualPort } from '../../packages/midi/embed.js?v=40df065c';
-import { normalizeConfig, configFromQuery, messageFor, bytesOf, tdName, tdValue, CcFilter, describeMessage, controlsOf } from './web-midi-map.js?v=40df065c';
+import { Midi } from '../../packages/midi/index.js?v=638f96c8';
+import { Surface } from '../../packages/surface/index.js?v=638f96c8';
+import { isVirtualPort } from '../../packages/midi/embed.js?v=638f96c8';
+import { normalizeConfig, configFromQuery, messageFor, bytesOf, tdName, tdValue, CcFilter, describeMessage, controlsOf } from './web-midi-map.js?v=638f96c8';
 
 const T = JSON.parse(document.getElementById('ctl-i18n').textContent);
 const S = T.s, N = T.names;
