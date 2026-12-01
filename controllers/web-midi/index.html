@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web MIDI controller: drive TouchDesigner without a controller | open-audiovisual</title>
+<meta name="description" content="A MIDI controller in the browser: faders, knobs, an XY pad and pads send real MIDI through the IAC Driver or loopMIDI into TouchDesigner, Ableton or Resolume.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://openaudiovisual.com/controllers/web-midi/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/controllers/web-midi/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/controllers/web-midi/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/controllers/web-midi/">
+<link rel="describedby" href="../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="Web MIDI controller: drive TouchDesigner without a controller | open-audiovisual">
+<meta property="og:description" content="A MIDI controller in the browser: faders, knobs, an XY pad and pads send real MIDI through the IAC Driver or loopMIDI into TouchDesigner, Ableton or Resolume.">
+<meta property="og:url" content="https://openaudiovisual.com/controllers/web-midi/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Web MIDI controller: drive TouchDesigner without a controller | open-audiovisual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web MIDI controller: drive TouchDesigner without a controller | open-audiovisual">
+<meta name="twitter:description" content="A MIDI controller in the browser: faders, knobs, an XY pad and pads send real MIDI through the IAC Driver or loopMIDI into TouchDesigner, Ableton or Resolume.">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="Web MIDI controller: drive TouchDesigner without a controller | open-audiovisual">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/home/home.css">
+<script type="module" src="../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="controller" data-oav-id="web-midi">
+<script defer src="../../assets/track.js"></script>
+<script defer src="../../assets/send-bar.js" data-strings="{&quot;en&quot;:{&quot;send&quot;:&quot;Send this page to your computer&quot;,&quot;copied&quot;:&quot;Link copied. Open it on your computer.&quot;,&quot;close&quot;:&quot;Close&quot;}}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/controllers/web-midi/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Controllers","item":"https://openaudiovisual.com/controllers/"},{"@type":"ListItem","position":3,"name":"No controller? Use this page","item":"https://openaudiovisual.com/controllers/web-midi/"}]},{"@type":"WebPage","@id":"https://openaudiovisual.com/controllers/web-midi/#webpage","url":"https://openaudiovisual.com/controllers/web-midi/","name":"Web MIDI controller: drive TouchDesigner without a controller | open-audiovisual","description":"A MIDI controller in the browser: faders, knobs, an XY pad and pads send real MIDI through the IAC Driver or loopMIDI into TouchDesigner, Ableton or Resolume.","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"breadcrumb":{"@id":"https://openaudiovisual.com/controllers/web-midi/#breadcrumb"}}]}</script>
+<link rel="stylesheet" href="../../assets/controllers/controllers.css">
+<noscript><style>.js-only { display: none !important; }</style></noscript>
+</head>
+<body class="page-controllers page-web-midi">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../../" aria-label="open-audiovisual home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../../#play">Play</a>
+    <a href="../../#how">How it works</a>
+    <a href="../../#works">Works</a>
+    <a href="../../controllers/" aria-current="page">Controllers</a>
+    <a href="../../docs/">Docs</a>
+    <a href="../../webtoe/">WebToe</a>
+    <a href="../../#agents">For agents</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../docs/reference/" data-search data-placeholder="Search the API reference, handbook, examples…" data-loading="Loading the index…" aria-label="Search the whole site" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">Search</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <a href="../../controllers/web-midi/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../../zh/controllers/web-midi/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <aside class="no-midi" id="no-midi" role="note" hidden>
+    <p>This device has no Web MIDI, so a hardware controller cannot connect here. You can still play on screen with your fingers. To plug in yours, open this page in Chrome or Edge on a computer. <a href="../../check/">Check this device</a></p>
+    <button type="button" aria-label="Close this note">Got it</button>
+  </aside>
+  <script>(function(){var b=document.getElementById('no-midi');if(!b||navigator.requestMIDIAccess)return;try{if(localStorage.getItem('oav-no-midi')==='1')return}catch(e){}b.hidden=false;var x=b.querySelector('button');if(x)x.onclick=function(){b.hidden=true;try{localStorage.setItem('oav-no-midi','1')}catch(e){}}})()</script>
+
+  <section class="ch-hero" aria-labelledby="wm-title">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../controllers/">Controllers</a></li>
+        <li aria-current="page">No controller? Use this page</li>
+      </ol>
+    </nav>
+    <p class="eyebrow">Web MIDI controller</p>
+    <h1 id="wm-title">No controller? Use this page</h1>
+    <div class="vf-lede">
+      <p>This page is a MIDI controller. Its faders, knobs, XY pad and pads send real MIDI messages through a virtual MIDI cable on your computer (the IAC Driver on a Mac, loopMIDI on Windows) into TouchDesigner or anything else that listens to MIDI. Every move shows what was sent and the channel name TouchDesigner will show for it.</p>
+      <ol class="vf-how">
+        <li>Mac: turn the IAC Driver on (Audio MIDI Setup → Window → Show MIDI Studio → IAC Driver → Device is online). Windows: install loopMIDI and add a port.</li>
+        <li>Open this page in Chrome or Edge on that computer and press Connect MIDI output. The first time, the browser asks to use MIDI devices: allow it.</li>
+        <li>Pick the output, the same port TouchDesigner's MIDI In listens to.</li>
+        <li>Move a fader, hit a pad: TouchDesigner's MIDI In CHOP shows ch1ctrl20 and ch1n36.</li>
+      </ol>
+    </div>
+    <noscript><p class="noscript">This page sends MIDI from JavaScript, so it needs JavaScript and Chrome or Edge. The table below works without them.</p></noscript>
+  </section>
+
+  <section class="sec wm js-only" id="wm-setup" aria-label="Settings">
+    <div class="wm-bar">
+      <div class="vf-f wm-port"><span>MIDI output</span>
+        <div class="vf-row">
+          <button type="button" class="vf-btn vf-go" id="wm-connect">Connect MIDI output</button>
+          <select id="wm-port" hidden aria-label="MIDI output"></select>
+        </div>
+      </div>
+      <label class="vf-f wm-ch"><span>MIDI channel</span><select id="wm-ch"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></label>
+      <div class="vf-f wm-panic-f"><span>Stuck notes</span><button type="button" class="vf-btn" id="wm-panic">Release all</button></div>
+    </div>
+    <p class="vf-status" id="wm-status" role="status">Not connected yet. Try the controls: the messages appear beside them, and leave once you connect.</p>
+    <details class="wm-more">
+      <summary>Change the CC and note numbers</summary>
+      <form id="wm-form" class="wm-nums">
+        <label class="vf-f"><span>Fader 1 · CC</span><input id="wm-cc1" type="number" min="0" max="127" step="1" inputmode="numeric" value="20"></label>
+        <label class="vf-f"><span>Fader 2 · CC</span><input id="wm-cc2" type="number" min="0" max="127" step="1" inputmode="numeric" value="21"></label>
+        <label class="vf-f"><span>Knob 1 · CC</span><input id="wm-cc3" type="number" min="0" max="127" step="1" inputmode="numeric" value="22"></label>
+        <label class="vf-f"><span>Knob 2 · CC</span><input id="wm-cc4" type="number" min="0" max="127" step="1" inputmode="numeric" value="23"></label>
+        <label class="vf-f"><span>XY across · CC</span><input id="wm-xy1" type="number" min="0" max="127" step="1" inputmode="numeric" value="74"></label>
+        <label class="vf-f"><span>XY up · CC</span><input id="wm-xy2" type="number" min="0" max="127" step="1" inputmode="numeric" value="71"></label>
+        <label class="vf-f"><span>Note of the first pad</span><input id="wm-note" type="number" min="0" max="127" step="1" inputmode="numeric" value="36"></label>
+        <button type="button" class="vf-btn vf-quiet" id="wm-reset">Back to the defaults</button>
+      </form>
+      <p class="vf-note">Your numbers stay in this browser. A link can carry them too: ?ch=1&amp;cc=20,21,22,23&amp;xy=74,71&amp;note=36.</p>
+    </details>
+  </section>
+
+  <section class="sec wm-play js-only" aria-label="Controller">
+    <div class="wm-grid">
+      <div class="wm-surface" id="wm-surface"></div>
+      <aside class="wm-out" aria-live="polite">
+        <p class="wm-k">Sent</p>
+        <p class="wm-last" id="wm-last">–</p>
+        <p class="wm-k">In TouchDesigner</p>
+        <p class="wm-td" id="wm-td">–</p>
+        <p class="wm-k">Last messages</p>
+        <ol class="wm-log" id="wm-log"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="wm-map" aria-labelledby="wm-map-title">
+    <h2 id="wm-map-title">What each control sends</h2>
+    <p class="vf-note">TouchDesigner's MIDI In CHOP opens a channel with this name. The names assume 1 Based Index is off (it is off in the lesson files that go with this page). With it on, the number in the name is off by one.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="What each control sends">
+      <table>
+        <thead><tr><th scope="col">Control</th><th scope="col">MIDI message</th><th scope="col">TD channel</th><th scope="col">Value</th></tr></thead>
+        <tbody id="wm-table">
+          <tr><th scope="row">Fader 1</th><td><code>CC 20 · ch 1</code></td><td><code>ch1ctrl20</code></td><td>0–127</td></tr>
+          <tr><th scope="row">Fader 2</th><td><code>CC 21 · ch 1</code></td><td><code>ch1ctrl21</code></td><td>0–127</td></tr>
+          <tr><th scope="row">Knob 1</th><td><code>CC 22 · ch 1</code></td><td><code>ch1ctrl22</code></td><td>0–127</td></tr>
+          <tr><th scope="row">Knob 2</th><td><code>CC 23 · ch 1</code></td><td><code>ch1ctrl23</code></td><td>0–127</td></tr>
+          <tr><th scope="row">XY across</th><td><code>CC 74 · ch 1</code></td><td><code>ch1ctrl74</code></td><td>0–127</td></tr>
+          <tr><th scope="row">XY up</th><td><code>CC 71 · ch 1</code></td><td><code>ch1ctrl71</code></td><td>0–127</td></tr>
+          <tr><th scope="row">Pad 1</th><td><code>Note on 36 · ch 1</code></td><td><code>ch1n36</code></td><td>above 0 while held (the velocity), 0 when let go</td></tr>
+          <tr><th scope="row">Pad 2</th><td><code>Note on 37 · ch 1</code></td><td><code>ch1n37</code></td><td>above 0 while held (the velocity), 0 when let go</td></tr>
+          <tr><th scope="row">Pad 3</th><td><code>Note on 38 · ch 1</code></td><td><code>ch1n38</code></td><td>above 0 while held (the velocity), 0 when let go</td></tr>
+          <tr><th scope="row">Pad 4</th><td><code>Note on 39 · ch 1</code></td><td><code>ch1n39</code></td><td>above 0 while held (the velocity), 0 when let go</td></tr>
+          <tr><th scope="row">Pad 5</th><td><code>Note on 40 · ch 1</code></td><td><code>ch1n40</code></td><td>above 0 while held (the velocity), 0 when let go</td></tr>
+          <tr><th scope="row">Pad 6</th><td><code>Note on 41 · ch 1</code></td><td><code>ch1n41</code></td><td>above 0 while held (the velocity), 0 when let go</td></tr>
+          <tr><th scope="row">Pad 7</th><td><code>Note on 42 · ch 1</code></td><td><code>ch1n42</code></td><td>above 0 while held (the velocity), 0 when let go</td></tr>
+          <tr><th scope="row">Pad 8</th><td><code>Note on 43 · ch 1</code></td><td><code>ch1n43</code></td><td>above 0 while held (the velocity), 0 when let go</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="wm-in-td" aria-labelledby="wm-in-td-title">
+    <h2 id="wm-in-td-title">Wiring it in TouchDesigner</h2>
+    <ol class="vf-how wm-steps">
+      <li>Dialogs → MIDI Device Mapper → Create New Mapping. Set its In Device to the port you picked on this page (IAC Driver or loopMIDI) and note its ID.</li>
+      <li>Add a MIDI In CHOP and set its Device ID to that ID.</li>
+      <li>Move a fader here: the CHOP grows ch1ctrl20, 0 to 127. A Math CHOP from range 0–127 to range 0–1 makes it ready for size, brightness or colour.</li>
+      <li>Hit a pad: a channel like ch1n36 appears, above 0 while held and back to 0 when let go. Good for a flash or a switch.</li>
+    </ol>
+    <p class="vf-note">Measured on TouchDesigner 2025.33230 on a Mac, through the IAC Driver. Nothing comes back from TouchDesigner to this page.</p>
+  </section>
+
+  <section class="sec" id="wm-where" aria-labelledby="wm-where-title">
+    <h2 id="wm-where-title">Which computer, which browser</h2>
+    <dl class="vf-levels wm-where">
+      <div><dt>Mac</dt><dd>The IAC Driver is built in. In Audio MIDI Setup open the MIDI Studio, double-click IAC Driver, tick Device is online, and add ports if you need more than one. Chrome lists the device and port names run together, for example IAC DriverPort2 (the port is Bus 1 unless you renamed it).</dd></div>
+      <div><dt>Windows</dt><dd>Install loopMIDI (free, by Tobias Erichsen) and press + to add a port. This page sends into it; TouchDesigner listens to the same port.</dd></div>
+      <div><dt>Browsers</dt><dd>Chrome and Edge have Web MIDI. Safari (Mac, iPhone, iPad) has none: the controls move but no MIDI leaves. Firefox has it behind a site permission add-on (not tested here). The page must come from https or localhost, and the browser asks once.</dd></div>
+      <div><dt>Phones</dt><dd>A phone has no virtual MIDI cable, so this page cannot send MIDI from one. For a phone as a controller, see <a href="../../docs/phones/">Phones and iPads as controllers</a>: the phone sends over a relay to a page on the computer.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT license. Made by <a href="https://cheyuwu.com">Che-Yu Wu 吳哲宇</a>.</p>
+      <p class="note">Examples 05 to 07 integrate artworks © Che-Yu Wu, all rights reserved.</p>
+    </div>
+    <nav aria-label="Pages">
+      <a href="../../">Home</a>
+      <a href="../../examples/">Examples</a>
+      <a href="../../controllers/">Controllers</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../../p5/">p5.js in one line</a>
+      <a href="../../webtoe/">WebToe</a>
+      <a href="../../made-with/">Made with</a>
+      <a href="../../changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="For machines">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/json" id="ctl-i18n">{"lang":"en","s":{"idle":"Not connected yet. Try the controls: the messages appear beside them, and leave once you connect.","asking":"Waiting for the browser to allow MIDI…","noMidi":"This browser has no Web MIDI, or the request was refused. Use Chrome or Edge on a computer and allow MIDI in the address bar.","noPorts":"No MIDI output found. Mac: turn the IAC Driver on. Windows: add a port in loopMIDI. It appears here as soon as it exists.","pick":"Pick an output port. Nothing is sent until you do.","pickOption":"Pick an output…","ready":"Sending to {port} · channel {ch}","notSent":"(not connected, not sent)","released":"Released {n} notes","portGone":"{port} is gone. Pick another port or plug it back in."},"words":{"on":"Note on","off":"Note off","vel":"vel","ch":"ch","held":"on","released":"off (0)"},"names":{"fader":"Fader","knob":"Knob","xyX":"XY across","xyY":"XY up","pad":"Pad","padsLabel":"Notes"},"table":{"title":"What each control sends","note":"TouchDesigner's MIDI In CHOP opens a channel with this name. The names assume 1 Based Index is off (it is off in the lesson files that go with this page). With it on, the number in the name is off by one.","cols":{"control":"Control","midi":"MIDI message","td":"TD channel","value":"Value"},"ccValue":"0–127","noteValue":"above 0 while held (the velocity), 0 when let go"}}</script>
+<script type="module" src="../../assets/controllers/web-midi.js"></script>
+<!--/email_off-->
+</body>
+</html>

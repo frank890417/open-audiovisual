@@ -179,6 +179,8 @@
 - [通用 49 鍵鍵盤](https://openaudiovisual.com/zh/controllers/generic-keys49/): 52 個控制項的 MIDI 對照表; profile https://openaudiovisual.com/packages/midi/profiles/generic-keys49.json
 - [通用 61 鍵鍵盤](https://openaudiovisual.com/zh/controllers/generic-keys61/): 64 個控制項的 MIDI 對照表; profile https://openaudiovisual.com/packages/midi/profiles/generic-keys61.json
 
+手邊沒有控制器：https://openaudiovisual.com/zh/controllers/web-midi/ 就是瀏覽器裡的一台。推桿、旋鈕、XY 板和八個打擊墊經過 Web MIDI（Chrome、Edge）送出真的 MIDI，到你選的埠，Mac 的 IAC Driver 或 Windows 的 loopMIDI，再進 TouchDesigner（MIDI In CHOP 的頻道 ch1ctrl20、ch1n36）、Ableton 或 Resolume。預設 CC 20～23，XY 是 CC 74 和 71，音符 36～43，頻道 1，網址加 ?ch=、?cc=、?xy=、?note= 可以改。
+
 ## Devices
 
 每一台設備都在同一個清單：https://openaudiovisual.com/zh/devices/（MIDI 控制器、DMX 燈具、鏡頭、音訊介面、LED 與 DMX 介面、感測器、電子零件）。每台 DMX 燈具有一頁，列出各模式的通道表和 patch 它的程式碼。有 OAV 程式能接到的紀錄與零件也各有一頁。每一行寫出那一頁背後的檔案。

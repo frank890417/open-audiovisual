@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網頁 MIDI 控制器：沒有控制器也能控 TouchDesigner | open-audiovisual</title>
+<meta name="description" content="在瀏覽器裡的 MIDI 控制器：推桿、旋鈕、XY 板和八個打擊墊送出真的 MIDI，經過 Mac 的 IAC Driver 或 Windows 的 loopMIDI 進到 TouchDesigner、Ableton、Resolume。用 Chrome 或 Edge 打開就能用。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://openaudiovisual.com/zh/controllers/web-midi/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/controllers/web-midi/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/controllers/web-midi/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/controllers/web-midi/">
+<link rel="describedby" href="../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="網頁 MIDI 控制器：沒有控制器也能控 TouchDesigner | open-audiovisual">
+<meta property="og:description" content="在瀏覽器裡的 MIDI 控制器：推桿、旋鈕、XY 板和八個打擊墊送出真的 MIDI，經過 Mac 的 IAC Driver 或 Windows 的 loopMIDI 進到 TouchDesigner、Ableton、Resolume。用 Chrome 或 Edge 打開就能用。">
+<meta property="og:url" content="https://openaudiovisual.com/zh/controllers/web-midi/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="網頁 MIDI 控制器：沒有控制器也能控 TouchDesigner | open-audiovisual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="網頁 MIDI 控制器：沒有控制器也能控 TouchDesigner | open-audiovisual">
+<meta name="twitter:description" content="在瀏覽器裡的 MIDI 控制器：推桿、旋鈕、XY 板和八個打擊墊送出真的 MIDI，經過 Mac 的 IAC Driver 或 Windows 的 loopMIDI 進到 TouchDesigner、Ableton、Resolume。用 Chrome 或 Edge 打開就能用。">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="網頁 MIDI 控制器：沒有控制器也能控 TouchDesigner | open-audiovisual">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="controller" data-oav-id="web-midi">
+<script defer src="../../../assets/track.js"></script>
+<script defer src="../../../assets/send-bar.js" data-strings="{&quot;zh&quot;:{&quot;send&quot;:&quot;把這一頁傳到電腦&quot;,&quot;copied&quot;:&quot;已複製連結，到電腦上打開。&quot;,&quot;close&quot;:&quot;關閉&quot;}}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/controllers/web-midi/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"控制器圖鑑","item":"https://openaudiovisual.com/zh/controllers/"},{"@type":"ListItem","position":3,"name":"沒有控制器，就用這一頁","item":"https://openaudiovisual.com/zh/controllers/web-midi/"}]},{"@type":"WebPage","@id":"https://openaudiovisual.com/zh/controllers/web-midi/#webpage","url":"https://openaudiovisual.com/zh/controllers/web-midi/","name":"網頁 MIDI 控制器：沒有控制器也能控 TouchDesigner | open-audiovisual","description":"在瀏覽器裡的 MIDI 控制器：推桿、旋鈕、XY 板和八個打擊墊送出真的 MIDI，經過 Mac 的 IAC Driver 或 Windows 的 loopMIDI 進到 TouchDesigner、Ableton、Resolume。用 Chrome 或 Edge 打開就能用。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"breadcrumb":{"@id":"https://openaudiovisual.com/zh/controllers/web-midi/#breadcrumb"}}]}</script>
+<link rel="stylesheet" href="../../../assets/controllers/controllers.css">
+<noscript><style>.js-only { display: none !important; }</style></noscript>
+</head>
+<body class="page-controllers page-web-midi">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../zh/#play">彈奏</a>
+    <a href="../../../zh/#how">運作方式</a>
+    <a href="../../../zh/#works">作品</a>
+    <a href="../../../zh/controllers/" aria-current="page">控制器</a>
+    <a href="../../../zh/docs/">文件</a>
+    <a href="../../../zh/webtoe/">WebToe</a>
+    <a href="../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../controllers/web-midi/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../zh/controllers/web-midi/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <aside class="no-midi" id="no-midi" role="note" hidden>
+    <p>這台裝置沒有 Web MIDI，接不了實體控制器，但可以直接用手指在螢幕上彈。要接你的控制器，請用電腦的 Chrome 或 Edge 開這一頁。 <a href="../../../zh/check/">檢查這台裝置</a></p>
+    <button type="button" aria-label="關掉這則提示">知道了</button>
+  </aside>
+  <script>(function(){var b=document.getElementById('no-midi');if(!b||navigator.requestMIDIAccess)return;try{if(localStorage.getItem('oav-no-midi')==='1')return}catch(e){}b.hidden=false;var x=b.querySelector('button');if(x)x.onclick=function(){b.hidden=true;try{localStorage.setItem('oav-no-midi','1')}catch(e){}}})()</script>
+
+  <section class="ch-hero" aria-labelledby="wm-title">
+    <nav class="crumbs" aria-label="麵包屑">
+      <ol>
+        <li><a href="../../../zh/">首頁</a></li>
+        <li><a href="../../../zh/controllers/">控制器圖鑑</a></li>
+        <li aria-current="page">沒有控制器，就用這一頁</li>
+      </ol>
+    </nav>
+    <p class="eyebrow">網頁 MIDI 控制器</p>
+    <h1 id="wm-title">沒有控制器，就用這一頁</h1>
+    <div class="vf-lede">
+      <p>這一頁就是一台 MIDI 控制器。推桿、旋鈕、XY 板和打擊墊送出真的 MIDI 訊息，經過電腦裡的虛擬 MIDI 線（Mac 的 IAC Driver、Windows 的 loopMIDI）送進 TouchDesigner，或任何收 MIDI 的軟體。每動一下，旁邊會寫出送了什麼，以及 TouchDesigner 裡會看到的頻道名稱。</p>
+      <ol class="vf-how">
+        <li>Mac 先打開 IAC Driver（音訊 MIDI 設定 → 視窗 → 顯示 MIDI 工作室 → 雙按 IAC 驅動程式 → 勾「裝置在線上」）。Windows 先裝 loopMIDI，新增一個埠。</li>
+        <li>在同一台電腦用 Chrome 或 Edge 開這一頁，按「連接 MIDI 輸出」。第一次瀏覽器會問能不能使用 MIDI 裝置，按允許。</li>
+        <li>選輸出埠，選 TouchDesigner 的 MIDI In 收的那一個。</li>
+        <li>推一下推桿、點一下打擊墊，TouchDesigner 的 MIDI In CHOP 就會出現 ch1ctrl20、ch1n36。</li>
+      </ol>
+    </div>
+    <noscript><p class="noscript">這一頁用 JavaScript 送 MIDI，要打開 JavaScript，並用 Chrome 或 Edge。下面的對照表不用也能看。</p></noscript>
+  </section>
+
+  <section class="sec wm js-only" id="wm-setup" aria-label="設定">
+    <div class="wm-bar">
+      <div class="vf-f wm-port"><span>MIDI 輸出</span>
+        <div class="vf-row">
+          <button type="button" class="vf-btn vf-go" id="wm-connect">連接 MIDI 輸出</button>
+          <select id="wm-port" hidden aria-label="MIDI 輸出"></select>
+        </div>
+      </div>
+      <label class="vf-f wm-ch"><span>MIDI 頻道</span><select id="wm-ch"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></label>
+      <div class="vf-f wm-panic-f"><span>音卡住了</span><button type="button" class="vf-btn" id="wm-panic">全部放開</button></div>
+    </div>
+    <p class="vf-status" id="wm-status" role="status">還沒連接。可以先動動看，旁邊會寫出要送的訊息，連接之後才會真的送出。</p>
+    <details class="wm-more">
+      <summary>改 CC 和音符編號</summary>
+      <form id="wm-form" class="wm-nums">
+        <label class="vf-f"><span>推桿 1 · CC</span><input id="wm-cc1" type="number" min="0" max="127" step="1" inputmode="numeric" value="20"></label>
+        <label class="vf-f"><span>推桿 2 · CC</span><input id="wm-cc2" type="number" min="0" max="127" step="1" inputmode="numeric" value="21"></label>
+        <label class="vf-f"><span>旋鈕 1 · CC</span><input id="wm-cc3" type="number" min="0" max="127" step="1" inputmode="numeric" value="22"></label>
+        <label class="vf-f"><span>旋鈕 2 · CC</span><input id="wm-cc4" type="number" min="0" max="127" step="1" inputmode="numeric" value="23"></label>
+        <label class="vf-f"><span>XY 橫向 · CC</span><input id="wm-xy1" type="number" min="0" max="127" step="1" inputmode="numeric" value="74"></label>
+        <label class="vf-f"><span>XY 直向 · CC</span><input id="wm-xy2" type="number" min="0" max="127" step="1" inputmode="numeric" value="71"></label>
+        <label class="vf-f"><span>第一個打擊墊的音</span><input id="wm-note" type="number" min="0" max="127" step="1" inputmode="numeric" value="36"></label>
+        <button type="button" class="vf-btn vf-quiet" id="wm-reset">回到預設</button>
+      </form>
+      <p class="vf-note">改過的編號只存在這個瀏覽器。網址也能帶：?ch=1&amp;cc=20,21,22,23&amp;xy=74,71&amp;note=36。</p>
+    </details>
+  </section>
+
+  <section class="sec wm-play js-only" aria-label="控制器">
+    <div class="wm-grid">
+      <div class="wm-surface" id="wm-surface"></div>
+      <aside class="wm-out" aria-live="polite">
+        <p class="wm-k">送出</p>
+        <p class="wm-last" id="wm-last">–</p>
+        <p class="wm-k">TouchDesigner 裡</p>
+        <p class="wm-td" id="wm-td">–</p>
+        <p class="wm-k">最近送出的訊息</p>
+        <ol class="wm-log" id="wm-log"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="wm-map" aria-labelledby="wm-map-title">
+    <h2 id="wm-map-title">每個控制送什麼</h2>
+    <p class="vf-note">TouchDesigner 的 MIDI In CHOP 會用這個名稱開頻道。這裡的名稱以 1 Based Index 關閉為準（搭配這一頁的課程示範檔是關的），開著的話，名稱裡的編號會差 1。</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="每個控制送什麼">
+      <table>
+        <thead><tr><th scope="col">控制</th><th scope="col">MIDI 訊息</th><th scope="col">TD 頻道名稱</th><th scope="col">數值</th></tr></thead>
+        <tbody id="wm-table">
+          <tr><th scope="row">推桿 1</th><td><code>CC 20 · 頻道 1</code></td><td><code>ch1ctrl20</code></td><td>0～127</td></tr>
+          <tr><th scope="row">推桿 2</th><td><code>CC 21 · 頻道 1</code></td><td><code>ch1ctrl21</code></td><td>0～127</td></tr>
+          <tr><th scope="row">旋鈕 1</th><td><code>CC 22 · 頻道 1</code></td><td><code>ch1ctrl22</code></td><td>0～127</td></tr>
+          <tr><th scope="row">旋鈕 2</th><td><code>CC 23 · 頻道 1</code></td><td><code>ch1ctrl23</code></td><td>0～127</td></tr>
+          <tr><th scope="row">XY 橫向</th><td><code>CC 74 · 頻道 1</code></td><td><code>ch1ctrl74</code></td><td>0～127</td></tr>
+          <tr><th scope="row">XY 直向</th><td><code>CC 71 · 頻道 1</code></td><td><code>ch1ctrl71</code></td><td>0～127</td></tr>
+          <tr><th scope="row">打擊墊 1</th><td><code>Note On 36 · 頻道 1</code></td><td><code>ch1n36</code></td><td>按住時大於 0（力度），放開回 0</td></tr>
+          <tr><th scope="row">打擊墊 2</th><td><code>Note On 37 · 頻道 1</code></td><td><code>ch1n37</code></td><td>按住時大於 0（力度），放開回 0</td></tr>
+          <tr><th scope="row">打擊墊 3</th><td><code>Note On 38 · 頻道 1</code></td><td><code>ch1n38</code></td><td>按住時大於 0（力度），放開回 0</td></tr>
+          <tr><th scope="row">打擊墊 4</th><td><code>Note On 39 · 頻道 1</code></td><td><code>ch1n39</code></td><td>按住時大於 0（力度），放開回 0</td></tr>
+          <tr><th scope="row">打擊墊 5</th><td><code>Note On 40 · 頻道 1</code></td><td><code>ch1n40</code></td><td>按住時大於 0（力度），放開回 0</td></tr>
+          <tr><th scope="row">打擊墊 6</th><td><code>Note On 41 · 頻道 1</code></td><td><code>ch1n41</code></td><td>按住時大於 0（力度），放開回 0</td></tr>
+          <tr><th scope="row">打擊墊 7</th><td><code>Note On 42 · 頻道 1</code></td><td><code>ch1n42</code></td><td>按住時大於 0（力度），放開回 0</td></tr>
+          <tr><th scope="row">打擊墊 8</th><td><code>Note On 43 · 頻道 1</code></td><td><code>ch1n43</code></td><td>按住時大於 0（力度），放開回 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="wm-in-td" aria-labelledby="wm-in-td-title">
+    <h2 id="wm-in-td-title">在 TouchDesigner 裡接起來</h2>
+    <ol class="vf-how wm-steps">
+      <li>選單 Dialogs → MIDI Device Mapper → Create New Mapping，In Device 選你在這一頁選的同一個埠（IAC Driver 或 loopMIDI），記下它的 ID。</li>
+      <li>放一個 MIDI In CHOP，Device ID 填剛剛那個 ID。</li>
+      <li>在這一頁推一下推桿，CHOP 會長出 ch1ctrl20，數值 0～127。接一個 Math CHOP，從 0～127 換到 0～1，就能拿去控大小、亮度、顏色。</li>
+      <li>點打擊墊會長出 ch1n36 這類頻道，按住時大於 0，放開回 0，適合拿來觸發閃光或切換。</li>
+    </ol>
+    <p class="vf-note">在 Mac 上用 TouchDesigner 2025.33230 經過 IAC Driver 實測。TouchDesigner 不會回傳任何東西給這一頁。</p>
+  </section>
+
+  <section class="sec" id="wm-where" aria-labelledby="wm-where-title">
+    <h2 id="wm-where-title">用什麼電腦、什麼瀏覽器</h2>
+    <dl class="vf-levels wm-where">
+      <div><dt>Mac</dt><dd>內建 IAC Driver（中文介面叫 IAC 驅動程式）。在「音訊 MIDI 設定」打開 MIDI 工作室，雙按它，勾「裝置在線上」，需要的話多加幾個埠。Chrome 會把裝置名稱和埠名接在一起列出來，例如 IAC DriverPort2，沒改過埠名的話是 Bus 1。</dd></div>
+      <div><dt>Windows</dt><dd>裝 loopMIDI（Tobias Erichsen 做的免費軟體），按 + 新增一個埠。這一頁送進去，TouchDesigner 從同一個埠收。</dd></div>
+      <div><dt>瀏覽器</dt><dd>Chrome 和 Edge 有 Web MIDI。Safari（Mac、iPhone、iPad）沒有，控制項會動，但送不出 MIDI。Firefox 要先裝網站權限附加元件（這裡沒有測過）。網頁要在 https 或 localhost 底下，瀏覽器會問一次權限。</dd></div>
+      <div><dt>手機</dt><dd>手機沒有虛擬 MIDI 線，這一頁在手機上送不出 MIDI。想用手機控，請看<a href="../../../zh/docs/phones/">〈手機與 iPad 當控制器〉</a>：手機透過中繼把訊號送到電腦上的頁面。</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../zh/">首頁</a>
+      <a href="../../../zh/examples/">範例</a>
+      <a href="../../../zh/controllers/">控制器</a>
+      <a href="../../../zh/docs/">文件</a>
+      <a href="../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../zh/webtoe/">WebToe</a>
+      <a href="../../../zh/made-with/">用它做的</a>
+      <a href="../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/json" id="ctl-i18n">{"lang":"zh","s":{"idle":"還沒連接。可以先動動看，旁邊會寫出要送的訊息，連接之後才會真的送出。","asking":"等瀏覽器允許 MIDI…","noMidi":"這個瀏覽器沒有 Web MIDI，或請求被擋下了。請用電腦的 Chrome 或 Edge，並在網址列允許 MIDI。","noPorts":"找不到 MIDI 輸出。Mac 請先打開 IAC Driver，Windows 請先在 loopMIDI 新增一個埠，開好之後會自己出現在這裡。","pick":"選一個輸出埠，選好才會送出。","pickOption":"選擇輸出埠…","ready":"送到 {port} · 頻道 {ch}","notSent":"（還沒連接，沒有送出）","released":"已放開 {n} 個音","portGone":"{port} 不見了，選另一個埠，或重新接上。"},"words":{"on":"Note On","off":"Note Off","vel":"力度","ch":"頻道","held":"按下","released":"放開（回 0）"},"names":{"fader":"推桿","knob":"旋鈕","xyX":"XY 橫向","xyY":"XY 直向","pad":"打擊墊","padsLabel":"音符"},"table":{"title":"每個控制送什麼","note":"TouchDesigner 的 MIDI In CHOP 會用這個名稱開頻道。這裡的名稱以 1 Based Index 關閉為準（搭配這一頁的課程示範檔是關的），開著的話，名稱裡的編號會差 1。","cols":{"control":"控制","midi":"MIDI 訊息","td":"TD 頻道名稱","value":"數值"},"ccValue":"0～127","noteValue":"按住時大於 0（力度），放開回 0"}}</script>
+<script type="module" src="../../../assets/controllers/web-midi.js"></script>
+<!--/email_off-->
+</body>
+</html>
