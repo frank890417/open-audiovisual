@@ -404,3 +404,35 @@ table.sx th:first-child { width: 30%; }
 @media (max-width: 760px) {
   .card-face { content-visibility: auto; contain-intrinsic-size: auto 220px; }
 }
+
+/* ── /controllers/web-midi/: the page as a MIDI controller (tools/controllers/web-midi.mjs, assets/controllers/web-midi.js) ── */
+.wm-cta { margin: 10px 0 0; font: 500 14px/1.5 var(--mono); }
+.wm-cta a { color: var(--sig); }
+.wm .wm-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 22px; }
+.wm .wm-port { flex: 1 1 260px; max-width: 460px; }
+.wm .wm-ch { flex: 0 0 110px; }
+.wm .wm-panic-f { flex: 0 0 auto; }
+.wm .vf-status { margin-top: 12px; }
+.wm-more { margin-top: 14px; }
+.wm-more summary { cursor: pointer; font: 500 13px/1.5 var(--mono); color: var(--fg-2); }
+.wm-nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; align-items: end; margin: 12px 0; max-width: 980px; }
+.wm-play { padding-top: 0; }
+.wm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); gap: 16px; align-items: stretch; }
+.wm-surface { position: relative; height: clamp(300px, 34vw, 470px); border: 1px solid var(--line); background: var(--void);
+  --oav-bg: var(--void); --oav-surface: var(--ink-2); --oav-surface-2: var(--ink-3); --oav-line: var(--line-2); --oav-text: var(--fg); --oav-dim: var(--fg-3); --oav-accent: var(--sig); --oav-radius: 6px; }
+.wm-out { min-width: 0; padding: 14px 16px; border: 1px solid var(--line); background: var(--ink-2); font: 13px/1.5 var(--mono); }
+.wm-k { margin: 0; color: var(--fg-3); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.wm-k + p { margin: 2px 0 12px; }
+.wm-last { color: var(--fg); font-size: 15px; overflow-wrap: anywhere; }
+.wm-td { color: var(--sig); font: 700 22px/1.25 var(--mono); overflow-wrap: anywhere; }
+.wm-log { margin: 4px 0 0; padding: 0; list-style: none; color: var(--fg-2); font-size: 12px; max-height: 220px; overflow: hidden; }
+.wm-log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.wm-log b { font-weight: 500; color: var(--sig-2); }
+.wm-log li:first-child { color: var(--fg); }
+.wm-steps { max-width: 80ch; }
+.wm-where { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+@media (max-width: 760px) {
+  .wm-grid { grid-template-columns: minmax(0, 1fr); }
+  .wm-surface { height: min(150vw, 620px); }
+  .wm .wm-port { max-width: none; }
+}

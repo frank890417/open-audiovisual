@@ -11,6 +11,7 @@
 //   tools/controllers/zh.mjs     Traditional Chinese      → /zh/controllers/
 //   tools/controllers/detail.mjs one page per device: /controllers/<id>/ and /zh/controllers/<id>/
 //   tools/controllers/verify.mjs the page that checks a unit against its file: /controllers/verify/, /zh/controllers/verify/
+//   tools/controllers/web-midi.mjs the page as a MIDI controller (no hardware): /controllers/web-midi/, /zh/controllers/web-midi/
 //   packages/midi/profiles/*.json (through profiles/index.js) — every device fact on the pages
 //   tools/home/en.mjs, zh.mjs    nav and footer strings (the shared site chrome)
 // So: a new profile registered in packages/midi/profiles/index.js → rerun this, nothing else (its two pages and sitemap entries appear).
@@ -22,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { renderPage, catalog, PROFILE_DIR, detailPath, detailUrl } from './controllers/page.mjs';
 import { renderDetail } from './controllers/detail.mjs';
 import { renderVerify, VERIFY_PATH } from './controllers/verify.mjs';
+import { renderWebMidi, WEB_MIDI_PATH } from './controllers/web-midi.mjs';
 import { toQxi, toMixxx } from '../packages/midi/export.js';
 import { shapeDiff } from './build-home.mjs';
 import { registry, urlBlocks, sitemapXml, unstamp } from './site/pages.mjs';
@@ -64,6 +66,8 @@ export function buildPages() {
   }
   files[VERIFY_PATH + 'index.html'] = renderVerify(en, homeEn, 'en', cat);
   files['zh/' + VERIFY_PATH + 'index.html'] = renderVerify(zh, homeZh, 'zh', cat);
+  files[WEB_MIDI_PATH + 'index.html'] = renderWebMidi(en, homeEn, 'en');
+  files['zh/' + WEB_MIDI_PATH + 'index.html'] = renderWebMidi(zh, homeZh, 'zh');
   files[SITEMAP] = sitemapXml();
   return files;
 }

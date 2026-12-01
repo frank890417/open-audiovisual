@@ -80,6 +80,8 @@ const DERIVED = {
     return [
       { id: 'controllers', path: 'controllers/', langs: ['en', 'zh'], src: GALLERY_SRC, group: 'controllers' },
       { id: 'controllers/verify', path: 'controllers/verify/', langs: ['en', 'zh'], src: ['tools/controllers/verify.mjs', 'assets/controllers/verify.js', 'packages/midi/verify-session.js'], group: 'controllers' },
+      // the page as a MIDI controller for people with no hardware (tools/controllers/web-midi.mjs): surface → Web MIDI out → IAC / loopMIDI
+      { id: 'controllers/web-midi', path: 'controllers/web-midi/', langs: ['en', 'zh'], src: ['tools/controllers/web-midi.mjs', 'assets/controllers/web-midi.js', 'assets/controllers/web-midi-map.js'], group: 'controllers' },
       ...cat.pages.map((d) => ({ id: 'controllers/' + d.p.id, path: detailPath(d.p.id, 'en'), langs: ['en', 'zh'], src: [`${PROFILE_DIR}/${d.file}`], group: 'controllers' })),
     ];
   },

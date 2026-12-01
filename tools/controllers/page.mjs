@@ -581,6 +581,7 @@ ${topBar(home, c)}
       <p class="stage-meta" id="hero-meta"><b id="hm-name">${esc(nameOf(heroD.p, locale))}</b> <span id="hm-count">${fill(t.hero.controlsN, { n: heroD.total })}</span> <a id="hm-spec" href="${heroD.p.id}/">${t.hero.specLink}</a> <a id="hm-full" href="${c.root}examples/09-midi-controllers/?view=controller&amp;profile=${heroD.p.id}">${t.hero.fullLink} ↗</a></p>
     </div>
     <p class="hint js-only">${t.hero.hint}</p>
+    <p class="wm-cta"><a href="web-midi/">${t.hero.webMidi} →</a></p>
     <noscript><p class="noscript">${t.hero.noscript}</p></noscript>
   </section>
 
