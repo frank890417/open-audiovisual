@@ -22,7 +22,7 @@ for MIDI permission unless you turn on `hardware`, `midi-out` or learn. Safari h
 | `profile` | which device: an id, a short name, or a URL to your own profile JSON |
 | `layout` | `auto`, `face` (as it looks) or `stack` (re-gridded for a phone held upright) |
 | `hardware` | `on`, or `ask` for a button: the real device moves the on-screen one |
-| `midi-out` | a port name (`IAC`, `loopMIDI`), `/regex/`, or `ask`: what you play is sent there |
+| `midi-out` (or `out`) | `ask` (a button, then the first virtual cable), `virtual` (the first IAC / loopMIDI port at once), a port name (`IAC`, `loopMIDI`) or `/regex/`: what you play is sent there, with a port menu and Release all |
 | `channel` | 1–16, when your unit is set to another channel |
 | `picker`, `readout`, `learn`, `follow` | device picker, last-message line, learn button, show whatever known device you plug in |
 
@@ -74,13 +74,27 @@ and accepts `{ target: 'openav', type: 'set' | 'ingest' | 'press' | 'release' | 
 
 1. macOS: Audio MIDI Setup → Window → Show MIDI Studio → IAC Driver → “Device is online”.
    Windows 11: the built-in Windows MIDI Services (released 2026-02-17, rolled out in stages to 24H2 and 25H2) share MIDI ports between apps and include a loopback, and Microsoft's announcement says web pages using Web MIDI can use it ([Windows blog](https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/)). We have not tested it with open-audiovisual. Older Windows: install loopMIDI and add a port; that still works.
-2. `<oav-controller profile="akai-lpd8" midi-out="IAC">` (on Windows, give the name of the port you made or the one Windows shows).
+2. `<oav-controller profile="akai-lpd8" midi-out="ask">`: a button asks for MIDI on a click, then picks the first virtual cable from step 1, never a hardware port. `midi-out="virtual"` opens it at once, `midi-out="IAC"` names it (on Windows, give the name of the port you made or the one Windows shows). In the iframe: `?out=ask`, `?out=virtual`, `?out=iac`.
 3. In Ableton Live, turn on Track and Remote for that input; in TouchDesigner, a MIDI In CHOP
    on it; in Resolume, Preferences → MIDI.
 
 Hands on the screen are sent; your real hardware is not forwarded (the DAW already hears it).
 The engine never listens to IAC inputs, and the element mutes an input named like its
 output, so nothing loops.
+
+What leaves carries the device's own channels and numbers, so a mapping you make with the page
+fits the real unit later. With an output open the toolbar has a port menu and **Release all**: one
+note-off for each note it sent, on the channel it went out on, and nothing else (a sweep of every
+note on 16 channels would grow TouchDesigner's MIDI In CHOP 2,000-odd channels). Every message that
+leaves fires `sent` `{ bytes, message, port, td }`; `td` is the channel name the MIDI In CHOP shows
+(`ch1ctrl70`, `ch10n36`, with 1 Based Index off; see `tdChannel()` in the
+[reference](https://openaudiovisual.com/docs/reference/#tdChannel)). `el.setOutputChannel(2)`
+sends everything on channel 2; `el.releaseSent()` is the button.
+
+Every controller page has this built in: **Send MIDI** under its faceplate (off until pressed), the
+output, the channel, Release all, and a TouchDesigner column in its MIDI table. Without a controller
+at all, [the Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/) is faders, knobs,
+an XY pad and pads on numbers you choose.
 
 ## Telemetry
 

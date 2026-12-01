@@ -2,6 +2,8 @@
 // A @openav/surface widget says "surface/main/f1 = 0.5"; this file turns that into MIDI bytes and into the channel name
 // TouchDesigner's MIDI In CHOP will show for it (ch1ctrl20, ch1n36), so a student sees on the page the name to look for in TD.
 
+import { tdChannel } from '../../packages/midi/embed.js?v=40df065c';
+
 /** What the page sends unless the visitor changes it. CC 20–23 and notes 36–43 are free on most synths and DAWs;
  *  CC 74 is the one TouchDesigner tutorials (and the Hahow lesson 8 demo) already listen to. */
 export const DEFAULTS = Object.freeze({ channel: 1, ccs: [20, 21, 22, 23], xy: [74, 71], note: 36, pads: 8 });
@@ -41,8 +43,7 @@ export function configFromQuery(search = '') {
  * @param {{type:'cc'|'noteon'|'noteoff', ch:number, cc?:number, note?:number}} m
  */
 export function tdName(m) {
-  if (m.type === 'cc') return `ch${m.ch}ctrl${m.cc}`;
-  return `ch${m.ch}n${m.note}`;
+  return tdChannel(m.type === 'cc' ? m : { ...m, type: 'noteon' });   // one rule for the whole site: @openav/midi embed.js
 }
 
 /** The value the TD channel holds after this message: the CC value, the velocity of a note on, 0 after a note off. */

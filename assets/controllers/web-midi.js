@@ -8,6 +8,7 @@
 
 import { Midi } from '../../packages/midi/index.js?v=40df065c';
 import { Surface } from '../../packages/surface/index.js?v=40df065c';
+import { isVirtualPort } from '../../packages/midi/embed.js?v=40df065c';
 import { normalizeConfig, configFromQuery, messageFor, bytesOf, tdName, tdValue, CcFilter, describeMessage, controlsOf } from './web-midi-map.js?v=40df065c';
 
 const T = JSON.parse(document.getElementById('ctl-i18n').textContent);
@@ -15,7 +16,7 @@ const S = T.s, N = T.names;
 const $ = (id) => document.getElementById(id);
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 const KEY = 'oav-web-midi';
-const VIRTUAL = /IAC|loopMIDI|loopback|驅動程式/i;   // a port that is a cable into other software (macOS IAC, loopMIDI, Windows MIDI Services), safe to pre-select
+const VIRTUAL = { test: isVirtualPort };   // a port that is a cable into other software (macOS IAC, loopMIDI, Windows MIDI Services), safe to pre-select
 
 const stored = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } };
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify({ channel: cfg.channel, ccs: cfg.ccs, xy: cfg.xy, note: cfg.note, port: chosen })); } catch { /* private mode */ } };

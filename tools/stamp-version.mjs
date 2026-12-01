@@ -13,7 +13,7 @@
 //   • <script src="./main.js">                 (html)
 //   • <link rel="stylesheet" href="./x.css">    (html — the homepage's stylesheet)
 //   • import-map values "…/packages/x/index.js" (html; "./" or "../" prefixes)
-//   • import … from './rel.js' / import('./rel.js')  (js, relative paths only)
+//   • import … from './rel.js' / import './rel.js' / import('./rel.js')  (js, relative paths only)
 // Comments, JSDoc types, filename strings and CDN/bare specifiers stay untouched;
 // an earlier greedy version stamped .test.js inside the MCP server and broke it.
 
@@ -44,6 +44,9 @@ function stampJs(src) {
   // only import statements / dynamic import with a RELATIVE path
   return src
     .replace(/(\bfrom\s+['"])(\.{1,2}\/[\w./-]+\.js)(\?v=[^'"]*)?(['"])/g,
+      (m, a, url, _v, q) => a + stampUrl(url) + q)
+    // a side-effect import (`import '../../packages/midi/element.js';`): the iframe embed's frame.js loaded a months-old stamp of the element
+    .replace(/(^[ \t]*import\s+['"])(\.{1,2}\/[\w./-]+\.js)(\?v=[^'"]*)?(['"])/gm,
       (m, a, url, _v, q) => a + stampUrl(url) + q)
     .replace(/(\bimport\(\s*['"])(\.{1,2}\/[\w./-]+\.js)(\?v=[^'"]*)?(['"])/g,
       (m, a, url, _v, q) => a + stampUrl(url) + q);

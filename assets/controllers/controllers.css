@@ -436,3 +436,19 @@ table.sx th:first-child { width: 30%; }
   .wm-surface { height: min(150vw, 620px); }
   .wm .wm-port { max-width: none; }
 }
+
+/* ── /controllers/<id>/#send-midi: the device's faceplate as a Web MIDI controller (tools/controllers/detail.mjs outSection,
+   assets/controllers/web-out.js); the same bar as /controllers/web-midi/, the channel menu wider for "As the unit (1, 10)" ── */
+.wo .wm-ch { flex: 0 1 220px; }
+.wo .vf-row { flex-wrap: wrap; }
+.wo .vf-row select { flex: 1 1 200px; width: auto; min-width: 0; }
+.wo #wo-on[aria-pressed="true"] { background: transparent; color: var(--sig); }
+.wo-out { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; max-width: 760px; margin-top: 14px; }
+.wo-out .wm-k + p { margin-bottom: 0; }
+.wo .vf-note { max-width: 80ch; }
+table code.td { color: var(--sig); white-space: nowrap; }
+.td-none { color: var(--fg-3); }
+@media (max-width: 760px) {
+  .wo-out { grid-template-columns: minmax(0, 1fr); }
+  .wo .wm-ch { flex: 1 1 100%; }
+}

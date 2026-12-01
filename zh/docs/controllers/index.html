@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/home/home.css?v=40df065c">
-<script type="module" src="../../../assets/search/search.js?v=40df065c"></script>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="controllers">
-<script defer src="../../../assets/track.js?v=40df065c"></script>
+<script defer src="../../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/controllers/#article","url":"https://openaudiovisual.com/zh/docs/controllers/","name":"MIDI 控制器與嵌入｜open-audiovisual","description":"open-audiovisual 把 MIDI 控制器寫成資料：每台裝置一個 JSON 檔，記下面板配置、每個控制項送出的 MIDI 訊息、LED 回饋、怎麼認出它的埠，以及每個數字出自哪一份文件。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"MIDI 控制器與嵌入","version":"0.13.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["放進網頁","接收它的事件","不用自訂元素","用 iframe","用它彈你的 DAW","使用統計","SysEx：模式、模板、LED 顏色","在其他軟體使用","加入一台控制器"],"position":14,"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/controllers/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/controllers/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"MIDI 控制器與嵌入","item":"https://openaudiovisual.com/zh/docs/controllers/"}]}]}</script>
-<link rel="stylesheet" href="../../../assets/docs/docs.css?v=40df065c">
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -137,7 +137,7 @@ MIDI 訊息、LED 回饋、怎麼認出它的埠，以及每個數字出自哪�
 <tr><td><code>profile</code></td><td>哪一台：id、短名稱，或你自己的設定檔 JSON 網址</td></tr>
 <tr><td><code>layout</code></td><td><code>auto</code>、<code>face</code>（照實物的樣子）或 <code>stack</code>（為直拿的手機重新排）</td></tr>
 <tr><td><code>hardware</code></td><td><code>on</code>，或 <code>ask</code> 顯示一個按鈕：實體裝置會帶動螢幕上那一台</td></tr>
-<tr><td><code>midi-out</code></td><td>埠名稱（<code>IAC</code>、<code>loopMIDI</code>）、<code>/正規表示式/</code> 或 <code>ask</code>：彈的東西送到這個埠</td></tr>
+<tr><td><code>midi-out</code>（或 <code>out</code>）</td><td><code>ask</code>（先出現按鈕，按下後選第一條虛擬 MIDI 線）、<code>virtual</code>（一載入就打開第一個 IAC／loopMIDI 埠）、埠名稱（<code>IAC</code>、<code>loopMIDI</code>）或 <code>/正規表示式/</code>：彈的東西送到這個埠，並附埠選單和「全部放開」</td></tr>
 <tr><td><code>channel</code></td><td>1–16，你的機器設在別的頻道時用</td></tr>
 <tr><td><code>picker</code>、<code>readout</code>、<code>learn</code>、<code>follow</code></td><td>裝置選單、最後一則訊息、學習按鈕、接上哪台認得的裝置就切到哪台</td></tr>
 </tbody>
@@ -172,11 +172,20 @@ ctl.on(<span class="ts">'control'</span>, (e) =&gt; console.log(e.signal, e.valu
 <ol>
 <li>macOS：音訊 MIDI 設定 → 視窗 → 顯示 MIDI 工作室 → IAC 驅動程式 → 勾選「裝置已上線」。
 Windows 11：內建的 Windows MIDI Services（2026-02-17 釋出，24H2、25H2 分批推送）讓各程式共用 MIDI 埠，並附有 loopback；微軟的公告寫明，用 Web MIDI 的網頁也能用（<a href="https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/" rel="noopener">Windows 部落格</a>）。我們沒有拿它跟 open-audiovisual 一起實測。舊版 Windows：安裝 loopMIDI，新增一個埠，這條路仍然可用。</li>
-<li><code>&lt;oav-controller profile="akai-lpd8" midi-out="IAC"&gt;</code>（Windows 上填你建立的埠名，或 Windows 顯示的埠名）。</li>
+<li><code>&lt;oav-controller profile="akai-lpd8" midi-out="ask"&gt;</code>：按下按鈕才跟瀏覽器要 MIDI，接著選第 1 步那條虛擬 MIDI 線，絕不自己選硬體埠。<code>midi-out="virtual"</code> 一載入就打開它，<code>midi-out="IAC"</code> 則是指定名稱（Windows 上填你建立的埠名，或 Windows 顯示的埠名）。iframe 用 <code>?out=ask</code>、<code>?out=virtual</code>、<code>?out=iac</code>。</li>
 <li>Ableton Live：把那個輸入的 Track 和 Remote 打開。TouchDesigner：放一個 MIDI In CHOP。
 Resolume：到 Preferences → MIDI。</li>
 </ol>
 <p>螢幕上彈的會送出去，實體硬體的動作不會轉送（DAW 本來就聽得到它）。引擎從不聽 IAC 輸入，元素也會把跟輸出同名的輸入靜音，所以不會繞成迴圈。</p>
+<p>送出去的是機器本來的頻道和編號，所以用網頁做好的對應，之後換成真機也對得上。開著輸出時，工具列會有埠選單和
+<strong>全部放開</strong>：對它送出過的每一個音，在送出的頻道送一個 note-off，其他什麼都不送（在 16 個頻道把每個音掃一遍，
+TouchDesigner 的 MIDI In CHOP 會多長出兩千多個頻道）。每送出一則訊息就觸發 <code>sent</code> <code>{ bytes, message, port, td }</code>，
+<code>td</code> 是 MIDI In CHOP 顯示的頻道名稱（<code>ch1ctrl70</code>、<code>ch10n36</code>，1 Based Index 關閉時，見
+<a href="../../../zh/docs/reference/#tdChannel">參考頁</a>的 <code>tdChannel()</code>）。<code>el.setOutputChannel(2)</code>
+把全部改到頻道 2 送出，<code>el.releaseSent()</code> 就是那顆按鈕。</p>
+<p>每一個控制器頁都內建這個功能：面板底下的 <strong>送出 MIDI</strong>（按下之前不會送）、輸出埠、頻道、全部放開，以及 MIDI 表格裡的
+TouchDesigner 欄。完全沒有控制器的話，<a href="../../../zh/controllers/web-midi/">網頁 MIDI 控制器</a> 有推桿、旋鈕、
+XY 板和打擊墊，編號可以自己改。</p>
 <h2 id="controllers-telemetry">使用統計<a class="anchor" href="#controllers-telemetry" aria-label="這一節的連結">#</a></h2>
 <p>為了知道控制器和演出被用在哪裡，套件在每次載入頁面時，會送出<strong>一筆匿名紀錄</strong>到 Google Analytics 4（openaudiovisual.com 的資源，<code>G-1YG2JHK2WT</code>）：</p>
 <div class="table-wrap"><table>
@@ -264,7 +273,7 @@ pull request。</li>
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"目錄","tocClose":"關閉目錄"}</script>
-<script type="module" src="../../../assets/docs/docs.js?v=40df065c"></script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
 <!--/email_off-->
 </body>
 </html>

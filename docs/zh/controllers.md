@@ -19,7 +19,7 @@ MIDI 訊息、LED 回饋、怎麼認出它的埠，以及每個數字出自哪�
 | `profile` | 哪一台：id、短名稱，或你自己的設定檔 JSON 網址 |
 | `layout` | `auto`、`face`（照實物的樣子）或 `stack`（為直拿的手機重新排） |
 | `hardware` | `on`，或 `ask` 顯示一個按鈕：實體裝置會帶動螢幕上那一台 |
-| `midi-out` | 埠名稱（`IAC`、`loopMIDI`）、`/正規表示式/` 或 `ask`：彈的東西送到這個埠 |
+| `midi-out`（或 `out`） | `ask`（先出現按鈕，按下後選第一條虛擬 MIDI 線）、`virtual`（一載入就打開第一個 IAC／loopMIDI 埠）、埠名稱（`IAC`、`loopMIDI`）或 `/正規表示式/`：彈的東西送到這個埠，並附埠選單和「全部放開」 |
 | `channel` | 1–16，你的機器設在別的頻道時用 |
 | `picker`、`readout`、`learn`、`follow` | 裝置選單、最後一則訊息、學習按鈕、接上哪台認得的裝置就切到哪台 |
 
@@ -70,12 +70,23 @@ ctl.on('control', (e) => console.log(e.signal, e.value));
 
 1. macOS：音訊 MIDI 設定 → 視窗 → 顯示 MIDI 工作室 → IAC 驅動程式 → 勾選「裝置已上線」。
    Windows 11：內建的 Windows MIDI Services（2026-02-17 釋出，24H2、25H2 分批推送）讓各程式共用 MIDI 埠，並附有 loopback；微軟的公告寫明，用 Web MIDI 的網頁也能用（[Windows 部落格](https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/)）。我們沒有拿它跟 open-audiovisual 一起實測。舊版 Windows：安裝 loopMIDI，新增一個埠，這條路仍然可用。
-2. `<oav-controller profile="akai-lpd8" midi-out="IAC">`（Windows 上填你建立的埠名，或 Windows 顯示的埠名）。
+2. `<oav-controller profile="akai-lpd8" midi-out="ask">`：按下按鈕才跟瀏覽器要 MIDI，接著選第 1 步那條虛擬 MIDI 線，絕不自己選硬體埠。`midi-out="virtual"` 一載入就打開它，`midi-out="IAC"` 則是指定名稱（Windows 上填你建立的埠名，或 Windows 顯示的埠名）。iframe 用 `?out=ask`、`?out=virtual`、`?out=iac`。
 3. Ableton Live：把那個輸入的 Track 和 Remote 打開。TouchDesigner：放一個 MIDI In CHOP。
    Resolume：到 Preferences → MIDI。
 
 螢幕上彈的會送出去，實體硬體的動作不會轉送（DAW 本來就聽得到它）。引擎從不聽 IAC 輸入，元素也會
 把跟輸出同名的輸入靜音，所以不會繞成迴圈。
+
+送出去的是機器本來的頻道和編號，所以用網頁做好的對應，之後換成真機也對得上。開著輸出時，工具列會有埠選單和
+**全部放開**：對它送出過的每一個音，在送出的頻道送一個 note-off，其他什麼都不送（在 16 個頻道把每個音掃一遍，
+TouchDesigner 的 MIDI In CHOP 會多長出兩千多個頻道）。每送出一則訊息就觸發 `sent` `{ bytes, message, port, td }`，
+`td` 是 MIDI In CHOP 顯示的頻道名稱（`ch1ctrl70`、`ch10n36`，1 Based Index 關閉時，見
+[參考頁](https://openaudiovisual.com/zh/docs/reference/#tdChannel)的 `tdChannel()`）。`el.setOutputChannel(2)`
+把全部改到頻道 2 送出，`el.releaseSent()` 就是那顆按鈕。
+
+每一個控制器頁都內建這個功能：面板底下的 **送出 MIDI**（按下之前不會送）、輸出埠、頻道、全部放開，以及 MIDI 表格裡的
+TouchDesigner 欄。完全沒有控制器的話，[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/) 有推桿、旋鈕、
+XY 板和打擊墊，編號可以自己改。
 
 ## 使用統計
 

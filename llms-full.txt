@@ -432,7 +432,7 @@ L4 video/audio split, timeline, **Score &amp; Director**, console, backstage mon
 **oav-p5** (sound, a drum machine with one line of rhythm, recording, TouchDesigner-style lag, Strudel side by side),
 an MCP server, and a handbook site.
 
-34 packages · 31 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1503 tests
+34 packages · 31 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1514 tests
 
 Planned ([full roadmap](docs/roadmap.md)):
 
@@ -4371,7 +4371,7 @@ for MIDI permission unless you turn on `hardware`, `midi-out` or learn. Safari h
 | `profile` | which device: an id, a short name, or a URL to your own profile JSON |
 | `layout` | `auto`, `face` (as it looks) or `stack` (re-gridded for a phone held upright) |
 | `hardware` | `on`, or `ask` for a button: the real device moves the on-screen one |
-| `midi-out` | a port name (`IAC`, `loopMIDI`), `/regex/`, or `ask`: what you play is sent there |
+| `midi-out` (or `out`) | `ask` (a button, then the first virtual cable), `virtual` (the first IAC / loopMIDI port at once), a port name (`IAC`, `loopMIDI`) or `/regex/`: what you play is sent there, with a port menu and Release all |
 | `channel` | 1–16, when your unit is set to another channel |
 | `picker`, `readout`, `learn`, `follow` | device picker, last-message line, learn button, show whatever known device you plug in |
 
@@ -4423,13 +4423,27 @@ and accepts `{ target: 'openav', type: 'set' | 'ingest' | 'press' | 'release' | 
 
 1. macOS: Audio MIDI Setup → Window → Show MIDI Studio → IAC Driver → “Device is online”.
    Windows 11: the built-in Windows MIDI Services (released 2026-02-17, rolled out in stages to 24H2 and 25H2) share MIDI ports between apps and include a loopback, and Microsoft's announcement says web pages using Web MIDI can use it ([Windows blog](https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/)). We have not tested it with open-audiovisual. Older Windows: install loopMIDI and add a port; that still works.
-2. `<oav-controller profile="akai-lpd8" midi-out="IAC">` (on Windows, give the name of the port you made or the one Windows shows).
+2. `<oav-controller profile="akai-lpd8" midi-out="ask">`: a button asks for MIDI on a click, then picks the first virtual cable from step 1, never a hardware port. `midi-out="virtual"` opens it at once, `midi-out="IAC"` names it (on Windows, give the name of the port you made or the one Windows shows). In the iframe: `?out=ask`, `?out=virtual`, `?out=iac`.
 3. In Ableton Live, turn on Track and Remote for that input; in TouchDesigner, a MIDI In CHOP
    on it; in Resolume, Preferences → MIDI.
 
 Hands on the screen are sent; your real hardware is not forwarded (the DAW already hears it).
 The engine never listens to IAC inputs, and the element mutes an input named like its
 output, so nothing loops.
+
+What leaves carries the device's own channels and numbers, so a mapping you make with the page
+fits the real unit later. With an output open the toolbar has a port menu and **Release all**: one
+note-off for each note it sent, on the channel it went out on, and nothing else (a sweep of every
+note on 16 channels would grow TouchDesigner's MIDI In CHOP 2,000-odd channels). Every message that
+leaves fires `sent` `{ bytes, message, port, td }`; `td` is the channel name the MIDI In CHOP shows
+(`ch1ctrl70`, `ch10n36`, with 1 Based Index off; see `tdChannel()` in the
+[reference](https://openaudiovisual.com/docs/reference/#tdChannel)). `el.setOutputChannel(2)`
+sends everything on channel 2; `el.releaseSent()` is the button.
+
+Every controller page has this built in: **Send MIDI** under its faceplate (off until pressed), the
+output, the channel, Release all, and a TouchDesigner column in its MIDI table. Without a controller
+at all, [the Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/) is faders, knobs,
+an XY pad and pads on numbers you choose.
 
 ## Telemetry
 
@@ -7081,7 +7095,7 @@ already runs. A layer earns that when people can build on it without asking. Wha
 
 # API reference (generated)
 
-> 675 public names of oav-p5 0.8.5 and every package, read from the code and checked against it in CI. Page: https://openaudiovisual.com/docs/reference/ (search it, every name has an anchor: #micLevel). Data: https://openaudiovisual.com/docs/reference/reference.json. An oav-p5 example starts, in a sketch, with this line: `document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));`
+> 682 public names of oav-p5 0.8.5 and every package, read from the code and checked against it in CI. Page: https://openaudiovisual.com/docs/reference/ (search it, every name has an anchor: #micLevel). Data: https://openaudiovisual.com/docs/reference/reference.json. An oav-p5 example starts, in a sketch, with this line: `document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));`
 
 ## midi
 
@@ -10477,6 +10491,7 @@ function draw() {
 - `indexProfile` (function, @openav/midi): `indexProfile(p)` — Builds the lookup from a MIDI message to the control it moves: `"cc:1:74"` maps to the knob listening for CC 74 on channel 1.
 - `isLive` (function, @openav/midi): `isLive(p)` — Says whether a MIDI port can still be sent to: it exists and its `state` is not `'disconnected'`.
 - `isProfileUrl` (function, @openav/midi): `isProfileUrl(ref)` — Tells a URL to a profile file apart from a profile id: `true` for `./pads.json`, `https://…`, `/p/x`, `false` for `'akai-lpd8'`.
+- `isVirtualPort` (function, @openav/midi): `isVirtualPort(name)` — Says whether a port name is a virtual MIDI cable into other software (IAC Driver, loopMIDI, a loopback), the kind a page may choose without asking.
 - `ledSysex` (function, @openav/midi): `ledSysex(p, control, color)` — Builds the bytes that light one control in a colour, from the profile's `led` messages and the control's `ledIndex`.
 - `linkControllers` (function, @openav/midi): `linkControllers(relay, signals, controllers)` — Links the on-screen controllers to phones over the room relay: tells phones which device is on screen, echoes this machine's moves to them, and mirrors theirs here.
 - `loadProfile` (function, @openav/midi): `loadProfile(ref, o = {})` — Loads a controller profile by id, short name or URL (a JSON file anywhere CORS allows), checking any file or object you give it; returns a promise.
@@ -10496,6 +10511,7 @@ function draw() {
 - `profileSignals` (function, @openav/midi): `profileSignals(p)` — Lists every signal name a profile can publish under its own namespace (`midi/lpd8/…` for the LPD8), for docs, tests and mapping screens.
 - `publish` (function, @openav/midi): `publish(signals, list)` — Publishes a list of `{ name, value, pulse?, min?, max? }` into a `Signals` registry, declaring each signal the first time it is seen.
 - `qlcChannel` (function, @openav/midi): `qlcChannel({ msg, ch = 1, cc, note, value = 0 }, { omni = true } = {})` — Says which channel number QLC+ gives one MIDI message.
+- `rechannel` (function, @openav/midi): `rechannel(bytes, ch)` — The same MIDI message on another channel: the status byte's low four bits change, the data bytes stay.
 - `RELATIVE_MODES` (constant, @openav/midi): `RELATIVE_MODES = array, 4 items` — The four ways an endless encoder can write a turn as a CC value: `offset64`, `offset16`, `twos` and `signbit`. (range ['offset64', 'offset16', 'twos', 'signbit'])
 - `relativeDelta` (function, @openav/midi): `relativeDelta(value, mode = 'offset64')` — Turns the CC value an endless encoder sends into signed steps: with `offset64`, 65 is +1, 63 is −1 and 64 is no move.
 - `relativeValue` (function, @openav/midi): `relativeValue(delta, mode = 'offset64')` — The inverse of `relativeDelta()`: the CC value that says "turned by this many steps" in a given encoder encoding.
@@ -10503,9 +10519,12 @@ function draw() {
 - `RESERVED_IDS` (constant, @openav/midi): `RESERVED_IDS = array, 7 items` — Control ids a profile may not use, because they are signal suffixes: `last`, `raw`, `delta`, `hit`, `on`, `off`, `pressure`. (range ['last', 'raw', 'delta', 'hit', 'on', 'off', 'pressure'])
 - `resolveProfile` (function, @openav/midi): `async resolveProfile(ref, { profiles = [], fetch = globalThis.fetch, base = undefined } = {})` — Turns a profile object, an id or short name, or a URL to a profile JSON into a profile; an object or a file that is not valid is rejected with every problem listed.
 - `ScoreMidi` (class, @openav/midi): `new ScoreMidi({ midi, channel = 15, segment = { note: 36 }, cue = { note: 84 }, length = 0.15, scrub = false, enabled = true, timer = (fn, ms) => setTimeout(fn, ms) } = {})` — Turns a show's segment changes and cues into MIDI notes and CCs on one channel, so a DAW or lighting desk can follow the show.
+- `SentNotes` (class, @openav/midi): `new SentNotes()` — Remembers the notes a page sent, so "Release all" ends exactly those, one note-off each on the channel it started on, instead of a sweep of every note on 16 channels.
 - `SYSEX_PURPOSES` (constant, @openav/midi): `SYSEX_PURPOSES = array, 8 items` — What a SysEx message of a profile can be for: `identity`, `init`, `mode`, `template`, `led`, `display`, `config` or `transport`. (range ['identity', 'init', 'mode', 'template', 'led', 'display', 'config', 'transport'])
 - `sysexBytes` (function, @openav/midi): `sysexBytes(message, args = {})` — Builds the bytes of one SysEx message of a profile, with its arguments filled in.
 - `sysexMessage` (function, @openav/midi): `sysexMessage(p, id)` — Finds one SysEx message of a profile by its id.
+- `tdChannel` (function, @openav/midi): `tdChannel(m)` — The channel name TouchDesigner's MIDI In CHOP shows for a message: `ch1ctrl74` for a CC, `ch10n36` for a note, `null` for kinds not measured there yet.
+- `tdMap` (function, @openav/midi): `tdMap(profile, { channel = null } = {})` — Every control of a profile with what it sends and the TouchDesigner channel it lands on, on the device's own channels or all on one.
 - `toMixxx` (function, @openav/midi): `toMixxx(profile)` — Writes a profile as a Mixxx mapping: an XML file and a small script, a starting point to remap in Mixxx.
 - `toQxi` (function, @openav/midi): `toQxi(profile, { version = '1' } = {})` — Writes a profile as a QLC+ input profile (`.qxi`): every control and LED value, numbered the way QLC+ numbers them.
 - `unitToBend` (function, @openav/midi): `unitToBend(u)` — Turns a −1..1 number into a 14-bit pitch-bend value (0..16383), the inverse of `bendToUnit()`.
@@ -10516,6 +10535,8 @@ function draw() {
 - `VERIFY_METHODS` (constant, @openav/midi): `VERIFY_METHODS = array, 3 items` — The ways a check can be made: `hardware`, `virtual` and `simulated`. Only `hardware` can make a control `verified: true`. (range ['hardware', 'virtual', 'simulated'])
 - `VERIFY_RESULTS` (constant, @openav/midi): `VERIFY_RESULTS = array, 4 items` — What a check can find for one control: `match`, `corrected`, `mismatch` or `absent`. (range ['match', 'corrected', 'mismatch', 'absent'])
 - `VerifySession` (class, @openav/midi): `new VerifySession(profile, { only = 'all' } = {})` — Compares a real unit with its profile, one control at a time: feed it the bytes that arrive and it says what matched, what differs and what to ask next.
+- `VIRTUAL_PORTS` (constant, @openav/midi): `VIRTUAL_PORTS = "/IAC|loopMIDI|loopback|驅動程式/i"` — The names of virtual MIDI cables (the IAC Driver, loopMIDI, a loopback) as one port query: give it to `setOutput()` or `midi-out` to send into the first one. (range '/IAC|loopMIDI|loopback|驅動程式/i')
+- `virtualPort` (function, @openav/midi): `virtualPort(names, want = '')` — Picks the MIDI output a page may choose by itself: the one asked for if it is there, else the first virtual cable, else none. Never a hardware port nobody named.
 - `virtualRequestMIDIAccess` (function, @openav/midi): `virtualRequestMIDIAccess({ real = null, make, waitMs = 1200 })` — Wraps `navigator.requestMIDIAccess` so every caller gets the virtual access: real ports join if they answer in time, and the virtual input stays without Web MIDI.
 - `withChannel` (function, @openav/midi): `withChannel(profile, ch)` — Returns a copy of a profile with every control moved to another MIDI channel, for a unit that is set to a channel other than the profile's.
 
@@ -10531,8 +10552,8 @@ function draw() {
 - `defineController` (function, @openav/midi): `defineController(tag = 'oav-controller')` — Registers the controller element under another tag name (importing `@openav/midi/element` already registers it as `oav-controller`).
 - `describeDetail` (function, @openav/midi): `describeDetail(d)` — Writes the readout line for a `control` event payload: `midi/minilab3/knob1 = 0.42 ← CC 74 = 53 · ch 1`.
 - `describeMessage` (function, @openav/midi): `describeMessage(m)` — Writes one parsed MIDI message the way a person reads it: `CC 70 = 53`, `Note 36 · vel 90`, `Bend 12288`.
-- `EMBED_ATTRS` (constant, @openav/midi): `EMBED_ATTRS = array, 12 items` — The attributes the `oav-controller` element reads, which are also the query parameters of the iframe page: `profile`, `layout`, `hardware`, `midi-out` and more. (range ['profile', 'layout', 'hardware', 'midi-out', 'channel', 'learn', 'picker', 'readout', 'follow', 'theme', 'telemetry'])
-- `EMBED_EVENTS` (constant, @openav/midi): `EMBED_EVENTS = array, 9 items` — The nine events the `oav-controller` element dispatches and the iframe posts to its page, from `ready` and `control` to `profilechange` and `error`. (range ['ready', 'control', 'noteon', 'noteoff', 'connect', 'disconnect', 'status', 'profilechange', 'error'])
+- `EMBED_ATTRS` (constant, @openav/midi): `EMBED_ATTRS = array, 13 items` — The attributes the `oav-controller` element reads, which are also the query parameters of the iframe page: `profile`, `layout`, `hardware`, `midi-out` and more. (range ['profile', 'layout', 'hardware', 'midi-out', 'out', 'channel', 'learn', 'picker', 'readout', 'follow', 'sysex', 'theme', 'telemetry'])
+- `EMBED_EVENTS` (constant, @openav/midi): `EMBED_EVENTS = array, 10 items` — The ten events the `oav-controller` element dispatches and the iframe posts to its page, from `ready` and `control` to `profilechange` and `error`. (range ['ready', 'control', 'noteon', 'noteoff', 'sent', 'connect', 'disconnect', 'status', 'profilechange', 'error'])
 - `EMBED_LAYOUTS` (constant, @openav/midi): `EMBED_LAYOUTS = array, 3 items` — The three layouts a controller can have: `auto`, `face` (the device as it looks) and `stack` (re-gridded for a tall box). (range ['auto', 'face', 'stack'])
 - `embedChannel` (function, @openav/midi): `embedChannel(v)` — Reads the `channel` attribute: a whole number from 1 to 16, or `null` for anything else.
 - `embedColor` (function, @openav/midi): `embedColor(v)` — Checks the `bg` colour of the iframe page and returns a safe value: `transparent`, a hex colour, or a plain colour name; anything else is `null`.

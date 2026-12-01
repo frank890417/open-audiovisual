@@ -144,6 +144,13 @@
 
 ## 框架與網站
 
+### 2026-12-01
+
+- **沒有控制器？瀏覽器就是一台。**[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/)是一頁推桿、旋鈕、XY 板和八個打擊墊，送出真的 MIDI，經過虛擬 MIDI 線（Mac 的 IAC Driver、Windows 的 loopMIDI）進到 TouchDesigner、Ableton 或 Resolume。每動一下都會寫出送了什麼，以及 TouchDesigner 的 MIDI In CHOP 會顯示的頻道名稱（`ch1ctrl20`、`ch1n36`，在 TouchDesigner 2025.33230 實測）。編號可以在頁面上改，也能放在網址裡（`?ch=1&cc=20,21,22,23&xy=74,71&note=36`）。[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/)
+- **每一個控制器頁都能送進 TouchDesigner。**每個面板底下有**送出 MIDI**（按下之前不會送），把你在那裡彈的東西經過 IAC Driver 或 loopMIDI 送出，頻道和編號跟真機一樣，用網頁做好的對應，之後接上真機也照樣能用。它只會自己選虛擬 MIDI 線，不會選硬體埠。頻道可以照機器，也能全部改到同一個。**全部放開**只結束這一頁送出過的音。MIDI 表格多了 TouchDesigner 欄，列出每個控制項的頻道名稱。[AKAI LPD8](https://openaudiovisual.com/zh/controllers/akai-lpd8/#send-midi)
+- **嵌入也一樣。**`<oav-controller midi-out="ask">` 按下按鈕後會選第一條虛擬 MIDI 線，`midi-out="virtual"` 一載入就打開它，iframe 則用 `?out=ask`、`?out=virtual` 或 `?out=iac`。有輸出時工具列會有埠選單和全部放開，讀數最後會寫出 TouchDesigner 的名稱，每送出一則訊息就有一個 `sent` 事件 `{ bytes, message, port, td }`。`@openav/midi` 新增：`setOutputChannel()`、`releaseSent()`、`tdChannel()`、`tdMap()`、`virtualPort()`、`isVirtualPort()`、`VIRTUAL_PORTS`、`rechannel()`、`SentNotes`。[MIDI 控制器與嵌入](https://openaudiovisual.com/zh/docs/controllers/)
+- **iframe 嵌入載入的是當天的元素。**它的 `import '…/element.js'` 沒有 `from`，發版時的版本戳記一直沒蓋到它，所以一直載入舊戳記的元素。現在這種寫法的 `import` 也會蓋上戳記。
+
 ### 2026-11-25
 
 - **投影與 LED 牆對位：0.13.0。** 新套件 `@openav/align`，就是對位模組 art-align 公開出來的版本。由好幾路輸出組成的牆，例如兩台有熔接帶的投影機、一條摺進兩個 4K 輸出的 LED 帶、接在分割器上的房間角落，只寫一次，寫成一份佈局檔（`open-audiovisual/align@1`），而三件事只讀 `computeMapping()` 從它做出來的那張塊的表：校正圖樣（`drawPattern`：逐格、格線、邊框、十字圓、三種色條，每一塊先裁到它的位置再用作品像素畫）、每路輸出給廠商的 1:1 對位圖（`drawChart`：分割器的切線、每一塊的第一個和最後一個像素、遮罩、哪一邊朝上），以及作品的輸出（`createBlitter`，還有透過校正檔的 `createWarpRenderer`，three.js 由呼叫端傳入，套件從不匯入）。圖樣在牆上對了，作品在牆上就對。`node tools/check-align-layout.mjs` 照現場需要的方式讀一份佈局。給 art-align 寫的檔案（`art-align/v1`、`art-align-cal/v1`）不用改就讀得進來，有文件的名字也都沒改名。0.13.0 也帶著 `@openav/tile`（下面）和 output 的接頭。[投影與 LED 牆對位](https://openaudiovisual.com/zh/docs/align/)

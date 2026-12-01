@@ -2122,6 +2122,223 @@ console.log(findPort(ports, '/[/'));             // null: a broken regex finds n
     keywords: { en: ['find port', 'port by name', 'regex', 'iac', 'loopmidi', 'midi-out'], zh: ['找埠', '依名稱找埠', '正規表示式', 'iac', 'loopmidi', 'midi-out'] },
   },
 
+  VIRTUAL_PORTS: {
+    group: 'midi-io',
+    summary: {
+      en: 'The names of virtual MIDI cables (the IAC Driver, loopMIDI, a loopback) as one port query: give it to `setOutput()` or `midi-out` to send into the first one.',
+      zh: '虛擬 MIDI 線（IAC Driver、loopMIDI、loopback）的名稱，寫成一個埠查詢字串：交給 `setOutput()` 或 `midi-out`，就會送進第一條虛擬 MIDI 線。',
+    },
+    value: {
+      type: 'String', range: '\'/IAC|loopMIDI|loopback|驅動程式/i\'',
+      en: 'A `/regex/flags` string, read by [`findPort()`](#findPort). The last word is how a Mac set to Chinese names the IAC Driver.',
+      zh: '一個 `/regex/flags` 字串，由 [`findPort()`](#findPort) 讀取。`驅動程式` 是中文介面的 Mac 對 IAC Driver 的稱呼。',
+    },
+    description: [
+      {
+        en: 'A virtual cable carries MIDI from one program to another on the same computer, so a page may pick one by itself: what it sends lands in TouchDesigner, Ableton or Resolume, never in a synth that makes a sound. `midi-out="virtual"` on the element and `?out=virtual` on the iframe use it.',
+        zh: '虛擬 MIDI 線把 MIDI 從一個程式送到同一台電腦上的另一個程式，所以網頁可以自己選它：送出去的東西會到 TouchDesigner、Ableton 或 Resolume，不會跑進會發出聲音的合成器。元素的 `midi-out="virtual"` 和 iframe 的 `?out=virtual` 用的就是它。',
+      },
+    ],
+    examples: [
+      {
+        code: `import { VIRTUAL_PORTS, findPort } from '@openav/midi';
+
+const ports = [{ name: 'Minilab3 MIDI' }, { name: 'IAC DriverPort2' }, { name: 'loopMIDI Port' }];
+console.log(VIRTUAL_PORTS);
+console.log(findPort(ports, VIRTUAL_PORTS).name);   // the first virtual cable`,
+        caption: { en: 'Prints the query, then `IAC DriverPort2`: the hardware port listed first is passed over.', zh: '印出查詢字串，再印出 `IAC DriverPort2`：排在前面的硬體埠被跳過了。' },
+      },
+    ],
+    related: ['isVirtualPort', 'virtualPort', 'findPort', 'ControllerHost'],
+    keywords: { en: ['virtual midi', 'iac driver', 'loopmidi', 'midi out', 'touchdesigner'], zh: ['虛擬 MIDI', 'IAC Driver', 'loopMIDI', 'MIDI 輸出', 'TouchDesigner'] },
+  },
+
+  isVirtualPort: {
+    group: 'midi-io',
+    summary: {
+      en: 'Says whether a port name is a virtual MIDI cable into other software (IAC Driver, loopMIDI, a loopback), the kind a page may choose without asking.',
+      zh: '判斷一個埠名是不是通往其他軟體的虛擬 MIDI 線（IAC Driver、loopMIDI、loopback），也就是網頁可以不問就選的那種。',
+    },
+    params: [
+      { name: 'name', type: 'String', en: 'A port name, as Web MIDI lists it. Anything else is read as text.', zh: 'Web MIDI 列出的埠名。其他型別會被當成文字。' },
+    ],
+    returns: { type: 'Boolean', en: '`true` for a virtual cable.', zh: '虛擬 MIDI 線回傳 `true`。' },
+    description: [
+      {
+        en: 'Chrome lists the IAC Driver with the device and port names run together, `IAC DriverPort2`; a Mac set to Chinese gives it a Chinese name after `IAC`. Both count.',
+        zh: 'Chrome 列出 IAC Driver 時，會把裝置名和埠名接在一起，例如 `IAC DriverPort2`，中文介面的 Mac 則叫它 `IAC 驅動程式`。兩種都算。',
+      },
+    ],
+    examples: [
+      {
+        code: `import { isVirtualPort } from '@openav/midi';
+
+for (const name of ['IAC DriverPort2', 'loopMIDI Port', 'IAC 驅動程式 匯流排 1', 'LPD8 mk2', 'Minilab3 MIDI']) {
+  console.log(name, isVirtualPort(name));
+}`,
+        caption: { en: 'Prints `true` for the first three and `false` for the two controllers.', zh: '前三個印出 `true`，兩台控制器印出 `false`。' },
+      },
+    ],
+    related: ['VIRTUAL_PORTS', 'virtualPort'],
+    keywords: { en: ['virtual port', 'iac', 'loopmidi', 'hardware port'], zh: ['虛擬埠', 'IAC', 'loopMIDI', '硬體埠'] },
+  },
+
+  virtualPort: {
+    group: 'midi-io',
+    summary: {
+      en: 'Picks the MIDI output a page may choose by itself: the one asked for if it is there, else the first virtual cable, else none. Never a hardware port nobody named.',
+      zh: '選出網頁可以自己決定的 MIDI 輸出：有指定而且存在就用它，否則用第一條虛擬 MIDI 線，都沒有就不選。不會選沒人指定的硬體埠。',
+    },
+    params: [
+      { name: 'names', type: 'String[]', en: 'The output port names (`el.outputs()`, `ctl.outputs()`).', zh: '輸出埠名稱（`el.outputs()`、`ctl.outputs()`）。' },
+      { name: 'want', type: 'String', optional: true, default: "''", en: 'The port the visitor chose before, or a `?out=` value: the exact name, then a case-insensitive substring.', zh: '訪客之前選過的埠，或 `?out=` 的值：先比完整名稱，再比不分大小寫的子字串。' },
+    ],
+    returns: { type: 'String | null', en: 'A name from `names`, or `null`.', zh: '`names` 裡的一個名稱，或 `null`。' },
+    description: [
+      {
+        en: 'A page that sends notes into the first port it finds can make a hardware synth sound. The Send MIDI button of every controller page, the element\'s `midi-out="ask"` after its click, and /controllers/web-midi/ choose with this: a remembered or named port first, then a virtual cable, and when there is none the visitor picks.',
+        zh: '把音符送進第一個找到的埠的網頁，可能會讓硬體合成器發出聲音。每個控制器頁的「送出 MIDI」、元素 `midi-out="ask"` 按下之後，以及 /controllers/web-midi/，都用它來選：先選記住的或指定的埠，再選虛擬 MIDI 線，都沒有就讓訪客自己選。',
+      },
+    ],
+    examples: [
+      {
+        code: `import { virtualPort } from '@openav/midi';
+
+const names = ['LPD8 mk2', 'IAC DriverBus 1', 'IAC DriverPort2'];
+console.log(virtualPort(names));               // IAC DriverBus 1: the first virtual cable
+console.log(virtualPort(names, 'port2'));      // IAC DriverPort2: asked for by part of its name
+console.log(virtualPort(['LPD8 mk2']));        // null: a hardware port only when named
+console.log(virtualPort(['LPD8 mk2'], 'LPD8')); // LPD8 mk2: named, so it is a choice`,
+        caption: { en: 'Prints `IAC DriverBus 1`, `IAC DriverPort2`, `null`, `LPD8 mk2`.', zh: '印出 `IAC DriverBus 1`、`IAC DriverPort2`、`null`、`LPD8 mk2`。' },
+      },
+    ],
+    related: ['isVirtualPort', 'VIRTUAL_PORTS', 'findPort', 'pickOutput'],
+    keywords: { en: ['pick output', 'virtual cable', 'safe default port', 'iac', 'loopmidi'], zh: ['選輸出', '虛擬 MIDI 線', '安全的預設埠', 'IAC', 'loopMIDI'] },
+  },
+
+  tdChannel: {
+    group: 'midi-io',
+    summary: {
+      en: 'The channel name TouchDesigner\'s MIDI In CHOP shows for a message: `ch1ctrl74` for a CC, `ch10n36` for a note, `null` for kinds not measured there yet.',
+      zh: 'TouchDesigner 的 MIDI In CHOP 為一則訊息顯示的頻道名稱：CC 是 `ch1ctrl74`，音符是 `ch10n36`，還沒在那裡實測過的種類回傳 `null`。',
+    },
+    params: [
+      { name: 'm', type: 'Object', en: 'An event as [`parseMessage()`](#parseMessage) gives it: `{ type, ch, cc }` or `{ type, ch, note }`, channel 1 to 16.', zh: '[`parseMessage()`](#parseMessage) 給的事件物件：`{ type, ch, cc }` 或 `{ type, ch, note }`，頻道 1 到 16。' },
+    ],
+    returns: { type: 'String | null', en: 'The name, or `null` for pitch bend, pressure, program change, a system message or a channel out of range.', zh: '頻道名稱。彎音、壓力、program change、系統訊息或頻道超出範圍時回傳 `null`。' },
+    description: [
+      {
+        en: 'Measured on TouchDesigner 2025.33230 through the IAC Driver, with the CHOP\'s 1 Based Index off: a CC arrives as `ch1ctrl20` holding its raw 0 to 127, a note as `ch1n36`. A note on and its note off share one name. The `sent` event of the controller element and the TouchDesigner column of every controller page use it.',
+        zh: '在 TouchDesigner 2025.33230 經過 IAC Driver 實測，CHOP 的 1 Based Index 關閉：CC 進來是 `ch1ctrl20`，數值是原本的 0 到 127，音符是 `ch1n36`。note on 和它的 note off 同一個名稱。控制器元素的 `sent` 事件，以及每個控制器頁的 TouchDesigner 欄，都用它。',
+      },
+    ],
+    tbd: [
+      { en: 'The names TouchDesigner gives pitch bend, channel pressure and program change have not been measured; until they are, this returns `null` for them. With 1 Based Index on the numbers differ.', zh: 'TouchDesigner 給彎音、頻道壓力、program change 的名稱還沒實測過，在那之前這裡回傳 `null`。1 Based Index 打開時編號會不同。' },
+    ],
+    examples: [
+      {
+        code: `import { tdChannel, parseMessage } from '@openav/midi';
+
+console.log(tdChannel(parseMessage([0xb0, 74, 100])));   // ch1ctrl74
+console.log(tdChannel(parseMessage([0x99, 36, 90])));    // ch10n36: a drum pad on channel 10
+console.log(tdChannel(parseMessage([0xe0, 0, 64])));     // null: pitch bend, not measured`,
+        caption: { en: 'Prints `ch1ctrl74`, `ch10n36` and `null`.', zh: '印出 `ch1ctrl74`、`ch10n36`、`null`。' },
+      },
+    ],
+    related: ['tdMap', 'parseMessage', 'ControllerHost'],
+    keywords: { en: ['touchdesigner', 'midi in chop', 'channel name', 'ch1ctrl', 'td'], zh: ['TouchDesigner', 'MIDI In CHOP', '頻道名稱', 'ch1ctrl', 'TD'] },
+  },
+
+  tdMap: {
+    group: 'midi-io',
+    summary: {
+      en: 'Every control of a profile with what it sends and the TouchDesigner channel it lands on, on the device\'s own channels or all on one.',
+      zh: '設定檔裡的每個控制項送出什麼、會落在 TouchDesigner 的哪個頻道，照機器本來的頻道，或全部改到同一個頻道。',
+    },
+    params: [
+      { name: 'profile', type: 'Object', en: 'A profile (its `controls`; a control without `ch` takes the profile\'s `channel`, then 1).', zh: '一份設定檔（讀它的 `controls`，控制項沒寫 `ch` 就用設定檔的 `channel`，再沒有就是 1）。' },
+      { name: 'channel', type: 'Number | null', optional: true, default: 'null', en: '1 to 16 moves every control to that channel; `null` keeps the device\'s own.', zh: '1 到 16 會把所有控制項移到那個頻道，`null` 保留機器本來的。' },
+    ],
+    returns: { type: 'Object[]', en: '`{ id, type, msg, ch, number, to, td }` per control, in the profile\'s order. `number` is the CC or the note (keys: the lowest, `to` the highest), `td` the channel name (keys: `ch1n48–ch1n72`), `null` for kinds not measured in TouchDesigner.', zh: '每個控制項一筆 `{ id, type, msg, ch, number, to, td }`，順序同設定檔。`number` 是 CC 或音符（琴鍵是最低音，`to` 是最高音），`td` 是頻道名稱（琴鍵是 `ch1n48–ch1n72`），TouchDesigner 還沒實測過的種類是 `null`。' },
+    description: [
+      {
+        en: 'The numbers are the real unit\'s, so a mapping made in TouchDesigner from the page still fits when the unit is plugged in. The TouchDesigner column of each controller page is built from it.',
+        zh: '編號跟真機一樣，所以在網頁上做好的 TouchDesigner 對應，接上真機也還是對的。每個控制器頁的 TouchDesigner 欄就是用它產生的。',
+      },
+    ],
+    examples: [
+      {
+        code: `import { tdMap, profileById } from '@openav/midi';
+
+const lpd8 = profileById('akai-lpd8');
+for (const r of tdMap(lpd8).slice(0, 10)) console.log(r.id, r.td);
+console.log(tdMap(lpd8, { channel: 2 }).find((r) => r.id === 'k1').td);   // everything on channel 2`,
+        caption: { en: 'The LPD8\'s pads on channel 10 (`ch10n36` …) and its knobs on channel 1 (`ch1ctrl70` …), then `ch2ctrl70`.', zh: 'LPD8 的打擊墊在頻道 10（`ch10n36` …），旋鈕在頻道 1（`ch1ctrl70` …），最後印出 `ch2ctrl70`。' },
+      },
+    ],
+    related: ['tdChannel', 'withChannel', 'profileById'],
+    keywords: { en: ['touchdesigner', 'channel names', 'midi map', 'profile'], zh: ['TouchDesigner', '頻道名稱', 'MIDI 對照表', '設定檔'] },
+  },
+
+  rechannel: {
+    group: 'midi-io',
+    summary: {
+      en: 'The same MIDI message on another channel: the status byte\'s low four bits change, the data bytes stay.',
+      zh: '同一則 MIDI 訊息換到另一個頻道：狀態位元組的低四位元改掉，資料位元組不變。',
+    },
+    params: [
+      { name: 'bytes', type: 'Array | Uint8Array', en: 'One message.', zh: '一則訊息。' },
+      { name: 'ch', type: 'Number | null', en: 'The channel, 1 to 16. Anything else leaves the message as it is.', zh: '頻道，1 到 16。其他值則保持原樣。' },
+    ],
+    returns: { type: 'number[]', en: 'A new array. System messages (0xF0 and up) and data-first bytes come back unchanged.', zh: '一個新陣列。系統訊息（0xF0 以上）和以資料位元組開頭的訊息原樣回傳。' },
+    description: [
+      {
+        en: '`ctl.setOutputChannel(ch)` uses it on what leaves through the output, so a device that sends on channels 1 and 10 can send everything on one.',
+        zh: '`ctl.setOutputChannel(ch)` 用它處理從輸出送出的訊息，讓原本在頻道 1 和 10 送出的機器，可以全部改從同一個頻道送。',
+      },
+    ],
+    examples: [
+      {
+        code: `import { rechannel } from '@openav/midi';
+
+console.log(rechannel([0x99, 36, 100], 1));   // [144, 36, 100]: a channel-10 note on, now on channel 1
+console.log(rechannel([0xb0, 70, 64], 16));   // [191, 70, 64]
+console.log(rechannel([0xf8], 3));            // [248]: the clock has no channel`,
+        caption: { en: 'Prints `[144, 36, 100]`, `[191, 70, 64]` and `[248]`.', zh: '印出 `[144, 36, 100]`、`[191, 70, 64]`、`[248]`。' },
+      },
+    ],
+    related: ['withChannel', 'encodeMessage', 'ControllerHost'],
+    keywords: { en: ['channel', 'status byte', 'move channel'], zh: ['頻道', '狀態位元組', '換頻道'] },
+  },
+
+  SentNotes: {
+    group: 'midi-io',
+    summary: {
+      en: 'Remembers the notes a page sent, so "Release all" ends exactly those, one note-off each on the channel it started on, instead of a sweep of every note on 16 channels.',
+      zh: '記住網頁送出過的音，讓「全部放開」只結束那些音，每個音在它開始的頻道送一個 note-off，而不是在 16 個頻道把每個音都掃一遍。',
+    },
+    description: [
+      {
+        en: '`track(bytes)` takes every message that went out and keeps the note-ons; `size` is how many different notes; `releaseBytes()` returns the note-offs for all of them and forgets them; `clear()` forgets without sending. The engine\'s `panic()` sends 2,000-odd messages, and TouchDesigner\'s MIDI In CHOP grows a channel for each one it hears: a stuck note should not cost a network a thousand channels.',
+        zh: '`track(bytes)` 收下每一則送出去的訊息，記住其中的 note on。`size` 是記住了幾個不同的音。`releaseBytes()` 回傳結束所有這些音的 note-off，並把它們忘掉。`clear()` 只忘掉、不送。引擎的 `panic()` 會送出兩千多則訊息，TouchDesigner 的 MIDI In CHOP 每聽到一則就長出一個頻道，一個卡住的音不該讓網路多出上千個頻道。',
+      },
+    ],
+    examples: [
+      {
+        code: `import { SentNotes } from '@openav/midi';
+
+const sent = new SentNotes();
+sent.track([0x99, 36, 100]).track([0x99, 38, 90]).track([0x89, 36, 0]).track([0xb0, 70, 64]);
+console.log(sent.size);              // 2: notes 36 and 38 on channel 10
+console.log(sent.releaseBytes());    // [[137, 36, 0], [137, 38, 0]]
+console.log(sent.size);              // 0`,
+        caption: { en: 'Prints `2`, the two note-offs on channel 10, then `0`. The CC and the note-off are not kept.', zh: '印出 `2`、頻道 10 的兩個 note-off，再印出 `0`。CC 和 note-off 不會被記住。' },
+      },
+    ],
+    related: ['ControllerHost', 'Midi'],
+    keywords: { en: ['release all', 'panic', 'stuck notes', 'note off'], zh: ['全部放開', 'panic', '卡住的音', 'note off'] },
+  },
+
   // ================================================================== the controller model, ports <-> profiles, virtual Web MIDI
 
   MidiController: {
@@ -2651,7 +2868,7 @@ console.log(signals.get('midi/minilab3/knob1'));`,
       setLedColor: { en: 'Lights one control in any colour (`{ r, g, b }` 0..255) or a palette value (`{ color }`). Returns whether it was sent.', zh: '把控制項點成任何顏色（`{ r, g, b }` 0..255）或色票值（`{ color }`），回傳是否送出。' },
       controller: { en: 'The live model ([`MidiController`](#MidiController)) of the device on screen.', zh: '螢幕上那台機器的活模型（[`MidiController`](#MidiController)）。' },
       profile: { en: 'Its normalized profile: controls, faceplate, sources.', zh: '它整理過的設定檔：控制項、面板、資料來源。' },
-      on: { en: 'Subscribes to `control`, `noteon`, `noteoff`, `connect`, `disconnect`, `status`, `profilechange` or `\'*\'`. `fn(detail)` (for `\'*\'`, `fn(name, detail)`). Returns an unsubscribe function.', zh: '訂閱 `control`、`noteon`、`noteoff`、`connect`、`disconnect`、`status`、`profilechange` 或 `\'*\'`。`fn(detail)`（`\'*\'` 則是 `fn(name, detail)`）。回傳取消訂閱的函式。' },
+      on: { en: 'Subscribes to `control`, `noteon`, `noteoff`, `sent`, `connect`, `disconnect`, `status`, `profilechange` or `\'*\'`. `fn(detail)` (for `\'*\'`, `fn(name, detail)`). Returns an unsubscribe function.', zh: '訂閱 `control`、`noteon`、`noteoff`、`sent`、`connect`、`disconnect`、`status`、`profilechange` 或 `\'*\'`。`fn(detail)`（`\'*\'` 則是 `fn(name, detail)`）。回傳取消訂閱的函式。' },
       set: { en: 'Moves a control like a hand: knobs and faders 0..1, bipolar wheels −1..1, pads and buttons above 0 press (with that velocity) and 0 release, keys `set(\'keys\', velocity, { note: 60 })`. With `quiet: true` only the faceplate moves: no event and no MIDI out (two-way binding). Returns the bytes sent, or `null` when nothing changed. See [`setControl()`](#setControl).', zh: '像一隻手去動控制項：旋鈕和推桿 0..1，雙向彎音輪 −1..1，打擊墊和按鈕大於 0 就按下（用那個力度），0 就放開，琴鍵用 `set(\'keys\', velocity, { note: 60 })`。`quiet: true` 時只有面板會動：沒有事件，也不送 MIDI（雙向綁定用）。回傳送出的位元組，沒有變化則回傳 `null`。見 [`setControl()`](#setControl)。' },
       press: { en: 'Presses a pad, button or key.', zh: '按下打擊墊、按鈕或琴鍵。' },
       release: { en: 'Lets go of it.', zh: '放開它。' },
@@ -2669,7 +2886,9 @@ console.log(signals.get('midi/minilab3/knob1'));`,
       disconnectHardware: { en: 'Stops following the hardware (`status.hardware` becomes `off`). The page-shared MIDI engine is let go when nothing else on the page needs it.', zh: '停止跟隨硬體（`status.hardware` 變成 `off`）。頁面共用的 MIDI 引擎，在頁面上沒有別的東西需要它時會被放掉。' },
       requestMidi: { en: 'Asks for Web MIDI without connecting anything, because an output picker needs the port list. Resolves with the output names.', zh: '向瀏覽器要 Web MIDI 但不連接任何東西，因為輸出選單需要埠的清單。完成時回傳輸出埠名稱。' },
       outputs: { en: 'The output port names, once Web MIDI is on; an empty list before that.', zh: 'Web MIDI 開啟之後的輸出埠名稱，之前是空陣列。' },
-      setOutput: { en: 'Sends what is played here to a MIDI output: a name, a substring (`\'IAC\'`, `\'loopMIDI\'`) or a `/regex/`, matched as in [`findPort()`](#findPort). `null` turns it off. Resolves with the port name, or `null` when there is none (`status.outputState` says why).', zh: '把這裡彈的內容送到某個 MIDI 輸出埠：名稱、子字串（`\'IAC\'`、`\'loopMIDI\'`）或 `/regex/`，比對方式同 [`findPort()`](#findPort)。給 `null` 就關閉。完成時回傳埠名，找不到則為 `null`（`status.outputState` 會說明原因）。' },
+      setOutputChannel: { en: 'Sends everything played here on one channel (1 to 16), or on each control\'s own channel again with `null` (the default, the real unit\'s numbers). Held notes are released first, on the channel they started on. Returns the channel now; `ctl.outChannel` holds it.', zh: '把這裡彈的全部改到同一個頻道（1 到 16）送出，給 `null` 就回到每個控制項自己的頻道（預設，跟真機一樣的編號）。按著的音會先在原本的頻道放開。回傳現在的頻道，`ctl.outChannel` 也存著它。' },
+      releaseSent: { en: 'Release all: lets go of held pads and keys, then sends one note-off for every note this controller has sent since the last release, on the channel it went out on. Nothing else: no all-notes-off sweep on 16 channels (TouchDesigner\'s MIDI In CHOP would grow a channel for every message of it). Returns how many notes it ended, 0 with no output open. Switching or closing the output does it too.', zh: '全部放開：先放開按著的打擊墊和琴鍵，再對上次放開之後這個控制器送出過的每一個音，在它送出的頻道送一個 note-off。其他什麼都不送，不會在 16 個頻道掃一輪全部關音（TouchDesigner 的 MIDI In CHOP 會為掃出去的每一則訊息長出一個頻道）。回傳放開了幾個音，沒有開輸出時是 0。換輸出埠或關掉輸出時也會自動做。' },
+      setOutput: { en: 'Sends what is played here to a MIDI output: a name, a substring (`\'IAC\'`, `\'loopMIDI\'`) or a `/regex/`, matched as in [`findPort()`](#findPort); [`VIRTUAL_PORTS`](#VIRTUAL_PORTS) is the first virtual cable. Every message that leaves fires `sent` `{ bytes, message, port, td }`. `null` turns it off. Resolves with the port name, or `null` when there is none (`status.outputState` says why).', zh: '把這裡彈的內容送到某個 MIDI 輸出埠：名稱、子字串（`\'IAC\'`、`\'loopMIDI\'`）或 `/regex/`，比對方式同 [`findPort()`](#findPort)。給 `null` 就關閉。完成時回傳埠名，找不到則為 `null`（`status.outputState` 會說明原因）。' },
       dispose: { en: 'Removes everything this controller added: listeners, the view, its share of the MIDI engine. Held notes are released first.', zh: '移除這個控制器加上去的所有東西：監聽、畫面、它在 MIDI 引擎中的份。按著的音會先被放開。' },
     },
     examples: [
@@ -3257,12 +3476,12 @@ for (const now of [100, 200, 300, 400, 500]) console.log(now, fadeLevel(now, 100
         zh: '載入一次 `@openav/midi/element`（`https://openaudiovisual.com/packages/midi/element.js`），然後寫 `<oav-controller profile="akai-lpd8" readout></oav-controller>`。匯入這個檔案時會自動註冊標籤。它是 shadow DOM 元素，所以頁面的 CSS 影響不到它，它也不會影響頁面。滑鼠、手指、觸控筆和鍵盤都能彈，有沒有 Web MIDI 都行：在 Safari 和 iPad 上仍然能彈、能觸發事件，只有硬體和 MIDI 輸出的部分會說「不能用」。',
       },
       {
-        en: 'Attributes, each also a property of the same name (`midi-out` is `el.midiOut`): `profile` (an id, a short name or a URL to a profile JSON; default `arturia-minilab3`), `layout` (`auto`, `face` as it looks, `stack` re-gridded for a tall box), `hardware` (off by default; bare or `on` follows the real device, `ask` shows a button so the permission prompt waits for a click, or a port name or `/regex/`), `midi-out` (off by default; bare or `ask` lets the visitor pick, or a port name, substring or `/regex/` such as `IAC` or `loopMIDI`), `channel` (1 to 16: move every control to that channel), `picker`, `readout` (the last message under the faceplate), `learn` (a Learn button), `follow` (show whatever known device is plugged in), `theme` (`dark` or `light`: the toolbar only, the device stays the device), `telemetry` (`off` sends no anonymous hit) and `lang` (the toolbar language: `zh…` is Chinese, anything else English; it reads the nearest `lang` on the page).',
-        zh: '屬性，每一個也是同名的屬性（property）（`midi-out` 對應 `el.midiOut`）：`profile`（id、短名稱，或指向設定檔 JSON 的網址，預設 `arturia-minilab3`）、`layout`（`auto`，`face` 是原本的樣子，`stack` 是為高的盒子重新排列）、`hardware`（預設關閉，只寫屬性或 `on` 是跟隨真實機器，`ask` 會顯示按鈕，讓權限詢問等到點擊才跳出，也可以寫埠名或 `/regex/`）、`midi-out`（預設關閉，只寫屬性或 `ask` 讓訪客自己挑，也可以寫埠名、子字串或 `/regex/`，例如 `IAC`、`loopMIDI`）、`channel`（1 到 16：把所有控制項移到那個頻道）、`picker`、`readout`（面板下面顯示最後一則訊息）、`learn`（學習按鈕）、`follow`（接上哪台認得的機器就顯示哪一台）、`theme`（`dark` 或 `light`：只影響工具列，機器還是機器的樣子）、`telemetry`（`off` 就不送匿名資料）和 `lang`（工具列語言：`zh…` 是中文，其他是英文，會讀頁面上最近的 `lang`）。',
+        en: 'Attributes, each also a property of the same name (`midi-out` is `el.midiOut`): `profile` (an id, a short name or a URL to a profile JSON; default `arturia-minilab3`), `layout` (`auto`, `face` as it looks, `stack` re-gridded for a tall box), `hardware` (off by default; bare or `on` follows the real device, `ask` shows a button so the permission prompt waits for a click, or a port name or `/regex/`), `midi-out` (off by default; bare or `ask` shows a button and, after the click, picks a virtual cable (IAC Driver, loopMIDI) if there is one, never a hardware port; `virtual` (or `on`, `auto`) opens the first virtual cable at once; or a port name, substring or `/regex/` such as `IAC` or `loopMIDI`; with an output the toolbar has a port menu and a Release all button; `out` is a short name for it, `?out=iac` on the iframe), `channel` (1 to 16: move every control to that channel), `picker`, `readout` (the last message under the faceplate), `learn` (a Learn button), `follow` (show whatever known device is plugged in), `theme` (`dark` or `light`: the toolbar only, the device stays the device), `telemetry` (`off` sends no anonymous hit) and `lang` (the toolbar language: `zh…` is Chinese, anything else English; it reads the nearest `lang` on the page).',
+        zh: '屬性，每一個也是同名的屬性（property）（`midi-out` 對應 `el.midiOut`）：`profile`（id、短名稱，或指向設定檔 JSON 的網址，預設 `arturia-minilab3`）、`layout`（`auto`，`face` 是原本的樣子，`stack` 是為高的盒子重新排列）、`hardware`（預設關閉，只寫屬性或 `on` 是跟隨真實機器，`ask` 會顯示按鈕，讓權限詢問等到點擊才跳出，也可以寫埠名或 `/regex/`）、`midi-out`（預設關閉。只寫屬性或 `ask` 會顯示按鈕，按下之後如果有虛擬 MIDI 線（IAC Driver、loopMIDI）就幫你選它，絕不自己選硬體埠。`virtual`（或 `on`、`auto`）一載入就打開第一條虛擬 MIDI 線。也可以寫埠名、子字串或 `/regex/`，例如 `IAC`、`loopMIDI`。有輸出時工具列會有埠選單和「全部放開」按鈕。`out` 是它的簡寫，iframe 用 `?out=iac`）、`channel`（1 到 16：把所有控制項移到那個頻道）、`picker`、`readout`（面板下面顯示最後一則訊息）、`learn`（學習按鈕）、`follow`（接上哪台認得的機器就顯示哪一台）、`theme`（`dark` 或 `light`：只影響工具列，機器還是機器的樣子）、`telemetry`（`off` 就不送匿名資料）和 `lang`（工具列語言：`zh…` 是中文，其他是英文，會讀頁面上最近的 `lang`）。',
       },
       {
-        en: 'Events are `CustomEvent`s that bubble and cross the shadow root, so `el.addEventListener(\'control\', e => e.detail)` works anywhere above it: `ready` `{ profile, name, controls }`, `control` (see [`controlDetail()`](#controlDetail)), `noteon`, `noteoff`, `connect`, `disconnect`, `status`, `profilechange` and `error` `{ message }`. [`EMBED_EVENTS`](#EMBED_EVENTS) lists them. Methods: `set()`, `get()`, `values()`, `reset()`, `press()`, `release()`, `ingest()`, `send()`, `on()`, `connectHardware()`, `disconnectHardware()`, `setOutput()` and `toggleLearn()`.',
-        zh: '事件是會冒泡、也會穿過 shadow root 的 `CustomEvent`，所以在它上面任何一層用 `el.addEventListener(\'control\', e => e.detail)` 都收得到：`ready` `{ profile, name, controls }`、`control`（見 [`controlDetail()`](#controlDetail)）、`noteon`、`noteoff`、`connect`、`disconnect`、`status`、`profilechange` 和 `error` `{ message }`。[`EMBED_EVENTS`](#EMBED_EVENTS) 列出了它們。方法有：`set()`、`get()`、`values()`、`reset()`、`press()`、`release()`、`ingest()`、`send()`、`on()`、`connectHardware()`、`disconnectHardware()`、`setOutput()`、`toggleLearn()`。',
+        en: 'Events are `CustomEvent`s that bubble and cross the shadow root, so `el.addEventListener(\'control\', e => e.detail)` works anywhere above it: `ready` `{ profile, name, controls }`, `control` (see [`controlDetail()`](#controlDetail)), `noteon`, `noteoff`, `sent` `{ bytes, message, port, td }` (a message that left through the MIDI output, `td` its TouchDesigner channel name, see [`tdChannel()`](#tdChannel)), `connect`, `disconnect`, `status`, `profilechange` and `error` `{ message }`. [`EMBED_EVENTS`](#EMBED_EVENTS) lists them. Methods: `set()`, `get()`, `values()`, `reset()`, `press()`, `release()`, `ingest()`, `send()`, `on()`, `connectHardware()`, `disconnectHardware()`, `setOutput()`, `requestMidi()`, `outputs()`, `setOutputChannel()`, `releaseSent()` and `toggleLearn()`.',
+        zh: '事件是會冒泡、也會穿過 shadow root 的 `CustomEvent`，所以在它上面任何一層用 `el.addEventListener(\'control\', e => e.detail)` 都收得到：`ready` `{ profile, name, controls }`、`control`（見 [`controlDetail()`](#controlDetail)）、`noteon`、`noteoff`、`sent` `{ bytes, message, port, td }`（從 MIDI 輸出送出去的一則訊息，`td` 是它在 TouchDesigner 的頻道名稱，見 [`tdChannel()`](#tdChannel)）、`connect`、`disconnect`、`status`、`profilechange` 和 `error` `{ message }`。[`EMBED_EVENTS`](#EMBED_EVENTS) 列出了它們。方法有：`set()`、`get()`、`values()`、`reset()`、`press()`、`release()`、`ingest()`、`send()`、`on()`、`connectHardware()`、`disconnectHardware()`、`setOutput()`、`requestMidi()`、`outputs()`、`setOutputChannel()`、`releaseSent()`、`toggleLearn()`。',
       },
       {
         en: 'It fills its width, and its height follows the faceplate (a taller stack on a phone) unless you set one. CSS variables: `--oav-bg`, `--oav-fg`, `--oav-accent`, `--oav-line`, `--oav-font`, and `--oav-ratio` (width ÷ height). Parts: `::part(toolbar)`, `::part(body)`, `::part(readout)`.',
@@ -3293,7 +3512,7 @@ for (const now of [100, 200, 300, 400, 500]) console.log(now, fadeLevel(now, 100
       setLedColor: { en: 'Lights one control in any colour (`{ r, g, b }` 0..255) or a palette value (`{ color }`).', zh: '把控制項點成任何顏色（`{ r, g, b }` 0..255）或色票值（`{ color }`）。' },
       connectedCallback: { en: 'Standard custom-element callback: when the element joins the page it builds its controller (in a microtask).', zh: '自訂元素的標準回呼：元素加進頁面時，會建立它的控制器（在 microtask 裡）。' },
       disconnectedCallback: { en: 'Standard custom-element callback: when the element leaves the page it disposes its controller and releases held notes.', zh: '自訂元素的標準回呼：元素離開頁面時，會銷毀它的控制器並放開按著的音。' },
-      attributeChangedCallback: { en: 'Standard custom-element callback. Changing `profile`, `layout`, `hardware`, `midi-out`, `follow`, `readout` or `theme` updates the live element. Changing `channel` or `lang` rebuilds it.', zh: '自訂元素的標準回呼。改變 `profile`、`layout`、`hardware`、`midi-out`、`follow`、`readout` 或 `theme`，會直接更新正在跑的元素。改變 `channel` 或 `lang` 則會重建。' },
+      attributeChangedCallback: { en: 'Standard custom-element callback. Changing `profile`, `layout`, `hardware`, `midi-out` (or `out`), `follow`, `readout` or `theme` updates the live element. Changing `channel` or `lang` rebuilds it.', zh: '自訂元素的標準回呼。改變 `profile`、`layout`、`hardware`、`midi-out`（或 `out`）、`follow`、`readout` 或 `theme`，會直接更新正在跑的元素。改變 `channel` 或 `lang` 則會重建。' },
       set: { en: 'Moves a control like a hand: knobs and faders 0..1, pads and buttons above 0 press and 0 release, keys `set(\'keys\', velocity, { note: 60 })`. `quiet: true` moves only the faceplate: no event, no MIDI out. A number as the third argument is taken as `note`. Returns the bytes sent, or `null`.', zh: '像一隻手去動控制項：旋鈕和推桿 0..1，打擊墊和按鈕大於 0 是按下，0 是放開，琴鍵用 `set(\'keys\', velocity, { note: 60 })`。`quiet: true` 只動面板：不觸發事件，也不送 MIDI。第三個參數給數字會被當成 `note`。回傳送出的位元組或 `null`。' },
       get: { en: 'The current value of one control, or `null` when not ready or the id does not exist.', zh: '某個控制項目前的值，還沒準備好或 id 不存在時為 `null`。' },
       values: { en: '`{ id: value }` for every control; `{}` before the element is ready.', zh: '每個控制項的 `{ id: value }`，元素還沒準備好時是 `{}`。' },
@@ -3306,6 +3525,10 @@ for (const now of [100, 200, 300, 400, 500]) console.log(now, fadeLevel(now, 100
       connectHardware: { en: 'Follows the real device (asks the browser for Web MIDI), using the `hardware` attribute\'s port name if it has one. Resolves `true` or `false`.', zh: '跟隨真實的機器（向瀏覽器要 Web MIDI），如果 `hardware` 屬性寫了埠名就用它。完成時回傳 `true` 或 `false`。' },
       disconnectHardware: { en: 'Stops following the hardware.', zh: '停止跟隨硬體。' },
       setOutput: { en: 'Sends what is played to a MIDI output: a name, substring or `/regex/`; `null` turns it off. Resolves with the port name or `null`.', zh: '把彈出來的內容送到某個 MIDI 輸出埠：名稱、子字串或 `/regex/`，`null` 是關閉。完成時回傳埠名或 `null`。' },
+      requestMidi: { en: 'Asks the browser for Web MIDI without opening a port, because a port menu needs the list. Call it from a click. Resolves with the output names.', zh: '向瀏覽器要 Web MIDI，但不打開任何埠，因為埠選單需要清單。要在點擊時呼叫。完成時回傳輸出埠名稱。' },
+      outputs: { en: 'The output port names once Web MIDI is on; an empty list before.', zh: 'Web MIDI 開啟之後的輸出埠名稱，之前是空陣列。' },
+      setOutputChannel: { en: 'Sends everything played on one channel (1 to 16) instead of each control\'s own; `null` goes back to the real unit\'s channels. Held notes are released first. Returns the channel now.', zh: '把彈出來的全部改到同一個頻道（1 到 16）送出，不照每個控制項自己的頻道。給 `null` 就回到真機本來的頻道。按著的音會先放開。回傳現在的頻道。' },
+      releaseSent: { en: 'Release all: one note-off for every note sent through the output since the last release, on the channel it went out on, and nothing else. Returns how many.', zh: '全部放開：對上次放開之後從輸出送出的每一個音，在它送出的那個頻道送一個 note-off，其他什麼都不送。回傳放開了幾個。' },
       toggleLearn: { en: 'Turns Learn mode on or off (no argument toggles) and shows a hint in the readout. Turning it on also starts listening to hardware. Returns the new state.', zh: '開啟或關閉學習模式（不給參數就是切換），並在讀數列顯示提示。開啟時也會開始聽硬體。回傳新的狀態。' },
       core: { en: 'The headless controller underneath: the same API as [`createController()`](#createController) (`null` before ready).', zh: '底下的無畫面控制器：跟 [`createController()`](#createController) 同一套 API（準備好之前是 `null`）。' },
       controller: { en: 'The live model of the device on screen ([`MidiController`](#MidiController)).', zh: '螢幕上那台機器的活模型（[`MidiController`](#MidiController)）。' },
@@ -3322,7 +3545,7 @@ for (const now of [100, 200, 300, 400, 500]) console.log(now, fadeLevel(now, 100
       layout: { en: 'String property for the `layout` attribute: `auto`, `face` or `stack`.', zh: '對應 `layout` 屬性的字串：`auto`、`face` 或 `stack`。' },
       theme: { en: 'String property for the `theme` attribute: `dark` or `light`.', zh: '對應 `theme` 屬性的字串：`dark` 或 `light`。' },
       hardware: { en: 'String property for the `hardware` attribute.', zh: '對應 `hardware` 屬性的字串。' },
-      midiOut: { en: 'String property for the `midi-out` attribute.', zh: '對應 `midi-out` 屬性的字串。' },
+      midiOut: { en: 'String property for the `midi-out` attribute (an `out` attribute is read when `midi-out` is missing).', zh: '對應 `midi-out` 屬性的字串（沒有 `midi-out` 時會讀 `out` 屬性）。' },
       channel: { en: 'Number property for the `channel` attribute: 1 to 16, or `null` when the attribute is missing or out of range.', zh: '對應 `channel` 屬性的數字：1 到 16，屬性沒寫或超出範圍時是 `null`。' },
       observedAttributes: { en: 'The attributes the element reacts to: [`EMBED_ATTRS`](#EMBED_ATTRS) plus `lang`.', zh: '元素會回應的屬性：[`EMBED_ATTRS`](#EMBED_ATTRS) 再加上 `lang`。' },
     },
@@ -3422,7 +3645,7 @@ console.log(el.tagName, el.profileData.id);           // MY-PADS generic-16p`,
       zh: '`<oav-controller>` 讀取的屬性，也同時是 iframe 頁面的查詢參數：`profile`、`layout`、`hardware`、`midi-out`、`channel` 等等。',
     },
     value: {
-      type: 'string[]', range: '[\'profile\', \'layout\', \'hardware\', \'midi-out\', \'channel\', \'learn\', \'picker\', \'readout\', \'follow\', \'theme\', \'telemetry\']',
+      type: 'string[]', range: '[\'profile\', \'layout\', \'hardware\', \'midi-out\', \'out\', \'channel\', \'learn\', \'picker\', \'readout\', \'follow\', \'sysex\', \'theme\', \'telemetry\']',
       en: 'A plain array, in this order. The element watches these (and `lang`) for changes.',
       zh: '一個普通陣列，順序如上。元素會監看這些屬性（加上 `lang`）有沒有改變。',
     },
@@ -3437,7 +3660,7 @@ console.log(el.tagName, el.profileData.id);           // MY-PADS generic-16p`,
         code: `import { EMBED_ATTRS } from '@openav/midi/embed';
 
 console.log(EMBED_ATTRS.join(' '));`,
-        caption: { en: 'Prints the eleven attribute names.', zh: '印出十一個屬性名稱。' },
+        caption: { en: 'Prints the thirteen attribute names (`out` is a short name for `midi-out`).', zh: '印出十三個屬性名稱（`out` 是 `midi-out` 的簡寫）。' },
       },
     ],
     related: ['OavController', 'parseEmbedOptions', 'EMBED_EVENTS'],
@@ -3447,18 +3670,18 @@ console.log(EMBED_ATTRS.join(' '));`,
   EMBED_EVENTS: {
     group: 'controllers',
     summary: {
-      en: 'The nine events the `oav-controller` element dispatches and the iframe posts to its page, from `ready` and `control` to `profilechange` and `error`.',
-      zh: '`<oav-controller>` 會觸發、iframe 也會送給外層頁面的事件：`ready`、`control`、`noteon`、`noteoff`、`connect`、`disconnect`、`status`、`profilechange`、`error`。',
+      en: 'The ten events the `oav-controller` element dispatches and the iframe posts to its page, from `ready` and `control` to `profilechange` and `error`.',
+      zh: '`<oav-controller>` 會觸發、iframe 也會送給外層頁面的事件：`ready`、`control`、`noteon`、`noteoff`、`sent`、`connect`、`disconnect`、`status`、`profilechange`、`error`。',
     },
     value: {
-      type: 'string[]', range: '[\'ready\', \'control\', \'noteon\', \'noteoff\', \'connect\', \'disconnect\', \'status\', \'profilechange\', \'error\']',
+      type: 'string[]', range: '[\'ready\', \'control\', \'noteon\', \'noteoff\', \'sent\', \'connect\', \'disconnect\', \'status\', \'profilechange\', \'error\']',
       en: 'A plain array, in this order. The element dispatches each as a `CustomEvent` that bubbles and is composed; the iframe page forwards each to `window.parent` with [`toParent()`](#toParent).',
       zh: '一個普通陣列，順序如上。元素把每一個都當成會冒泡、可穿過 shadow root 的 `CustomEvent` 觸發，iframe 頁面則用 [`toParent()`](#toParent) 把每一個轉送給 `window.parent`。',
     },
     description: [
       {
-        en: 'The iframe also posts a tenth type, `values`, as the answer to the `get` command; it is not an element event, so it is not in this list. The payloads are described under [`OavController`](#OavController) and [`controlDetail()`](#controlDetail).',
-        zh: 'iframe 還會送出第十種類型 `values`，那是對 `get` 指令的回答，不是元素事件，所以不在這份清單裡。各事件的內容寫在 [`OavController`](#OavController) 和 [`controlDetail()`](#controlDetail) 底下。',
+        en: 'The iframe also posts an eleventh type, `values`, as the answer to the `get` command; it is not an element event, so it is not in this list. The payloads are described under [`OavController`](#OavController) and [`controlDetail()`](#controlDetail).',
+        zh: 'iframe 還會送出第十一種類型 `values`，那是對 `get` 指令的回答，不是元素事件，所以不在這份清單裡。各事件的內容寫在 [`OavController`](#OavController) 和 [`controlDetail()`](#controlDetail) 底下。',
       },
     ],
     examples: [
@@ -3466,7 +3689,7 @@ console.log(EMBED_ATTRS.join(' '));`,
         code: `import { EMBED_EVENTS } from '@openav/midi/embed';
 
 console.log(EMBED_EVENTS.join(' '));`,
-        caption: { en: 'Prints the nine event names.', zh: '印出九個事件名稱。' },
+        caption: { en: 'Prints the ten event names.', zh: '印出十個事件名稱。' },
       },
     ],
     related: ['OavController', 'toParent', 'controlDetail', 'EMBED_ATTRS'],

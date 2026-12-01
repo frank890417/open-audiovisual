@@ -14,7 +14,11 @@
 //   layout     auto | face | stack                                                       default auto
 //   hardware   (off) | on | ask | <port name>  — follow the real device; `ask` shows a button so the
 //              browser's permission prompt waits for a click. Off by default: embedding never prompts.
-//   midi-out   (off) | ask | <port name or /regex/>  — what you play is sent to that output (IAC, loopMIDI)
+//   midi-out   (off) | ask | virtual | <port name or /regex/>  — what you play is sent to that output (IAC, loopMIDI).
+//              `ask` shows a button (the permission prompt waits for a click), then picks a virtual cable if there is one;
+//              `virtual` (also on / auto) opens the first virtual cable at once. A hardware port is used only when named.
+//              With an output: a port menu and Release all (note-offs for the notes it sent, nothing else).
+//   out        short for midi-out (?out=iac on the iframe)
 //   channel    1–16: move every control to this channel (your unit is set to another one)
 //   learn      show a Learn button (tap a control, move the hardware one)
 //   picker     show a device picker            readout   show the last message under the faceplate
@@ -23,14 +27,16 @@
 // CSS: --oav-bg --oav-fg --oav-accent --oav-line --oav-font, --oav-ratio (width ÷ height), ::part(toolbar|body|readout)
 //
 // Events (CustomEvent, bubbling, composed; payloads in packages/midi/README.md)
-//   ready · control · noteon · noteoff · connect · disconnect · status · profilechange · error
+//   ready · control · noteon · noteoff · sent · connect · disconnect · status · profilechange · error
+//   sent: { bytes, message, port, td } — what left through the MIDI output, and the channel name TouchDesigner shows for it
 // Methods
 //   set(id, value, {note, quiet}) · get(id) · values() · reset() · press(id, vel, note) · release(id, note)
 //   ingest(bytes) · send(bytes) · on(name, fn) → off · connectHardware() · disconnectHardware()
-//   setOutput(nameOrRegex) · toggleLearn(on) · ready (Promise) · core / controller / controllers / view / midi
+//   setOutput(nameOrRegex) · requestMidi() · outputs() · setOutputChannel(ch) · releaseSent()
+//   toggleLearn(on) · ready (Promise) · core / controller / controllers / view / midi
 
 import { createController, loadProfile, PROFILES } from './index.js?v=40df065c';
-import { parseEmbedOptions, describeDetail, preferredAspect, findProfile, EMBED_ATTRS, DEFAULT_PROFILE } from './embed.js?v=40df065c';
+import { parseEmbedOptions, describeDetail, describeMessage, preferredAspect, findProfile, virtualPort, EMBED_ATTRS, DEFAULT_PROFILE, VIRTUAL_PORTS } from './embed.js?v=40df065c';
 
 const UI = {
   en: {
@@ -38,6 +44,7 @@ const UI = {
     waiting: 'Plug in {name}', connected: '{port}', unavailable: 'No Web MIDI in this browser', denied: 'MIDI permission blocked',
     outAsk: 'MIDI out…', outLabel: 'MIDI output', outOff: 'MIDI out: off', outTo: '→ {port}', outMissing: 'No output "{q}"',
     learn: 'Learn', learnHint: 'Learn: tap a control, then move the one on your hardware.', error: 'Could not load this controller',
+    release: 'Release all', released: 'Released {n} notes', noVirtual: 'No IAC / loopMIDI port: pick an output',
     sysex: 'Set up device (SysEx)', sysexOn: 'SysEx on', sysexAsking: 'Asking for SysEx…', sysexDenied: 'SysEx blocked',
   },
   zh: {
@@ -45,6 +52,7 @@ const UI = {
     waiting: '接上 {name} 就會動', connected: '{port}', unavailable: '這個瀏覽器沒有 Web MIDI', denied: 'MIDI 權限被擋下',
     outAsk: 'MIDI 輸出…', outLabel: 'MIDI 輸出', outOff: 'MIDI 輸出：關', outTo: '→ {port}', outMissing: '找不到輸出「{q}」',
     learn: '學習', learnHint: '學習：點畫面上的一個控制項，再動硬體上對應的那一個。', error: '無法載入這台控制器',
+    release: '全部放開', released: '已放開 {n} 個音', noVirtual: '沒有 IAC／loopMIDI 埠，請選一個輸出',
     sysex: '設定機器（SysEx）', sysexOn: 'SysEx 已開', sysexAsking: '正在請求 SysEx…', sysexDenied: 'SysEx 被擋下',
   },
 };
@@ -117,7 +125,7 @@ export class OavController extends Base {
       }
       case 'layout': core.setLayout(this._o.layout); this._aspect(); return;
       case 'hardware': this._applyHardware(); this._renderBar(); return;
-      case 'midi-out': this._applyOut(); this._renderBar(); return;
+      case 'midi-out': case 'out': this._applyOut(); this._renderBar(); return;
       case 'follow': core.follow = this._o.follow; return;
       case 'readout': this._readout.hidden = !this._o.readout; return;
       default: this._renderBar();
@@ -143,7 +151,13 @@ export class OavController extends Base {
     core.mount(this._body, { layout: o.layout });
     this._offs = [
       core.on('*', (name, detail) => this._emit(name, detail)),
-      core.on('control', (d) => { if (this._o.readout) this._readout.textContent = describeDetail(d); }),
+      core.on('control', (d) => { this._lastCtl = describeDetail(d); if (this._o.readout) this._readout.textContent = this._lastCtl; }),
+      // what left: the line gains the port and the channel name TouchDesigner's MIDI In CHOP will show
+      core.on('sent', (s) => {
+        if (!this._o.readout) return;
+        const m = s.message, head = this._lastCtl || (m ? `${describeMessage(m)} · ch ${m.ch}` : '');
+        this._readout.textContent = `${head} → ${s.port}${s.td ? ` · TD ${s.td}` : ''}`;
+      }),
       core.on('status', () => this._paintBar()),
       core.on('profilechange', (d) => {
         // reflect a switch made inside (picker, follow) — attributeChangedCallback sees the same id and does nothing
@@ -208,7 +222,7 @@ export class OavController extends Base {
   _applyOut() {
     const core = this._core; if (!core) return;
     const m = this._o.midiOut;
-    if (m.mode === 'on') core.setOutput(m.port);
+    if (m.mode === 'on') core.setOutput(m.port || VIRTUAL_PORTS);     // midi-out="virtual": the first IAC / loopMIDI port
     else if (m.mode === 'off' && core.status.outputState !== 'off') core.setOutput(null);
   }
 
@@ -235,14 +249,29 @@ export class OavController extends Base {
       const chip = el('span', 'chip hw'); chip.append(el('i'), el('span')); bar.appendChild(chip);
     }
     if (o.midiOut.mode !== 'off') {
+      // a port menu (once Web MIDI is on), Release all, and a chip saying where it goes
+      const sel = el('select', 'out'); sel.setAttribute('aria-label', t.outLabel); sel.hidden = true;
+      sel.addEventListener('change', () => core.setOutput(sel.value || null));
       if (o.midiOut.mode === 'ask') {
         const b = el('button', 'outask', t.outAsk); b.type = 'button';
-        const sel = el('select', 'out'); sel.setAttribute('aria-label', t.outLabel); sel.hidden = true;
-        b.addEventListener('click', async () => { await core.requestMidi(); this._fillOutputs(sel); if (core.midi) { b.hidden = true; sel.hidden = false; sel.focus(); } });
-        sel.addEventListener('change', () => core.setOutput(sel.value || null));
-        bar.append(b, sel);
+        b.addEventListener('click', async () => {
+          await core.requestMidi();
+          if (!core.midi) return;
+          b.hidden = true; sel.hidden = false;
+          // after the click, a virtual cable is picked for you; a hardware port only when you pick it
+          const pick = core.output ? null : virtualPort(core.outputs(), o.midiOut.port || '');
+          if (pick) await core.setOutput(pick); else if (!core.output) { this._readout.hidden = false; this._readout.textContent = t.noVirtual; }
+          this._fillOutputs(sel); sel.focus();
+        });
+        bar.appendChild(b);
       }
-      const chip = el('span', 'chip out'); chip.append(el('i'), el('span')); bar.appendChild(chip);
+      const rel = el('button', 'release', t.release); rel.type = 'button'; rel.hidden = true;
+      rel.addEventListener('click', () => {
+        const n = core.releaseSent();
+        if (this._o.readout) { this._readout.hidden = false; this._readout.textContent = fill(t.released, { n }); }
+      });
+      const chip = el('span', 'chip out'); chip.append(el('i'), el('span'));
+      bar.append(sel, rel, chip);
     }
     if (o.sysex && core.profile.sysex) {   // a button, never automatic: the browser's prompt should answer something a person pressed
       const b = el('button', 'sysex', t.sysex); b.type = 'button';
@@ -282,9 +311,14 @@ export class OavController extends Base {
       const q = this._o.midiOut.port || '';
       const text = s.outputState === 'open' ? fill(t.outTo, { port: s.output }) : s.outputState === 'missing' ? fill(t.outMissing, { q }) : s.outputState === 'asking' ? t.asking
         : s.outputState === 'unavailable' ? t.unavailable : s.outputState === 'denied' ? t.denied : '';
-      out.querySelector('span').textContent = text; out.hidden = !text || this._o.midiOut.mode === 'ask' && s.outputState === 'open';
+      const sel = this._bar.querySelector('select.out');
+      if (sel) {
+        if (sel.hidden && core.midi && (this._o.midiOut.mode === 'on' || core.output)) sel.hidden = false;   // midi-out="IAC": the menu appears with the port
+        if (!sel.hidden && (sel.options.length - 1 !== core.outputs().length || sel.value !== (core.output?.name || ''))) this._fillOutputs(sel);
+      }
+      out.querySelector('span').textContent = text; out.hidden = !text || (s.outputState === 'open' && !!sel && !sel.hidden);   // the menu already names the port
       out.classList.toggle('on', s.outputState === 'open'); out.classList.toggle('bad', ['missing', 'unavailable', 'denied'].includes(s.outputState));
-      const sel = this._bar.querySelector('select.out'); if (sel && !sel.hidden && sel.options.length - 1 !== core.outputs().length) this._fillOutputs(sel);
+      const rel = this._bar.querySelector('.release'); if (rel) rel.hidden = s.outputState !== 'open';
     }
     const lb = this._bar.querySelector('.learn'); if (lb) lb.setAttribute('aria-pressed', String(core.learning));
     if (core.learning) { this._readout.hidden = false; this._readout.textContent = t.learnHint; }
@@ -318,6 +352,14 @@ export class OavController extends Base {
   /** Light one control in any colour ({ r, g, b } 0..255) or a palette value ({ color }). → sent? */
   setLedColor(id, color) { return this._core ? this._core.setLedColor(id, color) : false; }
   setOutput(query) { return this._core ? this._core.setOutput(query) : Promise.resolve(null); }
+  /** Ask the browser for Web MIDI without opening anything (a port menu needs the list). Call it from a click. → output names */
+  requestMidi() { return this._core ? this._core.requestMidi() : Promise.resolve([]); }
+  /** Output port names, once Web MIDI is on. */
+  outputs() { return this._core ? this._core.outputs() : []; }
+  /** Send on one channel (1–16) instead of each control's own; null goes back to the real unit's channels. → the channel now */
+  setOutputChannel(ch) { return this._core ? this._core.setOutputChannel(ch) : null; }
+  /** Release all: a note-off for every note sent through the output since the last release, nothing else. → how many */
+  releaseSent() { return this._core ? this._core.releaseSent() : 0; }
   toggleLearn(on) {
     const core = this._core; if (!core) return false;
     const v = core.learn(on);

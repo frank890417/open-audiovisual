@@ -239,6 +239,37 @@ export function exportSection(t, c, d, sec) {
 `;
 }
 
+// ------------------------------------------------------------------ the faceplate as a Web MIDI controller (into TouchDesigner)
+/** Send MIDI (off until pressed), the output, the channel (the unit's own by default), Release all, and what left with its
+ *  TouchDesigner name. assets/controllers/web-out.js wires it to the <oav-controller> above; the logic is packages/midi's. */
+export function outSection(t, c, d, sec, chs) {
+  const O = t.detail.out, name = esc(fullName(d.p, t.lang));
+  const own = fill(O.channelOwn, { list: chs.join(t.lang === 'zh' ? '、' : ', ') });
+  const opts = [`<option value="">${own}</option>`, ...Array.from({ length: 16 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`)].join('');
+  const link = `<a href="${c.root}${t.lang === 'zh' ? 'zh/' : ''}controllers/web-midi/#wm-in-td">${O.link}</a>`;
+  return `<!-- ═════ play it into TouchDesigner: Web MIDI out ═════ -->
+  <section class="sec wm wo js-only" id="send-midi" aria-labelledby="send-midi-title">
+    ${sec('send-midi', O.eyebrow, fill(O.title, { name }), fill(O.lede, { name }))}
+    <div class="wm-bar">
+      <div class="vf-f wm-port"><span>${O.port}</span>
+        <div class="vf-row">
+          <button type="button" class="vf-btn vf-go" id="wo-on" aria-pressed="false">${O.on}</button>
+          <select id="wo-port" hidden aria-label="${attr(O.port)}"></select>
+        </div>
+      </div>
+      <label class="vf-f wm-ch"><span>${O.channel}</span><select id="wo-ch">${opts}</select></label>
+      <div class="vf-f wm-panic-f"><span>${O.panicLabel}</span><button type="button" class="vf-btn" id="wo-panic">${O.panic}</button></div>
+    </div>
+    <p class="vf-status" id="wo-status" role="status">${O.run.off}</p>
+    <div class="wm-out wo-out" aria-live="polite">
+      <div><p class="wm-k">${O.sent}</p><p class="wm-last" id="wo-last">–</p></div>
+      <div><p class="wm-k">${O.td}</p><p class="wm-td" id="wo-td">–</p></div>
+    </div>
+    <p class="vf-note">${fill(O.note, { link })}</p>
+  </section>
+`;
+}
+
 // ------------------------------------------------------------------ the page
 export function renderDetail(t, home, locale, d, cat) {
   const D = t.detail, p = d.p, id = p.id, c = detailCtx(id, locale);
@@ -305,7 +336,7 @@ export function renderDetail(t, home, locale, d, cat) {
   const sn = snippets(base, p), snOut = snippets({ ...base, midiOut: 'IAC' }, p);
   const inject = `document.head.prepend(Object.assign(document.createElement('script'), { src: '${P5_SRC}?profile=${id}' }));`;
   const issueUrl = `${REPO}/issues/new?title=${encodeURIComponent(fill(D.report.issueTitle, { name, id }))}`;
-  const runtime = { lang: locale, copy: home.ui.copy, copied: home.ui.copied, profile: id, imported: d.prov.imported, sysex: p.sysex ? D.sysex.status : null };
+  const runtime = { lang: locale, copy: home.ui.copy, copied: home.ui.copied, profile: id, imported: d.prov.imported, sysex: p.sysex ? D.sysex.status : null, out: { ...D.out.run, on: D.out.on, stop: D.out.stop, pickOption: D.out.pickOption } };
 
   const head = headBasics(home, c, { title, description, ogDescription: description, ogImage: OG_IMAGE, ogImageAlt: D.ld.image, robots: 'index, follow, max-image-preview:large, max-snippet:-1', ld, pageType: 'controller', pageId: id, sendBar: { [c.locale]: home.ui.send } });
   return guardEmail(`<!DOCTYPE html>
@@ -349,12 +380,14 @@ ${topBar(home, c)}
       <oav-controller id="d-ctl" profile="${id}" hardware="ask" readout data-oav-event="controller_play">${faceSvg(p, fill(t.catalog.faceLabel, { name }))}</oav-controller>
     </div>
     <div class="stage-foot">
-      <p class="stage-meta"><b>${fill(D.play.title, { name: esc(name) })}</b> ${d.prov.imported ? '' : `<a href="${c.root}examples/09-midi-controllers/?view=controller&amp;profile=${id}">${D.play.full} ↗</a> `}<a href="${c.root}${jsonRel}">${D.report.raw} ↗</a> <a href="${c.to('controllers')}">${D.play.back}</a></p>
+      <p class="stage-meta"><b>${fill(D.play.title, { name: esc(name) })}</b> <a class="js-only" href="#send-midi">${D.out.jump} ↓</a> ${d.prov.imported ? '' : `<a href="${c.root}examples/09-midi-controllers/?view=controller&amp;profile=${id}">${D.play.full} ↗</a> `}<a href="${c.root}${jsonRel}">${D.report.raw} ↗</a> <a href="${c.to('controllers')}">${D.play.back}</a></p>
     </div>
     ${d.prov.auto ? `<p class="auto-note">${D.play.autoNote}</p>` : ''}
     <p class="hint js-only">${D.play.hint}</p>
     <noscript><p class="noscript">${D.play.noscript}</p></noscript>
   </section>
+
+  ${outSection(t, c, d, sec, chs)}
 
   <!-- ═════ the full MIDI implementation ═════ -->
   <section class="sec" id="midi-map" aria-labelledby="midi-map-title">

@@ -4,7 +4,7 @@
 //           width="720" height="240" style="border:0" allow="midi" title="AKAI LPD8"></iframe>
 //
 // Every event the element fires is posted to the parent page:
-//   { source: 'openav', v: 1, type: 'control' | 'noteon' | 'noteoff' | 'connect' | 'disconnect' | 'status'
+//   { source: 'openav', v: 1, type: 'control' | 'noteon' | 'noteoff' | 'sent' | 'connect' | 'disconnect' | 'status'
 //                               | 'profilechange' | 'ready' | 'error' | 'values', frame, detail }
 // and the parent may send commands back (anything else is ignored):
 //   { target: 'openav', type: 'set', id, value, note?, quiet? }   { target: 'openav', type: 'ingest', bytes: [0xb0, 70, 64] }
@@ -12,8 +12,11 @@
 //   { target: 'openav', type: 'profile', profile: 'korg-nanokontrol2' }     { target: 'openav', type: 'layout', layout: 'stack' }
 //   { target: 'openav', type: 'get' }   → replies { source: 'openav', type: 'values', detail: { profile, values } }
 // ?origin=https://your.site restricts both directions to that page. `allow="midi"` lets hardware / midi-out work in the frame.
+// Into TouchDesigner or a DAW: ?out=ask (a button, then the first IAC / loopMIDI port), ?out=virtual (that port at once) or
+// ?out=<port name>; the frame then has a port menu and Release all, and posts { type: 'sent', detail: { bytes, message, port, td } }
+// for every message that left (td: the MIDI In CHOP channel name, ch1ctrl70 / ch10n36). `out` is short for `midi-out`.
 
-import '../../packages/midi/element.js?v=32849c5';
+import '../../packages/midi/element.js?v=40df065c';
 import { parseEmbedOptions, toParent, fromParent, EMBED_ATTRS, EMBED_EVENTS } from '../../packages/midi/embed.js?v=40df065c';
 
 const q = new URLSearchParams(location.search);

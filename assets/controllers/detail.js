@@ -1,12 +1,16 @@
 // /controllers/<id>/ — makes a device's own page playable. Everything on the page (title, text, the whole
 // MIDI table, sources, snippets) is already HTML; this only loads the <oav-controller> element, which
-// swaps the live faceplate in over the static one, and wires the copy buttons.
-// Nothing here asks for MIDI: the element's Connect button does, when the visitor presses it.
+// swaps the live faceplate in over the static one, wires the copy buttons and the Send MIDI panel (web-out.js).
+// Nothing here asks for MIDI: the element's Connect button does, or Send MIDI, when the visitor presses it.
 
 import { PROFILES } from '../../packages/midi/element.js?v=40df065c';
+import { mountWebOut } from './web-out.js?v=40df065c';
 
 const T = JSON.parse(document.getElementById('ctl-i18n').textContent);
 if (!T.imported && !PROFILES.some((p) => p.id === T.profile)) console.warn('[controllers] unknown profile', T.profile);
+
+// Send MIDI: the faceplate as a Web MIDI controller into TouchDesigner (off until pressed; see web-out.js)
+window.oavWebOut = mountWebOut(document.getElementById('d-ctl'), T.out);
 
 // SysEx: nothing is asked for until the button is pressed, and nothing is sent until a Send is
 const sxOn = document.getElementById('sx-on');

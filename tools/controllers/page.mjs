@@ -19,6 +19,7 @@ import { PROFILES } from '../../packages/midi/profiles/index.js';
 import { normalizeProfile } from '../../packages/midi/profiles.js';
 import { verificationOf } from '../../packages/midi/verify.js';
 import { CONTROL_COLORS } from '../../packages/midi/view.js';
+import { tdMap } from '../../packages/midi/embed.js';
 import { snippets, hl } from '../../assets/controllers/snippets.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -257,14 +258,23 @@ function sigText(p, c) {
 
 /** The pieces of one device's spec sheet, as HTML: the MIDI table, per-control remarks, sources, origin, notes, port rules.
  *  The detail page (detail.mjs) lays them out; they are the only place a control's row is written. */
+/** The TouchDesigner cell of one control: its MIDI In CHOP channel name (embed.js tdMap), with what the page's channel menu
+ *  needs to rename it (data-td = message:number[:to], data-ch = the unit's channel). A kind not measured in TD says so. */
+export function tdCell(t, r) {
+  if (!r.td) return `<span class="td-none" title="${attr(t.specs.tdNone)}">–</span>`;
+  return `<code class="td" data-td="${r.msg}:${r.number}${r.to != null ? ':' + r.to : ''}" data-ch="${r.ch}">${esc(r.td)}</code>`;
+}
+
 export function specParts(t, d, c, locale) {
   const p = d.p, S = t.specs, name = nameOf(p, locale);
+  const td = new Map(tdMap(p).map((r) => [r.id, r]));
   const rows = p.controls.map((x) => `<tr${x.verified === false ? ' class="unv"' : ''}>
             <th scope="row">${x.label && x.label !== x.id ? `${esc(x.label)} ` : ''}<code class="cid">${esc(x.id)}</code></th>
             <td>${esc(t.typeNames[x.type] || x.type)}</td>
             <td>${esc(msgText(t, x))}</td>
             <td class="n">${x.ch}</td>
             <td class="n">${esc(numText(t, x))}</td>
+            <td>${tdCell(t, td.get(x.id))}</td>
             <td><code>${esc(sigText(p, x))}</code></td>
             <td>${esc(ledText(t, x))}</td>
             <td>${x.verified === false ? `<span class="tag-unv"${typeof x.note === 'string' ? ` title="${attr(x.note)}"` : ''}>${S.unverified}</span>` : x.verified === true ? `<span class="tag-hw">${S.hardware} ${esc(verificationOf(p, x.id)?.date || '')}</span>` : S.fromSource}</td>
@@ -278,7 +288,7 @@ export function specParts(t, d, c, locale) {
     table: `<div class="table-scroll" role="region" aria-label="${attr(fill(S.caption, { name }))}" tabindex="0">
         <table>
           <caption>${esc(fill(S.caption, { name }))}</caption>
-          <thead><tr>${['control', 'type', 'message', 'ch', 'number', 'signal', 'led', 'verified'].map((k) => `<th scope="col">${S.cols[k]}</th>`).join('')}</tr></thead>
+          <thead><tr>${['control', 'type', 'message', 'ch', 'number', 'td', 'signal', 'led', 'verified'].map((k) => `<th scope="col">${S.cols[k]}</th>`).join('')}</tr></thead>
           <tbody>
           ${rows}
           </tbody>

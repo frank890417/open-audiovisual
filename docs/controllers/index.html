@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/home/home.css?v=40df065c">
-<script type="module" src="../../assets/search/search.js?v=40df065c"></script>
+<link rel="stylesheet" href="../../assets/home/home.css">
+<script type="module" src="../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="controllers">
-<script defer src="../../assets/track.js?v=40df065c"></script>
+<script defer src="../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/controllers/#article","url":"https://openaudiovisual.com/docs/controllers/","name":"MIDI controllers & embedding · open-audiovisual","description":"open-audiovisual models MIDI controllers as data: one JSON file per device, with the faceplate layout, every control's exact MIDI message, LED feedback, how…","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"MIDI controllers & embedding","version":"0.13.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["Play one in a page","Listen to it","Without the element","In an iframe","Play your DAW with it","Telemetry","SysEx: modes, templates, LED colours","In other software","Add a controller"],"position":14,"breadcrumb":{"@id":"https://openaudiovisual.com/docs/controllers/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/controllers/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"MIDI controllers & embedding","item":"https://openaudiovisual.com/docs/controllers/"}]}]}</script>
-<link rel="stylesheet" href="../../assets/docs/docs.css?v=40df065c">
+<link rel="stylesheet" href="../../assets/docs/docs.css?v=109991e4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -141,7 +141,7 @@ for MIDI permission unless you turn on <code>hardware</code>, <code>midi-out</co
 <tr><td><code>profile</code></td><td>which device: an id, a short name, or a URL to your own profile JSON</td></tr>
 <tr><td><code>layout</code></td><td><code>auto</code>, <code>face</code> (as it looks) or <code>stack</code> (re-gridded for a phone held upright)</td></tr>
 <tr><td><code>hardware</code></td><td><code>on</code>, or <code>ask</code> for a button: the real device moves the on-screen one</td></tr>
-<tr><td><code>midi-out</code></td><td>a port name (<code>IAC</code>, <code>loopMIDI</code>), <code>/regex/</code>, or <code>ask</code>: what you play is sent there</td></tr>
+<tr><td><code>midi-out</code> (or <code>out</code>)</td><td><code>ask</code> (a button, then the first virtual cable), <code>virtual</code> (the first IAC / loopMIDI port at once), a port name (<code>IAC</code>, <code>loopMIDI</code>) or <code>/regex/</code>: what you play is sent there, with a port menu and Release all</td></tr>
 <tr><td><code>channel</code></td><td>1–16, when your unit is set to another channel</td></tr>
 <tr><td><code>picker</code>, <code>readout</code>, <code>learn</code>, <code>follow</code></td><td>device picker, last-message line, learn button, show whatever known device you plug in</td></tr>
 </tbody>
@@ -177,13 +177,25 @@ and accepts <code>{ target: 'openav', type: 'set' | 'ingest' | 'press' | 'releas
 <ol>
 <li>macOS: Audio MIDI Setup → Window → Show MIDI Studio → IAC Driver → “Device is online”.
 Windows 11: the built-in Windows MIDI Services (released 2026-02-17, rolled out in stages to 24H2 and 25H2) share MIDI ports between apps and include a loopback, and Microsoft's announcement says web pages using Web MIDI can use it (<a href="https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/" rel="noopener">Windows blog</a>). We have not tested it with open-audiovisual. Older Windows: install loopMIDI and add a port; that still works.</li>
-<li><code>&lt;oav-controller profile="akai-lpd8" midi-out="IAC"&gt;</code> (on Windows, give the name of the port you made or the one Windows shows).</li>
+<li><code>&lt;oav-controller profile="akai-lpd8" midi-out="ask"&gt;</code>: a button asks for MIDI on a click, then picks the first virtual cable from step 1, never a hardware port. <code>midi-out="virtual"</code> opens it at once, <code>midi-out="IAC"</code> names it (on Windows, give the name of the port you made or the one Windows shows). In the iframe: <code>?out=ask</code>, <code>?out=virtual</code>, <code>?out=iac</code>.</li>
 <li>In Ableton Live, turn on Track and Remote for that input; in TouchDesigner, a MIDI In CHOP
 on it; in Resolume, Preferences → MIDI.</li>
 </ol>
 <p>Hands on the screen are sent; your real hardware is not forwarded (the DAW already hears it).
 The engine never listens to IAC inputs, and the element mutes an input named like its
 output, so nothing loops.</p>
+<p>What leaves carries the device's own channels and numbers, so a mapping you make with the page
+fits the real unit later. With an output open the toolbar has a port menu and <strong>Release all</strong>: one
+note-off for each note it sent, on the channel it went out on, and nothing else (a sweep of every
+note on 16 channels would grow TouchDesigner's MIDI In CHOP 2,000-odd channels). Every message that
+leaves fires <code>sent</code> <code>{ bytes, message, port, td }</code>; <code>td</code> is the channel name the MIDI In CHOP shows
+(<code>ch1ctrl70</code>, <code>ch10n36</code>, with 1 Based Index off; see <code>tdChannel()</code> in the
+<a href="../../docs/reference/#tdChannel">reference</a>). <code>el.setOutputChannel(2)</code>
+sends everything on channel 2; <code>el.releaseSent()</code> is the button.</p>
+<p>Every controller page has this built in: <strong>Send MIDI</strong> under its faceplate (off until pressed), the
+output, the channel, Release all, and a TouchDesigner column in its MIDI table. Without a controller
+at all, <a href="../../controllers/web-midi/">the Web MIDI controller</a> is faders, knobs,
+an XY pad and pads on numbers you choose.</p>
 <h2 id="controllers-telemetry">Telemetry<a class="anchor" href="#controllers-telemetry" aria-label="Link to this section">#</a></h2>
 <p>So the project can see where its controllers and shows end up, the packages send <strong>one anonymous hit per page load</strong> to Google Analytics 4 (the openaudiovisual.com property, <code>G-1YG2JHK2WT</code>):</p>
 <div class="table-wrap"><table>
@@ -276,7 +288,7 @@ its source), <code>palette</code> (the LED colour table) and <code>verifications
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Contents","tocClose":"Close contents"}</script>
-<script type="module" src="../../assets/docs/docs.js?v=40df065c"></script>
+<script type="module" src="../../assets/docs/docs.js?v=c9e2a78a"></script>
 <!--/email_off-->
 </body>
 </html>

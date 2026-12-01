@@ -53,7 +53,16 @@ call `createController()` in an effect and `ctl.dispose()` in its cleanup.
 
 - macOS: Audio MIDI Setup → Window → Show MIDI Studio → IAC Driver → “Device is online”.
 - Windows: install loopMIDI, add a port, use `midi-out="loopMIDI"`.
-- Or `midi-out="ask"`: the visitor picks a port.
+- Or `midi-out="ask"`: a button; after the click the first virtual cable (IAC, loopMIDI) is picked, never a hardware
+  port, and the visitor can pick another. `midi-out="virtual"` opens the first virtual cable at once. `out` is a short
+  name (`?out=iac` on the iframe).
+
+The numbers are the device's own (channels too), so a TouchDesigner or DAW mapping made with the page fits the real unit.
+With an output open the toolbar has a port menu and **Release all** (`el.releaseSent()`): one note-off per note it sent,
+on its channel, nothing else; no 16-channel sweep. `el.setOutputChannel(ch)` sends everything on one channel (`null`:
+the unit's own). Each message that leaves fires `sent` `{ bytes, message, port, td }`, where `td` is the MIDI In CHOP
+channel name (`ch1ctrl70`, `ch10n36`; `tdChannel()`, `tdMap(profile)`; pure helpers in `embed.js`: `VIRTUAL_PORTS`,
+`isVirtualPort`, `virtualPort`, `rechannel`, `SentNotes`).
 
 What a hand plays on screen (and `set()`) leaves as real MIDI; moves of your real hardware
 are not forwarded (your software already hears the device). No feedback loops: the `Midi`
@@ -85,10 +94,10 @@ The `Midi` engine keeps the output you chose, and tells you when it moves:
 | `profile` | id (`akai-lpd8`), short (`lpd8`) or a URL to a profile JSON | `arturia-minilab3` |
 | `layout` | `auto` · `face` (as it looks) · `stack` (re-gridded for a tall box) | `auto` |
 | `hardware` | off · `on` (bare attribute) · `ask` (a button; the permission prompt waits for a click) · a port name / `/regex/` | off |
-| `midi-out` | off · `ask` (bare attribute) · a port name, substring or `/regex/` | off |
+| `midi-out` (`out`) | off · `ask` (bare attribute: a button, then the first virtual cable) · `virtual` · a port name, substring or `/regex/` | off |
 | `channel` | 1–16: move every control to this channel | the profile's |
 | `picker` | show a device picker | off |
-| `readout` | show the last message (`midi/lpd8/k1 = 0.42 ← CC 70 = 53 · ch 1`) | off |
+| `readout` | show the last message (`midi/lpd8/k1 = 0.42 ← CC 70 = 53 · ch 1`; with MIDI out, `→ IAC DriverPort2 · TD ch1ctrl70`) | off |
 | `learn` | show a Learn button (tap a control, move the hardware one) | off |
 | `follow` | plug a different known device in → show that one | off |
 | `theme` | `dark` · `light` (the toolbar; the device stays the device) | `dark` |
@@ -105,6 +114,7 @@ set one. CSS: `--oav-bg`, `--oav-fg`, `--oav-accent`, `--oav-line`, `--oav-font`
 | `ready` | `{ profile, name, controls: [ids] }` |
 | `control` | `{ profile, id, type, label, value, raw, signal, message, bytes, source, time, note?, velocity?, delta?, held?, pressure? }` |
 | `noteon` / `noteoff` | the same payload, for pads, keys and note buttons |
+| `sent` | `{ bytes, message, port, td }` — a message that left through the MIDI output (on `setOutputChannel`'s channel if set); `td` the TouchDesigner MIDI In CHOP channel name, `null` for kinds not measured there |
 | `connect` / `disconnect` | `{ port, profile }` — a hardware port started / stopped driving it |
 | `status` | `{ hardware, input, output, outputState, profile }` |
 | `profilechange` | `{ profile, name }` |
@@ -131,6 +141,8 @@ bend 0..16383), `signal` the name the rest of open-audiovisual uses (`midi/lpd8/
 | `send(bytes)` | raw bytes to the MIDI output port |
 | `on(name, fn)` | subscribe; `fn(detail, event)`; returns unsubscribe |
 | `connectHardware()` · `disconnectHardware()` · `setOutput(query)` · `toggleLearn(on)` | |
+| `requestMidi()` · `outputs()` | ask for Web MIDI from a click, without opening a port · the output names |
+| `setOutputChannel(ch)` · `releaseSent()` | everything on one channel (`null`: the unit's own) · Release all: a note-off per note sent, nothing else |
 | `core` · `controller` · `controllers` · `view` · `midi` · `status` · `profileData` | the objects underneath, for power users |
 
 `defineController('my-tag')` registers the element under another name.
@@ -141,7 +153,7 @@ iframe → page, for every event:
 
 ```js
 { source: 'openav', v: 1, type: 'control', frame: 'pads', detail: { /* the event payload */ } }
-// type: ready · control · noteon · noteoff · connect · disconnect · status · profilechange · error · values
+// type: ready · control · noteon · noteoff · sent · connect · disconnect · status · profilechange · error · values
 ```
 
 page → iframe (anything else is ignored):

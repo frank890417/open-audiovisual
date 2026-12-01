@@ -28,7 +28,7 @@ import { PROFILES } from './profiles/index.js?v=40df065c';
 import { track } from './telemetry.js?v=40df065c';
 import { reselectOutput, inputFilter, EchoGuard } from './ports.js?v=40df065c';
 import { sysexMessage } from './sysex.js?v=40df065c';
-import { resolveProfile, findProfile, withChannel, findPort, controlDetail, setControl, valuesOf, restValue } from './embed.js?v=40df065c';
+import { resolveProfile, findProfile, withChannel, findPort, controlDetail, setControl, valuesOf, restValue, embedChannel, rechannel, tdChannel, SentNotes } from './embed.js?v=40df065c';
 export { parseMessage, encodeMessage, relativeDelta, relativeValue, bendToUnit, unitToBend, genericSignals, eventOfSignal, publish, describe, RELATIVE_MODES, BEND_CENTER } from './parse.js?v=40df065c';
 export { validateProfile, normalizeProfile, matchProfile, pickPort, profileSignals, groupsOf, indexProfile, CONTROL_TYPES, RESERVED_IDS } from './profiles.js?v=40df065c';
 export { parseHex, formatHex, sysexBytes, sysexMessage, ledSysex, parseDeviceInquiry, DEVICE_INQUIRY, SYSEX_PURPOSES } from './sysex.js?v=40df065c';
@@ -46,7 +46,8 @@ export { ControllerView, VIEW_CSS } from './view.js?v=40df065c';
 export { mountMidiPanel, PANEL_CSS } from './panel.js?v=40df065c';
 export { ControllerCanvas, CANVAS_THEME, controllerGeometry, keyboardGeometry, keyWindow, followMidiSignals, touchText, midiNoteName, fadeLevel } from './canvas.js?v=40df065c';
 export { parseEmbedOptions, resolveProfile, controlDetail, describeDetail, describeMessage, setControl, valuesOf, findPort, preferredAspect,
-  toParent, fromParent, toFrame, fromFrame, EMBED_ATTRS, EMBED_EVENTS, FRAME_COMMANDS, POST_SOURCE } from './embed.js?v=40df065c';
+  toParent, fromParent, toFrame, fromFrame, EMBED_ATTRS, EMBED_EVENTS, FRAME_COMMANDS, POST_SOURCE,
+  VIRTUAL_PORTS, isVirtualPort, virtualPort, tdChannel, tdMap, rechannel, SentNotes } from './embed.js?v=40df065c';
 
 export class Midi {
   /**
@@ -335,6 +336,8 @@ export class ControllerHost {
     this.profileId = p.id;
     this.midi = null;            // the Web MIDI engine, once hardware or MIDI out is on
     this.output = null;          // the output port what you play is sent to
+    this.outChannel = null;      // 1–16: what is sent leaves on this channel; null = each control's own (the real unit's)
+    this._sent = new SentNotes();   // the notes that went out, so releaseSent() ends exactly those
     this.view = null;
     this.learning = false;
     this.status = { hardware: 'off', input: null, output: null, outputState: 'off', sysex: 'off' };
@@ -374,7 +377,7 @@ export class ControllerHost {
       if (t === 'noteon' || t === 'noteoff') this._emit(t, d);
     });
     // what a hand plays here leaves through the output port; hardware moves do not (your DAW already hears the device)
-    this._offM = c.onMessage(({ bytes, source }) => { if (source === 'ui' && this.output) this.send(bytes); });
+    this._offM = c.onMessage(({ bytes, source }) => { if (source === 'ui' && this.output) this._forward(bytes); });
   }
 
   // ---------------------------------------------------------------- play
@@ -408,7 +411,39 @@ export class ControllerHost {
   /** Raw bytes out of the MIDI output port (if one is open). → sent? */
   send(bytes) {
     if (!this.output) return false;
-    try { this.output.send(bytes); return true; } catch { return false; }
+    try { this.output.send(bytes); } catch { return false; }
+    this._sent.track(bytes);
+    return true;
+  }
+  /** One played message to the output: on outChannel if one is set, then a `sent` event saying what left and its TouchDesigner name. */
+  _forward(bytes) {
+    const b = this.outChannel ? rechannel(bytes, this.outChannel) : Array.from(bytes);
+    if (!this.send(b)) return;
+    const message = parseMessage(b);
+    this._emit('sent', { bytes: b, message, port: this.output?.name || null, td: tdChannel(message) });
+  }
+  /**
+   * Send everything played here on one channel (1–16), or on each control's own channel again (null, the default:
+   * the real unit's numbers). Held notes are released first, on the channel they started on. → the channel now
+   */
+  setOutputChannel(ch) {
+    const n = embedChannel(ch);
+    if (n === this.outChannel) return n;
+    try { this.controller.releaseAll(); } catch { /* */ }
+    this.outChannel = n;
+    return n;
+  }
+  /**
+   * "Release all": let go of every held pad and key, then send one note-off for every note this controller has sent
+   * since the last release, on the channel it went out on. Nothing else: no all-notes-off sweep on 16 channels.
+   * → how many notes it ended (0 with no output open)
+   */
+  releaseSent() {
+    if (!this.output) return 0;
+    try { this.controller.releaseAll(); } catch { /* */ }
+    let n = 0;
+    for (const b of this._sent.releaseBytes()) { try { this.output.send(b); n++; } catch { /* a port that went away */ } }
+    return n;
   }
 
   // ---------------------------------------------------------------- screen
@@ -538,10 +573,10 @@ export class ControllerHost {
   async requestMidi() { this._keep = true; const m = await this._engine(); if (!m) this._status({ outputState: this._noMidi() }); return this.outputs(); }
   /** Output port names, once Web MIDI is on. */
   outputs() { return (this.midi?.outputs || []).map((o) => o.name); }
-  /** Send what is played here to a MIDI output: a name, a substring ('IAC', 'loopMIDI') or '/regex/'. null = off. */
+  /** Send what is played here to a MIDI output: a name, a substring ('IAC', 'loopMIDI') or '/regex/' (VIRTUAL_PORTS: the first virtual cable). null = off. */
   async setOutput(query) {
     this._outQuery = query || null;
-    if (!query) { this.output = null; this._status({ output: null, outputState: 'off' }); this._release(); return null; }
+    if (!query) { this.releaseSent(); this.output = null; this._status({ output: null, outputState: 'off' }); this._release(); return null; }
     this._status({ outputState: 'asking' });
     const midi = await this._engine();
     if (this._outQuery !== query) return this.output?.name || null;
@@ -552,7 +587,7 @@ export class ControllerHost {
   _matchOutput() {
     if (!this.midi || !this._outQuery) return;
     const port = findPort(this.midi.outputs, this._outQuery);
-    if (port !== this.output) { try { this.controller.releaseAll(); } catch { /* */ } this.output = port; }
+    if (port !== this.output) { this.releaseSent(); this._sent.clear(); this.output = port; }   // notes end on the port they went to
     // an input with the output's name is the same virtual cable coming back (loopMIDI): never listen to it
     if (port) { const loop = this.midi.devices().find((d) => d.name === port.name); if (loop && loop.listening) this.midi.setListening(loop.slug, false); }
     if (this.status.output !== (port?.name || null) || this.status.outputState !== (port ? 'open' : 'missing')) this._status({ output: port?.name || null, outputState: port ? 'open' : 'missing' });

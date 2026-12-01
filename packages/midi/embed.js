@@ -19,10 +19,10 @@ import { importedUrlOf } from './profiles/imported-list.js?v=40df065c';
 import { encodeMessage, relativeDelta } from './parse.js?v=40df065c';
 import { validateProfile } from './profiles.js?v=40df065c';
 
-/** Attributes <oav-controller> reads (also the query params of /embed/controller/). */
-export const EMBED_ATTRS = ['profile', 'layout', 'hardware', 'midi-out', 'channel', 'learn', 'picker', 'readout', 'follow', 'sysex', 'theme', 'telemetry'];
-/** DOM events <oav-controller> dispatches (bubbling, composed). */
-export const EMBED_EVENTS = ['ready', 'control', 'noteon', 'noteoff', 'connect', 'disconnect', 'status', 'profilechange', 'error'];
+/** Attributes <oav-controller> reads (also the query params of /embed/controller/). `out` is a short name for `midi-out`. */
+export const EMBED_ATTRS = ['profile', 'layout', 'hardware', 'midi-out', 'out', 'channel', 'learn', 'picker', 'readout', 'follow', 'sysex', 'theme', 'telemetry'];
+/** DOM events <oav-controller> dispatches (bubbling, composed). `sent`: a message left through the MIDI output. */
+export const EMBED_EVENTS = ['ready', 'control', 'noteon', 'noteoff', 'sent', 'connect', 'disconnect', 'status', 'profilechange', 'error'];
 export const EMBED_LAYOUTS = ['auto', 'face', 'stack'];
 export const DEFAULT_PROFILE = 'arturia-minilab3';
 
@@ -42,7 +42,7 @@ export function embedMode(v, { bare = 'on' } = {}) {
   if (s === '') return { mode: bare, port: null };
   if (/^(false|0|off|no)$/i.test(s)) return { mode: 'off', port: null };
   if (/^ask$/i.test(s)) return { mode: 'ask', port: null };
-  if (/^(on|true|yes|auto)$/i.test(s)) return { mode: 'on', port: null };
+  if (/^(on|true|yes|auto|virtual)$/i.test(s)) return { mode: 'on', port: null };   // midi-out: the first virtual cable (VIRTUAL_PORTS)
   return { mode: 'on', port: s };
 }
 
@@ -83,7 +83,7 @@ export function parseEmbedOptions(src) {
     profile: String(any('profile') || DEFAULT_PROFILE).trim(),
     layout: EMBED_LAYOUTS.includes(layout) ? layout : 'auto',
     hardware: embedMode(any('hardware')),
-    midiOut: embedMode(any('midi-out', 'midiout', 'midiOut'), { bare: 'ask' }),
+    midiOut: embedMode(any('midi-out', 'midiout', 'midiOut', 'out'), { bare: 'ask' }),
     channel: embedChannel(any('channel')),
     learn: embedFlag(any('learn')),
     sysex: embedFlag(any('sysex')),
@@ -150,6 +150,103 @@ export function findPort(ports, query) {
   const re = /^\/(.+)\/([a-z]*)$/.exec(q);
   if (re) { let r; try { r = new RegExp(re[1], re[2] || 'i'); } catch { return null; } return ports.find((p) => r.test(p.name || '')) || null; }
   return ports.find((p) => p.name === q) || ports.find((p) => String(p.name || '').toLowerCase().includes(q.toLowerCase())) || null;
+}
+
+// ------------------------------------------------------------------ MIDI out into other software (TouchDesigner, a DAW)
+// A page that sends notes into the first port it finds can make a hardware synth sound. So a page only ever picks a
+// virtual cable by itself (macOS IAC Driver, "IAC 驅動程式" on a Mac set to Chinese, loopMIDI, a Windows MIDI Services
+// loopback); a hardware port is sent to only when a person chose it. /controllers/web-midi/ measured the names below
+// in TouchDesigner 2025.33230 (MIDI In CHOP, 1 Based Index off): a CC is ch1ctrl20, a note ch1n36.
+
+/** The names of virtual MIDI cables, as a port query (`findPort()`, `setOutput()`, `midi-out`). */
+export const VIRTUAL_PORTS = '/IAC|loopMIDI|loopback|驅動程式/i';
+const VIRTUAL_RE = /IAC|loopMIDI|loopback|驅動程式/i;
+
+/** Is this port a virtual cable into other software (safe to pick without asking)? */
+export const isVirtualPort = (name) => VIRTUAL_RE.test(String(name || ''));
+
+/**
+ * The output a page may choose by itself: the one asked for (`want`, exact name, then a case-insensitive substring),
+ * if it is there; else the first virtual cable; else none. Never a hardware port nobody named.
+ * @param {string[]} names  output port names
+ * @param {string} [want]   the port the visitor chose before (or a `?out=` value)
+ * @returns {string|null}
+ */
+export function virtualPort(names, want = '') {
+  const list = (names || []).map(String);
+  const w = String(want || '').trim();
+  if (w) {
+    const hit = list.find((n) => n === w) || list.find((n) => n.toLowerCase().includes(w.toLowerCase()));
+    if (hit) return hit;
+  }
+  return list.find(isVirtualPort) || null;
+}
+
+/**
+ * The channel name TouchDesigner's MIDI In CHOP shows for a message (1 Based Index off): `ch1ctrl74` for a CC,
+ * `ch10n36` for a note. `null` for the kinds nobody has measured there yet (pitch bend, pressure, program).
+ * @param {{type:string, ch:number, cc?:number, note?:number}} m  an event as parseMessage() gives it
+ */
+export function tdChannel(m) {
+  if (!m || !(m.ch >= 1 && m.ch <= 16)) return null;
+  if (m.type === 'cc') return `ch${m.ch}ctrl${m.cc}`;
+  if (m.type === 'noteon' || m.type === 'noteoff') return `ch${m.ch}n${m.note}`;
+  return null;
+}
+
+/**
+ * What every control of a profile sends, and the TouchDesigner channel it lands on: the device's own channels
+ * and numbers (so a mapping made now still fits when the real unit is plugged in), or all on `channel`.
+ * @param {object} profile  a profile (its controls; `ch` falls back to the profile's `channel`, then 1)
+ * @param {{channel?:number|null}} [o]
+ * @returns {{id:string, type:string, msg:string, ch:number, number:number|null, to:number|null, td:string|null}[]}
+ *   number: the CC or the note (keys: the lowest key, `to` the highest); td: `ch1n48–ch1n72` for keys
+ */
+export function tdMap(profile, { channel = null } = {}) {
+  const forced = embedChannel(channel);
+  return (profile?.controls || []).map((c) => {
+    const ch = forced || c.ch || profile.channel || 1;
+    const keys = c.type === 'keys';
+    const msg = keys ? 'note' : c.msg || 'cc';
+    const number = keys ? c.from : msg === 'cc' ? c.cc : msg === 'note' ? c.note : null;
+    const to = keys ? c.to : null;
+    const one = (n) => tdChannel(msg === 'cc' ? { type: 'cc', ch, cc: n } : { type: 'noteon', ch, note: n });
+    const td = msg !== 'cc' && msg !== 'note' ? null : keys ? `${one(c.from)}–${one(c.to)}` : one(number);
+    return { id: c.id, type: c.type, msg, ch, number: number ?? null, to, td };
+  });
+}
+
+/** The same message on another channel (1–16). System messages and a channel of null come back unchanged. */
+export function rechannel(bytes, ch) {
+  const b = Array.from(bytes || []);
+  const n = embedChannel(ch);
+  if (!n || !b.length || b[0] < 0x80 || b[0] >= 0xf0) return b;
+  b[0] = (b[0] & 0xf0) | (n - 1);
+  return b;
+}
+
+/**
+ * The notes a page has sent, so "Release all" can end exactly those: one note-off per note it started, on the
+ * channel it started on. Not the engine's panic(): 16 channels × 128 notes is 2,000-odd messages, and TouchDesigner's
+ * MIDI In CHOP grows a channel for each one it hears.
+ */
+export class SentNotes {
+  constructor() { this._on = new Map(); }   // "ch:note" → { ch, note }
+  /** Note what went out (any message; only note-ons are kept). Returns this. */
+  track(bytes) {
+    const b = bytes || [];
+    if (b.length === 3 && (b[0] & 0xf0) === 0x90 && b[2] > 0) { const ch = (b[0] & 0x0f) + 1; this._on.set(`${ch}:${b[1]}`, { ch, note: b[1] }); }
+    return this;
+  }
+  /** How many different notes were sent since the last release. */
+  get size() { return this._on.size; }
+  /** The note-offs that end every note sent since the last release, then forget them. */
+  releaseBytes() {
+    const out = [...this._on.values()].map(({ ch, note }) => [0x80 | (ch - 1), note, 0]);
+    this._on.clear();
+    return out;
+  }
+  clear() { this._on.clear(); }
 }
 
 // ------------------------------------------------------------------ events
