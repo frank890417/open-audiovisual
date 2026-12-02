@@ -35,8 +35,8 @@
 //   setOutput(nameOrRegex) · requestMidi() · outputs() · setOutputChannel(ch) · releaseSent()
 //   toggleLearn(on) · ready (Promise) · core / controller / controllers / view / midi
 
-import { createController, loadProfile, PROFILES } from './index.js?v=a3325fee';
-import { parseEmbedOptions, describeDetail, describeMessage, preferredAspect, findProfile, virtualPort, EMBED_ATTRS, DEFAULT_PROFILE, VIRTUAL_PORTS } from './embed.js?v=a3325fee';
+import { createController, loadProfile, PROFILES } from './index.js?v=24de9090f';
+import { parseEmbedOptions, describeDetail, describeMessage, preferredAspect, findProfile, virtualPort, EMBED_ATTRS, DEFAULT_PROFILE, VIRTUAL_PORTS } from './embed.js?v=24de9090f';
 
 const UI = {
   en: {

@@ -12,7 +12,7 @@
 //   ident.sweep       [surface id …] the band runs along these, left to right as one strip; ident.sweepFloor: the
 //                     surface whose border a light dot follows
 // drawIdentBase draws what stands still (once), drawIdentLive what moves (the band and the clock, 15 fps is plenty).
-import { SANS, MONO } from './patterns.js?v=a3325fee';
+import { SANS, MONO } from './patterns.js?v=24de9090f';
 
 const WORDS = {
   en: {
