@@ -1,8 +1,8 @@
 // @openav/hw · bom — the parts list of a spec, split into what is already on the shelf (`have: true`) and what to buy.
 // No prices and no shop links: what a part costs and where to get it is a person's call, not this file's.
 
-import { partOf } from './check.js?v=2d88fbf74';
-import { PARTS } from './parts.js?v=2d88fbf74';
+import { partOf } from './check.js?v=b950c899b';
+import { PARTS } from './parts.js?v=b950c899b';
 
 /**
  * bom(spec, { parts }) → { have: [row], buy: [row], unknown: [row], count }

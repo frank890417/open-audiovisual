@@ -17,17 +17,17 @@
 // The surface never knows the work. A World's `params` can grow a whole panel
 // by themselves (autoSurface, auto.js) — which is AGENTS.md rule #1 paying off.
 
-import { injectTheme } from './theme.js?v=2d88fbf74';
-import { WIDGET_CLASSES } from './widgets.js?v=2d88fbf74';
-import { normalizeLayout, resolvePage, validateLayout, orientationOf } from './layout.js?v=2d88fbf74';
-import { haptic } from './platform.js?v=2d88fbf74';
+import { injectTheme } from './theme.js?v=b950c899b';
+import { WIDGET_CLASSES } from './widgets.js?v=b950c899b';
+import { normalizeLayout, resolvePage, validateLayout, orientationOf } from './layout.js?v=b950c899b';
+import { haptic } from './platform.js?v=b950c899b';
 
-export { autoSurface, feedbackFor, widgetTypeFor, routesFromLayout } from './auto.js?v=2d88fbf74';
-export { normalizeLayout, resolvePage, validateLayout, autoArrange, signalNames, DEFAULT_SIZE, WIDGET_TYPES } from './layout.js?v=2d88fbf74';
-export { planKeyboard } from './kbplan.js?v=2d88fbf74';
-export { lockViewport, keepAwake, toggleFullscreen, canFullscreen, haptic } from './platform.js?v=2d88fbf74';
-export { injectTheme, THEME_VARS, COLOR_NAMES } from './theme.js?v=2d88fbf74';
-export { WIDGET_CLASSES } from './widgets.js?v=2d88fbf74';
+export { autoSurface, feedbackFor, widgetTypeFor, routesFromLayout } from './auto.js?v=b950c899b';
+export { normalizeLayout, resolvePage, validateLayout, autoArrange, signalNames, DEFAULT_SIZE, WIDGET_TYPES } from './layout.js?v=b950c899b';
+export { planKeyboard } from './kbplan.js?v=b950c899b';
+export { lockViewport, keepAwake, toggleFullscreen, canFullscreen, haptic } from './platform.js?v=b950c899b';
+export { injectTheme, THEME_VARS, COLOR_NAMES } from './theme.js?v=b950c899b';
+export { WIDGET_CLASSES } from './widgets.js?v=b950c899b';
 
 /** A sink that writes straight into a local Signals registry — a surface
  *  on the same page as the show (no phone, no relay). */
