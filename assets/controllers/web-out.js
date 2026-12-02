@@ -6,8 +6,8 @@
 //   picked before, is chosen for them; a hardware port only from the menu. Release all ends the notes this page sent, on
 //   the channel each went out on, and nothing else (the engine's panic() would grow TouchDesigner 2,000-odd channels).
 
-import { virtualPort, tdChannel, rechannel, describeMessage } from '../../packages/midi/embed.js?v=24de9090f';
-import { parseMessage } from '../../packages/midi/parse.js?v=24de9090f';
+import { virtualPort, tdChannel, rechannel, describeMessage } from '../../packages/midi/embed.js?v=2d88fbf74';
+import { parseMessage } from '../../packages/midi/parse.js?v=2d88fbf74';
 
 const KEY = 'oav-web-midi-out', WEB_MIDI_KEY = 'oav-web-midi';   // the port picked here, else the one picked on /controllers/web-midi/
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));

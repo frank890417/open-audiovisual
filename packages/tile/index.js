@@ -10,13 +10,13 @@
 //
 // Full guide: packages/tile/README.md. Example: examples/30-tile-dot.
 
-export { joinTile, TileLink, tileId, helloName, HELLO_RE, TILE_KEYS, TILE_PARAMS, TILE_ROUTES } from './join.js?v=24de9090f';
-export { tileWorld } from './world.js?v=24de9090f';
-export { tileView, soloView } from './view.js?v=24de9090f';
-export { ClockSync, clockSample, estimateOffset } from './clock.js?v=24de9090f';
-export { markerGrid, markerId, decodeMarkerId, correspondences, drawMarkers, GRID_DEFAULTS, PER_DEVICE, MAX_DEVICES } from './marker.js?v=24de9090f';
+export { joinTile, TileLink, tileId, helloName, HELLO_RE, TILE_KEYS, TILE_PARAMS, TILE_ROUTES } from './join.js?v=2d88fbf74';
+export { tileWorld } from './world.js?v=2d88fbf74';
+export { tileView, soloView } from './view.js?v=2d88fbf74';
+export { ClockSync, clockSample, estimateOffset } from './clock.js?v=2d88fbf74';
+export { markerGrid, markerId, decodeMarkerId, correspondences, drawMarkers, GRID_DEFAULTS, PER_DEVICE, MAX_DEVICES } from './marker.js?v=2d88fbf74';
 export {
   solveLayout, validateLayout, homography, fitSimilarity, similarityMatrix, similarityOf, similarityScale, similarityAngle,
   mul3, inv3, apply3, det3, rmsError, LAYOUT_VERSION,
-} from './solve.js?v=24de9090f';
-export { DICT_NAME, markerBits, markerCode } from './dict.js?v=24de9090f';
+} from './solve.js?v=2d88fbf74';
+export { DICT_NAME, markerBits, markerCode } from './dict.js?v=2d88fbf74';

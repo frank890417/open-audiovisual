@@ -8,5 +8,5 @@
 //
 // createShow({ score: { cuts, modules } }) does all of this wiring for you. Docs: docs/score.md.
 
-export { Score, ScoreError } from './score.js?v=24de9090f';
-export { Director } from './director.js?v=24de9090f';
+export { Score, ScoreError } from './score.js?v=2d88fbf74';
+export { Director } from './director.js?v=2d88fbf74';

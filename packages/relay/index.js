@@ -21,7 +21,7 @@
 // refresh costs ~nothing and makes "last value wins" true for late joiners.
 // Why pulses are never batched or re-sent: a note-on delivered twice is a bug.
 
-export { bindSignals, signalMeta, aliasOf, fileSignal, normalizeValue } from './signals.js?v=24de9090f';
+export { bindSignals, signalMeta, aliasOf, fileSignal, normalizeValue } from './signals.js?v=2d88fbf74';
 
 const rnd = () => Math.random().toString(36).slice(2, 7);
 
