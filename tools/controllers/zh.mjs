@@ -12,7 +12,7 @@ export default {
 
   meta: {
     title: 'MIDI 控制器圖鑑：CC 對照表｜open-audiovisual',
-    description: `${facts.deviceCount} 台 MIDI 控制器做成 JSON：每顆旋鈕、鼓墊與琴鍵的確切 MIDI 訊息和出處。網頁上直接彈，一行程式碼嵌進你的網頁。`,
+    description: `${facts.modelPageCount} 台 MIDI 控制器，一台一頁：每顆旋鈕、鼓墊與琴鍵的確切 MIDI 訊息和出處。網頁上直接彈，也能送 MIDI 進 TouchDesigner。`,
     ogDescription: '每一顆旋鈕送出什麼 MIDI 訊息、數字出自哪份手冊，都查好了。網頁上直接彈，接上控制器會跟著動，一行程式碼放進你的網頁。',
     ldName: 'open-audiovisual MIDI 控制器設定檔',
     ldDescription: '機器可讀的硬體 MIDI 控制器實作表：面板配置、每個控制項的 MIDI 訊息、LED 回饋、埠名稱比對與引用出處，JSON 格式（MIT 授權）。',
@@ -96,8 +96,8 @@ export default {
     cols: { device: '控制器', keys: '琴鍵', pad: '打擊墊', knob: '旋鈕', encoder: '無段旋鈕', fader: '推桿', button: '按鈕', led: 'LED', unverified: '未確認', sources: '出處', good: '適合' },
     yes: '有',
     tags: { melody: '彈旋律', trigger: '打點觸發', params: '調很多參數', mix: '混音推桿' },
-    legend: '旋鈕送出的是絕對位置；無段旋鈕可以一直轉，送出的是一格一格的變化。橫線代表沒有。「未確認」是數字只是我們目前的判讀、還沒找到文件證實的控制項。',
-    tagRule: '「適合」是依控制項數量自動分的：有琴鍵 → 彈旋律；打擊墊 8 個以上 → 打點觸發；旋鈕加無段旋鈕 8 個以上 → 調很多參數；推桿 4 支以上 → 混音推桿。這是經驗法則，不是評測。',
+    legend: '旋鈕送出的是絕對位置，無段旋鈕可以一直轉，送出的是一格一格的變化。橫線代表沒有。「未確認」是數字只是我們目前的判讀、還沒找到文件證實的控制項。',
+    tagRule: '「適合」是依控制項數量自動分的：有琴鍵 → 彈旋律，打擊墊 8 個以上 → 打點觸發，旋鈕加無段旋鈕 8 個以上 → 調很多參數，推桿 4 支以上 → 混音推桿。這是經驗法則，不是評測。',
     led: {
       title: 'LED 回饋',
       text: 'LED 回饋是控制器自己的打擊墊和按鈕會亮燈。設定檔寫了這一項，就會註明哪個音符或 CC 讓哪個控制項亮、什麼數值是亮與滅。{total} 份設定檔裡有 {n} 份寫了：',
@@ -107,6 +107,7 @@ export default {
   },
 
   // 找不到你那台：畫廊和每一台的頁面都有
+  galleryNext: { title: '從控制器到作品', lede: '找到你的那台了？接下來可以這樣走。', p5: '用它彈一個 p5.js 草稿', webMidi: '沒有控制器？把瀏覽器當成一台', verify: '用實機核對資料', docs: '控制器在框架裡的位置' },
   request: {
     title: '沒有你那台？',
     text: '開一張 issue，寫廠牌型號、手上有沒有這台、手冊的連結。設定檔就是一個 JSON 檔，想自己寫的話，步驟在<a href="#model">加入你的控制器</a>。',
@@ -265,6 +266,32 @@ export default {
     unvNone: '沒有任何控制項被標為未確認。',
     channelWord: ['頻道 {list}', '頻道 {list}'],
     facts: { layout: '版面', layoutAuto: '自動產生', license: '資料授權', licenseQlc: 'Apache-2.0，來自 QLC+（<a href="{notice}">NOTICE</a>）', checked: '實機驗證', checkedNone: '還沒有人驗過', checkedSome: '{n}／{total} 個控制項，最近一次 {date}', maker: '廠牌', controls: '控制項', messages: '訊息種類', channels: 'MIDI 頻道', led: 'LED 回饋', ledYes: '有，燈光由 MIDI 控制', ledNo: '不會送出', signals: '訊號', port: '埠名稱比對', portNone: '無：手動指定，再用學習模式', kind: '類型', kindDevice: '硬體裝置', kindGeneric: '通用版面' },
+    connect: {
+      eyebrow: '接上',
+      title: '把 {name} 接上電腦',
+      lede: '需要的東西：機器本身、一條 USB 線，和電腦上的 Chrome 或 Edge。這一頁不用安裝任何東西。',
+      steps: [
+        { t: '接上線', x: '用 USB 線把 {name} 接到電腦。{connector}' },
+        { t: '按「連接」', x: '在這一頁最上面，瀏覽器詢問時允許 MIDI。Chrome 和 Edge 支援 Web MIDI，Firefox 會先請你允許這個網站，Safari 和 iPad 不支援。' },
+        { t: '動一個控制項', x: '頁面會用 MIDI 埠的名稱認出這台，畫面上的面板跟著你的手動。按下「送出 MIDI」之前，什麼都不會離開這一頁。' },
+      ],
+      connectorText: '機器上的接頭是 {connector}。',
+      portsNone: '從清單裡挑',
+      driverTitle: '{name} 需要安裝驅動程式嗎？',
+      driverClass: '{maker} 寫明它是免驅動的 class compliant 裝置：<q>{quote}</q>（<a href="{url}">{title}</a>，{date} 查閱）。macOS、Windows 和 Linux 都不用裝驅動程式就能把它當 MIDI 裝置用。',
+      driverSaid: '{maker} 的原文：<q>{quote}</q>（<a href="{url}">{title}</a>，{date} 查閱）。',
+      driverUnknown: '我們還沒找到 {maker} 自己對驅動程式的說明。',
+      driverTest: '在你的電腦上一試就知道：按最上面的「連接」。清單裡出現 {name}，就代表電腦已經認得它，這一頁、TouchDesigner 和你的 DAW 都不用再裝驅動程式。',
+      genericNote: '{name} 是一種配置，不是某個產品：電腦認得的任何 USB MIDI 控制器都能用。按「學習」，再依序動你的控制項。',
+      hwTitle: '機器本身',
+      hw: { connector: 'USB 接頭', power: '供電', dimensions: '尺寸', weight: '重量', editor: '原廠設定軟體' },
+      power: { 'usb-bus': 'USB 線供電', battery: '內建充電電池（2000 mAh）' },
+      read: '{date} 查閱',
+      sources: '出處：{list}。',
+      tbd: '還沒確認：{list}。',
+      none: '這台機器本身的資料（接頭、供電、尺寸）還沒有，因為我們只寫原廠頁面寫明的事。手上有說明書嗎？<a href="{href}">告訴我們</a>。',
+      noUnit: '手邊沒有 {name}？<a href="{href}">把瀏覽器當成 MIDI 控制器</a>：推桿、打擊墊和 XY 板，送 MIDI 進 TouchDesigner。',
+    },
     out: {
       eyebrow: '網頁送 MIDI',
       title: '把 {name} 送進 TouchDesigner',
@@ -297,9 +324,9 @@ export default {
       iframeText: '給只能貼 iframe 的地方。每個事件都以 <code>postMessage</code> 傳回來。',
       outTitle: '送進 Ableton、TouchDesigner、Resolume',
       outText: '你在畫面上彈的，會變成真正的 MIDI，從 macOS 的 IAC 匯流排或 Windows 的 loopMIDI 埠送出。步驟在<a href="{href}">圖鑑頁</a>。',
-      outSteps: 'macOS：音訊 MIDI 設定 → MIDI 工作室 → IAC 驅動程式 → 勾「裝置在線上」。Windows 11：內建的 <a href="https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/">Windows MIDI Services</a> 有 loopback（我們沒有實測）；舊版 Windows：安裝 loopMIDI、新增一個埠，用 <code>midi-out="loopMIDI"</code>。',
+      outSteps: 'macOS：音訊 MIDI 設定 → MIDI 工作室 → IAC 驅動程式 → 勾「裝置在線上」。Windows 11：內建的 <a href="https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/">Windows MIDI Services</a> 有 loopback（我們沒有實測）。舊版 Windows：安裝 loopMIDI、新增一個埠，用 <code>midi-out="loopMIDI"</code>。',
       p5Title: '在 p5.js 裡，只要一行',
-      p5Text: '一行注入會依這份設定檔裡的順序（也就是上面表格的順序）替旋鈕、推桿和打擊墊編號。網址加上 <code>?profile={id}</code>，畫面上的控制器就是這一台；真的 {name} 接上時，會依埠名稱自動認出來。',
+      p5Text: '一行注入會依這份設定檔裡的順序（也就是上面表格的順序）替旋鈕、推桿和打擊墊編號。網址加上 <code>?profile={id}</code>，畫面上的控制器就是這一台。真的 {name} 接上時，會依埠名稱自動認出來。',
       p5TextGeneric: '一行注入會依這個版面裡的順序（也就是上面表格的順序）替旋鈕、推桿和打擊墊編號。網址加上 <code>?profile={id}</code>，畫面上的控制器就是這個版面。',
       p5Cols: { read: '在草圖裡', control: '控制項', message: '訊息' },
       p5Knob: '旋鈕', p5Fader: '推桿', p5Pad: '打擊墊',

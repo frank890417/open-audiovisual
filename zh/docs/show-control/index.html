@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/home/home.css?v=638f96c8">
-<script type="module" src="../../../assets/search/search.js?v=638f96c8"></script>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="show-control">
-<script defer src="../../../assets/track.js?v=638f96c8"></script>
+<script defer src="../../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/show-control/#article","url":"https://openaudiovisual.com/zh/docs/show-control/","name":"演出控制｜open-audiovisual","description":"把一張草稿變成一場演出，靠的是這一章的幾個部分：呼叫一次就組好的外殼、時間軸、控台、演出模式、後台監看，還有讓聲音和資料送出瀏覽器的幾種方式。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"演出控制","version":"0.13.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["createShow","時間軸","控台","演出模式","後台監看","好幾個頁面，一場演出","OSC 輸出","MIDI 輸出與緊急靜音","聲音","不用 createShow","演出前檢查清單"],"position":8,"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/show-control/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/show-control/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"演出控制","item":"https://openaudiovisual.com/zh/docs/show-control/"}]}]}</script>
-<link rel="stylesheet" href="../../../assets/docs/docs.css?v=638f96c8">
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -157,7 +157,7 @@
 <tr><td><code>score</code></td><td><code>null</code></td><td><code>{ cuts, cut, modules, api, midi, … }</code>：把演出的結構寫成段落長度，由段落模組去演出。網址上的 <code>?cut=&lt;id&gt;</code> 決定用哪個版本（<a href="../../../zh/docs/score/#score-use-it-with-createshow">總譜與導演</a>）</td></tr>
 <tr><td><code>loop</code></td><td><code>'auto'</code></td><td>誰來給影格：<code>'auto'</code>（頁面的 <code>requestAnimationFrame</code>）、<code>'manual'</code>（你自己呼叫 <code>show.loop.step(dt)</code>），或 <code>{ clock, raf, maxDt, heartbeat }</code>，也就是 <code>new Loop()</code> 的選項（<a href="#show-control-driving-the-frames-yourself">見下</a>）</td></tr>
 <tr><td><code>monitor</code></td><td><code>true</code></td><td><a href="#show-control-backstage-monitor">後台推送</a>：<code>false</code> = 不推送（頁面不會開任何 socket），<code>{ url, hz }</code> = 換一個中繼位址或頻率</td></tr>
-<tr><td><code>console</code></td><td><code>null</code></td><td><a href="#show-control-the-console">控台</a>的選項，也就是 <code>mountConsole</code> 的：<code>{ keys, layers, signals, learnOrder }</code>；<code>keys</code> 用來挪動鍵盤快捷鍵</td></tr>
+<tr><td><code>console</code></td><td><code>null</code></td><td><a href="#show-control-the-console">控台</a>的選項，也就是 <code>mountConsole</code> 的：<code>{ keys, layers, signals, learnOrder }</code>，<code>keys</code> 用來挪動鍵盤快捷鍵</td></tr>
 <tr><td><code>sync</code></td><td><code>null</code></td><td>好幾個頁面演同一場：<code>{ role: 'leader' | 'follower', channel, url, input, extra, state, follow }</code>。一個頁面當主控端，其餘的追它的時鐘，從屬端自己不收任何輸入（<a href="#show-control-several-pages-one-show">見下</a>）</td></tr>
 <tr><td><code>writes</code></td><td><code>'hold'</code></td><td>好幾個寫入者碰到同一個值時誰說了算：用手設定的值會留著直到被放開，重送的讀數、滑行和每個影格的聲音推送都推不掉它。<code>'legacy'</code> = 原封不動的 0.10.0，會印出「已不建議使用」的警告（<a href="../../../zh/docs/mapping/#mapping-who-holds-a-value">誰握著一個值</a>）</td></tr>
 </tbody>
@@ -195,7 +195,7 @@ frames.splice(0).forEach((cb) =&gt; cb(now));              <span class="tc">// o
 <ul>
 <li><code>'auto'</code>（或不寫 <code>loop</code>）就是演出一直以來的行為。</li>
 <li><code>'manual'</code> 什麼都不排程。<code>show.loop.step(dt)</code> 會跑一個完整的影格（<a href="../../../zh/docs/architecture/#architecture-the-frame-loop">執行順序</a>），長度 <code>dt</code> 秒。<code>dt</code> 不會被夾到 0.1 秒（那是你自己決定的），<code>0</code> 是原地重畫一次，負數或不是數字的 <code>dt</code> 什麼都不跑、回傳 <code>false</code>。<code>onFrame</code> 和 <code>show.loop.fps</code> 看到的時間是虛擬的：已經 step 過的 <code>dt</code> 的總和，所以步數相同的兩次執行就是同一次執行。第一次 step 之前不會畫任何東西，時間軸也只有在播放中才會前進（<code>show.timeline.play()</code>）。</li>
-<li><code>{ clock, raf }</code> 維持自動迴圈，但時間由你供應。<code>clock()</code> 回傳毫秒，<code>raf(cb)</code> 要求下一格呼叫一次 <code>cb</code>，<code>cb(now)</code> 可以帶時間戳記（沒帶就讀 <code>clock()</code>）。Worker 心跳會關掉，因為真實的計時器不該去推一個假時鐘；<code>heartbeat: true</code> 可以重新打開。<code>maxDt</code> 對這些影格照樣有效。</li>
+<li><code>{ clock, raf }</code> 維持自動迴圈，但時間由你供應。<code>clock()</code> 回傳毫秒，<code>raf(cb)</code> 要求下一格呼叫一次 <code>cb</code>，<code>cb(now)</code> 可以帶時間戳記（沒帶就讀 <code>clock()</code>）。Worker 心跳會關掉，因為真實的計時器不該去推一個假時鐘，<code>heartbeat: true</code> 可以重新打開。<code>maxDt</code> 對這些影格照樣有效。</li>
 </ul>
 <p>交出去的只有影格迴圈。<code>Date.now</code>、<code>setTimeout</code>、映射器的自動存檔、Web MIDI 和音訊引擎照樣用真實時間，後台推送也是用牆上時鐘自己節流，所以錄影時要把 <code>loop: 'manual'</code> 和 <code>monitor: false</code> 一起用。自己組裝的演出用 <code>new Loop(fn, { manual: true })</code> 做同一件事（<a href="../../../zh/docs/packages/#packages-openav-core"><code>@openav/core</code></a>）。</p>
 <h2 id="show-control-timeline">時間軸<a class="anchor" href="#show-control-timeline" aria-label="這一節的連結">#</a></h2>
@@ -219,7 +219,7 @@ timeline.onSceneChange((i, scene) =&gt; { <span class="tc">/* fire cues: sound, 
 <li>排練時用 <code>timeline.rate</code> 快轉（<code>rate = 4</code>）</li>
 <li>播放到 <code>total</code> 會自己停下</li>
 <li>帶 <code>hold: true</code> 的場景，播放到它的結尾就停住，直到被放行（Space、→）：見 <a href="../../../zh/docs/score/#score-hold">Hold</a></li>
-<li><code>loop: true</code> 播到 <code>total</code> 就繞回開頭繼續播；<code>loop: 'scene'</code> 重複播放頭所在的場景，直到你往下走：見<a href="#show-control-curves-loop-cues-recording">曲線、loop、cue、錄製</a></li>
+<li><code>loop: true</code> 播到 <code>total</code> 就繞回開頭繼續播，<code>loop: 'scene'</code> 重複播放頭所在的場景，直到你往下走：見<a href="#show-control-curves-loop-cues-recording">曲線、loop、cue、錄製</a></li>
 <li><code>reset()</code> 回到 <code>start</code>（預設 0，所以 −30 的開演前待命場景要用 scrubber 才到得了。傳 <code>start: -30</code>（或 <code>start: 'first'</code>，意思是「第一個場景」），按 R 才會回到那裡）</li>
 <li>帶 <code>score</code> 時，場景、總長和起點都從<a href="../../../zh/docs/score/">總譜</a>來，這時自動化曲線讀的是 <code>score.baseTime(t)</code>，用 <code>scale: 0.5</code> 衍生出來的版本會把曲線一起拉伸。曲線也可以改成以段落為單位來寫，這樣換一個長度不同的 cut 也不會失準：見 <a href="#show-control-lanes-curves-written-per-segment">Lane</a></li>
 </ul>
@@ -250,13 +250,13 @@ timeline.onSceneChange((i, scene) =&gt; { <span class="tc">/* fire cues: sound, 
 <h3 id="show-control-curves-loop-cues-recording">曲線、loop、cue、錄製<a class="anchor" href="#show-control-curves-loop-cues-recording" aria-label="這一節的連結">#</a></h3>
 <p><strong>曲線。</strong> 關鍵影格寫成 <code>[t, value, curve?]</code>。第三項是「抵達這個影格的那一段」怎麼走：<code>'linear'</code>（預設，不寫就跟以前一樣）、<code>'ease'</code>（慢、快、慢）、<code>'in'</code>（起頭慢）、<code>'out'</code>（起頭快）、<code>'step'</code>（先守住舊值，到影格那一刻才跳），也可以放自己的 0..1 函式。<code>CURVES</code> 有匯出。帶 <code>step</code> 的參數不論寫什麼曲線都照舊守住。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">automation: { speed: [[0, 0.3], [16, 1.6, <span class="ts">'in'</span>], [20, 3.4, <span class="ts">'step'</span>], [30, 0.8, <span class="ts">'out'</span>]] }</code></pre></div>
-<p><strong>Loop。</strong> <code>loop: true</code> 在 <code>total</code> 繞回 0 繼續播；<code>'scene'</code> 重複播放頭所在的場景（<code>next()</code> 會把循環帶到下一個場景）；寫場景 id 就循環那個場景；<code>{ from, to }</code> 循環一段範圍（秒數或場景 id）。它是個屬性，<code>timeline.loop = !timeline.loop</code> 就是整個 L 鍵。<code>onLoop(cb)</code> 會告訴你每一圈，繞進另一個場景時 <code>onSceneChange</code> 的 <code>cause</code> 是 <code>'loop'</code>。範圍裡的 <code>hold</code> 照樣會停住。</p>
-<p><strong>Cue。</strong> <code>scene.cues</code> 是 <code>[{ name, t }]</code>（控台的時間列本來就把它們畫成小刻度）。<code>onCue((cue, { cause }) =&gt; …)</code> 在<em>播放</em>經過時觸發，一次，而 seek、跳場景、拖時間列、reset 都不觸發：拖著看不算演出。loop 每一圈會再觸發一次。<code>fireCue(cue)</code> 可以手動觸發。用<a href="../../../zh/docs/score/">總譜</a>時由導演自己觸發 cue；一般的時間軸才用 <code>onCue</code>。</p>
+<p><strong>Loop。</strong> <code>loop: true</code> 在 <code>total</code> 繞回 0 繼續播，<code>'scene'</code> 重複播放頭所在的場景（<code>next()</code> 會把循環帶到下一個場景），寫場景 id 就循環那個場景，<code>{ from, to }</code> 循環一段範圍（秒數或場景 id）。它是個屬性，<code>timeline.loop = !timeline.loop</code> 就是整個 L 鍵。<code>onLoop(cb)</code> 會告訴你每一圈，繞進另一個場景時 <code>onSceneChange</code> 的 <code>cause</code> 是 <code>'loop'</code>。範圍裡的 <code>hold</code> 照樣會停住。</p>
+<p><strong>Cue。</strong> <code>scene.cues</code> 是 <code>[{ name, t }]</code>（控台的時間列本來就把它們畫成小刻度）。<code>onCue((cue, { cause }) =&gt; …)</code> 在<em>播放</em>經過時觸發，一次，而 seek、跳場景、拖時間列、reset 都不觸發：拖著看不算演出。loop 每一圈會再觸發一次。<code>fireCue(cue)</code> 可以手動觸發。用<a href="../../../zh/docs/score/">總譜</a>時由導演自己觸發 cue，一般的時間軸才用 <code>onCue</code>。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">show.timeline.onCue((cue) =&gt; show.params.firePulse(cue.name));   <span class="tc">// scenes: [{ …, cues: [{ name: 'flash', t: 20 }] }]</span></code></pre></div>
 <p><strong>錄製。</strong> <code>record(key, source)</code> 把一條 lane 設為待錄。時間軸播放時，每個影格讀一次 <code>source()</code>：回傳數字就寫進一段 take，回傳 <code>null</code> 表示沒人在碰，這一段就收尾。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">timeline.record(<span class="ts">'hue'</span>, () =&gt; params.isOverridden(<span class="ts">'hue'</span>) ? params.overrides.hue : <span class="tk">null</span>);
 timeline.onRecord(({ key }) =&gt; params.clearOverride(key));      <span class="tc">// the curve takes over again</span></code></pre></div>
-<p>暫停、seek、reset、hold、整場結束、loop 每圈結尾，也都會收尾一段 take，錄製器本身保持待命，直到 <code>stop()</code> 或 <code>stopRecording()</code>。合併規則（<code>mergeTake()</code>）：先把 take 抽稀（數值動了超過該參數範圍的 0.6%，或隔了 0.5 秒，才留下），再用它<strong>取代它時間範圍內的既有影格</strong>。範圍外的影格原封不動，所以 lane 會從前一個影格滑向 take 的第一點，再從 take 的最後一點滑向下一個影格；範圍外既有的曲線種類不會變。有 score 時，影格寫的是基準版本的時間，跟你宣告的那些一樣。</p>
+<p>暫停、seek、reset、hold、整場結束、loop 每圈結尾，也都會收尾一段 take，錄製器本身保持待命，直到 <code>stop()</code> 或 <code>stopRecording()</code>。合併規則（<code>mergeTake()</code>）：先把 take 抽稀（數值動了超過該參數範圍的 0.6%，或隔了 0.5 秒，才留下），再用它<strong>取代它時間範圍內的既有影格</strong>。範圍外的影格原封不動，所以 lane 會從前一個影格滑向 take 的第一點，再從 take 的最後一點滑向下一個影格，範圍外既有的曲線種類不會變。有 score 時，影格寫的是基準版本的時間，跟你宣告的那些一樣。</p>
 <p>cue（換場時要觸發的燈光、音效等提示）清單，寫起來就是一個換場處理函式：</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">show.timeline.onSceneChange((i, scene) =&gt; {
   <span class="tk">if</span> (scene.id === <span class="ts">'storm'</span>) show.stage.activate(<span class="ts">'storm'</span>);   <span class="tc">// switch worlds</span>
@@ -276,9 +276,9 @@ timeline.onRecord(({ key }) =&gt; params.clearOverride(key));      <span class="
 });</code></pre></div>
 <p>一個點 <code>[p, v, curve]</code> 就是關鍵影格 <code>[段首 + p × 段長, v, curve]</code>，沒有別的規則：時間軸在建立時就把每條 lane 編譯好，<code>timeline.automation</code> 裡放的是一般的絕對秒數影格，所以 <code>valueAt</code>、錄製、<code>mergeTake</code> 和控台的行為都跟以前一樣。控台的<a href="#show-control-the-curves-panel">曲線面板</a>會把 lane 畫在整場演出上，後面標著段落 id。</p>
 <ul>
-<li><strong>任何 cut。</strong> lane 是對著總譜的<em>基準 cut</em>（衍生 cut 的來源）編譯的。長度不同的 cut 會用自己的長度讀同一條 lane，所以 <code>(dawn, 0.5)</code> 在每個 cut 裡都是 dawn 走到一半；衍生 cut（<code>from</code> + <code>scale</code>）會像絕對秒數影格一樣被拉伸。差別在結構、不只在長度的兩個 cut，也可以共用同一條 lane。</li>
+<li><strong>任何 cut。</strong> lane 是對著總譜的<em>基準 cut</em>（衍生 cut 的來源）編譯的。長度不同的 cut 會用自己的長度讀同一條 lane，所以 <code>(dawn, 0.5)</code> 在每個 cut 裡都是 dawn 走到一半，衍生 cut（<code>from</code> + <code>scale</code>）會像絕對秒數影格一樣被拉伸。差別在結構、不只在長度的兩個 cut，也可以共用同一條 lane。</li>
 <li><strong>接縫。</strong> 一段的最後一點和下一段的第一點之間，數值像任何兩個影格之間一樣滑過去（用抵達那一點的曲線）。要無縫，就在 <code>p: 1</code> 和下一段的 <code>p: 0</code> 寫同一個值。同一個時刻有兩個不同的值，就是跳變。</li>
-<li><strong>這個 cut 沒有的段落。</strong> 總譜裡別的 cut 有、這個 cut 沒有的 id 會被略過，所以一條 lane 可以同時服務少一段的 cut。任何 cut 都沒有的 id（多半是打錯字）會丟錯，訊息寫明 key 和 id；<code>p</code> 超出 0…1 或順序倒退也會丟錯，寫明 key、段落和第幾個點。</li>
+<li><strong>這個 cut 沒有的段落。</strong> 總譜裡別的 cut 有、這個 cut 沒有的 id 會被略過，所以一條 lane 可以同時服務少一段的 cut。任何 cut 都沒有的 id（多半是打錯字）會丟錯，訊息寫明 key 和 id，<code>p</code> 超出 0…1 或順序倒退也會丟錯，寫明 key、段落和第幾個點。</li>
 <li><strong>沒有總譜時</strong>，場景就是段落：一個場景持續到下一個場景開始。</li>
 </ul>
 <h3 id="show-control-saving-and-loading-automation">存取 automation<a class="anchor" href="#show-control-saving-and-loading-automation" aria-label="這一節的連結">#</a></h3>
@@ -289,11 +289,11 @@ localStorage.setItem(<span class="ts">'automation'</span>, JSON.stringify(doc));
 timeline.importAutomation(localStorage.getItem(<span class="ts">'automation'</span>));        <span class="tc">// a string or the object</span></code></pre></div>
 <div class="term" data-lang="json"><div class="term-bar"><span>json</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-json">{ <span class="ts">"format"</span>: <span class="ts">"openav-automation"</span>, <span class="ts">"version"</span>: 1, <span class="ts">"cut"</span>: <span class="ts">"full"</span>, <span class="ts">"as"</span>: <span class="ts">"segments"</span>,
   <span class="ts">"automation"</span>: { <span class="ts">"haze"</span>: { <span class="ts">"dawn"</span>: [[0, 0.1], [1, 0.4, <span class="ts">"ease"</span>]], <span class="ts">"noon"</span>: [[0, 0.4], [1, 0.5]] } } }</code></pre></div>
-<p><code>exportAutomation({ keys, as, precision })</code> 回傳一份拷貝。<code>as: 'seconds'</code>（預設）把每個 key 寫成基準 cut 秒數的影格；<code>as: 'segments'</code> 把每個 key 寫成 lane，<code>p</code> 四捨五入到 <code>precision</code> 位小數（預設 9，<code>null</code> 則保留所有位數）。兩者互為反函數：lane 編譯回來是同一條曲線。落在演出之外的影格沒有所屬的段落，只能匯出成秒數；曲線是函式的影格根本寫不進 JSON：兩種情況都會丟錯，訊息寫明是哪個 key。<code>cut</code> 是基準 cut 的 id。</p>
-<p><code>importAutomation(doc, { keys, replace, ignoreCut })</code> 吃這份檔案，或一張光溜溜的 <code>{ key: 影格 | lane }</code>。檔案裡有的 key 會被換掉（<code>keys</code> 可以再縮小範圍；<code>replace: true</code> 連檔案沒提到的 key 也一併清掉）。它是全有或全無：有任何一個 key 壞了，就什麼都不會變。秒數屬於它被寫下時的 cut，所以 <code>cut</code> 和這條時間軸的基準 cut 不同的檔案會被拒絕（<code>ignoreCut: true</code> 可以蓋過）；lane 不綁 cut。</p>
-<p>底層的換算是公開的。<code>lanePos(t)</code> 回答某一秒的 <code>{ id, index, p }</code>（演出之外是 <code>null</code>；段界屬於從那裡開始的那一段），<code>laneTime(id, p)</code> 回答那一秒，<code>lanePlan()</code> 是段落表，<code>lanes()</code> 是以段落為單位寫的整份 automation。它們用的是 <em>automation 的秒</em>，也就是 <code>timeline.automation</code> 裡和 <code>onRecord</code> 的 <code>from</code>/<code>to</code> 用的那種。要換算播放頭本身的演出秒，用總譜：<code>score.locate(T)</code> 和 <code>score.timeAt(id, p)</code>（<a href="../../../zh/docs/score/#score-the-score">Score</a>）。純函式 <code>compileLane</code>、<code>decompileLane</code>、<code>lanePos</code>、<code>laneTime</code> 也有匯出，給手上有段落表 <code>[{ id, start, end }]</code>（<code>score.rootSegments</code>）、沒有時間軸的工具用。</p>
+<p><code>exportAutomation({ keys, as, precision })</code> 回傳一份拷貝。<code>as: 'seconds'</code>（預設）把每個 key 寫成基準 cut 秒數的影格，<code>as: 'segments'</code> 把每個 key 寫成 lane，<code>p</code> 四捨五入到 <code>precision</code> 位小數（預設 9，<code>null</code> 則保留所有位數）。兩者互為反函數：lane 編譯回來是同一條曲線。落在演出之外的影格沒有所屬的段落，只能匯出成秒數，曲線是函式的影格根本寫不進 JSON：兩種情況都會丟錯，訊息寫明是哪個 key。<code>cut</code> 是基準 cut 的 id。</p>
+<p><code>importAutomation(doc, { keys, replace, ignoreCut })</code> 吃這份檔案，或一張光溜溜的 <code>{ key: 影格 | lane }</code>。檔案裡有的 key 會被換掉（<code>keys</code> 可以再縮小範圍，<code>replace: true</code> 連檔案沒提到的 key 也一併清掉）。它是全有或全無：有任何一個 key 壞了，就什麼都不會變。秒數屬於它被寫下時的 cut，所以 <code>cut</code> 和這條時間軸的基準 cut 不同的檔案會被拒絕（<code>ignoreCut: true</code> 可以蓋過），lane 不綁 cut。</p>
+<p>底層的換算是公開的。<code>lanePos(t)</code> 回答某一秒的 <code>{ id, index, p }</code>（演出之外是 <code>null</code>，段界屬於從那裡開始的那一段），<code>laneTime(id, p)</code> 回答那一秒，<code>lanePlan()</code> 是段落表，<code>lanes()</code> 是以段落為單位寫的整份 automation。它們用的是 <em>automation 的秒</em>，也就是 <code>timeline.automation</code> 裡和 <code>onRecord</code> 的 <code>from</code>/<code>to</code> 用的那種。要換算播放頭本身的演出秒，用總譜：<code>score.locate(T)</code> 和 <code>score.timeAt(id, p)</code>（<a href="../../../zh/docs/score/#score-the-score">Score</a>）。純函式 <code>compileLane</code>、<code>decompileLane</code>、<code>lanePos</code>、<code>laneTime</code> 也有匯出，給手上有段落表 <code>[{ id, start, end }]</code>（<code>score.rootSegments</code>）、沒有時間軸的工具用。</p>
 <h3 id="show-control-wall-clock-anchor-and-drift">牆鐘：anchor 與 drift<a class="anchor" href="#show-control-wall-clock-anchor-and-drift" aria-label="這一節的連結">#</a></h3>
-<p>影格迴圈把 <code>dt</code> 夾在 0.1 秒（<a href="../../../zh/docs/architecture/#architecture-the-frame-loop">架構</a>）。頁面卡了半秒，演出只走 0.1 秒，就比牆鐘慢了 0.4 秒。短的演出沒人會發現；一整晚的裝置，卻沒有人在場看它到底漏了多少。<code>anchor()</code> 讓時間軸在每個播放中的影格讀牆鐘（<code>Date.now</code>，毫秒），比較牆鐘走了多久、演出走了多少。不呼叫就什麼都不會發生：沒有錨定的時間軸從來不讀鐘。</p>
+<p>影格迴圈把 <code>dt</code> 夾在 0.1 秒（<a href="../../../zh/docs/architecture/#architecture-the-frame-loop">架構</a>）。頁面卡了半秒，演出只走 0.1 秒，就比牆鐘慢了 0.4 秒。短的演出沒人會發現，一整晚的裝置，卻沒有人在場看它到底漏了多少。<code>anchor()</code> 讓時間軸在每個播放中的影格讀牆鐘（<code>Date.now</code>，毫秒），比較牆鐘走了多久、演出走了多少。不呼叫就什麼都不會發生：沒有錨定的時間軸從來不讀鐘。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">timeline.anchor();                                                       <span class="tc">// count only (mode 'warn')</span>
 timeline.anchor(Date.parse(<span class="ts">'2026-10-24T20:00:00+08:00'</span>), { mode: <span class="ts">'catch-up'</span> });   <span class="tc">// start at 20:00 sharp, and stay on the clock</span>
 timeline.drift().text;   <span class="tc">// "0.42 s behind the wall clock · 7 stalls cost 1.30 s (worst gap 0.52 s) · caught up 0.88 s"</span>
@@ -303,43 +303,43 @@ createShow({ world, timeline: { total: 120, anchor: { mode: <span class="ts">'ca
 <thead><tr><th>選項</th><th>預設</th><th>意義</th></tr></thead>
 <tbody>
 <tr><td><code>mode</code></td><td><code>'warn'</code></td><td><code>'warn'</code> 只計數和通知，絕不動 <code>t</code>。<code>'catch-up'</code> 把漏掉的追回來，超前時則等牆鐘</td></tr>
-<tr><td><code>warnAt</code></td><td>1</td><td>慢了幾秒時 <code>onDrift</code> 收到 <code>'behind'</code>（沒人聽就 <code>console.warn</code>）；降到一半以下收到 <code>'recovered'</code></td></tr>
+<tr><td><code>warnAt</code></td><td>1</td><td>慢了幾秒時 <code>onDrift</code> 收到 <code>'behind'</code>（沒人聽就 <code>console.warn</code>），降到一半以下收到 <code>'recovered'</code></td></tr>
 <tr><td><code>tolerance</code></td><td>0.05</td><td><code>'catch-up'</code>：欠得比這少就不補</td></tr>
 <tr><td><code>jump</code></td><td>10</td><td><code>'catch-up'</code>：欠超過這麼多秒，用一次 seek 補上（cue 不會觸發，跟 seek 從不觸發 cue 一樣），不邊播邊追</td></tr>
 <tr><td><code>wait</code></td><td>true</td><td><code>'catch-up'</code>：<code>epoch</code> 在未來時，演出站著不動（播放中但不前進）等到那一刻</td></tr>
 <tr><td><code>stall</code></td><td>0.02</td><td>牆鐘時間比 <code>dt</code> 長超過這麼多秒的影格算一次停頓（只影響計數）</td></tr>
-<tr><td><code>now</code></td><td><code>Date.now</code></td><td>時鐘，單位毫秒；測試或手動迴圈用的假時鐘，傳同一個進來</td></tr>
-<tr><td><code>onDrift</code></td><td>無</td><td><code>'behind'</code>、<code>'recovered'</code>、<code>'jump'</code> 時呼叫 <code>cb({ kind, …drift() })</code>；<code>timeline.onDrift(cb)</code> 可以再加</td></tr>
+<tr><td><code>now</code></td><td><code>Date.now</code></td><td>時鐘，單位毫秒，測試或手動迴圈用的假時鐘，傳同一個進來</td></tr>
+<tr><td><code>onDrift</code></td><td>無</td><td><code>'behind'</code>、<code>'recovered'</code>、<code>'jump'</code> 時呼叫 <code>cb({ kind, …drift() })</code>，<code>timeline.onDrift(cb)</code> 可以再加</td></tr>
 </tbody>
 </table></div>
-<p><code>'catch-up'</code> 做的事：把差額加進那一個影格的步長，所以 cue、hold 和 loop 都跟正常播放一樣（hold 照樣會把演出停住）。過去的 <code>epoch</code> 就是晚到的開演：為了 20:00 開演的節目，在 20:07 重開機的那台機器，會直接落在第七分鐘。暫停、hold 和演出結束，都是演出刻意停下來，不算漂移：停下來那一刻欠的帳一筆勾銷（<code>forgiven</code>），從演出停住的位置重新計。超前於牆鐘（<code>behind</code> 為負）時，<code>'warn'</code> 只回報；<code>'catch-up'</code> 會把演出慢下來等牆鐘（<code>held</code>）：只會等，不會倒退，這也抵銷了卡頓之後 Loop 的心跳多補的那個 0.1 秒影格。<code>reset()</code> 讓計數重來；還在未來的 <code>epoch</code> 會留著。</p>
+<p><code>'catch-up'</code> 做的事：把差額加進那一個影格的步長，所以 cue、hold 和 loop 都跟正常播放一樣（hold 照樣會把演出停住）。過去的 <code>epoch</code> 就是晚到的開演：為了 20:00 開演的節目，在 20:07 重開機的那台機器，會直接落在第七分鐘。暫停、hold 和演出結束，都是演出刻意停下來，不算漂移：停下來那一刻欠的帳一筆勾銷（<code>forgiven</code>），從演出停住的位置重新計。超前於牆鐘（<code>behind</code> 為負）時，<code>'warn'</code> 只回報，<code>'catch-up'</code> 會把演出慢下來等牆鐘（<code>held</code>）：只會等，不會倒退，這也抵銷了卡頓之後 Loop 的心跳多補的那個 0.1 秒影格。<code>reset()</code> 讓計數重來，還在未來的 <code>epoch</code> 會留著。</p>
 <p><code>drift()</code> 沒有錨定時回傳 <code>null</code>，否則回傳 <code>behind</code>（比牆鐘慢幾秒，負數 = 超前）、<code>lost</code>（Loop 夾 dt 或任何停頓吃掉的）、<code>repaid</code>、<code>held</code>、<code>forgiven</code>、<code>stalls</code>、<code>worst</code>（兩個影格之間最長的牆鐘間隔）、<code>frames</code>、<code>jumps</code>、<code>started</code>、<code>waiting</code>、<code>startsIn</code>、<code>epoch</code>、<code>mode</code>，以及 <code>text</code>：給導演台或後台看的一行摘要。如果你是用手動或測試用的迴圈在推時間軸，記得把同一個假時鐘當成 <code>now</code> 傳給 <code>anchor()</code>，不然它量的是真實時間。</p>
 <h3 id="show-control-following-another-clock-follow">追另一條時鐘：follow<a class="anchor" href="#show-control-following-another-clock-follow" aria-label="這一節的連結">#</a></h3>
 <p>時間軸可以不自己往前走，改去追另一條時間軸的時鐘。這是<a href="#show-control-several-pages-one-show">好幾個頁面演同一場</a>裡時間軸的那一半：主控端（leader）在跑，從屬端（follower）跟著。來源可以是任何能回答「主控端現在在哪」的東西：<code>@openav/sync</code> 的從屬端、一段錄下來的紀錄、測試用的假主控端。不呼叫 <code>follow()</code> 就什麼都不會發生：從來不追的時間軸，行為跟以前一模一樣。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">timeline.follow(follower, { jump: 0.5, lostAfter: 4 });   <span class="tc">// follower: anything with latest() (or a function () =&gt; frame)</span>
 timeline.followStatus().text;   <span class="tc">// "0.012 s behind the leader · worst 0.140 s · 1 jump"</span>
 timeline.unfollow();            <span class="tc">// the timeline walks by itself again, on the rate it had before follow()</span></code></pre></div>
-<p><code>follow(source, opts)</code>。來源回答主控端的最後一則 frame，<code>{ T, playing, holding, rate, at }</code>：<code>T</code> 是主控端送出這則 frame 那一刻的時間，<code>at</code> 是這則 frame 到達這裡的時刻（毫秒，和 <code>now</code> 同一個鐘；不給就當作此刻剛到）。還沒聽到任何人時回答 <code>null</code>。從屬端每一幀都算出主控端「現在」在哪：<code>T</code>，加上從 <code>at</code> 到現在的時間乘 <code>rate</code>（主控端暫停或停在 hold 時不外插），再加 <code>latency</code>。</p>
+<p><code>follow(source, opts)</code>。來源回答主控端的最後一則 frame，<code>{ T, playing, holding, rate, at }</code>：<code>T</code> 是主控端送出這則 frame 那一刻的時間，<code>at</code> 是這則 frame 到達這裡的時刻（毫秒，和 <code>now</code> 同一個鐘，不給就當作此刻剛到）。還沒聽到任何人時回答 <code>null</code>。從屬端每一幀都算出主控端「現在」在哪：<code>T</code>，加上從 <code>at</code> 到現在的時間乘 <code>rate</code>（主控端暫停或停在 hold 時不外插），再加 <code>latency</code>。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>選項</th><th>預設</th><th>意義</th></tr></thead>
 <tbody>
 <tr><td><code>nudge</code></td><td>0.05</td><td>追趕的時候，<code>rate</code> 是主控端的 rate 乘 1 ± 這個數：落後 0.3 秒的從屬端大約六秒追上，沒有人看得到跳動</td></tr>
 <tr><td><code>deadband</code></td><td>1/60</td><td>差不到一幀就不管。超過才開始推 rate，追到剩一半才放手，所以不會在邊緣上抖</td></tr>
 <tr><td><code>jump</code></td><td>0.5</td><td>差超過這麼多秒，就一次 <code>seek(T, 'seek')</code>：<code>onSeek</code> 聽得到，cue 不會觸發</td></tr>
-<tr><td><code>lostAfter</code></td><td>4</td><td>這麼多秒沒收到 frame，就當主控端不見了；<code>Infinity</code> 是永遠等</td></tr>
+<tr><td><code>lostAfter</code></td><td>4</td><td>這麼多秒沒收到 frame，就當主控端不見了，<code>Infinity</code> 是永遠等</td></tr>
 <tr><td><code>latency</code></td><td>0</td><td>frame 在路上花的秒數，數字或函式。不同機器的頁面要自己設（例如來回時間的一半）</td></tr>
-<tr><td><code>now</code></td><td><code>source.now</code>，否則 <code>performance.now</code></td><td>時鐘，毫秒；來源蓋 <code>at</code> 用的那一個</td></tr>
-<tr><td><code>onFollow</code></td><td>無</td><td><code>cb({ kind, …followStatus() })</code>，<code>kind</code> 是 <code>'found'</code>、<code>'lost'</code>、<code>'jump'</code>；<code>timeline.onFollow(cb)</code> 可以再加</td></tr>
+<tr><td><code>now</code></td><td><code>source.now</code>，否則 <code>performance.now</code></td><td>時鐘，毫秒，來源蓋 <code>at</code> 用的那一個</td></tr>
+<tr><td><code>onFollow</code></td><td>無</td><td><code>cb({ kind, …followStatus() })</code>，<code>kind</code> 是 <code>'found'</code>、<code>'lost'</code>、<code>'jump'</code>，<code>timeline.onFollow(cb)</code> 可以再加</td></tr>
 </tbody>
 </table></div>
-<p>從屬端從主控端複製的有：<strong>rate</strong>、<strong>暫停</strong>（從屬端停在主控端正確的 <code>T</code> 上）和 <strong>hold</strong>。主控端停在 <code>hold</code> 場景結尾時，從屬端自己走到邊界、自己停下來（路上它自己的 cue 和場景切換照常觸發）；要等主控端的 <code>T</code> 過了邊界才放手，所以邊界前一刻的舊 frame 放不掉先到的從屬端。循環的演出會跟著繞過圈尾，走比較近的那個方向。主控端才是時鐘：追的時候，從屬端自己的 <code>play()</code>、<code>pause()</code>、<code>seek()</code> 和 <code>rate</code> 都會被下一幀蓋掉，<code>anchor()</code> 也讓到一邊，直到 <code>unfollow()</code>。</p>
+<p>從屬端從主控端複製的有：<strong>rate</strong>、<strong>暫停</strong>（從屬端停在主控端正確的 <code>T</code> 上）和 <strong>hold</strong>。主控端停在 <code>hold</code> 場景結尾時，從屬端自己走到邊界、自己停下來（路上它自己的 cue 和場景切換照常觸發），要等主控端的 <code>T</code> 過了邊界才放手，所以邊界前一刻的舊 frame 放不掉先到的從屬端。循環的演出會跟著繞過圈尾，走比較近的那個方向。主控端才是時鐘：追的時候，從屬端自己的 <code>play()</code>、<code>pause()</code>、<code>seek()</code> 和 <code>rate</code> 都會被下一幀蓋掉，<code>anchor()</code> 也讓到一邊，直到 <code>unfollow()</code>。</p>
 <p>超過 <code>lostAfter</code> 秒沒有 frame 進來，從屬端就<strong>自己往前走</strong>，用它最後拿到的 rate，跟不追的時間軸一模一樣（暫停中的從屬端就維持暫停）。<code>followStatus().lost</code> 變成 true，<code>onFollow</code> 聽到 <code>'lost'</code>（沒人接就 <code>console.warn</code>）。主控端回來，從屬端就接回去（<code>'found'</code>）。一個人都還沒聽到的時候它會等（<code>state: 'waiting'</code>），過了 <code>lostAfter</code> 秒也照樣自己走。</p>
-<p><code>followStatus()</code> 在時間軸沒有在追時回傳 <code>null</code>，否則回傳 <code>state</code>（<code>'waiting'</code>、<code>'tracking'</code>、<code>'lost'</code>）、<code>error</code>（主控端的 <code>T</code> 減我們的，秒；正數 = 我們落後）、<code>worst</code>（第一次追上之後最大的 <code>|error|</code>）、<code>jumps</code>（seek 的次數）、<code>silence</code>（距離上一則 frame 幾秒）、<code>lost</code>、<code>lostCount</code>、<code>lostAfter</code>、<code>heard</code>、<code>frames</code>、<code>nudging</code>（-1、0 或 1）、<code>rate</code>、<code>leaderRate</code>、<code>leaderT</code>、<code>leaderPlaying</code>、<code>leaderHolding</code>，以及 <code>text</code>：給導演台或後台看的一行摘要。數字是最後一幀的。</p>
+<p><code>followStatus()</code> 在時間軸沒有在追時回傳 <code>null</code>，否則回傳 <code>state</code>（<code>'waiting'</code>、<code>'tracking'</code>、<code>'lost'</code>）、<code>error</code>（主控端的 <code>T</code> 減我們的，秒，正數 = 我們落後）、<code>worst</code>（第一次追上之後最大的 <code>|error|</code>）、<code>jumps</code>（seek 的次數）、<code>silence</code>（距離上一則 frame 幾秒）、<code>lost</code>、<code>lostCount</code>、<code>lostAfter</code>、<code>heard</code>、<code>frames</code>、<code>nudging</code>（-1、0 或 1）、<code>rate</code>、<code>leaderRate</code>、<code>leaderT</code>、<code>leaderPlaying</code>、<code>leaderHolding</code>，以及 <code>text</code>：給導演台或後台看的一行摘要。數字是最後一幀的。</p>
 <h2 id="show-control-the-console">控台<a class="anchor" href="#show-control-the-console" aria-label="這一節的連結">#</a></h2>
 <p><code>mountConsole(el, app, { layers, signals, keys })</code>（<code>@openav/console</code>）會做出導演控台，<code>createShow()</code> 把它掛在側邊面板。<code>app</code> 就是 <code>createShow()</code> 回傳的 <code>show.app</code>（<code>timeline</code>、<code>params</code>、<code>mapper</code>、<code>signals</code>、<code>stage</code>、<code>midi</code>、<code>sound</code>、<code>audio</code>、<code>hands</code>、<code>pose</code>…），缺了哪個部分，對應的區塊就不顯示。傳入 <code>{ layers: false }</code> 或 <code>{ signals: false }</code>，可以拿掉那些面板。控台上有播放控制，以及一條標出場景區段、可以拖曳的時間列。各層的面板有 Layers（各層總覽）、L1 Input（輸入）、L2 Mapping（映射）、L3 Params（參數，滑桿附覆寫與 learn 小按鈕）、L4 sound（聲音）。另外還有即時訊號儀表和 MIDI 紀錄。</p>
 <p>鍵盤：<strong>Space</strong> 播放／暫停（停在 hold 時：放行）· <strong>→/←</strong> 下一個／上一個場景（停在 hold 時，<strong>→</strong> 放行）· <strong>R</strong> 重設 · <strong>T</strong> 演出模式 · <strong>F</strong> 全螢幕 · <strong>M</strong> 螢幕 MIDI 控制器（<code>midi.controllers</code>）· <strong>C</strong> <a href="#show-control-the-curves-panel">曲線面板</a> · <strong>Esc</strong> 離開鍵盤鋼琴的捕捉，或結束對應精靈。在輸入欄位裡打字、按住不放的連發，以及 ⌘/Ctrl/Alt 組合鍵，都不會觸發這些快捷鍵。螢幕鋼琴捕捉鍵盤的時候，<em>字母鍵</em>歸鋼琴（T 和 F 本來就是琴鍵），所以 R、T、F、M 沒作用，要取消勾選或按 Esc 才恢復。Space 和方向鍵永遠有效。</p>
 <h3 id="show-control-moving-the-shortcuts">挪動快捷鍵<a class="anchor" href="#show-control-moving-the-shortcuts" aria-label="這一節的連結">#</a></h3>
-<p>把電腦鍵盤當鋼琴彈的演出，會想把字母鍵要回來。<code>keys</code> 把每個動作對應到一個鍵（或一串鍵），疊在預設值上面；某個動作設 <code>false</code> 就關掉它，<code>keys: false</code> 則關掉所有快捷鍵。</p>
+<p>把電腦鍵盤當鋼琴彈的演出，會想把字母鍵要回來。<code>keys</code> 把每個動作對應到一個鍵（或一串鍵），疊在預設值上面，某個動作設 <code>false</code> 就關掉它，<code>keys: false</code> 則關掉所有快捷鍵。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js"><span class="tc">// the piano owns the letters: move the desk's R, T, F and M to keys it does not use</span>
 <span class="tk">await</span> createShow({
   world,
@@ -359,17 +359,17 @@ timeline.unfollow();            <span class="tc">// the timeline walks by itself
 <tr><td><code>curves</code></td><td><code>C</code></td><td>打開／收起<a href="#show-control-the-curves-panel">曲線面板</a>（沒有任何參數有 automation 的時候沒有作用）</td></tr>
 </tbody>
 </table></div>
-<p>鍵寫成字串。<code>'r'</code> 是字元（大小寫都算）；<code>'KeyR'</code> 是實體按鍵，不管鍵盤配置在那個位置打出什麼字（注音配置會打出 ㄐ）；<code>'F6'</code>、<code>'Backquote'</code>、<code>'ArrowUp'</code>、<code>'Space'</code> 是 <code>KeyboardEvent.code</code> 或按鍵名稱，大小寫不拘。<code>'Shift+T'</code>、<code>'Ctrl+K'</code>、<code>'Alt+…'</code>、<code>'Meta+…'</code> 可以加修飾鍵：寫法裡沒有 <code>Ctrl</code>、<code>Alt</code>、<code>Meta</code> 的時候，這三個鍵不能被按著（⌘R 和 Ctrl+F 仍然歸瀏覽器），單純的字母則不管 Shift。鋼琴捕捉鍵盤的時候，字母鍵（a–z 和 <code>;</code>）不管你把動作放在哪裡都不作用；<code>F6</code>、<code>Backquote</code> 這類鍵則照常有效。動作名稱不認得，或鍵的寫法不對，會在掛載任何東西之前丟出錯誤。控台上的提示（播放鈕的說明文字、HOLD 橫幅、提詞機）會印出你選的鍵，<code>show.console.keys</code> 也存著這份設定。自己呼叫 <code>mountConsole</code> 的時候，若傳入 <code>app.midiPanel</code>，<code>midi</code> 鍵就會切換它。</p>
+<p>鍵寫成字串。<code>'r'</code> 是字元（大小寫都算），<code>'KeyR'</code> 是實體按鍵，不管鍵盤配置在那個位置打出什麼字（注音配置會打出 ㄐ），<code>'F6'</code>、<code>'Backquote'</code>、<code>'ArrowUp'</code>、<code>'Space'</code> 是 <code>KeyboardEvent.code</code> 或按鍵名稱，大小寫不拘。<code>'Shift+T'</code>、<code>'Ctrl+K'</code>、<code>'Alt+…'</code>、<code>'Meta+…'</code> 可以加修飾鍵：寫法裡沒有 <code>Ctrl</code>、<code>Alt</code>、<code>Meta</code> 的時候，這三個鍵不能被按著（⌘R 和 Ctrl+F 仍然歸瀏覽器），單純的字母則不管 Shift。鋼琴捕捉鍵盤的時候，字母鍵（a–z 和 <code>;</code>）不管你把動作放在哪裡都不作用，<code>F6</code>、<code>Backquote</code> 這類鍵則照常有效。動作名稱不認得，或鍵的寫法不對，會在掛載任何東西之前丟出錯誤。控台上的提示（播放鈕的說明文字、HOLD 橫幅、提詞機）會印出你選的鍵，<code>show.console.keys</code> 也存著這份設定。自己呼叫 <code>mountConsole</code> 的時候，若傳入 <code>app.midiPanel</code>，<code>midi</code> 鍵就會切換它。</p>
 <p>有總譜的時候，控台還多了導演台面板、scrubber 上的 cue 刻度，以及顯示操作者 acts 的提詞機（<a href="../../../zh/docs/score/#score-the-desk">總譜與導演</a>）。L2 Mapping 面板有 <strong>🎛 map knobs in order</strong>，這個精靈會依序替每個參數啟動 learn（<a href="../../../zh/docs/score/#score-map-the-knobs-in-order">細節</a>）。</p>
 <p>覆寫的規則：一碰滑桿（或有映射的控制項），那個參數就脫離時間軸，直到你按 ✕ 清掉覆寫。標籤變黃 = 已覆寫。<a href="#show-control-the-curves-panel">曲線面板</a>會把同一個覆寫畫在那個參數的曲線上，並用 ↩ 清掉它。</p>
 <h3 id="show-control-the-curves-panel">曲線面板<a class="anchor" href="#show-control-the-curves-panel" aria-label="這一節的連結">#</a></h3>
 <p><strong>曲線面板（Curves）</strong>讓你一眼看到時間軸接下來要對每個參數做什麼，而且是整場演出。它是控台上的一個面板，一開始是收起來的：點它的標題，或按 <strong>C</strong>，就會打開。每個有 automation 的參數有一條曲線，橫軸是時間（和 scrubber 同一條軸，0 秒之前的待命段也算在內），縱軸是參數的範圍。在曲線或刻度列上按下或拖曳，就能移動播放頭，和 scrubber 一樣。沒有任何參數有 automation 的演出，就沒有這個面板。</p>
 <ul>
-<li><strong>段落。</strong> 刻度列標出各個段落（總譜的段落，或單純時間軸的場景），曲線後面有它們的邊界；金色虛線是 <code>hold</code> 等待的位置。窄到放不下名字的段落，名字留給滑過時的提示。衍生的 cut 會用它自己的長度畫出同樣的曲線，按段落寫的 lane 也會落在它那個段落的位置上。</li>
+<li><strong>段落。</strong> 刻度列標出各個段落（總譜的段落，或單純時間軸的場景），曲線後面有它們的邊界，金色虛線是 <code>hold</code> 等待的位置。窄到放不下名字的段落，名字留給滑過時的提示。衍生的 cut 會用它自己的長度畫出同樣的曲線，按段落寫的 lane 也會落在它那個段落的位置上。</li>
 <li><strong>播放頭。</strong> 一條白色的直線，曲線上有一個圈，標出演出現在的位置。標題列上的數字是這一個影格演出實際使用的值。</li>
 <li><strong>覆寫。</strong> 被滑桿、有映射的旋鈕或手機接管的參數會標成琥珀色：一個圓點在它被帶去的值上，一條虛線橫過整場，標題列上有 <strong>↩</strong>，按下去就把參數還給它的曲線（和 Params 面板的 ✕ 一樣）。<strong>↩ all</strong> 會把畫面上每一條曲線都還回去。沒有曲線的參數，它的覆寫不在這個畫面裡，也不會被動到。</li>
 <li><strong>錄音。</strong> <a href="#show-control-curves-loop-cues-recording"><code>timeline.record</code></a> 正在寫進某條 lane 的 take，會在播放的時候用紅色畫出來，take 結束後曲線會重畫。</li>
-<li><strong>成本。</strong> 收起來的時候它什麼都不做：不量測、不繪製，連 canvas 都還沒建立。打開之後，每一條曲線只畫一次，只有 automation、cut 或寬度改變時（匯入、一個 take、改了一個關鍵影格）才會再畫；每個影格只重畫播放頭和覆寫。捲出 264 px 清單之外的列既不畫也不清，所以五十個有 automation 的參數，要畫的量大約和六個一樣。</li>
+<li><strong>成本。</strong> 收起來的時候它什麼都不做：不量測、不繪製，連 canvas 都還沒建立。打開之後，每一條曲線只畫一次，只有 automation、cut 或寬度改變時（匯入、一個 take、改了一個關鍵影格）才會再畫，每個影格只重畫播放頭和覆寫。捲出 264 px 清單之外的列既不畫也不清，所以五十個有 automation 的參數，要畫的量大約和六個一樣。</li>
 </ul>
 <p>它只讀時間軸和參數，所以任何演出都不用作品多說一個字就能用。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js"><span class="tk">const</span> show = <span class="tk">await</span> createShow({
@@ -396,7 +396,7 @@ monitor.connect();
 <span class="tc">// every frame:</span>
 monitor.frame(snapshotOf({ timeline, params, signals, stage, loop }, state));</code></pre></div>
 <h3 id="show-control-the-work-s-own-numbers">作品自己的數字<a class="anchor" href="#show-control-the-work-s-own-numbers" aria-label="這一節的連結">#</a></h3>
-<p>作品可以把自己的健康數字送上後台頁面：模擬跑到第幾個 tick、跟牆上時鐘差了多少、攔到幾次 NaN。這些數字以 <code>snapshot.extra</code> 送過去，顯示在一個 <strong>Work</strong> 面板裡；什麼都沒送時，面板是隱藏的。不送的演出，送出的快照跟以前完全一樣。</p>
+<p>作品可以把自己的健康數字送上後台頁面：模擬跑到第幾個 tick、跟牆上時鐘差了多少、攔到幾次 NaN。這些數字以 <code>snapshot.extra</code> 送過去，顯示在一個 <strong>Work</strong> 面板裡，什麼都沒送時，面板是隱藏的。不送的演出，送出的快照跟以前完全一樣。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js"><span class="tc">// 1. from the world: snapshotOf asks the active world, so a createShow() show needs no wiring</span>
 <span class="tk">const</span> world = { name: <span class="ts">'lanterns'</span>, params: [<span class="tc">/* … */</span>], update() { <span class="tc">/* … */</span> },
   monitor() { <span class="tk">return</span> { <span class="ts">'sim/tick'</span>: sim.tick, <span class="ts">'sim/drift'</span>: { v: sim.drift, min: 0, max: 0.5, warn: sim.drift &gt; 0.2 } }; } };
@@ -405,7 +405,7 @@ monitor.frame(snapshotOf({ timeline, params, signals, stage, loop }, state));</c
 <span class="tk">const</span> off = monitor.extra(() =&gt; ({ <span class="ts">'sim/nan'</span>: nanCount }));          <span class="tc">// off() takes it away again</span>
 <span class="tc">// … or in the snapshot itself (an object, or a function answering one)</span>
 monitor.frame(snapshotOf({ timeline, params, signals, stage, loop, extra: { build: <span class="ts">'rehearsal-2'</span> } }, state));</code></pre></div>
-<p>一個值可以是數字、字串（最長 80 字）、布林或 <code>null</code>。寫成 <code>{ v, min, max, warn }</code> 的話，有 <code>min</code> 和 <code>max</code> 就會畫量條，<code>warn: true</code> 會讓那一列變紅。名稱最長 48 字，一份快照最多 64 個欄位。JSON 帶不走的東西（<code>NaN</code>、BigInt、函式、巢狀物件）會被丟掉或變成 <code>null</code>，所以一個壞數字不會讓整幀送不出去；丟出錯誤的提供者會被略過。<code>monitor()</code> 和函式形式的 <code>extra</code> 每個影格都會被問一次，<code>monitor.extra(fn)</code> 只在真的送出一幀時才問（大約每秒 15 次），比較耗時的量測請放在那裡。同一個名稱有兩個來源時，<code>extra</code> 蓋過世界，後掛的 <code>monitor.extra</code> 蓋過先掛的。</p>
+<p>一個值可以是數字、字串（最長 80 字）、布林或 <code>null</code>。寫成 <code>{ v, min, max, warn }</code> 的話，有 <code>min</code> 和 <code>max</code> 就會畫量條，<code>warn: true</code> 會讓那一列變紅。名稱最長 48 字，一份快照最多 64 個欄位。JSON 帶不走的東西（<code>NaN</code>、BigInt、函式、巢狀物件）會被丟掉或變成 <code>null</code>，所以一個壞數字不會讓整幀送不出去，丟出錯誤的提供者會被略過。<code>monitor()</code> 和函式形式的 <code>extra</code> 每個影格都會被問一次，<code>monitor.extra(fn)</code> 只在真的送出一幀時才問（大約每秒 15 次），比較耗時的量測請放在那裡。同一個名稱有兩個來源時，<code>extra</code> 蓋過世界，後掛的 <code>monitor.extra</code> 蓋過先掛的。</p>
 <h2 id="show-control-several-pages-one-show">好幾個頁面，一場演出<a class="anchor" href="#show-control-several-pages-one-show" aria-label="這一節的連結">#</a></h2>
 <p>三顆輸出拼成的一面牆、舞台加大廳、排練的筆電放在演出筆電旁邊：一場演出，好幾個頁面。其中一個頁面是<strong>主控端</strong>（leader）：它跑時間軸、收輸入，每一幀說出自己在哪。其餘是<strong>從屬端</strong>（follower）：它們的時間軸追主控端的 <code>T</code>（<a href="#show-control-following-another-clock-follow">follow</a>），所以每個頁面顯示的都是同一場演出的同一個瞬間。每個頁面用同一份程式碼，只有 <code>role</code> 不同：</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js"><span class="tk">const</span> role = location.hash === <span class="ts">'#follow'</span> ? <span class="ts">'follower'</span> : <span class="ts">'leader'</span>;
@@ -424,18 +424,18 @@ monitor.frame(snapshotOf({ timeline, params, signals, stage, loop, extra: { buil
 <tr><td><code>follow</code></td><td><code>{}</code></td><td>從屬端：<a href="#show-control-following-another-clock-follow"><code>timeline.follow()</code></a> 的選項（<code>jump</code>、<code>lostAfter</code>、<code>latency</code>、<code>nudge</code>、<code>onFollow</code>）</td></tr>
 <tr><td><code>extra</code>、<code>state</code></td><td>無</td><td>主控端：跟著時鐘一起走的資料（見下）</td></tr>
 <tr><td><code>info</code>、<code>accept</code>、<code>onFrame</code>、<code>onState</code>、<code>onGap</code></td><td>無</td><td>從屬端：掛鉤與檢查（見下）</td></tr>
-<tr><td><code>hz</code></td><td>每幀</td><td>主控端：每秒最多送幾幀；狀態改變（播放、暫停、hold、rate、seek）的那一幀會馬上送</td></tr>
+<tr><td><code>hz</code></td><td>每幀</td><td>主控端：每秒最多送幾幀，狀態改變（播放、暫停、hold、rate、seek）的那一幀會馬上送</td></tr>
 <tr><td><code>aliveEvery</code>、<code>forgetAfter</code></td><td>2000、6000</td><td>從屬端：拿到 state 之後每隔這麼多毫秒說一聲 <code>here</code>（0 = 不說）。主控端：說過 <code>here</code> 之後安靜了這麼久的從屬端就不再算</td></tr>
 <tr><td><code>id</code>、<code>now</code></td><td>隨機、<code>performance.now</code></td><td>對等端的 id 與時鐘</td></tr>
 </tbody>
 </table></div>
-<p><strong>傳輸。</strong> 同一台機器上，頁面之間走 <code>BroadcastChannel</code>：不用網路，也不用另外跑任何東西。瀏覽器只會連通同一個來源、同一個設定檔的頁面，所以主控端和從屬端要從同一個網址打開。跨機器的話，它們用 <code>role=leader</code> 和 <code>role=follower</code> 加入<a href="../../../zh/docs/phones/#phones-the-relay">房間中繼</a>的房間；主控端那台機器跑 <code>node serve.js</code> 就夠了（<code>url: 'ws://&lt;那台機器&gt;:8080/relay'</code>）。用 https 提供的頁面要用 <code>wss://</code> 位址（瀏覽器擋掉那裡的 <code>ws://</code>）。中繼沒有身分驗證：請用封閉的網路，以及沒人猜得到的 channel 名（<a href="../../../zh/docs/phones/#phones-security">安全性</a>）。兩種傳輸送的是同一份 JSON，所以換傳輸時作品不用改。</p>
-<p><strong>訊息。</strong> 兩種傳輸都一樣；<code>seq</code> 是主控端送出的 frame 的編號。</p>
+<p><strong>傳輸。</strong> 同一台機器上，頁面之間走 <code>BroadcastChannel</code>：不用網路，也不用另外跑任何東西。瀏覽器只會連通同一個來源、同一個設定檔的頁面，所以主控端和從屬端要從同一個網址打開。跨機器的話，它們用 <code>role=leader</code> 和 <code>role=follower</code> 加入<a href="../../../zh/docs/phones/#phones-the-relay">房間中繼</a>的房間，主控端那台機器跑 <code>node serve.js</code> 就夠了（<code>url: 'ws://&lt;那台機器&gt;:8080/relay'</code>）。用 https 提供的頁面要用 <code>wss://</code> 位址（瀏覽器擋掉那裡的 <code>ws://</code>）。中繼沒有身分驗證：請用封閉的網路，以及沒人猜得到的 channel 名（<a href="../../../zh/docs/phones/#phones-security">安全性</a>）。兩種傳輸送的是同一份 JSON，所以換傳輸時作品不用改。</p>
+<p><strong>訊息。</strong> 兩種傳輸都一樣，<code>seq</code> 是主控端送出的 frame 的編號。</p>
 <div class="term" data-lang="text"><div class="term-bar"><span>text</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-text">{ v:1, kind:'frame', src, seq, T, playing, holding, rate, cut?, extra? }      leader → followers, every frame
 { v:1, kind:'hello', id, role:'follower', info?, reason? }                    follower → leader: "I am here, where are we?"
 { v:1, kind:'state', src, seq, to, T, playing, holding, rate, cut?, extra? }  leader → that follower
 { v:1, kind:'here', id }  /  { v:1, kind:'bye', id }                          follower → leader: still here (every 2 s), gone</code></pre></div>
-<p>從屬端一上線就說 <code>hello</code>，之後每秒再說一次，直到拿到 <code>state</code>；<code>seq</code> 出現缺口、沉默一段時間之後、以及連線重連時也會再說。主控端回一則 <code>state</code>，所以中途加入或重新載入的頁面，第一幀就落在演出的現在。拿到 state 之後，從屬端每隔 <code>aliveEvery</code>（2 秒）說一聲 <code>here</code>，關掉時說 <code>bye</code>，所以主控端的 <code>status().followers</code> 和後台的 <code>sync/followers</code> 數的是還在的頁面，重新載入的頁面在 <code>forgetAfter</code>（6 秒）之後被忘掉。0.10.0 的頁面兩樣都不說，照以前那樣算。<code>cut</code> 是總譜的版本 id：從屬端的版本和主控端不同（長度不同，<code>T</code> 的意思就不同）時，會拒收它的 frame，後台會顯示 <code>refused: cut …</code>。</p>
+<p>從屬端一上線就說 <code>hello</code>，之後每秒再說一次，直到拿到 <code>state</code>，<code>seq</code> 出現缺口、沉默一段時間之後、以及連線重連時也會再說。主控端回一則 <code>state</code>，所以中途加入或重新載入的頁面，第一幀就落在演出的現在。拿到 state 之後，從屬端每隔 <code>aliveEvery</code>（2 秒）說一聲 <code>here</code>，關掉時說 <code>bye</code>，所以主控端的 <code>status().followers</code> 和後台的 <code>sync/followers</code> 數的是還在的頁面，重新載入的頁面在 <code>forgetAfter</code>（6 秒）之後被忘掉。0.10.0 的頁面兩樣都不說，照以前那樣算。<code>cut</code> 是總譜的版本 id：從屬端的版本和主控端不同（長度不同，<code>T</code> 的意思就不同）時，會拒收它的 frame，後台會顯示 <code>refused: cut …</code>。</p>
 <p><strong>帶作品自己的資料。</strong> 凡是要跟著時鐘一起走的東西（操作員設的覆寫值、一個音符、被跳過的開場）都放在 <code>extra</code>。框架把它送到、每則一次、依序，從來不讀它。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">sync: {
   role: <span class="ts">'leader'</span>, channel: <span class="ts">'hall'</span>,
@@ -449,21 +449,21 @@ sync: {
   accept: (msg) =&gt; msg.extra?.build === BUILD || <span class="ts">'build differs'</span>,   <span class="tc">// false or a string refuses this leader</span>
   info: { build: BUILD },                                      <span class="tc">// arrives with every hello</span>
 }</code></pre></div>
-<p>一則 frame 不見了（連線斷了一下），在 <code>seq</code> 上就是一個缺口：從屬端通知 <code>onGap</code>、再要一次 state，由 state 補上漏掉的東西。中繼預設會丟掉超過 256 KB 的訊息；帶著整捲磁帶的 <code>state</code> 需要 <code>attachRelay(server, { maxMessageChars, maxBytes })</code>。</p>
+<p>一則 frame 不見了（連線斷了一下），在 <code>seq</code> 上就是一個缺口：從屬端通知 <code>onGap</code>、再要一次 state，由 state 補上漏掉的東西。中繼預設會丟掉超過 256 KB 的訊息，帶著整捲磁帶的 <code>state</code> 需要 <code>attachRelay(server, { maxMessageChars, maxBytes })</code>。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>發生什麼事</th><th>從屬端怎麼做</th></tr></thead>
 <tbody>
 <tr><td>它重新載入，或中途加入</td><td><code>hello</code>，然後收到 <code>state</code>：第一幀就落在主控端的 <code>T</code></td></tr>
 <tr><td>掉了一則 frame，或連線斷掉又回來</td><td>回報 <code>seq</code> 的缺口，再要一次 state</td></tr>
-<tr><td>主控端安靜了</td><td>過了 <code>lostAfter</code> 秒（4）就自己用最後的 rate 往前走；<code>followStatus().lost</code> 和 monitor 裡的 <code>sync/lost</code> 變紅</td></tr>
-<tr><td>主控端回來，或手動把另一個頁面升成主控端</td><td>安靜了 1.5 秒的主控端可以被另一個取代；從屬端換過去並重新同步</td></tr>
-<tr><td>同時有兩個主控端</td><td>它守著先聽到的那個；另一個算進 <code>ignored</code></td></tr>
+<tr><td>主控端安靜了</td><td>過了 <code>lostAfter</code> 秒（4）就自己用最後的 rate 往前走，<code>followStatus().lost</code> 和 monitor 裡的 <code>sync/lost</code> 變紅</td></tr>
+<tr><td>主控端回來，或手動把另一個頁面升成主控端</td><td>安靜了 1.5 秒的主控端可以被另一個取代，從屬端換過去並重新同步</td></tr>
+<tr><td>同時有兩個主控端</td><td>它守著先聽到的那個，另一個算進 <code>ignored</code></td></tr>
 <tr><td>主控端用的是別的版本（cut）</td><td>拒收，什麼都不動</td></tr>
 <tr><td>從屬端漂移</td><td>不會累積：每一幀都對主控端的 <code>T</code> 量，不是對從屬端自己的時鐘</td></tr>
 </tbody>
 </table></div>
 <p><strong>這一套沒做的事。</strong> frame 帶的是主控端的 <code>T</code>，不是牆上時鐘的時刻，而且 <code>latency</code> 要你自己設：跨機器時，從屬端大約會落後一趟路程的時間，除非你告訴它。沒有選舉：要升一個從屬端，就是在舊主控端不見之後，用 <code>role: 'leader'</code> 載入它。頁面之間共用的是<em>時間</em>。會積分 <code>dt</code> 的世界（殘影、粒子系統）在 <code>T</code> 相同的兩個頁面上不會長得一樣，除非要一致的東西都寫成 <code>T</code> 的函式。在後台，有同步的頁面會在 monitor 的 Work 面板多出 <code>sync/…</code> 這幾個數字（role、error、silence、lost、jumps）。</p>
-<p>不用 <code>createShow</code> 的話：<code>@openav/sync</code> 的 <code>createSync({ role, channel, url, timeline })</code> 組出同樣的東西；每個影格在 <code>timeline.advance(dt)</code> 之後呼叫 <code>sync.frame()</code>（<a href="../../../zh/docs/packages/#packages-openav-sync"><code>@openav/sync</code></a>）。</p>
+<p>不用 <code>createShow</code> 的話：<code>@openav/sync</code> 的 <code>createSync({ role, channel, url, timeline })</code> 組出同樣的東西，每個影格在 <code>timeline.advance(dt)</code> 之後呼叫 <code>sync.frame()</code>（<a href="../../../zh/docs/packages/#packages-openav-sync"><code>@openav/sync</code></a>）。</p>
 <h2 id="show-control-osc-output">OSC 輸出<a class="anchor" href="#show-control-osc-output" aria-label="這一節的連結">#</a></h2>
 <div class="term" data-lang="bash"><div class="term-bar"><span>bash</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-bash"><span class="tk">node</span> packages/osc/bridges/osc-bridge.js 7456 192.168.1.50 3456
 <span class="tc">#                       http port ↑    target host ↑   udp port ↑</span></code></pre></div>
@@ -475,7 +475,7 @@ sync: {
 osc.send(<span class="ts">'/source/3/xyz'</span>, [x, y, z]);
 osc.flush();                       <span class="tc">// once per frame (batches, dedupes per address)</span></code></pre></div>
 <p>數字以 OSC float 送出，Spat、Reaper 和 TouchDesigner 要的正是這個，其他型別一律當字串送。每個位址在一格裡只留最新的一則訊息。橋接程式不見的話，<code>OscOut</code> 會透過 <code>onStatus(ok, info)</code> 回報，連續 30 次 flush 失敗之後就不再試。</p>
-<p><code>createShow()</code> 不會幫你建 <code>OscOut</code>，要自己加一個（並把 <code>"@openav/osc": "../../packages/osc/index.js?v=638f96c8"</code> 加進頁面的 import map）：</p>
+<p><code>createShow()</code> 不會幫你建 <code>OscOut</code>，要自己加一個（並把 <code>"@openav/osc": "../../packages/osc/index.js"</code> 加進頁面的 import map）：</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js"><span class="tk">const</span> osc = <span class="tk">new</span> OscOut();
 <span class="tk">await</span> osc.enable();
 <span class="tk">const</span> show = <span class="tk">await</span> createShow({ world, onFrame: () =&gt; osc.flush() });
@@ -670,7 +670,7 @@ loop.start();</code></pre></div>
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"目錄","tocClose":"關閉目錄"}</script>
-<script type="module" src="../../../assets/docs/docs.js?v=638f96c8"></script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
 <!--/email_off-->
 </body>
 </html>

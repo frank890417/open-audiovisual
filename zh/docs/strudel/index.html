@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/home/home.css?v=638f96c8">
-<script type="module" src="../../../assets/search/search.js?v=638f96c8"></script>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="strudel">
-<script defer src="../../../assets/track.js?v=638f96c8"></script>
+<script defer src="../../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/strudel/#article","url":"https://openaudiovisual.com/zh/docs/strudel/","name":"和 Strudel 一起用｜open-audiovisual","description":"Strudel 是在瀏覽器裡即興寫音樂的 live coding 環境，TidalCycles 的 JavaScript 版。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"和 Strudel 一起用","version":"0.13.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["在 Strudel 載入 OAV","配方一：旋鈕、手機、麥克風變成 Strudel 的參數","配方二：Strudel 演奏，p5 草圖畫畫面","配方三：Strudel、Hydra、OAV 同一頁","和 Strudel 有關的選項","致謝與授權"],"position":17,"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/strudel/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/strudel/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"和 Strudel 一起用","item":"https://openaudiovisual.com/zh/docs/strudel/"}]}]}</script>
-<link rel="stylesheet" href="../../../assets/docs/docs.css?v=638f96c8">
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -123,7 +123,7 @@
 <p class="chapter-meta"><span class="chapter-n">第 17 章，共 24 章</span><span>原始檔: <a href="https://github.com/frank890417/open-audiovisual/blob/main/docs/zh/strudel.md">docs/zh/strudel.md</a></span></p>
 <p><a href="https://strudel.cc" rel="noopener">Strudel</a> 是在瀏覽器裡即興寫音樂的 live coding 環境，<a href="https://tidalcycles.org" rel="noopener">TidalCycles</a> 的
 JavaScript 版。OAV 是另一個獨立的程式。兩個並排跑，像舞台上兩台機器那樣合作：Strudel 負責演奏，OAV 補上 Strudel
-沒有的東西——螢幕上和手機上的旋鈕、會分析的麥克風、瀏覽器沒有 Web MIDI 時的 MIDI——並且把 Strudel 演奏的東西，在同一頁、另一個分頁或另一台電腦的 p5.js 草圖裡畫出來。兩邊只透過 MIDI（OAV 的虛擬埠「OAV Virtual MIDI」）和網頁上的變數（<code>knob1</code>、<code>micLevel</code>、<code>drumPhase</code>）碰面。OAV 不載入、也不呼叫 Strudel 的任何程式。</p>
+沒有的東西（螢幕上和手機上的旋鈕、會分析的麥克風、瀏覽器沒有 Web MIDI 時的 MIDI）並且把 Strudel 演奏的東西，在同一頁、另一個分頁或另一台電腦的 p5.js 草圖裡畫出來。兩邊只透過 MIDI（OAV 的虛擬埠「OAV Virtual MIDI」）和網頁上的變數（<code>knob1</code>、<code>micLevel</code>、<code>drumPhase</code>）碰面。OAV 不載入、也不呼叫 Strudel 的任何程式。</p>
 <p>這一頁每個寫法，都在 strudel.cc 上用一般使用者的方式跑過（它的編輯器、Ctrl+Enter、文件寫的函式）：
 <code>p5/test/strudel-smoke.cjs</code> 會再跑一次。</p>
 <h2 id="strudel-load-oav-in-strudel">在 Strudel 載入 OAV<a class="anchor" href="#strudel-load-oav-in-strudel" aria-label="這一節的連結">#</a></h2>
@@ -137,17 +137,17 @@ MIDI 的東西早到。要是 Strudel 的 <code>midin()</code> 比 OAV 先跑，
 <li>這一行也可以放在程式第一行。選項寫在它前一行：<code>window.OAV_P5 = { link: 'my-room' }</code>。</li>
 <li>Strudel 的 <strong>share</strong> 會把 prebake 一起放進連結（勾著 share with patterns 時）：打開連結的人也會載入 OAV。</li>
 </ul>
-<p>在 strudel.cc 上 OAV 會換一套禮貌。載入時不要 MIDI 權限（<code>hardware=click</code>：交給 Strudel 的 <code>midin()</code> 去問）。🎹 面板變成角落的一個小框，高度是視窗的三分之一，程式碼不會被蓋住。一張卡片說明哪些名字 Strudel 已經有了——<code>note</code>、
-<code>velocity</code>、<code>beat</code> 是 Strudel 的函式，OAV 不動它們——以及改讀什麼：<code>OAVp5.last.note</code>、<code>OAVp5.last.value</code>、
+<p>在 strudel.cc 上 OAV 會換一套禮貌。載入時不要 MIDI 權限（<code>hardware=click</code>：交給 Strudel 的 <code>midin()</code> 去問）。🎹 面板變成角落的一個小框，高度是視窗的三分之一，程式碼不會被蓋住。一張卡片說明哪些名字 Strudel 已經有了（<code>note</code>、
+<code>velocity</code>、<code>beat</code> 是 Strudel 的函式，OAV 不動它們）以及改讀什麼：<code>OAVp5.last.note</code>、<code>OAVp5.last.value</code>、
 <code>OAVp5.mic.on('beat', fn)</code>。<code>knob1</code>、<code>micLevel</code>、<code>drumPhase</code> 這些名字在那裡都沒人用，照常可讀。</p>
 <h2 id="strudel-recipe-1-knobs-a-phone-and-the-microphone-as-strudel-s-parameters">配方一：旋鈕、手機、麥克風變成 Strudel 的參數<a class="anchor" href="#strudel-recipe-1-knobs-a-phone-and-the-microphone-as-strudel-s-parameters" aria-label="這一節的連結">#</a></h2>
-<p>Strudel 的 <code>signal()</code> 把一個函式變成參數；OAV 的名字就是函式可以回傳的數值。</p>
+<p>Strudel 的 <code>signal()</code> 把一個函式變成參數，OAV 的名字就是函式可以回傳的數值。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">s(<span class="ts">"bd*4"</span>).gain(signal(() =&gt; knob1))
 s(<span class="ts">"hh*8"</span>).lpf(signal(() =&gt; 300 + micLevel * 8000))</code></pre></div>
 <ul>
-<li><code>knob1</code> 跟著螢幕上 🎹 的旋鈕 1、MIDI 控制器的旋鈕 1，或手機（🎹 → 📱 掃碼）。<code>knob(2)</code>、<code>fader1</code>、<code>pad1</code> 也都在。實測：旋鈕 1 轉到 0，大鼓沒有聲音；轉到 127，聽得到（RMS 0.58）。</li>
+<li><code>knob1</code> 跟著螢幕上 🎹 的旋鈕 1、MIDI 控制器的旋鈕 1，或手機（🎹 → 📱 掃碼）。<code>knob(2)</code>、<code>fader1</code>、<code>pad1</code> 也都在。實測：旋鈕 1 轉到 0，大鼓沒有聲音，轉到 127，聽得到（RMS 0.58）。</li>
 <li>Strudel 是在排程時讀值，比聲音早 0.2–0.3 秒：轉旋鈕大約晚這麼多才聽到。</li>
-<li><code>micLevel</code>、<code>bass</code>、<code>mid</code>、<code>treble</code> 是 OAV 對麥克風的分析（Strudel 沒有）；讀到其中一個就會要麥克風。請戴耳機：麥克風會聽到喇叭，<code>gain(signal(() =&gt; micLevel))</code> 會越來越大聲。</li>
+<li><code>micLevel</code>、<code>bass</code>、<code>mid</code>、<code>treble</code> 是 OAV 對麥克風的分析（Strudel 沒有），讀到其中一個就會要麥克風。請戴耳機：麥克風會聽到喇叭，<code>gain(signal(() =&gt; micLevel))</code> 會越來越大聲。</li>
 <li>Strudel 自己的 MIDI 輸入也能接 OAV 的埠，連 Safari 都可以（Safari 沒有 Web MIDI，OAV 的埠是虛擬的）：</li>
 </ul>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js"><span class="tk">const</span> cc = <span class="tk">await</span> midin(<span class="ts">'OAV Virtual MIDI'</span>)
@@ -156,24 +156,24 @@ s(<span class="ts">"bd*4"</span>).gain(cc(74))</code></pre></div>
 <h2 id="strudel-recipe-2-strudel-plays-a-p5-sketch-draws">配方二：Strudel 演奏，p5 草圖畫畫面<a class="anchor" href="#strudel-recipe-2-strudel-plays-a-p5-sketch-draws" aria-label="這一節的連結">#</a></h2>
 <p><strong>同一頁。</strong> 送到 OAV 的埠：</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">note(<span class="ts">"c3 [e3 g3] &lt;a3 b3&gt; c4"</span>).midi(<span class="ts">'OAV Virtual MIDI'</span>)</code></pre></div>
-<p>Strudel 每個音都提早 0.21–0.32 秒交出來，附上它應該響的時刻；OAV 等到那一刻才呼叫 <code>notePressed(note, velocity)</code>（在
+<p>Strudel 每個音都提早 0.21–0.32 秒交出來，附上它應該響的時刻，OAV 等到那一刻才呼叫 <code>notePressed(note, velocity)</code>（在
 Strudel 裡沒有草圖：用 <code>OAVp5.on('notePressed', fn)</code>），CC 推動 <code>knob1</code>，打擊墊照樣打。實測（strudel.cc）：每個音和 Strudel 的時間戳差
-5 ms 以內（10 個音，最晚 4.5 ms；<code>p5/test/strudel-smoke.cjs</code>），<code>drumPhase</code> 跟 Strudel 時鐘的差平均 0.1 ms。從這個埠進來的東西，絕不會再從 OAV 的輸入送回去，所以 <code>midikeys('OAV Virtual MIDI')</code> 接到
+5 ms 以內（10 個音，最晚 4.5 ms，<code>p5/test/strudel-smoke.cjs</code>），<code>drumPhase</code> 跟 Strudel 時鐘的差平均 0.1 ms。從這個埠進來的東西，絕不會再從 OAV 的輸入送回去，所以 <code>midikeys('OAV Virtual MIDI')</code> 接到
 <code>.midi('OAV Virtual MIDI')</code> 只會有一次回音，不會無限循環。</p>
 <p><strong>Strudel 的時鐘。</strong> MIDI 一拍 24 個 clock，一個 cycle 是四拍一小節時就送 96 個：</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">setcps(128 / 60 / 4)
 $: s(<span class="ts">"bd*4, [~ sd]*2, hh*8"</span>)
 $: midicmd(<span class="ts">"clock*96, &lt;start stop&gt;/8"</span>).midi(<span class="ts">'OAV Virtual MIDI'</span>)</code></pre></div>
 <p><code>drumPhase</code>、<code>beatPhase</code>、<code>drumBar</code>、<code>drumStep</code>、<code>drumBpm</code> 都跟著它走。用 <code>startDrums()</code> 開的鼓機會照 Strudel 的速度、在 Strudel 的小節起點上打，跟著它開始和停止（鼓機卡上寫「跟著外部時鐘 · 128 BPM」）。128 bpm 實測：<code>drumPhase</code> 和
-Strudel 的小節差 1.2 ms 以內（中位數 0.04 ms），每一下大鼓和 Strudel 的拍點差 6 ms 以內（跑三次）；Strudel 的 start 會用同一個時間戳送三次，只算一次。沒有時鐘時什麼都不變；<code>clock=off</code> 會忽略時鐘。</p>
+Strudel 的小節差 1.2 ms 以內（中位數 0.04 ms），每一下大鼓和 Strudel 的拍點差 6 ms 以內（跑三次），Strudel 的 start 會用同一個時間戳送三次，只算一次。沒有時鐘時什麼都不變，<code>clock=off</code> 會忽略時鐘。</p>
 <p><strong>另一個分頁，或另一台電腦。</strong> 兩邊設同一個房間。Strudel 的 prebake：</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">window.OAV_P5 = { link: <span class="ts">'my-room'</span> }
 <span class="tk">await</span> <span class="tk">import</span>(<span class="ts">'https://openaudiovisual.com/p5/oav-p5.js'</span>)</code></pre></div>
-<p>p5 草圖（OpenProcessing：寫在那一行之前；或在作品網址加 <code>?sketch_oav_link=my-room</code>）：</p>
+<p>p5 草圖（OpenProcessing：寫在那一行之前，或在作品網址加 <code>?sketch_oav_link=my-room</code>）：</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js">window.OAV_P5 = { link: <span class="ts">'my-room'</span> };
 document.head.prepend(Object.assign(document.createElement(<span class="ts">'script'</span>), { src: <span class="ts">'https://openaudiovisual.com/p5/oav-p5.js'</span> }));</code></pre></div>
-<p>Strudel 送進 OAV 埠的一切——音符、CC、時鐘——都會經由手機用的同一個 relay，送到房間裡其他每一個 OAV 頁面。🎹 會多一個 🔗：有另一頁在時是綠色；面板上寫著房間、頁數和單程時間。收的那一頁在 Strudel 演奏的那一刻才演奏，不是收到就演：它用看過最快的那幾趟、加上兩頁各自量到的來回時間，把兩邊的時鐘對齊（做法寫在 packages/relay/link.js），Strudel 提早四分之一秒的量剛好吃掉路上的時間。一台 Mac 兩個分頁、經由 wss://remote.cheyuwu.com（單程約 61 ms）實測：音符和
-Strudel 的時間戳差 −3 到 +7 ms（跑兩次）。兩台電腦時再加上「來回兩段不一樣長」的誤差（通常幾 ms）。relay 請用預設的（<code>wss://</code>）：Chrome 不讓 strudel.cc 連到你自己電腦或區網裡的 relay（<code>ws://127.0.0.1…</code> 會被它的區網存取檢查擋下）。網路抖得比 Strudel 的提早量還兇時，用 <code>linkdelay=</code>（毫秒）多留一點緩衝。收到的東西不會再轉出去；有程式把房間傳來的音又彈回去，會被當成回音擋下。這個房間同時也是手機的房間：一張 QR 碼能彈房間裡每一頁。</p>
+<p>Strudel 送進 OAV 埠的一切（音符、CC、時鐘）都會經由手機用的同一個 relay，送到房間裡其他每一個 OAV 頁面。🎹 會多一個 🔗：有另一頁在時是綠色，面板上寫著房間、頁數和單程時間。收的那一頁在 Strudel 演奏的那一刻才演奏，不是收到就演：它用看過最快的那幾趟、加上兩頁各自量到的來回時間，把兩邊的時鐘對齊（做法寫在 packages/relay/link.js），Strudel 提早四分之一秒的量剛好吃掉路上的時間。一台 Mac 兩個分頁、經由 wss://remote.cheyuwu.com（單程約 61 ms）實測：音符和
+Strudel 的時間戳差 −3 到 +7 ms（跑兩次）。兩台電腦時再加上「來回兩段不一樣長」的誤差（通常幾 ms）。relay 請用預設的（<code>wss://</code>）：Chrome 不讓 strudel.cc 連到你自己電腦或區網裡的 relay（<code>ws://127.0.0.1…</code> 會被它的區網存取檢查擋下）。網路抖得比 Strudel 的提早量還兇時，用 <code>linkdelay=</code>（毫秒）多留一點緩衝。收到的東西不會再轉出去，有程式把房間傳來的音又彈回去，會被當成回音擋下。這個房間同時也是手機的房間：一張 QR 碼能彈房間裡每一頁。</p>
 <p>畫畫面那一邊的現成例子：<a href="../../../p5/examples/with-strudel/"><code>p5/examples/with-strudel/</code></a>（網址加 ?room=…）。</p>
 <h2 id="strudel-recipe-3-strudel-hydra-and-oav-on-one-page">配方三：Strudel、Hydra、OAV 同一頁<a class="anchor" href="#strudel-recipe-3-strudel-hydra-and-oav-on-one-page" aria-label="這一節的連結">#</a></h2>
 <p>OAV 放在 prebake：</p>
@@ -239,7 +239,7 @@ FAQ）。</p>
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"目錄","tocClose":"關閉目錄"}</script>
-<script type="module" src="../../../assets/docs/docs.js?v=638f96c8"></script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
 <!--/email_off-->
 </body>
 </html>

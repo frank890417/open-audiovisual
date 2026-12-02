@@ -103,6 +103,13 @@ or run), with a one-sentence caption saying what you will see. An example about 
 program. Write only what the code does; what you could not read out of it goes in `tbd`. The Chinese is Traditional Chinese as written in
 Taiwan, with no full-width semicolon `；` and no dash `——` (the check fails on them: use `。` or `，`).
 
+## Page standard
+
+How finished a page has to be and how it looks: [docs/design/page-standard.md](docs/design/page-standard.md). Every page is
+scored by `node tools/check-pages.mjs` (`tests/page-standard.test.js` runs it); a page may get better, never worse, and a new
+page passes every `must` rule. After a page got better: `node tools/check-pages.mjs --prune` and commit the ledger. Which pages
+go first comes from Search Console (`node tools/search-console.mjs`). A page's social card: `tools/make-og.mjs`.
+
 ## Controller data
 
 A profile in `packages/midi/profiles/` carries more than messages: `sysex`, `palette` and a `verifications` log. Never write `"verified": true` without a hardware

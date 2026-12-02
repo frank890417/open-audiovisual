@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'API reference · open-audiovisual',
-    description: 'Look up any name in open-audiovisual: every variable, function, event and option of oav-p5 (micLevel, knob1, startDrums…) and every export of every package, with examples you can run.',
+    description: 'Every name in open-audiovisual: each oav-p5 variable, function, event and option (micLevel, knob1, startDrums…) and each package export, with a sketch that runs.',
     ogDescription: 'Search the open-audiovisual API: oav-p5 variables, functions, events and options, and every package export, each with a runnable example.',
   },
   ldLanguage: 'en',

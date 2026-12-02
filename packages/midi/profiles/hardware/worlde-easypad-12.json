@@ -1,0 +1,23 @@
+{
+ "profile": "worlde-easypad-12",
+ "classCompliant": true,
+ "driverQuote": "Drive free and hot-plug supported.",
+ "driverSource": 0,
+ "power": "usb-bus",
+ "dimensions": "345 × 100 × 20 mm",
+ "weight": "435 g",
+ "editor": {
+  "name": "EASYPAD.12 Software Editor",
+  "url": "http://www.worlde.com.cn/download-120-4.html"
+ },
+ "sources": [
+  {
+   "url": "http://www.worlde.com.cn/productshow-143-84.html",
+   "title": "EASYPAD, Worlde",
+   "read": "2026-12-02"
+  }
+ ],
+ "tbd": [
+  "connector"
+ ]
+}

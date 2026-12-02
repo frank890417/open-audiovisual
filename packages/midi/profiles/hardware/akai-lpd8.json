@@ -1,0 +1,20 @@
+{
+ "profile": "akai-lpd8",
+ "classCompliant": true,
+ "driverQuote": "class compliant unit, which means it can be connected to any computer without any drivers",
+ "driverSource": 0,
+ "power": "usb-bus",
+ "sources": [
+  {
+   "url": "https://support.akaipro.com/en/support/solutions/articles/69000812405-akai-pro-lpd8-mk2-frequently-asked-questions",
+   "title": "LPD8 MK2 frequently asked questions, Akai Professional",
+   "read": "2026-12-02"
+  }
+ ],
+ "tbd": [
+  "connector",
+  "dimensions",
+  "weight",
+  "editor"
+ ]
+}

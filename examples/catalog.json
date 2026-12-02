@@ -518,7 +518,7 @@
           "match": "await createShow({",
           "note": {
             "en": "modules.midi.controllers puts the controller on screen; modules.remote makes the phone one too.",
-            "zh": "modules.midi.controllers 把控制器放上螢幕；modules.remote 讓手機也能當控制器。"
+            "zh": "modules.midi.controllers 把控制器放上螢幕，modules.remote 讓手機也能當控制器。"
           }
         }
       ],
@@ -679,7 +679,7 @@
           "match": "modules: { keys: false, drums: true, audio: 'mic', sound: fa",
           "note": {
             "en": "audio: 'mic' switches the analyzer on; drums: true brings the stand-in.",
-            "zh": "audio: 'mic' 開啟分析器；drums: true 帶來替身。"
+            "zh": "audio: 'mic' 開啟分析器，drums: true 帶來替身。"
           }
         }
       ],
@@ -742,7 +742,7 @@
           "No camera? Play the on-screen piano: the notes move the figure too."
         ],
         "zh": [
-          "打開 🖐 hands。右手拇指捏食指：圖形變緊；捏中指：長出手臂。",
+          "打開 🖐 hands。右手拇指捏食指：圖形變緊，捏中指：長出手臂。",
           "握起左拳：圖案在曼陀羅、利薩如、萬花尺、蛛網之間切換。",
           "沒有鏡頭？彈螢幕鋼琴：音符一樣會帶動圖形。"
         ]
@@ -869,11 +869,11 @@
       },
       "teaches": {
         "en": "A Leap Motion as an instrument; the mouse is a simulated hand when you have none.",
-        "zh": "把 Leap Motion 當樂器，經本機橋接；沒開橋接時用滑鼠模擬手。"
+        "zh": "把 Leap Motion 當樂器，經本機橋接，沒開橋接時用滑鼠模擬手。"
       },
       "summary": {
         "en": "A Leap Motion as an instrument through the local bridge; the mouse simulates hands when no bridge runs.",
-        "zh": "把 Leap Motion 當樂器，經本機橋接；沒開橋接時用滑鼠模擬手。"
+        "zh": "把 Leap Motion 當樂器，經本機橋接，沒開橋接時用滑鼠模擬手。"
       },
       "plays": {
         "en": "Leap Motion · mouse as a simulated hand",
@@ -1184,7 +1184,7 @@
           "match": "text(last == null",
           "note": {
             "en": "notePressed still hands you a number; noteName() writes it back as a name and noteFreq() gives Hz.",
-            "zh": "notePressed 拿到的還是號碼；noteName() 把它寫回音名，noteFreq() 算出赫茲。"
+            "zh": "notePressed 拿到的還是號碼，noteName() 把它寫回音名，noteFreq() 算出赫茲。"
           }
         }
       ],
@@ -1222,7 +1222,7 @@
       "thumb": "assets/home/works/25.webp",
       "alt": {
         "en": "A teal disc with a white hand and a thin ring around it, four dots under its centre and a small scope in the corner showing a bouncing line; env, spring and count values are written at the bottom.",
-        "zh": "一個青綠色的圓盤，中間有白色指針，外面一圈細圓環，圓心下面四顆點，角落的小示波器畫著彈跳的曲線；底下寫著 env、spring、count 現在的值。"
+        "zh": "一個青綠色的圓盤，中間有白色指針，外面一圈細圓環，圓心下面四顆點，角落的小示波器畫著彈跳的曲線，底下寫著 env、spring、count 現在的值。"
       },
       "docs": [
         {
@@ -1251,7 +1251,7 @@
           "match": "const kick = env('kick', 0.01, 0.3);",
           "note": {
             "en": "env() is 1 right after each kick and 0 again 0.3 s later; spring() makes the radius follow it like a mass on a spring.",
-            "zh": "env() 在每下大鼓之後是 1，0.3 秒後回到 0；spring() 讓半徑像彈簧上的重物那樣追著它。"
+            "zh": "env() 在每下大鼓之後是 1，0.3 秒後回到 0，spring() 讓半徑像彈簧上的重物那樣追著它。"
           }
         },
         {
@@ -1261,7 +1261,7 @@
           "match": "const turn = speed(TWO_PI * 0.15);",
           "note": {
             "en": "speed() adds to the angle every second; count('kick', 4) walks 0 to 3, count('kick') is the total, so total ÷ 4 is the colour.",
-            "zh": "speed() 每秒替角度加一點；count('kick', 4) 數 0 到 3，count('kick') 是總數，總數除以 4 就是顏色。"
+            "zh": "speed() 每秒替角度加一點，count('kick', 4) 數 0 到 3，count('kick') 是總數，總數除以 4 就是顏色。"
           }
         },
         {
@@ -1288,11 +1288,11 @@
       },
       "teaches": {
         "en": "OAVp5.drums.edit('bd(3,8), …') swaps the rhythm like typing it, OAVp5.drums.undo() goes back a line, OAVp5.drums.strudelUrl opens the line in Strudel; rhythmChanged() says what the line is now.",
-        "zh": "OAVp5.drums.edit('bd(3,8), …') 像打字一樣換節奏，OAVp5.drums.undo() 回上一行，OAVp5.drums.strudelUrl 把這一行帶去 Strudel；rhythmChanged() 告訴你現在是哪一行。"
+        "zh": "OAVp5.drums.edit('bd(3,8), …') 像打字一樣換節奏，OAVp5.drums.undo() 回上一行，OAVp5.drums.strudelUrl 把這一行帶去 Strudel，rhythmChanged() 告訴你現在是哪一行。"
       },
       "summary": {
         "en": "<code>OAVp5.drums.edit('bd(3,8), …')</code> swaps the rhythm like typing it, <code>OAVp5.drums.undo()</code> goes back a line, <code>OAVp5.drums.strudelUrl</code> opens the line in Strudel; <code>rhythmChanged()</code> says what the line is now.",
-        "zh": "<code>OAVp5.drums.edit('bd(3,8), …')</code> 像打字一樣換節奏，<code>OAVp5.drums.undo()</code> 回上一行，<code>OAVp5.drums.strudelUrl</code> 把這一行帶去 Strudel；<code>rhythmChanged()</code> 告訴你現在是哪一行。"
+        "zh": "<code>OAVp5.drums.edit('bd(3,8), …')</code> 像打字一樣換節奏，<code>OAVp5.drums.undo()</code> 回上一行，<code>OAVp5.drums.strudelUrl</code> 把這一行帶去 Strudel，<code>rhythmChanged()</code> 告訴你現在是哪一行。"
       },
       "plays": {
         "en": "keys 1–4, Z, S · drum machine (🥁)",
@@ -1309,7 +1309,7 @@
       "thumb": "assets/home/works/26.webp",
       "alt": {
         "en": "A circle of sixteen steps with a white hand on the left; on the right the rhythm line bd ~ [~ bd] ~, ~ cp ~ cp, hh(5,8), 'changed by: type', and the three earlier lines; the keys 1 to 4, Z and S explained at the bottom.",
-        "zh": "左邊一圈 16 格、一根白色指針；右邊是節奏那一行 bd ~ [~ bd] ~, ~ cp ~ cp, hh(5,8)、「改自：type」和更早的三行；底下寫著按鍵 1 到 4、Z、S 的用法。"
+        "zh": "左邊一圈 16 格、一根白色指針，右邊是節奏那一行 bd ~ [~ bd] ~, ~ cp ~ cp, hh(5,8)、「改自：type」和更早的三行，底下寫著按鍵 1 到 4、Z、S 的用法。"
       },
       "docs": [
         {
@@ -1423,7 +1423,7 @@
           "match": "world: webtoeWorld({",
           "note": {
             "en": "The stage is a WebToe patch; params flow in as ext('name').",
-            "zh": "舞台是一張 WebToe 節點網路；參數以 ext('name') 流進去。"
+            "zh": "舞台是一張 WebToe 節點網路，參數以 ext('name') 流進去。"
           }
         },
         {
@@ -1654,7 +1654,7 @@
           "Press ● to arm recording, play, and move a knob: the move is written into the lane as new keyframes."
         ],
         "zh": [
-          "按空白鍵，看播放頭走過五條曲線；場景切換，◆ cue 放出閃光與漣漪。",
+          "按空白鍵，看播放頭走過五條曲線，場景切換，◆ cue 放出閃光與漣漪。",
           "拖動一個旋鈕：它從曲線手上接手（琥珀色圓點是你接手的位置，空心圓點是曲線原本會在的位置）。",
           "按 ● 準備錄製，播放時轉動旋鈕：你的動作會寫成這條曲線上的新關鍵影格。"
         ]
@@ -1959,11 +1959,11 @@
       },
       "teaches": {
         "en": "A day of sky as segment lengths: two cuts, a hold, cues, a segment that can crash.",
-        "zh": "有結構的演出：「一天的天空」只寫一次段落長度；導演為每段跑一個模組，?cut=<id> 選版本，空白鍵放行 hold。"
+        "zh": "有結構的演出：「一天的天空」只寫一次段落長度，導演為每段跑一個模組，?cut=<id> 選版本，空白鍵放行 hold。"
       },
       "summary": {
         "en": "A show with structure: \"A day of sky\" written once as segment lengths; a Director runs one module per segment, <code>?cut=&lt;id&gt;</code> picks a version, Space continues a hold.",
-        "zh": "有結構的演出：「一天的天空」只寫一次段落長度；導演為每段跑一個模組，<code>?cut=&lt;id&gt;</code> 選版本，空白鍵放行 hold。"
+        "zh": "有結構的演出：「一天的天空」只寫一次段落長度，導演為每段跑一個模組，<code>?cut=&lt;id&gt;</code> 選版本，空白鍵放行 hold。"
       },
       "plays": {
         "en": "on-screen piano · keyboard: Space, ← →",
@@ -1996,7 +1996,7 @@
         "zh": [
           "按空白鍵：待命段停在結尾（hold），再按一次空白鍵放行。",
           "打開 ?cut=short：同一份總譜，同一場演出，長度減半。",
-          "打開 ?break=dusk：dusk 的模組故意出錯，控台顯示警告，演出照常進行；按 R 把模組救回來。"
+          "打開 ?break=dusk：dusk 的模組故意出錯，控台顯示警告，演出照常進行，按 R 把模組救回來。"
         ]
       },
       "read": [
@@ -2121,11 +2121,11 @@
       },
       "teaches": {
         "en": "The work plus your hands plus its own sound, in one synced video. MIDI takes too.",
-        "zh": "作品疊在鏡頭畫面上，連同作品自己的聲音錄成一個直式 1080×1920 到 4K 的檔案；MIDI 演奏可錄下再重播。"
+        "zh": "作品疊在鏡頭畫面上，連同作品自己的聲音錄成一個直式 1080×1920 到 4K 的檔案，MIDI 演奏可錄下再重播。"
       },
       "summary": {
         "en": "A performance video: the work above the webcam in one vertical 1080×1920 to 4K file with the work's own sound; MIDI takes recorded and played back.",
-        "zh": "演出影片：作品疊在鏡頭畫面上，連同作品自己的聲音錄成一個直式 1080×1920 到 4K 的檔案；MIDI 演奏可錄下再重播。"
+        "zh": "演出影片：作品疊在鏡頭畫面上，連同作品自己的聲音錄成一個直式 1080×1920 到 4K 的檔案，MIDI 演奏可錄下再重播。"
       },
       "plays": {
         "en": "on-screen piano · QWERTY · simulated performer · camera (optional)",
@@ -2159,7 +2159,7 @@
           "Save the take as .json or .mid, or load a .mid back."
         ],
         "zh": [
-          "選尺寸和版型（直式 1080p、4:5、2.7K、4K；stack、pip、side、work），看畫面框怎麼變。",
+          "選尺寸和版型（直式 1080p、4:5、2.7K、4K，stack、pip、side、work），看畫面框怎麼變。",
           "按 ● Rec take，彈點什麼，再按 ▶ Play：演出會把它當成你在彈一樣放回去。",
           "把演奏存成 .json 或 .mid，或讀回一個 .mid。"
         ]
@@ -2192,7 +2192,7 @@
           "match": "const takeRec = new TakeRecorder({ signals, name: 'take' });",
           "note": {
             "en": "A TakeRecorder keeps what you play; a TakePlayer plays it back into the show.",
-            "zh": "TakeRecorder 記下你彈的；TakePlayer 把它放回演出裡。"
+            "zh": "TakeRecorder 記下你彈的，TakePlayer 把它放回演出裡。"
           }
         }
       ],
@@ -2265,7 +2265,7 @@
           "match": "let panel = new ControllerCanvas({ profile: 'arturia-minilab",
           "note": {
             "en": "ControllerCanvas draws a controller profile; Arturia MiniLab 3 by default, any profile in the library.",
-            "zh": "ControllerCanvas 畫出一份控制器設定檔；預設是 Arturia MiniLab 3，資料庫裡任何一台都行。"
+            "zh": "ControllerCanvas 畫出一份控制器設定檔，預設是 Arturia MiniLab 3，資料庫裡任何一台都行。"
           }
         },
         {

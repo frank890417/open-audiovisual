@@ -239,7 +239,7 @@ test('the contents page: every chapter with its first sentence and its sections 
     const s = built.pages[CONTENTS[lang]];
     assert.ok(s.length < 80000, `${lang}: the contents is small (${s.length} bytes; the one page was 580 000)`);
     assert.ok(!/<pre[\s>]/.test(s), `${lang}: no code blocks`);
-    assert.deepEqual(ids(s).sort(), ['main', 'toc', 'top'], `${lang}: no chapter's anchors (they forward to the chapter pages)`);
+    assert.deepEqual(ids(s).sort(), ['main', 'next-step', 'next-step-title', 'toc', 'top'], `${lang}: no chapter's anchors (they forward to the chapter pages); the "where to start" block is the page's own`);
     const items = s.slice(s.indexOf('<ol class="contents"'), s.indexOf('</ol>', s.indexOf('<ol class="contents"')));
     for (const ch of built.chapters[lang]) {
       const href = (lang === 'zh' ? '../../zh/' : '../') + chapterPath(ch.id);

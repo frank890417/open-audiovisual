@@ -1,0 +1,24 @@
+{
+ "profile": "korg-nanokey2",
+ "connector": "Mini-USB",
+ "power": "usb-bus",
+ "dimensions": "325 × 83 × 16 mm",
+ "weight": "244 g",
+ "editor": {
+  "name": "KORG KONTROL Editor",
+  "url": "https://www.korg.com/us/support/download/product/1/133/"
+ },
+ "sources": [
+  {
+   "url": "https://www.korg.com/us/products/computergear/nanokey2/page_1.php",
+   "title": "nanoKEY2 specifications, KORG",
+   "read": "2026-12-02"
+  },
+  {
+   "url": "https://www.korg.com/us/support/download/product/1/133/",
+   "title": "KORG KONTROL Editor downloads, KORG",
+   "read": "2026-12-02"
+  }
+ ],
+ "tbd": []
+}

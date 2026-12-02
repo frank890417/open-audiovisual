@@ -15,7 +15,7 @@ npm run monitor          # node packages/monitor/server.js
 
 ## Chrome 跳出「區域網路」或「這台裝置上的應用程式」的詢問
 
-Chrome 的 Local Network Access（區域網路存取）檢查，會在**公開的** https 頁面要連你自己的電腦或網路時，先跳出權限詢問；從你自己這台機器提供的頁面不在範圍內（[Chrome 部落格](https://developer.chrome.com/blog/local-network-access)）。依 Chrome 版本，它管的範圍是（查證於 2026-10-15）：
+Chrome 的 Local Network Access（區域網路存取）檢查，會在**公開的** https 頁面要連你自己的電腦或網路時，先跳出權限詢問，從你自己這台機器提供的頁面不在範圍內（[Chrome 部落格](https://developer.chrome.com/blog/local-network-access)）。依 Chrome 版本，它管的範圍是（查證於 2026-10-15）：
 
 - Chrome 142：`fetch` 請求（[Chrome 部落格](https://developer.chrome.com/blog/local-network-access)）。
 - Chrome 145：分成兩種權限，一種管區域網路，一種管這台裝置本身，也就是 loopback（[Chrome Platform Status](https://chromestatus.com/feature/5197681148428288)）。
@@ -28,7 +28,7 @@ Chrome 的 Local Network Access（區域網路存取）檢查，會在**公開�
 
 - 按**允許**。如果已經封鎖了，打開這個頁面的網站設定（網址列左邊的圖示），重新允許，再重新載入。
 - 或者從你自己的電腦打開頁面：`node serve.js`，然後開 `http://localhost:8080/…`。那個頁面不是公開網站，Chrome 不會問。排練或教 OAV → OSC → TouchDesigner 這條路，這是最穩的做法。
-- 在 `<iframe>` 裡，跨網域的框架要加 `allow="loopback-network"`；同網域的框架會繼承；加了 `sandbox` 的框架拿不到（在 Chrome 154 上驗證過，見 [Leap 套件說明](https://github.com/frank890417/open-audiovisual/blob/main/packages/leap/README.md)）。
+- 在 `<iframe>` 裡，跨網域的框架要加 `allow="loopback-network"`，同網域的框架會繼承，加了 `sandbox` 的框架拿不到（在 Chrome 154 上驗證過，見 [Leap 套件說明](https://github.com/frank890417/open-audiovisual/blob/main/packages/leap/README.md)）。
 - [裝置體檢](https://openaudiovisual.com/zh/check/)有一顆按鈕，會試連橋接和後台監看，告訴你哪一個有回應。你按了才會連。
 
 ## 手機加入卡片顯示「relay offline」
@@ -37,8 +37,8 @@ Chrome 的 Local Network Access（區域網路存取）檢查，會在**公開�
 
 在靜態主機（openaudiovisual.com、GitHub Pages）上，演出改用**公開中繼**，卡片會寫 `relay ok · … · public relay`，並附 QR code。如果寫的是 `can't reach the relay (wss://remote.cheyuwu.com/relay) — retrying`：
 
-- 網路擋了 WebSocket（有些學校和辦公室的 Wi-Fi 會）：換成手機熱點，或在跟手機同一個網路的筆電上跑 `node serve.js`；
-- 公開中繼忙線或停了：它限制每個位址同時 24 條連線、每分鐘 30 次新連線，一整間教室躲在同一台路由器後面可能就撞到。自己跑一個（`node packages/relay/server.js`），打開演出時加上 `?relay=wss://your.host/relay`；
+- 網路擋了 WebSocket（有些學校和辦公室的 Wi-Fi 會）：換成手機熱點，或在跟手機同一個網路的筆電上跑 `node serve.js`，
+- 公開中繼忙線或停了：它限制每個位址同時 24 條連線、每分鐘 30 次新連線，一整間教室躲在同一台路由器後面可能就撞到。自己跑一個（`node packages/relay/server.js`），打開演出時加上 `?relay=wss://your.host/relay`，
 - 網址裡有 `?relay=off`，遙控被關掉了（這時不會畫卡片）。
 
 手機要開的是 QR code 裡的連結，它帶著房間和中繼。手機顯示已連線卻沒反應的話，檢查兩邊的 `#room` 是不是同一個，以及電腦上的頁面有沒有重新載入成新房間（房間是每個瀏覽器各記一個，換瀏覽器或用無痕視窗會得到另一間）。

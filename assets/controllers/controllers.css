@@ -452,3 +452,13 @@ table code.td { color: var(--sig); white-space: nowrap; }
   .wo-out { grid-template-columns: minmax(0, 1fr); }
   .wo .wm-ch { flex: 1 1 100%; }
 }
+
+/* ───────────── /controllers/<id>/ #connect: plug it in, the driver question, the unit's own facts ───────────── */
+.page-controller #connect .steps { margin-bottom: clamp(24px, 3vw, 40px); }
+.hw-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); align-items: start; }
+.hw-cols h3 { margin: 0 0 12px; }
+.hw-cols p { color: var(--fg-2); max-width: 62ch; }
+.hw-cols q { color: var(--fg); }
+.hw-facts { margin-bottom: 14px; }
+.hw-src { font-size: 14px; color: var(--fg-3); }
+@media (max-width: 760px) { .hw-cols { grid-template-columns: minmax(0, 1fr); } .hw-cols > div + div { margin-top: 28px; } }

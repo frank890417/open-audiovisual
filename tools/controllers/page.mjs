@@ -12,6 +12,8 @@
 // only brings it to life (the live controller, lazy live cards, the builder).
 
 import fs from 'node:fs';
+import { ogImageOf } from '../site/og.mjs';
+import { nextLink } from '../site/next-step.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, REPO, BLOB, TREE, PERSON_ID, SOFTWARE_ID, pageCtx, headBasics, pageNode, breadcrumbNode, homeUrl, topBar, siteFooter, guardEmail, esc, attr } from '../site/chrome.mjs';
@@ -26,7 +28,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const PROFILE_DIR = 'packages/midi/profiles';
 export const HERO_DEFAULT = 'arturia-minilab3';
 export const BUILDER_DEFAULT = 'akai-lpd8';
-export const SECTIONS = ['play', 'catalog', 'choose', 'specs', 'embed', 'model'];
+export const SECTIONS = ['play', 'catalog', 'choose', 'specs', 'embed', 'model', 'next-step'];   // next-step: where to go from the gallery (page standard all.next-step)
 export const ISSUE_NEW = REPO + '/issues/new?template=controller-request.yml';
 export const CONTRIBUTING = BLOB + 'CONTRIBUTING.md';
 export const TYPE_ORDER = ['pad', 'keys', 'knob', 'encoder', 'fader', 'button', 'strip', 'wheel'];
@@ -542,7 +544,7 @@ export function renderPage(t, home, locale) {
   return guardEmail(`<!DOCTYPE html>
 <html lang="${t.htmlLang}">
 <head>
-${headBasics(home, c, { title: t.meta.title, description: t.meta.description, ogDescription: t.meta.ogDescription, ld, pageType: 'controllers_index', sendBar: { [locale]: home.ui.send } })}
+${headBasics(home, c, { title: t.meta.title, description: t.meta.description, ogDescription: t.meta.ogDescription, ogImage: ogImageOf('controllers'), ogImageAlt: t.meta.title, ld, pageType: 'controllers_index', sendBar: { [locale]: home.ui.send } })}
 <link rel="stylesheet" href="${c.root}assets/controllers/controllers.css">
 <noscript><style>.js-only { display: none !important; }</style></noscript>
 <script>${legacyRedirect(cat)}</script>
@@ -731,6 +733,15 @@ ${topBar(home, c)}
         </ul>
       </div>
     </div>
+  </section>
+
+  <section class="sec next-step" id="next-step" aria-labelledby="next-step-title">
+    <header class="sec-head">
+      <p class="eyebrow">${home.next.label}</p>
+      <h2 id="next-step-title">${t.galleryNext.title}</h2>
+      <p class="sec-lede">${t.galleryNext.lede}</p>
+    </header>
+    <p class="next-links">${nextLink(c.to('p5'), 'p5', `${t.galleryNext.p5} →`)} ${nextLink(`${c.root}${locale === 'zh' ? 'zh/' : ''}controllers/web-midi/`, 'controllers', `${t.galleryNext.webMidi} →`)} ${nextLink('verify/', 'controllers', `${t.galleryNext.verify} →`)} ${nextLink(c.to('docs', '#controllers'), 'docs', `${t.galleryNext.docs} →`)}</p>
   </section>
 
 </main>

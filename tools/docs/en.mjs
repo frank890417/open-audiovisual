@@ -3,9 +3,10 @@
 // come from the homepage tables (tools/home/en.mjs), so they are translated once.
 
 export default {
+  start: { title: 'Where to start', lede: 'Four ways in, by what is on your desk.', quick: 'Run it in five minutes', p5: 'Add one line to a p5.js sketch', controllers: 'Find your MIDI controller', examples: 'Open a playable example' },
   meta: {
-    title: 'Documentation · open-audiovisual',
-    description: 'The open-audiovisual handbook: quick start, concepts, writing a world, inputs, mapping, show control, MIDI controllers, phones, signals, packages and AI agents.',
+    title: 'open-audiovisual docs: live audiovisual shows in the browser',
+    description: 'The open-audiovisual handbook: build a live audiovisual show in the browser. Quick start, MIDI controllers, mapping, p5.js, show control, phones and AI agents.',
     ogDescription: 'Every chapter of the handbook, one page each: how to build a live audiovisual show in the browser with open-audiovisual.',
   },
   ldLanguage: 'en',

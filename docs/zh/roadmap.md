@@ -60,7 +60,7 @@
   - [ ] 總譜跟著外部時鐘走，以及送出 clock 與 transport，讓 DAW 當總譜的主時鐘，或跟著總譜走
   - [ ] cut 裡的 `clocks` 表，只有哪一場演出需要引擎跑在兩條不同的時間線上才做（見[總譜與導演](score.md#clocks-why-there-are-none)）
   - [ ] 導演台上的總譜編輯器：拖一段的長度，看每個 cue 跟著移動
-- **訊號錄製與重播**：*MIDI 錄音已經上線*（`@openav/record`：`TakeRecorder`、`TakePlayer`，`.mid` 可進可出；`EventLog` 已經能在錄影時記下任何訊號）。接下來：把完整的訊號流（手、身體、聲音分析）重播給任何一個世界。演奏者不在也能排練。存下來的不只影片，還有手勢。
+- **訊號錄製與重播**：*MIDI 錄音已經上線*（`@openav/record`：`TakeRecorder`、`TakePlayer`，`.mid` 可進可出，`EventLog` 已經能在錄影時記下任何訊號）。接下來：把完整的訊號流（手、身體、聲音分析）重播給任何一個世界。演奏者不在也能排練。存下來的不只影片，還有手勢。
 - **把 `@openav/*` 發布到 npm**，等 1.0 說清楚哪些東西不再變（在那之前：[固定一個版本](getting-started.md#pin-a-version)），文件頁面本身也能用這套框架來演奏。
 - **WebGPU 世界轉接**，等 WebGPU compute 成熟，給粒子與群體代理類的世界用。
 

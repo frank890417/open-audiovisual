@@ -3,9 +3,10 @@
 // 頂部導覽與頁尾的字串來自首頁字串表（tools/home/zh.mjs），整站只翻一次。
 
 export default {
+  start: { title: '從哪裡開始', lede: '看你桌上有什麼，挑一個入口。', quick: '五分鐘跑起來', p5: '在 p5.js 草稿加一行', controllers: '找你的 MIDI 控制器', examples: '打開一個能玩的範例' },
   meta: {
-    title: '文件｜open-audiovisual',
-    description: 'open-audiovisual 使用手冊：快速開始、核心概念、寫世界、輸入、映射、演出控制、MIDI 控制器、手機、訊號、套件與 AI 代理。',
+    title: '文件：在瀏覽器裡做現場影音演出｜open-audiovisual',
+    description: 'open-audiovisual 使用手冊：在瀏覽器裡做一場現場影音演出。快速開始、MIDI 控制器、映射、p5.js、演出控制、手機與 AI 代理。',
     ogDescription: '手冊每一章一頁：用 open-audiovisual 在瀏覽器裡做一場現場影音演出。',
   },
   ldLanguage: 'zh-Hant-TW',

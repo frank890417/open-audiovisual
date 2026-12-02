@@ -1,0 +1,27 @@
+{
+ "profile": "arturia-minilab3",
+ "connector": "USB-C",
+ "classCompliant": true,
+ "driverQuote": "Universal USB-C connectivity; bus-powered, class-compliant",
+ "driverSource": 0,
+ "power": "usb-bus",
+ "dimensions": "54 × 356 × 219 mm",
+ "weight": "1 kg",
+ "editor": {
+  "name": "Arturia MIDI Control Center",
+  "url": "https://www.arturia.com/products/hybrid-synths/minilab-3/resources"
+ },
+ "sources": [
+  {
+   "url": "https://www.arturia.com/products/hybrid-synths/minilab-3/overview",
+   "title": "MiniLab 3, Arturia",
+   "read": "2026-12-02"
+  },
+  {
+   "url": "https://www.arturia.com/products/hybrid-synths/minilab-3/resources",
+   "title": "MiniLab 3 resources, Arturia",
+   "read": "2026-12-02"
+  }
+ ],
+ "tbd": []
+}

@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/home/home.css?v=638f96c8">
-<script type="module" src="../../../assets/search/search.js?v=638f96c8"></script>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="troubleshooting">
-<script defer src="../../../assets/track.js?v=638f96c8"></script>
+<script defer src="../../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/troubleshooting/#article","url":"https://openaudiovisual.com/zh/docs/troubleshooting/","name":"疑難排解｜open-audiovisual","description":"這些都是排練和寫程式時真的遇過的問題，附上解法。每個用 createShow() 做的演出，都會試著把資料串流到 ws://\u003cthe page's host>:7457 的後台監看。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"疑難排解","version":"0.13.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["瀏覽器主控台出現 ws://…:7457 錯誤","Chrome 跳出「區域網路」或「這台裝置上的應用程式」的詢問","手機加入卡片顯示「relay offline」","看不到任何 MIDI 裝置","聽不到 IAC 匯流排上的 DAW","線被拔掉之後，DAW 就沒聲音了","接兩台控制器時，一條路由對兩台都有反應","電腦鍵盤按了沒反應","Learn 綁錯了訊號","時間軸不再推動某個參數","在程式碼裡改了路由，卻什麼都沒變","接到 sound/cutoff 的路由只在 0 和 1 之間動","鏡頭或麥克風啟動不了","沒有聲音","加了那一行的 p5.js 草圖不對勁","Strudel 收不到 OAV Virtual MIDI","在 iPhone 上，手機的傾斜和敲擊都沒作用","部署之後，網站還在跑舊的程式碼","視窗退到背景時，演出變慢","用到 CDN 的範例，連網時能跑，離線就不行","連接埠已經被佔用","輸出視窗打不開，或一直是黑的","照片沒有定位到桌上的某台螢幕"],"position":23,"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/troubleshooting/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/troubleshooting/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"疑難排解","item":"https://openaudiovisual.com/zh/docs/troubleshooting/"}]}]}</script>
-<link rel="stylesheet" href="../../../assets/docs/docs.css?v=638f96c8">
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -144,7 +144,7 @@
 <div class="term" data-lang="bash"><div class="term-bar"><span>bash</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-bash"><span class="tk">npm</span> run monitor          <span class="tc"># node packages/monitor/server.js</span></code></pre></div>
 <p>用 https 開的頁面（openaudiovisual.com、https 通道）不會去連：瀏覽器在 https 頁面上會擋掉 <code>ws://</code>，公開的網站旁邊也沒有監看伺服器。如果你的監看伺服器架在 TLS 後面，就自己把位址傳進去：<code>createShow({ monitor: { url: 'wss://…' } })</code>，自己組裝的演出則是 <code>new MonitorFeed({ url: 'wss://…' })</code>。完全不該去找監看伺服器的機器（沒有後台的演出電腦）就寫 <code>createShow({ monitor: false })</code>：不會建立推送、頁面也不開任何 socket，所以什麼都不會記。</p>
 <h2 id="troubleshooting-chrome-asks-about-the-local-network-or-about-apps-on-this-device">Chrome 跳出「區域網路」或「這台裝置上的應用程式」的詢問<a class="anchor" href="#troubleshooting-chrome-asks-about-the-local-network-or-about-apps-on-this-device" aria-label="這一節的連結">#</a></h2>
-<p>Chrome 的 Local Network Access（區域網路存取）檢查，會在<strong>公開的</strong> https 頁面要連你自己的電腦或網路時，先跳出權限詢問；從你自己這台機器提供的頁面不在範圍內（<a href="https://developer.chrome.com/blog/local-network-access" rel="noopener">Chrome 部落格</a>）。依 Chrome 版本，它管的範圍是（查證於 2026-10-15）：</p>
+<p>Chrome 的 Local Network Access（區域網路存取）檢查，會在<strong>公開的</strong> https 頁面要連你自己的電腦或網路時，先跳出權限詢問，從你自己這台機器提供的頁面不在範圍內（<a href="https://developer.chrome.com/blog/local-network-access" rel="noopener">Chrome 部落格</a>）。依 Chrome 版本，它管的範圍是（查證於 2026-10-15）：</p>
 <ul>
 <li>Chrome 142：<code>fetch</code> 請求（<a href="https://developer.chrome.com/blog/local-network-access" rel="noopener">Chrome 部落格</a>）。</li>
 <li>Chrome 145：分成兩種權限，一種管區域網路，一種管這台裝置本身，也就是 loopback（<a href="https://chromestatus.com/feature/5197681148428288" rel="noopener">Chrome Platform Status</a>）。</li>
@@ -156,15 +156,15 @@
 <ul>
 <li>按<strong>允許</strong>。如果已經封鎖了，打開這個頁面的網站設定（網址列左邊的圖示），重新允許，再重新載入。</li>
 <li>或者從你自己的電腦打開頁面：<code>node serve.js</code>，然後開 <code>http://localhost:8080/…</code>。那個頁面不是公開網站，Chrome 不會問。排練或教 OAV → OSC → TouchDesigner 這條路，這是最穩的做法。</li>
-<li>在 <code>&lt;iframe&gt;</code> 裡，跨網域的框架要加 <code>allow="loopback-network"</code>；同網域的框架會繼承；加了 <code>sandbox</code> 的框架拿不到（在 Chrome 154 上驗證過，見 <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/leap/README.md" rel="noopener">Leap 套件說明</a>）。</li>
+<li>在 <code>&lt;iframe&gt;</code> 裡，跨網域的框架要加 <code>allow="loopback-network"</code>，同網域的框架會繼承，加了 <code>sandbox</code> 的框架拿不到（在 Chrome 154 上驗證過，見 <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/leap/README.md" rel="noopener">Leap 套件說明</a>）。</li>
 <li><a href="../../../zh/check/">裝置體檢</a>有一顆按鈕，會試連橋接和後台監看，告訴你哪一個有回應。你按了才會連。</li>
 </ul>
 <h2 id="troubleshooting-the-phone-join-card-says-relay-offline">手機加入卡片顯示「relay offline」<a class="anchor" href="#troubleshooting-the-phone-join-card-says-relay-offline" aria-label="這一節的連結">#</a></h2>
 <p>在你自己的電腦上，手機中繼住在 <code>serve.js</code> 裡（<code>/relay</code>）。所以頁面如果是從檔案、或從不是 <code>node serve.js</code> 的伺服器打開的，卡片就會寫「relay offline」：請用 <code>node serve.js</code> 跑，再從那裡打開。</p>
 <p>在靜態主機（openaudiovisual.com、GitHub Pages）上，演出改用<strong>公開中繼</strong>，卡片會寫 <code>relay ok · … · public relay</code>，並附 QR code。如果寫的是 <code>can't reach the relay (wss://remote.cheyuwu.com/relay) — retrying</code>：</p>
 <ul>
-<li>網路擋了 WebSocket（有些學校和辦公室的 Wi-Fi 會）：換成手機熱點，或在跟手機同一個網路的筆電上跑 <code>node serve.js</code>；</li>
-<li>公開中繼忙線或停了：它限制每個位址同時 24 條連線、每分鐘 30 次新連線，一整間教室躲在同一台路由器後面可能就撞到。自己跑一個（<code>node packages/relay/server.js</code>），打開演出時加上 <code>?relay=wss://your.host/relay</code>；</li>
+<li>網路擋了 WebSocket（有些學校和辦公室的 Wi-Fi 會）：換成手機熱點，或在跟手機同一個網路的筆電上跑 <code>node serve.js</code>，</li>
+<li>公開中繼忙線或停了：它限制每個位址同時 24 條連線、每分鐘 30 次新連線，一整間教室躲在同一台路由器後面可能就撞到。自己跑一個（<code>node packages/relay/server.js</code>），打開演出時加上 <code>?relay=wss://your.host/relay</code>，</li>
 <li>網址裡有 <code>?relay=off</code>，遙控被關掉了（這時不會畫卡片）。</li>
 </ul>
 <p>手機要開的是 QR code 裡的連結，它帶著房間和中繼。手機顯示已連線卻沒反應的話，檢查兩邊的 <code>#room</code> 是不是同一個，以及電腦上的頁面有沒有重新載入成新房間（房間是每個瀏覽器各記一個，換瀏覽器或用無痕視窗會得到另一間）。</p>
@@ -274,7 +274,7 @@
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"目錄","tocClose":"關閉目錄"}</script>
-<script type="module" src="../../../assets/docs/docs.js?v=638f96c8"></script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
 <!--/email_off-->
 </body>
 </html>

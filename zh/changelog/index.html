@@ -34,14 +34,14 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/home/home.css?v=638f96c8">
-<script type="module" src="../../assets/search/search.js?v=638f96c8"></script>
+<link rel="stylesheet" href="../../assets/home/home.css">
+<script type="module" src="../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="changelog">
-<script defer src="../../assets/track.js?v=638f96c8"></script>
+<script defer src="../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"WebPage","@id":"https://openaudiovisual.com/zh/changelog/#webpage","url":"https://openaudiovisual.com/zh/changelog/","name":"更新紀錄｜open-audiovisual","description":"open-audiovisual 改了什麼，新的在上：p5.js 一行接上的 oav-p5 依版本列出（0.2.4 到 0.8.5），框架與網站依日期列出。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"about":{"@id":"https://openaudiovisual.com/#software"},"dateModified":"2026-12-01","breadcrumb":{"@id":"https://openaudiovisual.com/zh/changelog/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/changelog/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"更新紀錄","item":"https://openaudiovisual.com/zh/changelog/"}]}]}</script>
-<link rel="stylesheet" href="../../assets/docs/docs.css?v=638f96c8">
-<link rel="stylesheet" href="../../assets/examples/pages.css?v=638f96c8">
+<link rel="stylesheet" href="../../assets/docs/docs.css">
+<link rel="stylesheet" href="../../assets/examples/pages.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page changelog-page">
@@ -115,7 +115,7 @@ true（鼓機的，或沒有鼓機時麥克風的）。<code>lag()</code> 把 <c
 <h4 id="changelog-0-8-0">0.8.0<a class="anchor" href="#changelog-0-8-0" aria-label="#">#</a></h4>
 <p>2026-10-16 · <a href="https://github.com/frank890417/open-audiovisual/commit/9bdde95" rel="noopener">9bdde95</a></p>
 <ul>
-<li><strong>收音符號碼的地方，音名也能用。</strong> <code>noteIsDown('C4')</code> 就是 <code>noteIsDown(60)</code>，<code>midi.play('C#4', 0.8)</code> 送出音符 61，新的 <code>midi.isDown('Eb3')</code> 用音名問一個鍵。<code>C4</code>、<code>c#4</code>、<code>Db3</code>、<code>F♯2</code>、<code>C-1</code>（0）到 <code>G9</code>（127）都行；C4 是 60
+<li><strong>收音符號碼的地方，音名也能用。</strong> <code>noteIsDown('C4')</code> 就是 <code>noteIsDown(60)</code>，<code>midi.play('C#4', 0.8)</code> 送出音符 61，新的 <code>midi.isDown('Eb3')</code> 用音名問一個鍵。<code>C4</code>、<code>c#4</code>、<code>Db3</code>、<code>F♯2</code>、<code>C-1</code>（0）到 <code>G9</code>（127）都行，C4 是 60
 （有些軟體，像 Ableton 和 Yamaha，把 60 叫 C3）。Strudel 的小寫寫法（<code>c4 e4 g4</code>）也行。寫錯的音名會停下來，跳出一張卡片告訴你怎麼寫。數字的行為跟以前完全一樣，<code>notePressed(note, velocity)</code> 拿到的仍然是號碼。<a href="../../zh/p5/#p5-note-names">音名</a></li>
 <li><strong>三個換算函式：</strong> <code>noteNumber('C4')</code> 得到 <code>60</code>，<code>noteName(61)</code> 得到 <code>'C#4'</code>（<code>{ flats: true }</code> 是 <code>'Db4'</code>，
 <code>{ octave: false }</code> 是 <code>'C#'</code>），<code>noteFreq('A4')</code> 得到 <code>440</code> 赫茲，給自己合成聲音的草圖用。</li>
@@ -124,14 +124,14 @@ true（鼓機的，或沒有鼓機時麥克風的）。<code>lag()</code> 把 <c
 <h4 id="changelog-0-7-0">0.7.0<a class="anchor" href="#changelog-0-7-0" aria-label="#">#</a></h4>
 <p>2026-10-15 · <a href="https://github.com/frank890417/open-audiovisual/commit/89c05ac" rel="noopener">89c05ac</a></p>
 <ul>
-<li><strong>格子和那一行字是同一個東西。</strong> 點鼓機的格子，那一行字跟著改寫（<code>bd*4</code>、<code>bd(3,8)</code>、<code>[~ sd]*2</code> 這種人會寫的樣子）；直接在樂譜行打字，停手就套用，格子跟著變。打錯的字標紅，鼓機繼續打上一個能用的版本。↶ 或 ⌘Z 回上一步，「複製」給你一行 <code>startDrums("…", 120)</code>，「在 Strudel 打開」把同一個節奏帶去 strudel.cc。<a href="../../zh/p5/#p5-one-line-of-rhythm">一行節奏</a></li>
+<li><strong>格子和那一行字是同一個東西。</strong> 點鼓機的格子，那一行字跟著改寫（<code>bd*4</code>、<code>bd(3,8)</code>、<code>[~ sd]*2</code> 這種人會寫的樣子），直接在樂譜行打字，停手就套用，格子跟著變。打錯的字標紅，鼓機繼續打上一個能用的版本。↶ 或 ⌘Z 回上一步，「複製」給你一行 <code>startDrums("…", 120)</code>，「在 Strudel 打開」把同一個節奏帶去 strudel.cc。<a href="../../zh/p5/#p5-one-line-of-rhythm">一行節奏</a></li>
 <li><strong><code>drawRhythm(x, y, w, h, 'circle')</code>：</strong>把節奏畫在畫布上，三種樣子（<code>grid</code>、<code>circle</code>、<code>spiral</code>），跟著 <code>drumPhase</code> 轉，錄影錄得進去。<a href="../../zh/p5/#p5-the-rhythm-on-the-canvas">畫在畫布上的節奏</a></li>
 <li><strong>像 TouchDesigner CHOP 的數值工具：</strong><code>lag(micLevel, 0.03, 0.4)</code>（Lag CHOP，秒數跟 TouchDesigner 一樣：大約跟上
 90% 的時間）、<code>env('kick', 0.01, 0.3)</code>（Trigger）、<code>speed()</code>、<code>spring()</code>、<code>trail()</code>、<code>slope()</code>、<code>count()</code>，
-<code>draw()</code> 裡一行一個，不用宣告；<code>scope(值, '標籤')</code> 在角落畫出數值的曲線（不會錄進影片），<code>drawTrail()</code> 畫在畫布上。新套件 <code>@openav/chop</code>。</li>
-<li><strong>跟 Strudel 一起用：</strong>在 strudel.cc 載入這一行，旋鈕、手機、麥克風就能當 Strudel 的參數；Strudel 的
+<code>draw()</code> 裡一行一個，不用宣告，<code>scope(值, '標籤')</code> 在角落畫出數值的曲線（不會錄進影片），<code>drawTrail()</code> 畫在畫布上。新套件 <code>@openav/chop</code>。</li>
+<li><strong>跟 Strudel 一起用：</strong>在 strudel.cc 載入這一行，旋鈕、手機、麥克風就能當 Strudel 的參數，Strudel 的
 <code>.midi('OAV Virtual MIDI')</code> 送來的音符照時間戳進到 <code>notePressed</code>（實測誤差最大 4.5 毫秒），它的節拍時鐘讓鼓機和
-<code>drumPhase</code> 跟著走；<code>link=房間名</code> 把音符和時鐘轉到另一個分頁或另一台電腦。新文件〈<a href="../../zh/docs/strudel/">跟 Strudel 一起用</a>〉。</li>
+<code>drumPhase</code> 跟著走，<code>link=房間名</code> 把音符和時鐘轉到另一個分頁或另一台電腦。新文件〈<a href="../../zh/docs/strudel/">跟 Strudel 一起用</a>〉。</li>
 <li>現成草圖：<a href="../../p5/examples/rhythm-visual/"><code>p5/examples/rhythm-visual/</code></a>、<a href="../../p5/examples/lag/"><code>p5/examples/lag/</code></a>、<a href="../../p5/examples/with-strudel/"><code>p5/examples/with-strudel/</code></a>。</li>
 </ul>
 <h4 id="changelog-0-6-0">0.6.0<a class="anchor" href="#changelog-0-6-0" aria-label="#">#</a></h4>
@@ -256,7 +256,7 @@ true（鼓機的，或沒有鼓機時麥克風的）。<code>lag()</code> 把 <c
 <h4 id="changelog-2026-11-06">2026-11-06<a class="anchor" href="#changelog-2026-11-06" aria-label="#">#</a></h4>
 <ul>
 <li><strong>插上匯入的控制器也認得。</strong> 內建設定檔都沒認領時，函式庫會抓那一個檔案並顯示機器。埠名比對用完整的型號名稱，名字相近的不會被認錯。<a href="../../zh/controllers/#imported">資料庫</a></li>
-<li><strong>驗證站能驗燈，也記得進度。</strong> 控制項驗完後，會把碰得到的 LED 全部點亮，有沒亮的再一顆一顆確認；重新整理也接得回來。<a href="../../zh/controllers/verify/">驗證頁</a></li>
+<li><strong>驗證站能驗燈，也記得進度。</strong> 控制項驗完後，會把碰得到的 LED 全部點亮，有沒亮的再一顆一顆確認，重新整理也接得回來。<a href="../../zh/controllers/verify/">驗證頁</a></li>
 </ul>
 <h4 id="changelog-2026-11-05">2026-11-05<a class="anchor" href="#changelog-2026-11-05" aria-label="#">#</a></h4>
 <ul>
@@ -317,7 +317,7 @@ Launchpad Pro MK3、DJ TechTools Midi Fighter Twister、AKAI APC40 mkII，以及
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"","tocButton":"","tocClose":""}</script>
-<script type="module" src="../../assets/docs/docs.js?v=638f96c8"></script>
+<script type="module" src="../../assets/docs/docs.js"></script>
 <!--/email_off-->
 </body>
 </html>

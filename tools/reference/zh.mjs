@@ -5,14 +5,14 @@
 export default {
   meta: {
     title: 'API 參考｜open-audiovisual',
-    description: '查 open-audiovisual 的任何名稱：oav-p5 的每個變數、函式、事件與選項（micLevel、knob1、startDrums…），以及每個套件的每個匯出，附能直接跑的範例。',
+    description: 'open-audiovisual 的每個名稱：oav-p5 的變數、函式、事件與選項（micLevel、knob1、startDrums…），和每個套件的匯出，都附能直接跑的範例。',
     ogDescription: '搜尋 open-audiovisual 的 API：oav-p5 的變數、函式、事件與選項，和每個套件的匯出，每一條都有能執行的範例。',
   },
   ldLanguage: 'zh-Hant-TW',
 
   eyebrow: 'API 參考',
   title: '查一個名稱',
-  lede: 'oav-p5 的每個變數、函式、事件與選項，和每個套件的每個匯出。名稱、簽名與原始碼連結每次建置都從程式碼讀出來；寫在每一條上的說明則在 CI 裡跟程式碼對過，所以新增、改名或刪掉一個名稱，這一頁一定會知道。',
+  lede: 'oav-p5 的每個變數、函式、事件與選項，和每個套件的每個匯出。名稱、簽名與原始碼連結每次建置都從程式碼讀出來，寫在每一條上的說明則在 CI 裡跟程式碼對過，所以新增、改名或刪掉一個名稱，這一頁一定會知道。',
   stats: '{names} 個名稱 · {written} 個有說明',
   statsWaiting: ' · {waiting} 個還沒有說明',
   versions: 'oav-p5 {p5} · 框架 {version}',

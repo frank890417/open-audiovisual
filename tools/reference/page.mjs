@@ -10,12 +10,13 @@
 // handbook's) adds the categories drawer, scroll-spy and copy-link on anchors, because this page is built on the same frame.
 
 import { SITE, BLOB, SOFTWARE_ID, esc, attr, headBasics, pageNode, breadcrumbNode, homeUrl, topBar, siteFooter, guardEmail } from '../site/chrome.mjs';
+import { ogImageOf } from '../site/og.mjs';
 import { inline, highlight } from '../docs/markdown.mjs';
 import { CATEGORIES } from './categories.mjs';
 import { LOADER, P5, parseParams, signatureOf } from './model.mjs';
 import { examplesUsing } from '../examples/uses.mjs';
 import { usesBlock } from '../site/next-step.mjs';
-import { nameSlug } from './slug.mjs';
+import { nameSlug, namePages, NAME_BASE } from './slug.mjs';
 
 const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 export const P5_VERSIONS = ['1.11.11', '2.3.4'];
@@ -192,6 +193,10 @@ export function renderReferencePage(t, home, { c, records, version, p5Version, a
       breadcrumb: { '@id': c.self + '#breadcrumb' },
     }),
     breadcrumbNode(c, [['open-audiovisual', homeUrl(c)], [home.ui.nav.docs, SITE + (L === 'zh' ? 'zh/' : '') + 'docs/'], [t.eyebrow, c.self]]),
+    // the page is also the index of the names that have a page of their own (/docs/reference/<name>/): say so, as a list
+    { '@type': 'CollectionPage', '@id': c.self + '#names', url: c.self, name: t.meta.title, isPartOf: { '@id': c.self + '#article' },
+      mainEntity: { '@type': 'ItemList', numberOfItems: namePages().length,
+        itemListElement: namePages().map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n.id, url: SITE + (L === 'zh' ? 'zh/' : '') + NAME_BASE + n.slug + '/' })) } },
   ];
   const runtime = {
     copy: t.copy, copied: t.copied, linkCopied: t.linkCopied, tocButton: t.tocButton, tocClose: t.tocClose,
@@ -234,7 +239,7 @@ ${body}
   return guardEmail(`<!DOCTYPE html>
 <html lang="${home.htmlLang}">
 <head>
-${headBasics(home, c, { title: t.meta.title, description: t.meta.description, ogDescription: t.meta.ogDescription, ogType: 'article', ld, pageType: 'reference' })}
+${headBasics(home, c, { title: t.meta.title, description: t.meta.description, ogDescription: t.meta.ogDescription, ogImage: ogImageOf('docs/reference'), ogImageAlt: t.meta.title, ogType: 'article', ld, pageType: 'reference' })}
 <link rel="stylesheet" href="${c.root}assets/docs/docs.css?v=${assets.docsCss}">
 <link rel="stylesheet" href="${c.root}assets/reference/reference.css?v=${assets.css}">
 <script>document.documentElement.classList.add('js', 'refpage')</script>

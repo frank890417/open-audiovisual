@@ -13,6 +13,8 @@
 // scroll-spy, the narrow-screen contents drawer, copy buttons and copy-link on heading anchors.
 
 import { SITE, BLOB, SOFTWARE_ID, esc, attr, headBasics, pageNode, breadcrumbNode, homeUrl, topBar, siteFooter, guardEmail } from '../site/chrome.mjs';
+import { ogImageOf } from '../site/og.mjs';
+import { nextLink } from '../site/next-step.mjs';
 import { chapterPath, forwarderScript } from './anchors.mjs';
 
 const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
@@ -69,7 +71,7 @@ export function renderContentsPage(t, home, { c, chapters, version, assets }) {
   return guardEmail(`<!DOCTYPE html>
 <html lang="${home.htmlLang}">
 <head>
-${headBasics(home, c, { title: t.meta.title, description: t.meta.description, ogDescription: t.meta.ogDescription, ld, pageType: 'docs' })}
+${headBasics(home, c, { title: t.meta.title, description: t.meta.description, ogDescription: t.meta.ogDescription, ogImage: ogImageOf('docs'), ogImageAlt: t.meta.title, ld, pageType: 'docs' })}
 <script>${forwarderScript()}</script>
 <link rel="stylesheet" href="${c.root}assets/docs/docs.css?v=${assets.css}">
 </head>
@@ -94,6 +96,13 @@ ${topBar(home, c)}
       ${list}
     </ol>
   </nav>
+
+  <section class="next-step docs-next" id="next-step" aria-labelledby="next-step-title">
+    <p class="eyebrow">${esc(home.next.label)}</p>
+    <h2 id="next-step-title">${esc(t.start.title)}</h2>
+    <p>${esc(t.start.lede)}</p>
+    <p class="next-links">${nextLink(href('quick-start'), 'docs', `${esc(t.start.quick)} →`)} ${nextLink(c.to('p5'), 'p5', `${esc(t.start.p5)} →`)} ${nextLink(c.to('controllers'), 'controllers', `${esc(t.start.controllers)} →`)} ${nextLink(c.to('examples'), 'examples', `${esc(t.start.examples)} →`)}</p>
+  </section>
 </main>
 
 ${siteFooter(home, c)}

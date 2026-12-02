@@ -50,7 +50,9 @@ test('canonical, hreflang trio, lang attribute and og:url point at the right url
     for (const [hl, u] of [['en', url(id, 'en')], ['zh-Hant', url(id, 'zh')], ['x-default', url(id, 'en')]])
       assert.match(s, new RegExp(`<link rel="alternate" hreflang="${hl}" href="${u}">`), `${id} ${lang} hreflang ${hl}`);
     assert.match(s, new RegExp(`<meta property="og:url" content="${url(id, lang)}">`));
-    assert.match(s, /<meta property="og:image" content="https:\/\/openaudiovisual\.com\/assets\/home\/og\.png">/);
+    // its own card (tools/make-og.mjs → assets/og/controllers/<id>.png) when one is drawn, the shared card until then
+    const card = fs.existsSync(path.join(ROOT, `assets/og/controllers/${id}.png`)) ? `assets/og/controllers/${id}.png` : 'assets/home/og.png';
+    assert.match(s, new RegExp(`<meta property="og:image" content="https://openaudiovisual\\.com/${card.replace(/\./g, '\\.')}">`));
     assert.match(s, /<meta name="twitter:card" content="summary_large_image">/);
     assert.match(s, /<meta name="twitter:title" content="[^"]+">/);
   }

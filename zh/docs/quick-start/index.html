@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/home/home.css?v=638f96c8">
-<script type="module" src="../../../assets/search/search.js?v=638f96c8"></script>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="quick-start">
-<script defer src="../../../assets/track.js?v=638f96c8"></script>
+<script defer src="../../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/quick-start/#article","url":"https://openaudiovisual.com/zh/docs/quick-start/","name":"快速開始｜open-audiovisual","description":"挑一個最接近你手上東西的。越往下，東西越大。你需要 Node.js（目前任何一個版本都可以，CI 用 Node 22 跑測試）和一個瀏覽器。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"快速開始","version":"0.13.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["三種進場方式","跑起來","一個檔，不用 clone","固定一個版本","用哪個瀏覽器","你看到的是什麼","不用硬體也能彈","你的第一個世界","做一個新範例","檢查你的成果"],"position":2,"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/quick-start/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/quick-start/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"快速開始","item":"https://openaudiovisual.com/zh/docs/quick-start/"}]}]}</script>
-<link rel="stylesheet" href="../../../assets/docs/docs.css?v=638f96c8">
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -177,7 +177,7 @@ relay（除非你跑 <code>serve.js</code>），後台監看要從 clone 下來�
 <p>不確定你這台裝置能做什麼？打開<a href="../../../zh/check/">裝置體檢</a>。它會看你的瀏覽器、Web MIDI、麥克風、鏡頭和繪圖能力，每一項都告訴你怎麼辦。按了按鈕才會開始，也不會把任何東西送出裝置。</p>
 <p>Web MIDI 是各瀏覽器差最多的一項（出處查證於 2026-10-15）：</p>
 <ul>
-<li><strong>Chrome 和 Edge</strong> 有。演出請用它們。從 Chrome 124 起，任何 MIDI 的使用都會問你要不要允許；以前只有系統專用（system-exclusive）才問（<a href="https://developer.chrome.com/blog/web-midi-permission-prompt" rel="noopener">Chrome 部落格</a>）。</li>
+<li><strong>Chrome 和 Edge</strong> 有。演出請用它們。從 Chrome 124 起，任何 MIDI 的使用都會問你要不要允許，以前只有系統專用（system-exclusive）才問（<a href="https://developer.chrome.com/blog/web-midi-permission-prompt" rel="noopener">Chrome 部落格</a>）。</li>
 <li><strong>Firefox</strong> 桌面版從 108 版起有 Web MIDI，但要先裝 Firefox 的網站權限附加元件（<a href="https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/108" rel="noopener">Firefox 108 版本說明</a>）。</li>
 <li><strong>Safari</strong>（Mac、iPhone、iPad）沒有 Web MIDI（<a href="https://caniuse.com/midi" rel="noopener">caniuse</a>）。WebKit 把它列為不實作，理由是指紋辨識的疑慮（<a href="https://webkit.org/tracking-prevention/" rel="noopener">WebKit</a>），<a href="https://bugs.webkit.org/show_bug.cgi?id=107250" rel="noopener">bug 107250</a> 至今還開著、沒人認領。iPhone 和 iPad 上的 Chrome 底層也是 WebKit，所以一樣沒有。Mac 上有第三方的 Safari 擴充 <a href="https://github.com/triglav-modular/Safari-WebMIDI" rel="noopener">Safari-WebMIDI</a>，我們沒有實測。</li>
 </ul>
@@ -187,7 +187,7 @@ relay（除非你跑 <code>serve.js</code>），後台監看要從 clone 下來�
 <li><strong>把手機當控制器。</strong> 見<a href="../../../zh/docs/phones/">手機、中繼與控制面板</a>。</li>
 <li><strong>iPad 上的瀏覽器 App。</strong> <a href="https://apps.apple.com/app/midiweb-browser/id6757226617" rel="noopener">MIDIWeb Browser</a> 是第三方 App（iOS 17.6 以上），讓網頁用得到 Web MIDI。我們沒有拿它跟 open-audiovisual 一起實測。</li>
 </ul>
-<p>Windows 11 內建的 Windows MIDI Services（2026-02-17 釋出）讓各程式共用 MIDI 埠並附有 loopback，從瀏覽器送 MIDI 到 DAW 不必再裝 loopMIDI（<a href="https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/" rel="noopener">Windows 部落格</a>）；見<a href="../../../zh/docs/controllers/#controllers-play-your-daw-with-it">用它彈你的 DAW</a>。</p>
+<p>Windows 11 內建的 Windows MIDI Services（2026-02-17 釋出）讓各程式共用 MIDI 埠並附有 loopback，從瀏覽器送 MIDI 到 DAW 不必再裝 loopMIDI（<a href="https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/" rel="noopener">Windows 部落格</a>），見<a href="../../../zh/docs/controllers/#controllers-play-your-daw-with-it">用它彈你的 DAW</a>。</p>
 <p>不管哪個瀏覽器，還有兩條規則：</p>
 <ul>
 <li><strong>鏡頭和麥克風</strong>只在安全環境（secure context）裡能用：<code>http://localhost</code> 或 <code>https://</code>。在跑 <code>serve.js</code> 的那台電腦上，請用 <code>localhost</code> 打開演出，不要用它的區域網路位址。</li>
@@ -307,7 +307,7 @@ relay（除非你跑 <code>serve.js</code>），後台監看要從 clone 下來�
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"目錄","tocClose":"關閉目錄"}</script>
-<script type="module" src="../../../assets/docs/docs.js?v=638f96c8"></script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
 <!--/email_off-->
 </body>
 </html>

@@ -67,6 +67,7 @@ export function getFacts({ fresh = false } = {}) {
     controllerCount: cat.all.length,         // every profile: one page each, in both languages
     deviceCount: cat.devices.length,         // real hardware
     genericCount: cat.generic.length,        // generic layouts (keys 25/49/61, 8 faders, 16 pads, …)
+    modelPageCount: cat.devices.length + cat.imported.length,   // every real unit with a page of its own (drawn here + from QLC+)
     controlCount: cat.stats.controls,        // controls on real devices (a keybed counts every key)
     brands: [...new Set(cat.devices.map((d) => d.p.maker).filter(Boolean))],
     docChapters: CHAPTERS.length,

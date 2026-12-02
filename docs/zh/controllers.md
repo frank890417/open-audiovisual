@@ -69,7 +69,7 @@ ctl.on('control', (e) => console.log(e.signal, e.value));
 ## 用它彈你的 DAW
 
 1. macOS：音訊 MIDI 設定 → 視窗 → 顯示 MIDI 工作室 → IAC 驅動程式 → 勾選「裝置已上線」。
-   Windows 11：內建的 Windows MIDI Services（2026-02-17 釋出，24H2、25H2 分批推送）讓各程式共用 MIDI 埠，並附有 loopback；微軟的公告寫明，用 Web MIDI 的網頁也能用（[Windows 部落格](https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/)）。我們沒有拿它跟 open-audiovisual 一起實測。舊版 Windows：安裝 loopMIDI，新增一個埠，這條路仍然可用。
+   Windows 11：內建的 Windows MIDI Services（2026-02-17 釋出，24H2、25H2 分批推送）讓各程式共用 MIDI 埠，並附有 loopback，微軟的公告寫明，用 Web MIDI 的網頁也能用（[Windows 部落格](https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/)）。我們沒有拿它跟 open-audiovisual 一起實測。舊版 Windows：安裝 loopMIDI，新增一個埠，這條路仍然可用。
 2. `<oav-controller profile="akai-lpd8" midi-out="ask">`：按下按鈕才跟瀏覽器要 MIDI，接著選第 1 步那條虛擬 MIDI 線，絕不自己選硬體埠。`midi-out="virtual"` 一載入就打開它，`midi-out="IAC"` 則是指定名稱（Windows 上填你建立的埠名，或 Windows 顯示的埠名）。iframe 用 `?out=ask`、`?out=virtual`、`?out=iac`。
 3. Ableton Live：把那個輸入的 Track 和 Remote 打開。TouchDesigner：放一個 MIDI In CHOP。
    Resolume：到 Preferences → MIDI。

@@ -129,9 +129,9 @@ await audio.enableMic();            // or audio.enableElement(videoEl), or someN
 
 ## Leap Motion
 
-`modules: { leap: true }` 加上一個 `LeapInput`。瀏覽器讀不到感測器，所以每台電腦跑一支小橋接程式：`node packages/leap/bridge/leap-bridge.mjs`（要先裝 Ultraleap Hand Tracking；加 `--mock` 不接感測器也有兩隻會動的假手；macOS 上 `bash packages/leap/bridge/install.sh` 讓它開機就在跑）。它只在本機迴路上提供 `ws://127.0.0.1:6437`。控台的 **L1 · Input** 面板會說哪一段沒接上（橋接、追蹤服務、裝置），並畫出看到的手；面板上的 *simulate* 按鈕把滑鼠變成手。
+`modules: { leap: true }` 加上一個 `LeapInput`。瀏覽器讀不到感測器，所以每台電腦跑一支小橋接程式：`node packages/leap/bridge/leap-bridge.mjs`（要先裝 Ultraleap Hand Tracking，加 `--mock` 不接感測器也有兩隻會動的假手，macOS 上 `bash packages/leap/bridge/install.sh` 讓它開機就在跑）。它只在本機迴路上提供 `ws://127.0.0.1:6437`。控台的 **L1 · Input** 面板會說哪一段沒接上（橋接、追蹤服務、裝置），並畫出看到的手，面板上的 *simulate* 按鈕把滑鼠變成手。
 
-訊號：每一側各有 `leap/hand/<side>/present`、`x|y|z`（手掌在互動空間裡的位置，0..1，y 往上、z 朝向你）、`pinch`、`grab`、`roll|pitch|yaw`（弧度）、`speed`，指尖 `leap/hand/<side>/<finger>/x|y|z`；另有 `leap/hands`、`leap/both/distance`、`leap/status`；脈衝 `pinch-start|pinch-end`、`grab-start|grab-end`（每一側）與 `leap/both/pinch-start|pinch-end`，都有遲滯（捏超過 0.86 才開始、低於 0.5 才結束）。要畫手的關節，讀 `leap.hands`。同一支橋接在 `/v6.json` 回應舊的 `leap.js` 作品，在 `/raw` 送原始的手部資料（見範例 12 與套件 README）。
+訊號：每一側各有 `leap/hand/<side>/present`、`x|y|z`（手掌在互動空間裡的位置，0..1，y 往上、z 朝向你）、`pinch`、`grab`、`roll|pitch|yaw`（弧度）、`speed`，指尖 `leap/hand/<side>/<finger>/x|y|z`，另有 `leap/hands`、`leap/both/distance`、`leap/status`，脈衝 `pinch-start|pinch-end`、`grab-start|grab-end`（每一側）與 `leap/both/pinch-start|pinch-end`，都有遲滯（捏超過 0.86 才開始、低於 0.5 才結束）。要畫手的關節，讀 `leap.hands`。同一支橋接在 `/v6.json` 回應舊的 `leap.js` 作品，在 `/raw` 送原始的手部資料（見範例 12 與套件 README）。
 
 ## 手機與 iPad
 

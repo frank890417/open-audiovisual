@@ -56,7 +56,7 @@
 2026-10-16 · [9bdde95](https://github.com/frank890417/open-audiovisual/commit/9bdde95)
 
 - **收音符號碼的地方，音名也能用。** `noteIsDown('C4')` 就是 `noteIsDown(60)`，`midi.play('C#4', 0.8)` 送出音符 61，
-  新的 `midi.isDown('Eb3')` 用音名問一個鍵。`C4`、`c#4`、`Db3`、`F♯2`、`C-1`（0）到 `G9`（127）都行；C4 是 60
+  新的 `midi.isDown('Eb3')` 用音名問一個鍵。`C4`、`c#4`、`Db3`、`F♯2`、`C-1`（0）到 `G9`（127）都行，C4 是 60
   （有些軟體，像 Ableton 和 Yamaha，把 60 叫 C3）。Strudel 的小寫寫法（`c4 e4 g4`）也行。寫錯的音名會停下來，
   跳出一張卡片告訴你怎麼寫。數字的行為跟以前完全一樣，`notePressed(note, velocity)` 拿到的仍然是號碼。[音名](p5.md#note-names)
 - **三個換算函式：** `noteNumber('C4')` 得到 `60`，`noteName(61)` 得到 `'C#4'`（`{ flats: true }` 是 `'Db4'`，
@@ -67,18 +67,18 @@
 
 2026-10-15 · [89c05ac](https://github.com/frank890417/open-audiovisual/commit/89c05ac)
 
-- **格子和那一行字是同一個東西。** 點鼓機的格子，那一行字跟著改寫（`bd*4`、`bd(3,8)`、`[~ sd]*2` 這種人會寫的樣子）；
+- **格子和那一行字是同一個東西。** 點鼓機的格子，那一行字跟著改寫（`bd*4`、`bd(3,8)`、`[~ sd]*2` 這種人會寫的樣子），
   直接在樂譜行打字，停手就套用，格子跟著變。打錯的字標紅，鼓機繼續打上一個能用的版本。↶ 或 ⌘Z 回上一步，
   「複製」給你一行 `startDrums("…", 120)`，「在 Strudel 打開」把同一個節奏帶去 strudel.cc。[一行節奏](p5.md#one-line-of-rhythm)
 - **`drawRhythm(x, y, w, h, 'circle')`：**把節奏畫在畫布上，三種樣子（`grid`、`circle`、`spiral`），跟著 `drumPhase` 轉，
   錄影錄得進去。[畫在畫布上的節奏](p5.md#the-rhythm-on-the-canvas)
 - **像 TouchDesigner CHOP 的數值工具：**`lag(micLevel, 0.03, 0.4)`（Lag CHOP，秒數跟 TouchDesigner 一樣：大約跟上
   90% 的時間）、`env('kick', 0.01, 0.3)`（Trigger）、`speed()`、`spring()`、`trail()`、`slope()`、`count()`，
-  `draw()` 裡一行一個，不用宣告；`scope(值, '標籤')` 在角落畫出數值的曲線（不會錄進影片），`drawTrail()` 畫在畫布上。
+  `draw()` 裡一行一個，不用宣告，`scope(值, '標籤')` 在角落畫出數值的曲線（不會錄進影片），`drawTrail()` 畫在畫布上。
   新套件 `@openav/chop`。
-- **跟 Strudel 一起用：**在 strudel.cc 載入這一行，旋鈕、手機、麥克風就能當 Strudel 的參數；Strudel 的
+- **跟 Strudel 一起用：**在 strudel.cc 載入這一行，旋鈕、手機、麥克風就能當 Strudel 的參數，Strudel 的
   `.midi('OAV Virtual MIDI')` 送來的音符照時間戳進到 `notePressed`（實測誤差最大 4.5 毫秒），它的節拍時鐘讓鼓機和
-  `drumPhase` 跟著走；`link=房間名` 把音符和時鐘轉到另一個分頁或另一台電腦。新文件〈[跟 Strudel 一起用](strudel.md)〉。
+  `drumPhase` 跟著走，`link=房間名` 把音符和時鐘轉到另一個分頁或另一台電腦。新文件〈[跟 Strudel 一起用](strudel.md)〉。
 - 現成草圖：`p5/examples/rhythm-visual/`、`p5/examples/lag/`、`p5/examples/with-strudel/`。
 
 ### 0.6.0
@@ -216,7 +216,7 @@
 ### 2026-11-06
 
 - **插上匯入的控制器也認得。** 內建設定檔都沒認領時，函式庫會抓那一個檔案並顯示機器。埠名比對用完整的型號名稱，名字相近的不會被認錯。[資料庫](https://openaudiovisual.com/zh/controllers/#imported)
-- **驗證站能驗燈，也記得進度。** 控制項驗完後，會把碰得到的 LED 全部點亮，有沒亮的再一顆一顆確認；重新整理也接得回來。[驗證頁](https://openaudiovisual.com/zh/controllers/verify/)
+- **驗證站能驗燈，也記得進度。** 控制項驗完後，會把碰得到的 LED 全部點亮，有沒亮的再一顆一顆確認，重新整理也接得回來。[驗證頁](https://openaudiovisual.com/zh/controllers/verify/)
 
 ### 2026-11-05
 

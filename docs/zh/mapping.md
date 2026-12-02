@@ -36,7 +36,7 @@ show.mapper.addRoute({ source: 'hand/right/pinch/index', target: 'tightness', cu
 2. **反轉**：如果有 `invert`，`x = 1 − x`。
 3. **曲線**：`x = curve(x)`。
 4. **縮放**：`out = outMin + (outMax − outMin) · x`。
-5. **寫入**：`smooth: 0` 時，直接用 `out` 覆寫參數（並限制在參數的範圍內、對齊它的 `step`）。`smooth > 0` 時，`out` 變成一個目標值，`mapper.update(dt)` 每個影格把參數往它推近一點。`trim` 路由寫的是時間軸的值加上 `out`；`pickup` 路由在旋鈕碰到參數之前什麼都不寫。
+5. **寫入**：`smooth: 0` 時，直接用 `out` 覆寫參數（並限制在參數的範圍內、對齊它的 `step`）。`smooth > 0` 時，`out` 變成一個目標值，`mapper.update(dt)` 每個影格把參數往它推近一點。`trim` 路由寫的是時間軸的值加上 `out`，`pickup` 路由在旋鈕碰到參數之前什麼都不寫。
 
 ## 曲線
 
@@ -84,7 +84,7 @@ show.mapper.addRoute({ source: 'hand/right/pinch/index', target: 'tightness', cu
 
 路由用**覆寫**的方式寫入參數，而覆寫會黏住：映射過來的訊號一動，時間軸就不再推那個參數。清掉覆寫（按參數旁的 ✕，或 `show.params.clearOverride(key)`），參數就交還給時間軸，直到訊號再動一次。
 
-*有平滑*的路由只在滑行的時候寫入。滑到了就停筆，所以按 ✕（或你拖動滑桿）就能把參數拿回來，而且在旋鈕再動之前它都會留在手上；滑到一半按 ✕，滑行就停下。映射器會發現參數在它上一次寫入之後被別人寫過（寫的是同一個數字也認得出來），然後退讓。「再動」指的是真的變了：重送同一個讀數的來源（relay 每秒替每支手機的控制項重送一次）拿不回參數。背後的規則見[誰握著一個值](#who-holds-a-value)。路由靜音之後就不再寫入，參數維持原本的值（靜音的 `trim` 會把偏移還回去）。
+*有平滑*的路由只在滑行的時候寫入。滑到了就停筆，所以按 ✕（或你拖動滑桿）就能把參數拿回來，而且在旋鈕再動之前它都會留在手上，滑到一半按 ✕，滑行就停下。映射器會發現參數在它上一次寫入之後被別人寫過（寫的是同一個數字也認得出來），然後退讓。「再動」指的是真的變了：重送同一個讀數的來源（relay 每秒替每支手機的控制項重送一次）拿不回參數。背後的規則見[誰握著一個值](#who-holds-a-value)。路由靜音之後就不再寫入，參數維持原本的值（靜音的 `trim` 會把偏移還回去）。
 
 取代式的路由握著參數的時候，時間軸的曲線就被丟在一邊。如果旋鈕只該*微調*時間軸，或是放開手就該*還給它*，請看下一節。
 
@@ -134,9 +134,9 @@ show.mapper.addRoute({ source: 'midi/cc/74', target: 'hue', mode: 'trim', outMin
 
 `release: 4` 的意思是：訊號 4 秒沒有動，路由就放手。「動」指的是變化超過輸入窗的 0.1%，從上次算動過的位置開始量，所以慢慢飄也算動，而一直重送同一個值的來源不算。放手時：
 
-- `smooth: 0`：參數當場回到時間軸；
-- `smooth > 0`：用大約三倍 `smooth` 秒淡進時間軸，然後清掉覆寫（`trim` 是把偏移淡到 0）；
-- 放手之後，路由要等來源*再動*才會接管：一直重送同一個值的來源拿不回參數；
+- `smooth: 0`：參數當場回到時間軸，
+- `smooth > 0`：用大約三倍 `smooth` 秒淡進時間軸，然後清掉覆寫（`trim` 是把偏移淡到 0），
+- 放手之後，路由要等來源*再動*才會接管：一直重送同一個值的來源拿不回參數，
 - 它只清自己寫的。如果這段時間滑桿已經接手，就讓它留著。
 
 ```js
@@ -263,7 +263,7 @@ https://openaudiovisual.com/examples/01-hello-particles/?map=https://example.com
 https://openaudiovisual.com/examples/01-hello-particles/?map=maps/stage-left.json
 ```
 
-`?map=<網址>` 在頁面打開時抓檔案，像匯入一樣載入。只接受**同源**位址（含相對路徑）或絕對的 **https** 位址；指向其他主機的 `http:`、`data:`、`javascript:`、`file:`，以及帶帳號密碼的位址都會被拒絕。跨站的檔案要有 CORS（`Access-Control-Allow-Origin: *`；raw GitHub 和 gist 都有）。演出照常開始：位址被拒、抓取失敗或檔案有問題時，面板會顯示原因，路由維持原樣。明確寫的 `?map=` 優先於被記住的接線，載入的內容也會像匯入一樣被記住。程式裡 `createShow({ map: 'maps/a.json' })` 效果相同，`map: false` 則忽略 `?map=`。
+`?map=<網址>` 在頁面打開時抓檔案，像匯入一樣載入。只接受**同源**位址（含相對路徑）或絕對的 **https** 位址，指向其他主機的 `http:`、`data:`、`javascript:`、`file:`，以及帶帳號密碼的位址都會被拒絕。跨站的檔案要有 CORS（`Access-Control-Allow-Origin: *`，raw GitHub 和 gist 都有）。演出照常開始：位址被拒、抓取失敗或檔案有問題時，面板會顯示原因，路由維持原樣。明確寫的 `?map=` 優先於被記住的接線，載入的內容也會像匯入一樣被記住。程式裡 `createShow({ map: 'maps/a.json' })` 效果相同，`map: false` 則忽略 `?map=`。
 
 ### 自動記住
 

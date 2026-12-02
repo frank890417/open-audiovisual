@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/home/home.css?v=638f96c8">
-<script type="module" src="../../../assets/search/search.js?v=638f96c8"></script>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="phones">
-<script defer src="../../../assets/track.js?v=638f96c8"></script>
+<script defer src="../../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/phones/#article","url":"https://openaudiovisual.com/zh/docs/phones/","name":"手機、中繼與控制面板｜open-audiovisual","description":"手機和 iPad 可以當控制器，能用的有動作感測器、一台鋼琴，還有一個照世界的參數自動長出來、類似 TouchOSC 的控制面板。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"手機、中繼與控制面板","version":"0.13.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["架設","手機 app","iOS 與 HTTPS","演出端","控制面板元件","版面 JSON","autoSurface","手寫版面","主題與手機輔助函式","中繼","演出頁面跑在手機上","安全性"],"position":18,"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/phones/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/phones/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"手機、中繼與控制面板","item":"https://openaudiovisual.com/zh/docs/phones/"}]}]}</script>
-<link rel="stylesheet" href="../../../assets/docs/docs.css?v=638f96c8">
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -148,9 +148,9 @@
 <h3 id="phones-on-openaudiovisual-com-and-any-static-host">在 openaudiovisual.com（以及任何靜態主機）<a class="anchor" href="#phones-on-openaudiovisual-com-and-any-static-host" aria-label="這一節的連結">#</a></h3>
 <p>那裡沒有 <code>serve.js</code>，也就沒有自己的中繼。宣告了 <code>modules: { remote: true }</code> 的演出會改接<strong>公開中繼</strong>（<code>wss://remote.cheyuwu.com/relay</code>），卡片上會寫 <code>public relay</code>。在電腦上打開<a href="../../../examples/08-remote-surface/">範例 08</a>，用手機掃 QR code，手機上的推桿就能推動演出。</p>
 <ul>
-<li><strong>房間是隨機的</strong>（<code>show-</code> 加 10 個字元），第一次進來產生，記在這個瀏覽器的 <code>localStorage</code>，重新整理還是同一間，兩位訪客也不會撞進同一間。演出裡宣告的房間名（<code>room: 'main'</code>）在這裡會被忽略，原因就在這；網址上的 <code>?room=class-7</code> 永遠優先，教室裡要大家進同一場演出就用這個。</li>
-<li><code>?relay=wss://your.host/relay</code> 用你自己的中繼（手機連結會一併帶上）；<code>?relay=off</code> 把那一頁的遙控關掉。</li>
-<li>選哪個中繼由 <code>@openav/remote/relay-pick</code> 的 <code>pickRelay()</code> 決定：本機或區域網路（<code>localhost</code>、<code>192.168.x.x</code>、<code>*.local</code>…）照舊用同源的 <code>/relay</code>，行為完全不變；其他主機一律用公開中繼。</li>
+<li><strong>房間是隨機的</strong>（<code>show-</code> 加 10 個字元），第一次進來產生，記在這個瀏覽器的 <code>localStorage</code>，重新整理還是同一間，兩位訪客也不會撞進同一間。演出裡宣告的房間名（<code>room: 'main'</code>）在這裡會被忽略，原因就在這，網址上的 <code>?room=class-7</code> 永遠優先，教室裡要大家進同一場演出就用這個。</li>
+<li><code>?relay=wss://your.host/relay</code> 用你自己的中繼（手機連結會一併帶上），<code>?relay=off</code> 把那一頁的遙控關掉。</li>
+<li>選哪個中繼由 <code>@openav/remote/relay-pick</code> 的 <code>pickRelay()</code> 決定：本機或區域網路（<code>localhost</code>、<code>192.168.x.x</code>、<code>*.local</code>…）照舊用同源的 <code>/relay</code>，行為完全不變，其他主機一律用公開中繼。</li>
 <li>公開中繼沒有帳號，也沒有身分驗證。房間名稱是唯一的祕密，所以 QR code 要當成祕密看待：掃到的人就能操控那場演出。不要把它放進會分享出去的簡報。</li>
 </ul>
 <h2 id="phones-the-phone-app">手機 app<a class="anchor" href="#phones-the-phone-app" aria-label="這一節的連結">#</a></h2>
@@ -285,7 +285,7 @@ feedbackFor(state, bindings);                <span class="tc">// [{ name, value 
 </table></div>
 <p>訊息是 JSON：<code>{"type":"signal","name":"phone/ab12/tilt/x","value":0.3,"t":…,"pulse"?:true}</code>、<code>{"type":"batch","items":[…]}</code>、<code>ping</code>/<code>pong</code>、<code>status</code>（各角色的連線數）、<code>feedback</code>、<code>config</code>、<code>sync</code>。用戶端遇到不認得的類型就略過。runner 離開時，房間會清掉它的 config。超過 256 KB 的訊息直接略過，超過 1 MB 的 frame 會讓連線直接關閉。不再回應 ping 的手機（螢幕鎖定、Wi-Fi 斷了），大約 40 秒內會被移除。
 <code>attachRelay(server, { maxMessageChars, maxBytes })</code> 可以把這兩個上限調高。</p>
-<p>演出頁面也用同樣的房間一起演同一場：主控端的 <code>sync</code> 訊息（<code>{"type":"sync","v":1,"kind":"frame",…}</code>；<code>"to":"&lt;id&gt;"</code> 指定單一對象）送給房間裡的從屬端，從屬端的訊息送給主控端，其他人都聽不到（<a href="../../../zh/docs/show-control/#show-control-several-pages-one-show">好幾個頁面，一場演出</a>）。</p>
+<p>演出頁面也用同樣的房間一起演同一場：主控端的 <code>sync</code> 訊息（<code>{"type":"sync","v":1,"kind":"frame",…}</code>，<code>"to":"&lt;id&gt;"</code> 指定單一對象）送給房間裡的從屬端，從屬端的訊息送給主控端，其他人都聽不到（<a href="../../../zh/docs/show-control/#show-control-several-pages-one-show">好幾個頁面，一場演出</a>）。</p>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js"><span class="tk">import</span> { RelayClient, bindSignals } <span class="tk">from</span> <span class="ts">'@openav/relay'</span>;
 
 <span class="tk">const</span> show = <span class="tk">new</span> RelayClient({ role: <span class="ts">'runner'</span>, room: <span class="ts">'main'</span> }).connect();
@@ -345,7 +345,7 @@ button.onclick = <span class="tk">async</span> () =&gt; { <span class="tk">await
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"目錄","tocClose":"關閉目錄"}</script>
-<script type="module" src="../../../assets/docs/docs.js?v=638f96c8"></script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
 <!--/email_off-->
 </body>
 </html>

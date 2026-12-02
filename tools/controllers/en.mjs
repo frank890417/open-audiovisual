@@ -13,7 +13,7 @@ export default {
 
   meta: {
     title: 'MIDI controller library: CC & note maps · open-audiovisual',
-    description: `${facts.deviceCount} MIDI controllers modeled as JSON: every knob, pad and key with its exact MIDI message and source. Play on screen, embed with one line.`,
+    description: `${facts.modelPageCount} MIDI controllers, a page each: every knob, pad and key with its exact MIDI message and source. Play on screen, send MIDI to TouchDesigner.`,
     ogDescription: 'Every knob, pad and key with its exact MIDI message and its source. Play it on screen, plug the real one in, embed it with one line.',
     ldName: 'open-audiovisual MIDI controller profiles',
     ldDescription: 'Machine-readable MIDI implementation charts for hardware controllers: faceplate layout, every control\'s MIDI message, LED feedback, port-name matching and cited sources, as JSON (MIT).',
@@ -108,6 +108,7 @@ export default {
   },
 
   // "not here?" on the gallery and on every device page
+  galleryNext: { title: 'From a controller to a work', lede: 'Found yours? Here is where it goes next.', p5: 'Play a p5.js sketch with it', webMidi: 'No controller? Use the browser as one', verify: 'Check a unit against its data', docs: 'How controllers fit the framework' },
   request: {
     title: 'Not on the list?',
     text: 'Open an issue with the brand and model, whether you have the unit and a link to the manual. A profile is one JSON file, so if you would rather write it yourself, the steps are in <a href="#model">Add your controller</a>.',
@@ -266,6 +267,32 @@ export default {
     unvNone: 'No control is flagged unverified.',
     channelWord: ['channel {list}', 'channels {list}'],
     facts: { layout: 'Layout', layoutAuto: 'generated automatically', license: 'Data licence', licenseQlc: 'Apache-2.0, from QLC+ (<a href="{notice}">NOTICE</a>)', checked: 'Checked on hardware', checkedNone: 'not yet', checkedSome: '{n} of {total} controls, last on {date}', maker: 'Maker', controls: 'Controls', messages: 'Messages', channels: 'MIDI channels', led: 'LED feedback', ledYes: 'yes, lights are driven by MIDI', ledNo: 'none sent', signals: 'Signals', port: 'Port name matches', portNone: 'none: assign by hand, then learn', kind: 'Kind', kindDevice: 'hardware device', kindGeneric: 'generic layout' },
+    connect: {
+      eyebrow: 'Connect',
+      title: 'Plug in {name}',
+      lede: 'What it takes: the unit, a USB cable, and Chrome or Edge on a computer. Nothing to install for this page.',
+      steps: [
+        { t: 'Plug it in', x: 'A USB cable from {name} to the computer.{connector}' },
+        { t: 'Press Connect', x: 'At the top of this page, then allow MIDI when the browser asks. Chrome and Edge have Web MIDI, Firefox asks you to allow the site first, Safari and iPad have none.' },
+        { t: 'Move a control', x: 'The page finds the unit by the name of its MIDI port and the faceplate follows your hand. Nothing leaves the page until you press Send MIDI.' },
+      ],
+      connectorText: ' The unit has a {connector} port.',
+      portsNone: 'pick it from the list',
+      driverTitle: 'Does {name} need a driver?',
+      driverClass: '{maker} says it is class compliant: <q>{quote}</q> (<a href="{url}">{title}</a>, read {date}). macOS, Windows and Linux use it as a MIDI device without a driver.',
+      driverSaid: 'In {maker}\'s words: <q>{quote}</q> (<a href="{url}">{title}</a>, read {date}).',
+      driverUnknown: 'We have not found a statement from {maker} about drivers for it yet.',
+      driverTest: 'The test that settles it on your computer: press Connect at the top. If {name} is in the list, the computer already speaks to it, and this page, TouchDesigner and your DAW need no extra driver for it.',
+      genericNote: '{name} is a layout, not a product: any USB MIDI controller your computer lists works with it. Press Learn and move your controls in order.',
+      hwTitle: 'The unit',
+      hw: { connector: 'USB port', power: 'Power', dimensions: 'Size', weight: 'Weight', editor: 'Maker\'s editor' },
+      power: { 'usb-bus': 'from the USB cable (bus powered)', battery: 'a built-in rechargeable battery (2000 mAh)' },
+      read: 'read {date}',
+      sources: 'From {list}.',
+      tbd: 'Not confirmed yet: {list}.',
+      none: 'No facts about the box itself yet (port, power, size), because we only write what the maker\'s own page says. Have the manual? <a href="{href}">Tell us</a>.',
+      noUnit: 'No {name} at hand? <a href="{href}">Use the browser as a MIDI controller</a>: faders, pads and an XY pad that send MIDI into TouchDesigner.',
+    },
     out: {
       eyebrow: 'Web MIDI out',
       title: 'Send {name} into TouchDesigner',

@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/home/home.css?v=638f96c8">
-<script type="module" src="../../../assets/search/search.js?v=638f96c8"></script>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="score">
-<script defer src="../../../assets/track.js?v=638f96c8"></script>
+<script defer src="../../../assets/track.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.13.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/score/#article","url":"https://openaudiovisual.com/zh/docs/score/","name":"總譜與導演｜open-audiovisual","description":"一場演出長大之後，需要一個能跟著長大的結構。總譜（@openav/score）把演出寫成一段一段、只有「長度」的段落，導演則負責執行每一段的程式。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"總譜與導演","version":"0.13.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["核心想法：只寫長度，不寫秒數","cut","總譜 Score","cue","Hold","段落模組","導演 Director","搭配 createShow 使用","導演台","Score to MIDI","為什麼沒有引擎時鐘","不用 createShow","排練檢查清單"],"position":9,"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/score/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/score/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"總譜與導演","item":"https://openaudiovisual.com/zh/docs/score/"}]}]}</script>
-<link rel="stylesheet" href="../../../assets/docs/docs.css?v=638f96c8">
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -165,11 +165,11 @@
 <tr><td><code>linger</code></td><td>段落結束後，它的模組再繼續跑幾秒（餘韻、衰減的尾巴），預設 0</td></tr>
 <tr><td><code>hold</code></td><td>播放到這一段的段尾就停住，等操作者放行（<a href="#score-hold">Hold</a>）</td></tr>
 <tr><td><code>module</code></td><td>負責演出它的模組名稱，不是段落自己的 id 時才需要</td></tr>
-<tr><td><code>meta</code></td><td>作品想掛在段落上的任何其他資料（層、色盤、事件窗口）：總譜不讀的一個物件，以 <code>segment.meta</code> 原樣交還。總譜不認得的其他欄位也會一併放進 <code>meta</code>；明寫的 <code>meta</code> 同名項目優先</td></tr>
+<tr><td><code>meta</code></td><td>作品想掛在段落上的任何其他資料（層、色盤、事件窗口）：總譜不讀的一個物件，以 <code>segment.meta</code> 原樣交還。總譜不認得的其他欄位也會一併放進 <code>meta</code>，明寫的 <code>meta</code> 同名項目優先</td></tr>
 </tbody>
 </table></div>
 <p>衍生 cut 會縮放 <code>dur</code>、<code>linger</code> 和 <code>{ s }</code> 形式的 cue，所以 cue 在音樂裡的位置不變。比例形式的 cue 本來就不需要動。</p>
-<p><code>meta</code> 對總譜來說就是純資料：建立 cut 時複製一層（之後再改你的來源物件，不會有任何影響），衍生 cut 和它的來源 cut 共用同一份 <code>meta</code>，模組用 <code>ctx.segment.meta</code> 讀。請當成唯讀。<code>segment.meta</code> 永遠是物件，沒有就是 <code>{}</code>；<code>meta</code> 不是物件會是 <code>ScoreError</code>。</p>
+<p><code>meta</code> 對總譜來說就是純資料：建立 cut 時複製一層（之後再改你的來源物件，不會有任何影響），衍生 cut 和它的來源 cut 共用同一份 <code>meta</code>，模組用 <code>ctx.segment.meta</code> 讀。請當成唯讀。<code>segment.meta</code> 永遠是物件，沒有就是 <code>{}</code>，<code>meta</code> 不是物件會是 <code>ScoreError</code>。</p>
 <p>cut 在建立總譜時就會檢查。id 重複、<code>dur</code> 等於或小於 0、<code>from</code> 指到不存在的 cut、<code>scale</code> 等於或小於 0、cut 衍生自己、cue 落在段落外面、<code>acts</code> 不是字串，每一種都會丟出 <code>ScoreError</code>，訊息裡寫明是哪個 cut、哪一段、為什麼，而且一次把所有問題列出來。有問題的總譜上不了台。</p>
 <h2 id="score-the-score">總譜 Score<a class="anchor" href="#score-the-score" aria-label="這一節的連結">#</a></h2>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>複製</button></div><pre><code class="language-js"><span class="tk">import</span> { Score } <span class="tk">from</span> <span class="ts">'@openav/score'</span>;
@@ -188,7 +188,7 @@
 <tr><td><code>cut</code>、<code>title</code>、<code>segments</code>、<code>startT</code></td><td>目前的 cut，以及 <code>reset</code> 要回到哪裡</td></tr>
 <tr><td><code>cuts</code></td><td>每個 cut 的 <code>{ id, title, total, from, scale, base }</code>，做版本選單用</td></tr>
 <tr><td><code>scale</code>、<code>base</code>、<code>baseTime(T)</code></td><td>這個 cut 相對於它最終衍生來源的總倍率、那個來源的 id，以及用來源 cut 表示的 <code>T</code></td></tr>
-<tr><td><code>locate(T)</code>、<code>timeAt(id, p)</code></td><td>演出時間 ↔ 所在的段落和走了多少：<code>locate(45)</code> 是 <code>{ id: 'noon', index: 2, p: 0.5, t: 15 }</code>（<code>t</code> 是段內第幾秒；演出之外 <code>p</code> 會小於 0 或大於 1），<code>timeAt('noon', 0.5)</code> 是它的反函數，用這個 cut 的秒數（這個 cut 沒有的 id 回 <code>NaN</code>）</td></tr>
+<tr><td><code>locate(T)</code>、<code>timeAt(id, p)</code></td><td>演出時間 ↔ 所在的段落和走了多少：<code>locate(45)</code> 是 <code>{ id: 'noon', index: 2, p: 0.5, t: 15 }</code>（<code>t</code> 是段內第幾秒，演出之外 <code>p</code> 會小於 0 或大於 1），<code>timeAt('noon', 0.5)</code> 是它的反函數，用這個 cut 的秒數（這個 cut 沒有的 id 回 <code>NaN</code>）</td></tr>
 <tr><td><code>rootSegments</code>、<code>allSegmentIds()</code></td><td>這個 cut 衍生來源那個 cut 的段落，用那個 cut 的秒數（automation 就是對著它寫的），以及所有 cut 的 id</td></tr>
 </tbody>
 </table></div>
@@ -416,7 +416,7 @@ timeline.onSeek((t, kind) =&gt; (kind === <span class="ts">'reset'</span> ? dire
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"目錄","tocClose":"關閉目錄"}</script>
-<script type="module" src="../../../assets/docs/docs.js?v=638f96c8"></script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
 <!--/email_off-->
 </body>
 </html>

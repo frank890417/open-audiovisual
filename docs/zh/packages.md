@@ -22,7 +22,7 @@
 |---|---|
 | `Signals` | `new Signals()` · `define(name, { kind, min, max, unit, description, source })` · `set(name, value)` · `pulse(name, payload = 1)` · `get(name)` · `norm(name)` → 0..1 · `on(name, cb(value, name))` → 取消訂閱函式 · `onAny(cb(name, value, meta))` → 取消訂閱函式 · `list()` → `[{ name, value, at, kind, min, max, … }]` |
 | `Params` | `new Params(schema = [])` · `add(entries)` · `get(key)` · `clamp(key, v)` · `override(key, v)` · `clearOverride(key)` · `clearAllOverrides()` · `isOverridden(key)` · `firePulse(key)` · `onPulse(key, cb)` → 取消訂閱函式 · `resolve(base)` → 狀態 · `schema`、`overrides` |
-| `Loop` | `new Loop(onFrame(dt, now), { maxDt = 0.1, clock, raf, manual = false, heartbeat })` · `start()` · `stop()` · `step(dt)` → `boolean`（跑一個長度 `dt` 秒的影格，不夾上限）· `fps`、`running`、`manual`。`clock()` → 毫秒（預設 `performance.now`），`raf(cb)` → 下一格（預設 `requestAnimationFrame`）；注入 `raf` 或 `manual` 會關掉分頁藏起來時的 Worker 心跳（`heartbeat: true` 可打開）。見[自己驅動影格](show-control.md#driving-the-frames-yourself) |
+| `Loop` | `new Loop(onFrame(dt, now), { maxDt = 0.1, clock, raf, manual = false, heartbeat })` · `start()` · `stop()` · `step(dt)` → `boolean`（跑一個長度 `dt` 秒的影格，不夾上限）· `fps`、`running`、`manual`。`clock()` → 毫秒（預設 `performance.now`），`raf(cb)` → 下一格（預設 `requestAnimationFrame`），注入 `raf` 或 `manual` 會關掉分頁藏起來時的 Worker 心跳（`heartbeat: true` 可打開）。見[自己驅動影格](show-control.md#driving-the-frames-yourself) |
 | `Bus` | `new Bus()` · `on(event, cb)` → 取消訂閱函式 · `off(event, cb)` · `emit(event, payload)` |
 
 ```js
@@ -35,7 +35,7 @@ signals.set('breath/pressure', 0.4);
 
 ## @openav/show
 
-膠水 · `createShow(options)`：呼叫一次，以一個世界為中心組好整場演出，再把每個部分交給你。選項、模組和回傳值見[演出控制](show-control.md#createshow)；`loop`、`monitor`、`console`（控台的 `keys`）決定誰來給影格、後台推送送去哪裡、哪些鍵操作控台。`sync` 讓這個頁面成為好幾個演同一場的頁面之一（主控端或從屬端，見 [`@openav/sync`](#openav-sync)）。同一個頁面加上 `?output` 就是乾淨的輸出：只剩黑底上的舞台，沒有控台（[`@openav/output`](#openav-output)）。
+膠水 · `createShow(options)`：呼叫一次，以一個世界為中心組好整場演出，再把每個部分交給你。選項、模組和回傳值見[演出控制](show-control.md#createshow)，`loop`、`monitor`、`console`（控台的 `keys`）決定誰來給影格、後台推送送去哪裡、哪些鍵操作控台。`sync` 讓這個頁面成為好幾個演同一場的頁面之一（主控端或從屬端，見 [`@openav/sync`](#openav-sync)）。同一個頁面加上 `?output` 就是乾淨的輸出：只剩黑底上的舞台，沒有控台（[`@openav/output`](#openav-output)）。
 
 ```js
 import { createShow } from '@openav/show';
@@ -152,10 +152,10 @@ L1 輸入與 L4 輸出 · 合成鼓組、16 步音序器和它的格狀介面。
 
 | 匯出 | 簽章 |
 |---|---|
-| `mountDrums` | `mountDrums(container, { signals, engine, autoEnableEngine = true, onStep, onHit, onTakeover, bpm = 112, pattern, clock = 'frame', lang })` → `{ seq, engine, root, clock, play(on), setPattern(p, { text }), setBpm(bpm), update(dt), deliver(), phase(), now(), info(), dispose() }`；`clock: 'lookahead'` 照鼓組的音訊時鐘提前排程（oav-p5 0.6 用這個），也能照寫的樣子打編譯好的一行節奏；`lang: 'zh'` 軌道名用中文；`rhythm: <@openav/pattern>`（或 `useRhythm(mod)`）讓格子上方那一行可以直接改、點格子會改寫它，附 `history`／`undo()`、複製、在 Strudel 打開（0.7） |
+| `mountDrums` | `mountDrums(container, { signals, engine, autoEnableEngine = true, onStep, onHit, onTakeover, bpm = 112, pattern, clock = 'frame', lang })` → `{ seq, engine, root, clock, play(on), setPattern(p, { text }), setBpm(bpm), update(dt), deliver(), phase(), now(), info(), dispose() }`，`clock: 'lookahead'` 照鼓組的音訊時鐘提前排程（oav-p5 0.6 用這個），也能照寫的樣子打編譯好的一行節奏，`lang: 'zh'` 軌道名用中文，`rhythm: <@openav/pattern>`（或 `useRhythm(mod)`）讓格子上方那一行可以直接改、點格子會改寫它，附 `history`／`undo()`、複製、在 Strudel 打開（0.7） |
 | `DrumSequencer` | `new DrumSequencer({ onHit(lane, vel), onStep(i, n), bpm = 112, swing = 0.12, humanize = 0.35, pattern = 'four on floor' })` · `setPattern(nameOrGrid)` · `toggleCell(lane, i)` · `toggle(on)` · `update(dt)` · `grid`、`bpm`（逐幀推進的時鐘） |
-| `DrumScheduler`、`DrumTransport` | 提前排程的時鐘：格子或編譯好的一行節奏 → 帶時間的事件，小節位置用速度錨點換成秒（不累積漂移）；外層是 Web Worker 心跳、音訊時鐘、聽到時才告訴頁面的步與鼓；`follow({ pos, at, bpm })` 跟著外部時鐘打（小誤差用速度慢慢拉回，大誤差直接跳到它的格線上）、`followInfo()`、`unfollow()` |
-| `drumEngine` | `drumEngine({ samples })` → 一個聲音引擎（見[聲音](show-control.md#sound)）；`noteOn(note, vel, time)` 在自己 AudioContext 的 `time` 響，回傳 `{ time, cancel() }` |
+| `DrumScheduler`、`DrumTransport` | 提前排程的時鐘：格子或編譯好的一行節奏 → 帶時間的事件，小節位置用速度錨點換成秒（不累積漂移），外層是 Web Worker 心跳、音訊時鐘、聽到時才告訴頁面的步與鼓，`follow({ pos, at, bpm })` 跟著外部時鐘打（小誤差用速度慢慢拉回，大誤差直接跳到它的格線上）、`followInfo()`、`unfollow()` |
+| `drumEngine` | `drumEngine({ samples })` → 一個聲音引擎（見[聲音](show-control.md#sound)），`noteOn(note, vel, time)` 在自己 AudioContext 的 `time` 響，回傳 `{ time, cancel() }` |
 | `PATTERNS`、`GM` | 節奏型預設，以及 General MIDI 鼓的音符編號 `{ kick: 36, snare: 38, clap: 39, tom: 45, hat: 42, openhat: 46 }` |
 
 ```js
@@ -191,15 +191,15 @@ L2 映射 · 數值隨時間的變化，像 TouchDesigner 的 CHOP 那樣塑形�
 
 | 匯出 | 簽章 |
 |---|---|
-| `approach` | `approach(current, target, seconds, dt)` → 一極點 lag 的一步；`seconds`＝跟上 63% 變化的時間（`@openav/mapping` 的 `smooth` 就是用它算） |
+| `approach` | `approach(current, target, seconds, dt)` → 一極點 lag 的一步，`seconds`＝跟上 63% 變化的時間（`@openav/mapping` 的 `smooth` 就是用它算） |
 | `Lag` | `new Lag({ up = 0.1, down = up })` · `step(input, dt, up?, down?)` → 輸出 · `reset(v?)`：上升用 `up`、下降用 `down`（Lag CHOP 的 Lag 1／Lag 2），秒數是 TouchDesigner 的（大約跟上 90% 變化的時間） |
-| `envelope` | `envelope(times, t, attack = 0.01, decay = 0.3, peak = 1)` → Trigger CHOP 在時間 `t` 的值（事件時間 `times`，秒，舊的在前）：直線上升（0 → peak），`decay` 秒後剛好回到 0；還沒落完又觸發，從當下的高度接著走 · `envelopeStage(elapsed, attack, decay, from, peak)` |
+| `envelope` | `envelope(times, t, attack = 0.01, decay = 0.3, peak = 1)` → Trigger CHOP 在時間 `t` 的值（事件時間 `times`，秒，舊的在前）：直線上升（0 → peak），`decay` 秒後剛好回到 0，還沒落完又觸發，從當下的高度接著走 · `envelopeStage(elapsed, attack, decay, from, peak)` |
 | `Speed` | `new Speed()` · `step(rate, dt)` → 位置：每秒加 `rate` |
 | `Spring` | `new Spring({ stiffness = 100, damping = 6 })` · `step(target, dt)` → 位置（另有 `velocity`）：掛在彈簧上的質點被拉向輸入，精確解 · `springStep(x, v, target, k, c, dt)` → `[x, v]` |
 | `Trail` | `new Trail({ seconds = 2, rate = 60 })` · `step(value, dt)` → 最近 `seconds` 秒，每秒 60 個值再加上最新的一個，舊的在前，長度固定 |
 | `Slope` | `new Slope()` · `step(value, dt)` → 每秒變化量 |
-| `Count` | `new Count({ threshold = 0.5 })` · `step(on, limit = 0)` → 打開過幾次；給 limit 就在 0 … limit − 1 之間循環 · `wrapCount(total, limit)` |
-| `TD_LAG_RATIO`、`DEFAULTS` | `Math.LN10`：這裡有兩種秒數。`Lag` 與 `lag()` 收的是 TouchDesigner Lag CHOP 的秒數（大約是跟上 90% 變化的時間），所以 `lag(x, 0.1)` 動起來就像 Lag CHOP 設 0.1；`Lag` 內部再除以 `TD_LAG_RATIO`（2.3）換成時間常數。`approach(…, seconds)` 收的就是時間常數本身（跟上 63%，`@openav/mapping` 的 `smooth` 一向是這個意思）；上面那些預設值 |
+| `Count` | `new Count({ threshold = 0.5 })` · `step(on, limit = 0)` → 打開過幾次，給 limit 就在 0 … limit − 1 之間循環 · `wrapCount(total, limit)` |
+| `TD_LAG_RATIO`、`DEFAULTS` | `Math.LN10`：這裡有兩種秒數。`Lag` 與 `lag()` 收的是 TouchDesigner Lag CHOP 的秒數（大約是跟上 90% 變化的時間），所以 `lag(x, 0.1)` 動起來就像 Lag CHOP 設 0.1，`Lag` 內部再除以 `TD_LAG_RATIO`（2.3）換成時間常數。`approach(…, seconds)` 收的就是時間常數本身（跟上 63%，`@openav/mapping` 的 `smooth` 一向是這個意思），上面那些預設值 |
 
 ```js
 import { Lag, envelope } from '@openav/chop';
@@ -275,7 +275,7 @@ L4 輸出 · 把網頁作品的參數經一支本機橋接（`node packages/out/
 |---|---|
 | `OutClient` | `new OutClient({ url, id, schedule })` · `connect()` · `simulate()` · `close()` · `set(ch, v)` · `batch({ ch: v })` · `onStatus(fn)` · `status`、`last`、`bridge`、`beatMs`：同一通道每個 frame 只送一個值，斷線以退避重連，有心跳 |
 | 橋接 | `node packages/out/bridge/out-bridge.mjs [--port 6450] [--config out.json] [--no-watchdog]` · sink：`ddp` `serial` `osc` `udp-json` `log`，DMX 用 `dmx/<universe>/<address>`：`artnet`（單播 `host`）、`sacn`（多播或 `host`、`priority`、`source`）、`enttec`（`path`、`universe`），每秒 40 格，沒變時每秒補送一次，每個通道一道頻閃保護（`"flashGuard": false` \| `{ maxFlashHz, exempt }`） |
-| 實驗室 | `meta.params[i].out: "light/1/r"` 綁定參數（照 min–max 正規化到 0..1，`outRaw` 送原值）；`?out=sim` · `?out=0` · `?out=ws://…` |
+| 實驗室 | `meta.params[i].out: "light/1/r"` 綁定參數（照 min–max 正規化到 0..1，`outRaw` 送原值），`?out=sim` · `?out=0` · `?out=ws://…` |
 
 設定檔與看門狗規則見套件的 README。
 
@@ -326,7 +326,7 @@ L4 輸出（畫面）· 由好幾路輸出組成的牆，從一份佈局檔來�
 
 ## @openav/record
 
-L4 輸出（影像分支）· 演出影片：作品和演奏者的鏡頭合成進一張尺寸精確的畫布（直式 1080×1920、4:5、2.7K、4K、橫式、方形），跟作品自己的聲音一起交給同一個 `MediaRecorder` 錄，所以畫面和聲音從結構上就是同步的；另外還有單獨的聲音檔、事件紀錄，以及 MIDI 錄音（錄下你彈的，再播回演出裡，`.mid` 可進可出）。
+L4 輸出（影像分支）· 演出影片：作品和演奏者的鏡頭合成進一張尺寸精確的畫布（直式 1080×1920、4:5、2.7K、4K、橫式、方形），跟作品自己的聲音一起交給同一個 `MediaRecorder` 錄，所以畫面和聲音從結構上就是同步的，另外還有單獨的聲音檔、事件紀錄，以及 MIDI 錄音（錄下你彈的，再播回演出裡，`.mid` 可進可出）。
 
 | 匯出 | 簽章 |
 |---|---|
@@ -338,7 +338,7 @@ L4 輸出（影像分支）· 演出影片：作品和演奏者的鏡頭合成�
 | 純函式 | `layoutRects(layout, out, src, opts)` · `PRESETS` · `presetById` · `resolveSize` · `recommendedFps(w, h)` · `recommendedBitrate(w, h, fps)` · `pickMime(isTypeSupported, { audioOnly })` · `extFor(mime)` · `normalizeTake` · `validateTake` · `trimSilence` · `quantizeTake` · `toMidiFile(take)` → `Uint8Array` · `fromMidiFile(bytes)` → take |
 | 鏡頭 | `openCamera({ deviceId, width = 1920, height = 1080, fps = 30 })` → `MediaStream` · `listCameras()` · `listMicrophones()` |
 
-版面：`stack`（作品在上、滿寬，鏡頭在下）、`pip`（鏡頭是角落的小窗）、`side`（作品在左、鏡頭在右）、`work`（只有作品）。大約 1080×1920 以內錄 60 fps，2.7K 和 4K 錄 30 fps；網路攝影機多半只到 1080p，所以 4K 畫面裡的鏡頭是放大的。
+版面：`stack`（作品在上、滿寬，鏡頭在下）、`pip`（鏡頭是角落的小窗）、`side`（作品在左、鏡頭在右）、`work`（只有作品）。大約 1080×1920 以內錄 60 fps，2.7K 和 4K 錄 30 fps，網路攝影機多半只到 1080p，所以 4K 畫面裡的鏡頭是放大的。
 
 ```js
 import { Compositor, AudioTap, Recorder, openCamera } from '@openav/record';
@@ -354,7 +354,7 @@ const rec = new Recorder({ canvas: comp.canvas, fps: 60, audioTracks: tap.tracks
 
 ## @openav/fab
 
-L4 輸出（實體分支）· 做得出來嗎？對任何網格出可製造性報告（水密、體積、懸空、最薄壁、PETG／PLA 估重，每個問題一句中文警告），並匯出 STL／OBJ／GLB；形狀來自 smlibwasm 的 Part／Shape 時還能出 STEP、DXF。smlibwasm 與 manifold-3d 不打包：`smlib()`／`manifold()` 第一次用到時才從網址 `import()`。
+L4 輸出（實體分支）· 做得出來嗎？對任何網格出可製造性報告（水密、體積、懸空、最薄壁、PETG／PLA 估重，每個問題一句中文警告），並匯出 STL／OBJ／GLB，形狀來自 smlibwasm 的 Part／Shape 時還能出 STEP、DXF。smlibwasm 與 manifold-3d 不打包：`smlib()`／`manifold()` 第一次用到時才從網址 `import()`。
 
 | 匯出 | 簽章 |
 |---|---|
@@ -379,7 +379,7 @@ L4 輸出（實體分支）· 裡面的電子。`fab` 管外殼，`hw` 管電子
 | `Timeline` | `new Timeline({ params, automation = {}, scenes = [], total = 600, score = null, start = null, loop = false, onCue = null, anchor = null })` · `play()`（放行 hold）、`pause()`、`toggle()`、`seek(t)`、`jumpScene(d)`、`next()`（放行 hold，否則往後一段）、`prev()`、`release()`、`reset()`（回到 `start`，預設 0）· `advance(dt)` · `state(t)`、`valueAt(key, t)` · `sceneIndexAt(t)`、`currentScene(t)`、`sceneEnd(i)` · `onSceneChange(cb(i, scene, { cause }))`、`onSeek(cb(t, kind))` · `layer(key, value, t)` · 關鍵影格 `[t, value, curve?]`（`'linear'`、`'ease'`、`'in'`、`'out'`、`'step'`）· `loop`（`true`、`'scene'`、場景 id、`{ from, to }`）、`onLoop(cb)` · `cues()`、`onCue(cb(cue, { cause }))`、`fireCue(cue)` · `record(key, source)`、`stopRecording()`、`onRecord(cb)`、`mergeTake(key, take, opts)` · 以段落為單位的自動化 `{ key: { 段落id: [[p, value, curve?], …] } }`、`lanePos(t)`、`laneTime(id, p)`、`lanePlan()`、`lanes()` · `exportAutomation({ keys, as, precision })`、`importAutomation(doc, { keys, replace, ignoreCut })` · `anchor(epoch, opts)`、`unanchor()`、`drift()`、`onDrift(cb)` · `follow(source, opts)`、`unfollow()`、`following`、`followStatus()`、`onFollow(cb)` · `t`、`playing`、`holding`、`rate`、`total`、`start`、`score` |
 | `compileLane`、`decompileLane`、`lanePos`、`laneTime`、`isLane`、`AUTOMATION_FORMAT` | 段落 lane 的換算，寫成對段落表 `[{ id, start, end }]`（`score.rootSegments`）操作的純函式，給沒有時間軸的工具用 |
 
-關鍵影格的第三項，是「抵達這個影格的那一段」用的曲線；沒有寫就是線性，跟以前一模一樣。場景的 `cues` 在播放經過時觸發，seek 不會觸發。`record()` 在播放時，把一個數值來源（例如旋鈕的覆寫）寫進一條 lane。`CURVES` 也有匯出。曲線可以改成以段落為單位來寫、存成 JSON 再讀回來，時間軸也能盯著牆鐘：見 [Lane](show-control.md#lanes-curves-written-per-segment)、[存取 automation](show-control.md#saving-and-loading-automation)、[牆鐘](show-control.md#wall-clock-anchor-and-drift)，也能去追另一條時間軸的時鐘：見[追另一條時鐘](show-control.md#following-another-clock-follow)。
+關鍵影格的第三項，是「抵達這個影格的那一段」用的曲線，沒有寫就是線性，跟以前一模一樣。場景的 `cues` 在播放經過時觸發，seek 不會觸發。`record()` 在播放時，把一個數值來源（例如旋鈕的覆寫）寫進一條 lane。`CURVES` 也有匯出。曲線可以改成以段落為單位來寫、存成 JSON 再讀回來，時間軸也能盯著牆鐘：見 [Lane](show-control.md#lanes-curves-written-per-segment)、[存取 automation](show-control.md#saving-and-loading-automation)、[牆鐘](show-control.md#wall-clock-anchor-and-drift)，也能去追另一條時間軸的時鐘：見[追另一條時鐘](show-control.md#following-another-clock-follow)。
 
 見[演出控制](show-control.md#timeline)。
 
@@ -414,9 +414,9 @@ director.update(timeline.t, dt, { holding: timeline.holding, playing: timeline.p
 | `WORDS` | `bd` 大鼓 · `sd` 小鼓 · `hh` 鈸 · `oh` 開鈸 · `cp` 拍手 · `rim`／`rs` · `lt` `mt` `ht` 中鼓 · `cr` 碎音鈸 · `rd` 疊音鈸 · `cb` 牛鈴，也接受鼓組自己的名字 |
 | `euclid` | `euclid(pulses, steps, rotate = 0)` → 布林陣列（Toussaint 2005） |
 | `fromGrid` | `fromGrid(grid, { steps = 16, words, order })` → 照人會寫的樣子把格子寫成一行、打出來一模一樣：`bd*4`、`[~ sd]*2`、`bd(3,8,2)`，其他一拍一拍寫 `bd [~ ~ ~ bd] bd*2 ~`（0.7） |
-| `toGrid` | `toGrid(srcOrCompiled, { bar = 1, steps = 16, seed = 0, bars = 16 })` → `{ ok, grid, words, voices, exact, lost: { offGrid, stacked, varies, random, samples } }`：第 `bar` 小節放上格子，以及格子放不下的東西；`seed` 決定每個 `?`（跟 `eventsInBar` 一樣），`bars` 是往後看幾小節來判斷其他小節有沒有不同（`lost.varies`）（0.7） |
+| `toGrid` | `toGrid(srcOrCompiled, { bar = 1, steps = 16, seed = 0, bars = 16 })` → `{ ok, grid, words, voices, exact, lost: { offGrid, stacked, varies, random, samples } }`：第 `bar` 小節放上格子，以及格子放不下的東西，`seed` 決定每個 `?`（跟 `eventsInBar` 一樣），`bars` 是往後看幾小節來判斷其他小節有沒有不同（`lost.varies`）（0.7） |
 | `fromStrudel` | `fromStrudel(code)` → `{ strudel, ok, src, bpm, ignored, unsupported }`：從 strudel.cc 複製來的 `s("…")`／`sound("…")`，`.fast`／`.slow` 併進那一行，`setcpm`／`setcps` 當速度（0.7） |
-| `toStrudel`、`strudelUrl` | `strudelUrl(src, { bpm, comment })` → `https://strudel.cc/#…`（寫成 `s("…")`、前面加 `setcpm(bpm/4)`，`#` 後面是 base64）；用新分頁開（0.7） |
+| `toStrudel`、`strudelUrl` | `strudelUrl(src, { bpm, comment })` → `https://strudel.cc/#…`（寫成 `s("…")`、前面加 `setcpm(bpm/4)`，`#` 後面是 base64），用新分頁開（0.7） |
 
 寫法：空白（等分一小節）· `~` `-` 休止 · `[ ]` 細分 · `,` 疊層 · `*n` 加快 · `/n` 放慢、跨小節 · `< >` 每小節輪一個 · `(k,n,r)` 歐幾里得 · `!n` 與 `!` 重複 · `@n` 與 `_` 拉長 · `?` `?0.3` 隨機省略（有種子）· `bd:2` 取樣編號。`.` `|` `{ }` 會回錯誤與提示（休止請用 `~` 或 `-`）。
 
@@ -433,8 +433,8 @@ p.eventsInBar(1);   // kick 0 .25 .5 .75 · snare .25 .75 · hat every 1/8
 | 匯出 | 簽章 |
 |---|---|
 | `mountConsole` | `mountConsole(el, app, { layers, signals, learnOrder, keys, curves })` → `{ render(state), perf, director, curves, wizard, keys, dispose() }`。`app` = `{ timeline, params, mapper, signals, stage, midi?, midiPanel?, sound?, audio?, hands?, pose?, loop?, osc?, score?, director? }` |
-| 曲線面板 | `curves`：`false` 不要這個面板，`{ open: true }` 一開始就打開；`desk.curves` → `{ toggle(force?), open, info() }`（`curves: false` 時是 `null`）。整場演出每個有 automation 的參數一條曲線、播放頭、覆寫與 ↩ 和 ↩ all、點一下就跳過去：[曲線面板](show-control.md#the-curves-panel) |
-| 鍵盤 | `keys`：`{ play, next, prev, reset, perf, fullscreen, midi, cancel, curves }` → 一個鍵或一串鍵（`'F6'`、`'KeyR'`、`'Shift+T'`），`false` = 關掉；`keys: false` = 不要任何快捷鍵 · `DEFAULT_KEYS` · `resolveKeys(keys)` · `keyLabel(keys, action)`：[挪動快捷鍵](show-control.md#moving-the-shortcuts) |
+| 曲線面板 | `curves`：`false` 不要這個面板，`{ open: true }` 一開始就打開，`desk.curves` → `{ toggle(force?), open, info() }`（`curves: false` 時是 `null`）。整場演出每個有 automation 的參數一條曲線、播放頭、覆寫與 ↩ 和 ↩ all、點一下就跳過去：[曲線面板](show-control.md#the-curves-panel) |
+| 鍵盤 | `keys`：`{ play, next, prev, reset, perf, fullscreen, midi, cancel, curves }` → 一個鍵或一串鍵（`'F6'`、`'KeyR'`、`'Shift+T'`），`false` = 關掉，`keys: false` = 不要任何快捷鍵 · `DEFAULT_KEYS` · `resolveKeys(keys)` · `keyLabel(keys, action)`：[挪動快捷鍵](show-control.md#moving-the-shortcuts) |
 
 見[演出控制](show-control.md#the-console)。
 
@@ -445,7 +445,7 @@ p.eventsInBar(1);   // kick 0 .25 .5 .75 · snare .25 .75 · hat every 1/8
 | 匯出 | 簽章 |
 |---|---|
 | `MonitorFeed` | `new MonitorFeed({ url = 'ws://<page host>:7457', hz = 15, extra })` · `connect()` · `frame(snapshot)` · `extra(fn)` → `off()` · `connected`、`onStatus` |
-| `snapshotOf` | `snapshotOf({ timeline, params, signals, stage, loop, extra? }, state)` → 一份 JSON 快照；作品自己的數字（`extra`、目前啟用的世界的 `monitor()`）放在快照的 `extra` 下 |
+| `snapshotOf` | `snapshotOf({ timeline, params, signals, stage, loop, extra? }, state)` → 一份 JSON 快照，作品自己的數字（`extra`、目前啟用的世界的 `monitor()`）放在快照的 `extra` 下 |
 | `cleanExtra` | `cleanExtra(x)` → 把作品的數字整理成 JSON 帶得走的樣子（每個欄位是數字、字串、布林、null 或 `{ v, min, max, warn }`），沒有任何欄位時回傳 `null` |
 | 伺服器 | `node packages/monitor/server.js [port=7457]`：後台頁面在 `/`，另有 `/health` |
 
@@ -457,13 +457,13 @@ p.eventsInBar(1);   // kick 0 .25 .5 .75 · snare .25 .75 · hat every 1/8
 
 | 匯出 | 簽章 |
 |---|---|
-| `createSync` | `createSync({ role, channel, url, timeline, score, follow, extra, state, hz, info, accept, onFrame, onState, onGap, id, now, transport })` → `SyncLeader` 或 `SyncFollower`；從屬端的時間軸會被接上去追它。每個影格在 `timeline.advance(dt)` 之後呼叫 `sync.frame()`；`sync.close()` 放手 |
+| `createSync` | `createSync({ role, channel, url, timeline, score, follow, extra, state, hz, info, accept, onFrame, onState, onGap, id, now, transport })` → `SyncLeader` 或 `SyncFollower`，從屬端的時間軸會被接上去追它。每個影格在 `timeline.advance(dt)` 之後呼叫 `sync.frame()`，`sync.close()` 放手 |
 | `SyncLeader` | `new SyncLeader({ timeline, transport, id, cut, extra, state, hz, now, onHello })` · `frame()` · `sendState(to?)` · `status()` · `monitor()` · `close()` |
 | `SyncFollower` | `new SyncFollower({ transport, id, now, timeline, info, accept, onFrame, onState, onGap, resync = true, helloEvery = 1000, takeoverAfter = 1500, resyncAfter = 1000 })` · `latest()`（`timeline.follow()` 的來源）· `hello(reason)` · `frame()` · `status()` · `monitor()` · `close()` |
 | 傳輸 | `BroadcastTransport({ channel })` · `RelayTransport({ url, room, role, id })` · `createTransport({ role, channel, url, id })`：每一個都是 `{ send(msg), onMessage(cb), onOpen(cb), open, close() }`，送的是 JSON |
 | `SYNC_VERSION` | `1`，每則訊息的 `v` |
 
-訊息有 `frame`（主控端送給從屬端，每一幀）、`hello`（從屬端送給主控端）和 `state`（主控端送給某一個從屬端）；作品自己的資料放在 `extra`。見[演出控制](show-control.md#several-pages-one-show)。[`@openav/tile`](#openav-tile) 有它自己的時鐘：沒有主控端，每台螢幕問中繼現在幾點，再照它畫（[差別](tile.md#the-shared-clock)）。
+訊息有 `frame`（主控端送給從屬端，每一幀）、`hello`（從屬端送給主控端）和 `state`（主控端送給某一個從屬端），作品自己的資料放在 `extra`。見[演出控制](show-control.md#several-pages-one-show)。[`@openav/tile`](#openav-tile) 有它自己的時鐘：沒有主控端，每台螢幕問中繼現在幾點，再照它畫（[差別](tile.md#the-shared-clock)）。
 
 ## @openav/relay
 
@@ -471,10 +471,10 @@ p.eventsInBar(1);   // kick 0 .25 .5 .75 · snare .25 .75 · hat every 1/8
 
 | 匯出 | 簽章 |
 |---|---|
-| `RelayClient` | `new RelayClient({ role, room, id, url, batchHz = 30, resendMs = 1000, onStatus, onSignal, onFeedback, onConfig, onSync })` · `connect()` · `close()` · `set(name, value)` · `send(name, value, pulse, extra)` · `feedback(name, value)` · `config(key, data)` · `sync(msg)` · `status`、`latency`、`peers`；`role` 是 `controller`、`runner`、`monitor`、`leader` 或 `follower` |
+| `RelayClient` | `new RelayClient({ role, room, id, url, batchHz = 30, resendMs = 1000, onStatus, onSignal, onFeedback, onConfig, onSync })` · `connect()` · `close()` · `set(name, value)` · `send(name, value, pulse, extra)` · `feedback(name, value)` · `config(key, data)` · `sync(msg)` · `status`、`latency`、`peers`，`role` 是 `controller`、`runner`、`monitor`、`leader` 或 `follower` |
 | 訊號輔助函式 | `bindSignals(client, signals, { alias = 'any' })` · `fileSignal(signals, name, value, { pulse })` · `signalMeta(name, { pulse })` · `aliasOf(name)` · `normalizeValue(name, value)` · `deviceId()` |
 | `@openav/relay/server` | `attachRelay(httpServer, { path = '/relay', log, heartbeatMs = 20000, maxMessageChars = 262144, maxBytes = 1048576 })` → `{ hub, close() }`。單獨執行用 `node packages/relay/server.js [port=7458]` |
-| `MidiLink`（`link.js`） | `new MidiLink({ url, room, delay = 0, onMessages(list, from), onStatus })` · `connect()` · `send(bytes, whenMs)` · `info()` → `{ state, peers, rtt, trip, diff, lead, late, sent, received }` · `close()`；`LinkTiming`：同一個房間的頁面之間傳 MIDI，在送出那頁響的那一刻演奏（[和 Strudel 一起用](strudel.md)） |
+| `MidiLink`（`link.js`） | `new MidiLink({ url, room, delay = 0, onMessages(list, from), onStatus })` · `connect()` · `send(bytes, whenMs)` · `info()` → `{ state, peers, rtt, trip, diff, lead, late, sent, received }` · `close()`，`LinkTiming`：同一個房間的頁面之間傳 MIDI，在送出那頁響的那一刻演奏（[和 Strudel 一起用](strudel.md)） |
 
 見[手機、中繼與控制面板](remote.md#the-relay)。
 

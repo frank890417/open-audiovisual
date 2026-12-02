@@ -23,9 +23,9 @@
 
 那裡沒有 `serve.js`，也就沒有自己的中繼。宣告了 `modules: { remote: true }` 的演出會改接**公開中繼**（`wss://remote.cheyuwu.com/relay`），卡片上會寫 `public relay`。在電腦上打開[範例 08](https://openaudiovisual.com/examples/08-remote-surface/)，用手機掃 QR code，手機上的推桿就能推動演出。
 
-- **房間是隨機的**（`show-` 加 10 個字元），第一次進來產生，記在這個瀏覽器的 `localStorage`，重新整理還是同一間，兩位訪客也不會撞進同一間。演出裡宣告的房間名（`room: 'main'`）在這裡會被忽略，原因就在這；網址上的 `?room=class-7` 永遠優先，教室裡要大家進同一場演出就用這個。
-- `?relay=wss://your.host/relay` 用你自己的中繼（手機連結會一併帶上）；`?relay=off` 把那一頁的遙控關掉。
-- 選哪個中繼由 `@openav/remote/relay-pick` 的 `pickRelay()` 決定：本機或區域網路（`localhost`、`192.168.x.x`、`*.local`…）照舊用同源的 `/relay`，行為完全不變；其他主機一律用公開中繼。
+- **房間是隨機的**（`show-` 加 10 個字元），第一次進來產生，記在這個瀏覽器的 `localStorage`，重新整理還是同一間，兩位訪客也不會撞進同一間。演出裡宣告的房間名（`room: 'main'`）在這裡會被忽略，原因就在這，網址上的 `?room=class-7` 永遠優先，教室裡要大家進同一場演出就用這個。
+- `?relay=wss://your.host/relay` 用你自己的中繼（手機連結會一併帶上），`?relay=off` 把那一頁的遙控關掉。
+- 選哪個中繼由 `@openav/remote/relay-pick` 的 `pickRelay()` 決定：本機或區域網路（`localhost`、`192.168.x.x`、`*.local`…）照舊用同源的 `/relay`，行為完全不變，其他主機一律用公開中繼。
 - 公開中繼沒有帳號，也沒有身分驗證。房間名稱是唯一的祕密，所以 QR code 要當成祕密看待：掃到的人就能操控那場演出。不要把它放進會分享出去的簡報。
 
 ## 手機 app
@@ -185,7 +185,7 @@ feedbackFor(state, bindings);                // [{ name, value }] to echo back t
 訊息是 JSON：`{"type":"signal","name":"phone/ab12/tilt/x","value":0.3,"t":…,"pulse"?:true}`、`{"type":"batch","items":[…]}`、`ping`/`pong`、`status`（各角色的連線數）、`feedback`、`config`、`sync`。用戶端遇到不認得的類型就略過。runner 離開時，房間會清掉它的 config。超過 256 KB 的訊息直接略過，超過 1 MB 的 frame 會讓連線直接關閉。不再回應 ping 的手機（螢幕鎖定、Wi-Fi 斷了），大約 40 秒內會被移除。
 `attachRelay(server, { maxMessageChars, maxBytes })` 可以把這兩個上限調高。
 
-演出頁面也用同樣的房間一起演同一場：主控端的 `sync` 訊息（`{"type":"sync","v":1,"kind":"frame",…}`；`"to":"<id>"` 指定單一對象）送給房間裡的從屬端，從屬端的訊息送給主控端，其他人都聽不到（[好幾個頁面，一場演出](show-control.md#several-pages-one-show)）。
+演出頁面也用同樣的房間一起演同一場：主控端的 `sync` 訊息（`{"type":"sync","v":1,"kind":"frame",…}`，`"to":"<id>"` 指定單一對象）送給房間裡的從屬端，從屬端的訊息送給主控端，其他人都聽不到（[好幾個頁面，一場演出](show-control.md#several-pages-one-show)）。
 
 ```js
 import { RelayClient, bindSignals } from '@openav/relay';

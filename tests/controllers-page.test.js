@@ -54,7 +54,7 @@ test('numbers on the page come from the profiles (a few spot checks)', () => {
 
 test('both pages: same sections, same headings, same links one to one', () => {
   const ids = (s) => all(/<section[^>]*\sid="([^"]+)"/g, s);
-  assert.deepEqual(ids(html.en), ['play', 'catalog', 'choose', 'specs', 'embed', 'model']);
+  assert.deepEqual(ids(html.en), ['play', 'catalog', 'choose', 'specs', 'embed', 'model', 'next-step']);
   assert.deepEqual(ids(html.zh), ids(html.en));
   for (const lvl of [1, 2, 3, 4]) {
     const n = (s) => (body(s).match(new RegExp(`<h${lvl}[\\s>]`, 'g')) || []).length;

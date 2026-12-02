@@ -157,7 +157,7 @@
 
 | 訊號 | 類型 | 範圍 | 意義 |
 |---|---|---|---|
-| `take/playing` | continuous | 0 / 1 | 正在播放時是 1；暫停、停止，或讓位給現場演奏時是 0 |
+| `take/playing` | continuous | 0 / 1 | 正在播放時是 1，暫停、停止，或讓位給現場演奏時是 0 |
 | `take/position` | continuous | 0..1 | 播到哪裡了 |
 
 ## @openav/remote · @openav/surface

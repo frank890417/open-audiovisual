@@ -1,0 +1,17 @@
+{
+ "profile": "m-vave-smc-pad",
+ "connector": "USB-C",
+ "power": "battery",
+ "dimensions": "227 × 147 × 38 mm",
+ "weight": "520 g",
+ "sources": [
+  {
+   "url": "https://www.m-vave.com/product.html?id=smc-pad",
+   "title": "SMC-PAD, M-VAVE",
+   "read": "2026-12-02"
+  }
+ ],
+ "tbd": [
+  "editor"
+ ]
+}

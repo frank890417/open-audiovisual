@@ -5,6 +5,7 @@
 // sources) is in the HTML itself so crawlers and language models read it without running
 // JavaScript. assets/controllers/detail.js only makes the faceplate playable and wires the copy buttons.
 
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, REPO, BLOB, PERSON_ID, SOFTWARE_ID, pathCtx, headBasics, pageNode, breadcrumbNode, homeUrl, topBar, siteFooter, guardEmail, esc, attr } from '../site/chrome.mjs';
@@ -18,7 +19,7 @@ import { nextLink } from '../site/next-step.mjs';
 import { ISSUE_NEW, CONTRIBUTING, noMidiStrip, catalog, faceSvg, specParts, nameOf, countsText, detailPath, detailUrl, fill, noteName, TYPE_ORDER, PROFILE_DIR } from './page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const OG_IMAGE = SITE + 'assets/home/og.png';
+import { ogImageOf } from '../site/og.mjs';
 const P5_SRC = SITE + 'p5/oav-p5.js';
 
 // ------------------------------------------------------------------ context
@@ -148,7 +149,7 @@ function jsonLd(t, home, c, d, locale, { title, description, file }) {
     : { '@type': 'Thing', '@id': self + '#product', name: nameOf(p, locale), alternateName: p.name === nameOf(p, locale) ? undefined : p.name, description: D.ld.categoryGeneric };
   return [
     breadcrumbNode(c, [[D.crumbs.home, homeUrl(c)], [D.crumbs.controllers, galleryUrl], [name, self]]),
-    pageNode(c, home, { name: title, description, image: OG_IMAGE, breadcrumb: { '@id': self + '#breadcrumb' }, about: { '@id': self + '#product' }, mainEntity: { '@id': self + '#dataset' } }),
+    pageNode(c, home, { name: title, description, image: ogImageOf('controllers/' + d.p.id), breadcrumb: { '@id': self + '#breadcrumb' }, about: { '@id': self + '#product' }, mainEntity: { '@id': self + '#dataset' } }),
     thing,
     {
       '@type': 'Dataset', '@id': self + '#dataset', name: fill(D.ld.dataset, { name }), description: fill(D.ld.datasetDesc, { name }), url: self, inLanguage: home.ldLanguage,
@@ -233,6 +234,65 @@ export function exportSection(t, c, d, sec) {
         <h3>${X.jsonTitle}</h3>
         <p>${X.json}</p>
         <div class="vf-row"><a class="vf-btn" href="${c.root}${PROFILE_DIR}/${d.file}" data-oav-event="export_download" data-oav-format="json" data-oav-id="${id}">${d.file}</a></div>
+      </div>
+    </div>
+  </section>
+`;
+}
+
+// ------------------------------------------------------------------ plugging the unit in: steps, the driver question, cited facts
+/** The facts about the physical unit, read off its maker's pages: packages/midi/profiles/hardware/<id>.json, or null.
+ *  Kept beside the profiles, not in them: tools/import-qlc.mjs rewrites imported profiles whole, and a profile is the
+ *  messages a unit sends, not the box it comes in. Every fact cites a source with the day it was read; what could not be
+ *  read is listed in `tbd` and shown as "not confirmed yet" (AGENTS.md: never guess). */
+export function hardwareOf(id) {
+  const f = path.join(ROOT, PROFILE_DIR, 'hardware', `${id}.json`);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+}
+export const HW_FIELDS = ['connector', 'power', 'dimensions', 'weight', 'editor'];
+
+export function connectSection(t, c, d, sec, ports) {
+  const K = t.detail.connect, p = d.p, name = esc(fullName(p, t.lang)), device = p.kind === 'device';
+  const hw = device ? hardwareOf(p.id) : null;
+  const src = (hw && hw.sources) || [];
+  const cite = (i = 0) => (src[i] ? { url: attr(src[i].url), title: esc(src[i].title), date: esc(src[i].read) } : null);
+  const connector = hw && hw.connector ? fill(K.connectorText, { connector: esc(hw.connector) }) : '';
+  const steps = K.steps.map((s, i) => `<li><strong>${fill(s.t, { name })}</strong>${fill(s.x, { name, connector, ports: ports || K.portsNone })}</li>`).join('\n      ');
+  let driver = '';
+  if (device) {
+    const c0 = hw && hw.driverSource != null ? cite(hw.driverSource) : null;
+    const said = hw && hw.driverQuote && c0 ? fill(hw.classCompliant === true ? K.driverClass : K.driverSaid, { maker: esc(p.maker), quote: esc(hw.driverQuote), ...c0 }) : fill(K.driverUnknown, { maker: esc(p.maker) });
+    driver = `<h3>${fill(K.driverTitle, { name })}</h3>
+      <p>${said}</p>
+      <p>${fill(K.driverTest, { name })}</p>`;
+  }
+  let facts = '';
+  if (hw) {
+    const rows = HW_FIELDS.filter((k) => hw[k]).map((k) => {
+      const v = k === 'editor' ? (hw.editor.url ? `<a href="${attr(hw.editor.url)}">${esc(hw.editor.name)}</a>` : esc(hw.editor.name)) : k === 'power' ? (K.power[hw.power] || esc(hw.power)) : esc(hw[k]);
+      return `<div><dt>${K.hw[k]}</dt><dd>${v}</dd></div>`;
+    });
+    const srcList = src.map((s) => `<a href="${attr(s.url)}">${esc(s.title)}</a> (${fill(K.read, { date: esc(s.read) })})`).join(t.lang === 'zh' ? '、' : ', ');
+    const tbd = (hw.tbd || []).filter((k) => K.hw[k]).map((k) => K.hw[k]);
+    facts = `<h3>${fill(K.hwTitle, { name })}</h3>
+      ${rows.length ? `<dl class="d-facts hw-facts">\n        ${rows.join('\n        ')}\n      </dl>` : ''}
+      ${src.length ? `<p class="hw-src">${fill(K.sources, { list: srcList })}</p>` : ''}
+      ${tbd.length ? `<p class="hw-src">${fill(K.tbd, { list: tbd.join(t.lang === 'zh' ? '、' : ', ') })}</p>` : ''}`;
+  }
+  const noUnit = `<p class="hw-src">${fill(K.noUnit, { name, href: `${c.root}${t.lang === 'zh' ? 'zh/' : ''}controllers/web-midi/` })}</p>`;
+  return `<!-- ═════ plug it in: cable, browser, the driver question, the unit's own facts ═════ -->
+  <section class="sec" id="connect" aria-labelledby="connect-title"${src.length && HW_FIELDS.some((k) => hw[k]) ? ' data-hw="cited"' : ''}>
+    ${sec('connect', K.eyebrow, fill(K.title, { name }), fill(K.lede, { name }))}
+    <ol class="steps">
+      ${steps}
+    </ol>
+    <div class="hw-cols">
+      <div>
+      ${driver || `<p>${fill(K.genericNote, { name })}</p>`}
+      ${noUnit}
+      </div>
+      <div>
+      ${facts || (device ? `<h3>${fill(K.hwTitle, { name })}</h3>\n      <p class="hw-src">${fill(K.none, { href: '#report' })}</p>` : '')}
       </div>
     </div>
   </section>
@@ -338,7 +398,7 @@ export function renderDetail(t, home, locale, d, cat) {
   const issueUrl = `${REPO}/issues/new?title=${encodeURIComponent(fill(D.report.issueTitle, { name, id }))}`;
   const runtime = { lang: locale, copy: home.ui.copy, copied: home.ui.copied, profile: id, imported: d.prov.imported, sysex: p.sysex ? D.sysex.status : null, out: { ...D.out.run, on: D.out.on, stop: D.out.stop, pickOption: D.out.pickOption } };
 
-  const head = headBasics(home, c, { title, description, ogDescription: description, ogImage: OG_IMAGE, ogImageAlt: D.ld.image, robots: 'index, follow, max-image-preview:large, max-snippet:-1', ld, pageType: 'controller', pageId: id, sendBar: { [c.locale]: home.ui.send } });
+  const head = headBasics(home, c, { title, description, ogDescription: description, ogImage: ogImageOf('controllers/' + id), ogImageAlt: title, robots: 'index, follow, max-image-preview:large, max-snippet:-1', ld, pageType: 'controller', pageId: id, sendBar: { [c.locale]: home.ui.send } });
   return guardEmail(`<!DOCTYPE html>
 <html lang="${t.htmlLang}">
 <head>
@@ -386,6 +446,8 @@ ${topBar(home, c)}
     <p class="hint js-only">${D.play.hint}</p>
     <noscript><p class="noscript">${D.play.noscript}</p></noscript>
   </section>
+
+  ${connectSection(t, c, d, sec, ports)}
 
   ${outSection(t, c, d, sec, chs)}
 
