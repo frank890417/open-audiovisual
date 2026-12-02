@@ -1,0 +1,14 @@
+{
+ "profile": "pmj-9-faders-controller",
+ "connector": "micro-USB or USB-C",
+ "dimensions": "200 × 120 × 30 mm",
+ "weight": "0.5 kg",
+ "sources": [
+  {
+   "url": "https://web.archive.org/web/20231203133548/https://pmjcontroller.es/producto/v19f/",
+   "title": "Superficie de control midi de 9 faders (v19f), Pmj Controller, archived 2023-12-03",
+   "read": "2026-12-02"
+  }
+ ],
+ "tbd": ["power", "editor"]
+}

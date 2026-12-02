@@ -28,33 +28,33 @@
    "license": "Apache-2.0"
   }
  ],
- "notes": "Imported from QLC+. The messages are what its community profile lists; nobody has checked them on a unit for this project, so every control is unverified. QLC+ has no faceplate data, so the layout was generated from the list of controls and does not look like the device. There is no port name to go by, so it is never picked automatically: assign it by hand. QLC+ numbers these controls without a MIDI channel, so channel 1 here is a placeholder: the unit may send on another.",
+ "notes": "Imported from QLC+. The messages are what its community profile lists; nobody has checked them on a unit for this project, so every control is unverified. QLC+ has no faceplate data. The layout was drawn by hand from the maker's product photos (https://web.archive.org/web/20231203133548/https://pmjcontroller.es/producto/v19f/): the controls are where they sit on the unit, their numbers are QLC+'s. There is no port name to go by, so it is never picked automatically: assign it by hand. QLC+ numbers these controls without a MIDI channel, so channel 1 here is a placeholder: the unit may send on another.",
  "face": {
   "w": 100,
-  "h": 38,
-  "label": "PMJ 9 Faders Controller",
-  "auto": true
+  "h": 60,
+  "label": "PMJ",
+  "body": "#111214"
  },
  "sections": [
   {
    "id": "fader",
-   "label": "Faders",
-   "x": 2,
-   "y": 3,
-   "w": 96,
-   "h": 32,
-   "cols": 8,
-   "rows": 2,
+   "label": "",
+   "x": 7,
+   "y": 9,
+   "w": 86,
+   "h": 46,
+   "cols": 9,
+   "rows": 1,
    "controls": [
     "slider-1",
+    "slider-2",
     "slider-3",
     "slider-4",
     "slider-5",
-    "slider-9",
-    "slider-2",
     "slider-6",
     "slider-7",
-    "slider-8"
+    "slider-8",
+    "slider-9"
    ]
   }
  ],

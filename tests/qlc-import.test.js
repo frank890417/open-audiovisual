@@ -14,6 +14,9 @@ import { MidiControllers } from '../packages/midi/manager.js';
 import { profileFromQxi, enrichFromQxi, autoLayout, SKIP, EXISTING, QLC_REPO } from '../tools/qlc/import.mjs';
 import { toQxi, toMixxx } from '../packages/midi/export.js';
 import { parseQxi } from '../tools/qlc/qxi.mjs';
+import { FACES } from '../tools/qlc/faces.mjs';
+// a profile whose faceplate somebody drew from the unit (tools/qlc/faces.mjs) is not generated
+const drawnByHand = (p) => Object.keys(FACES).some((f) => p.origin.file === `resources/inputprofiles/${f}`);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -38,7 +41,7 @@ test('every imported file passes the validator and keeps the rules of the import
     assert.ok(p.controls.every((c) => c.verified === false), `${p.id}: every control unverified`);
     assert.ok(!p.verifications, `${p.id}: nobody checked it`);
     assert.equal(p.license, 'Apache-2.0', p.id);
-    assert.equal(p.face.auto, true, `${p.id}: the layout says it is generated`);
+    assert.equal(p.face.auto, drawnByHand(p) ? undefined : true, `${p.id}: the layout says whether it is generated`);
     assert.equal(p.origin.commit, COMMIT); assert.equal(p.origin.repo, QLC_REPO); assert.match(p.origin.file, /^resources\/inputprofiles\/.+\.qxi$/);
     assert.ok(p.origin.author, `${p.id}: the author is kept`);
     assert.ok(p.sources[0].url.includes(`/blob/${COMMIT}/resources/inputprofiles/`), p.id);
@@ -197,7 +200,8 @@ test('they export like any other, and every one has its pages', () => {
     assert.doesNotThrow(() => new Function(toMixxx(p).js), p.id);
     for (const [lang, base] of [['en', ''], ['zh', 'zh/']]) {
       const page = read(`${base}controllers/${p.id}/index.html`);
-      assert.match(page, lang === 'en' ? /generated automatically/ : /自動產生/, `${lang} ${p.id}: the page says the layout is generated`);
+      if (!drawnByHand(p)) assert.match(page, lang === 'en' ? /generated automatically/ : /自動產生/, `${lang} ${p.id}: the page says the layout is generated`);
+      else assert.doesNotMatch(page, lang === 'en' ? /generated automatically/ : /自動產生/, `${lang} ${p.id}: drawn by hand, not called generated`);
       assert.match(page, /Apache-2\.0/, `${lang} ${p.id}: and whose data it is`);
       assert.doesNotMatch(page, /Artist's QLC|作者的 QLC/, `${lang} ${p.id}: QLC+ is not the artist's tool`);
       assert.ok(page.includes(`controllers/verify/?profile=${p.id}`), `${lang} ${p.id}: and how to check it`);
@@ -309,4 +313,21 @@ test('a file that does not arrive leaves the port unknown, and it can try again'
   fail = false; midi.plug('Something else'); await settle(); await settle();
   assert.equal(c.devices()[0].profileId, 'behringer-bcr2000');
   console.warn = warn;
+});
+
+test('a faceplate drawn by hand (tools/qlc/faces.mjs) is the one in the profile, and the page no longer calls it generated', async () => {
+  const { FACES } = await import('../tools/qlc/faces.mjs');
+  const fsm = await import('node:fs');
+  const dir = new URL('../packages/midi/profiles/imported/', import.meta.url);
+  const all = fsm.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fsm.readFileSync(new URL(f, dir), 'utf8')));
+  for (const [file, drawn] of Object.entries(FACES)) {
+    const p = all.find((x) => x.origin && x.origin.file === `resources/inputprofiles/${file}`);
+    assert.ok(p, `${file}: an imported profile comes from it`);
+    assert.deepEqual(p.face, drawn.face, `${p.id}: face is the hand-drawn one`);
+    assert.deepEqual(p.sections, drawn.sections, `${p.id}: sections are the hand-drawn ones`);
+    assert.ok(!p.face.auto, `${p.id}: not marked generated`);
+    assert.ok(p.notes.includes(drawn.drawnFrom), `${p.id}: the notes say which picture it was drawn from`);
+    const ids = new Set(p.controls.map((c) => c.id));
+    for (const s of drawn.sections) for (const id of s.controls) assert.ok(ids.has(id), `${p.id}: ${id} is a control`);
+  }
 });

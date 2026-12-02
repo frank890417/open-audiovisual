@@ -5,6 +5,7 @@
 // control is verified: false, and every file names the .qxi and the commit it came from. The data stays under QLC+'s Apache-2.0: see NOTICE.
 
 import { parseQxi, decodeQlcNumber } from './qxi.mjs';
+import { FACES } from './faces.mjs';
 
 export const QLC_REPO = 'https://github.com/mcallegari/qlcplus';
 const RESERVED = new Set(['last', 'raw', 'delta', 'hit', 'on', 'off', 'pressure']);
@@ -27,6 +28,7 @@ export const EXISTING = {
 const MAKERS = { Akai: 'AKAI Professional', Korg: 'KORG', 'ADJ': 'American DJ' };
 /** A model name too long for a page title. */
 const MODELS = { 'BCF2000 in Mackie Control Mode': 'BCF2000 (Mackie mode)' };
+
 
 // Port names, by hand. A .qxi has none, and a wrong guess picks the wrong faceplate for someone's device, so each pattern is the whole name of
 // that one model with the endings operating systems add, never a piece of it: "Launchpad" must not catch "Launchpad X", "nanoPAD" not "nanoPAD2".
@@ -119,14 +121,15 @@ export function profileFromQxi(xml, { file, commit, date }) {
   }
   const noChannel = q.channels.some((c) => decodeQlcNumber(c.number).ch === null) && controls.some((c) => c.ch === 1);
   const id = slug(`${q.manufacturer} ${model}`), short = slug(model).replace(/-/g, '') || id;
-  const { face, sections } = autoLayout(controls, `${maker} ${model}`);
+  const drawn = FACES[file];
+  const { face, sections } = drawn ? { face: drawn.face, sections: drawn.sections } : autoLayout(controls, `${maker} ${model}`);
   const source = sourceOf(file, q, commit), palette = paletteOf(q, 0);
   return {
     id, short, name: `${maker} ${model}`, maker, kind: 'device', license: 'Apache-2.0', channel: 1,
     match: { ports: PORTS[file] || [], prefer: [], avoid: [] },
     origin: { tool: 'QLC+', repo: QLC_REPO, commit, file: `resources/inputprofiles/${file}`, license: 'Apache-2.0', author: q.creator.author, note: `Imported from QLC+ on ${date}.` },
     sources: [source],
-    notes: `Imported from QLC+. The messages are what its community profile lists; nobody has checked them on a unit for this project, so every control is unverified. QLC+ has no faceplate data, so the layout was generated from the list of controls and does not look like the device. ${PORTS[file] ? 'The port-name pattern was written from the model name, not read from a unit.' : 'There is no port name to go by, so it is never picked automatically: assign it by hand.'}${noChannel ? ' QLC+ numbers these controls without a MIDI channel, so channel 1 here is a placeholder: the unit may send on another.' : ''}`,
+    notes: `Imported from QLC+. The messages are what its community profile lists; nobody has checked them on a unit for this project, so every control is unverified. ${drawn ? `QLC+ has no faceplate data. The layout was drawn by hand from the maker's product photos (${drawn.drawnFrom}): the controls are where they sit on the unit, their numbers are QLC+'s.` : 'QLC+ has no faceplate data, so the layout was generated from the list of controls and does not look like the device.'} ${PORTS[file] ? 'The port-name pattern was written from the model name, not read from a unit.' : 'There is no port name to go by, so it is never picked automatically: assign it by hand.'}${noChannel ? ' QLC+ numbers these controls without a MIDI channel, so channel 1 here is a placeholder: the unit may send on another.' : ''}`,
     ...(palette ? { palette } : {}),
     face, sections, controls,
   };
