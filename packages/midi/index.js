@@ -21,38 +21,38 @@
 //   createController() below: one controller, its events, hardware and MIDI out — the headless embed
 // Docs: packages/midi/README.md.                                         load it with its own <script>)
 
-import { parseMessage, genericSignals, publish, describe } from './parse.js?v=a3325fee';
-import { MidiControllers } from './manager.js?v=a3325fee';
-import { ControllerView } from './view.js?v=a3325fee';
-import { PROFILES } from './profiles/index.js?v=a3325fee';
-import { track } from './telemetry.js?v=a3325fee';
-import { reselectOutput, inputFilter, EchoGuard } from './ports.js?v=a3325fee';
-import { sysexMessage } from './sysex.js?v=a3325fee';
-import { resolveProfile, findProfile, withChannel, findPort, controlDetail, setControl, valuesOf, restValue, embedChannel, rechannel, tdChannel, SentNotes } from './embed.js?v=a3325fee';
-export { parseMessage, encodeMessage, relativeDelta, relativeValue, bendToUnit, unitToBend, genericSignals, eventOfSignal, publish, describe, RELATIVE_MODES, BEND_CENTER } from './parse.js?v=a3325fee';
-export { validateProfile, normalizeProfile, matchProfile, pickPort, profileSignals, groupsOf, indexProfile, CONTROL_TYPES, RESERVED_IDS } from './profiles.js?v=a3325fee';
-export { parseHex, formatHex, sysexBytes, sysexMessage, ledSysex, parseDeviceInquiry, DEVICE_INQUIRY, SYSEX_PURPOSES } from './sysex.js?v=a3325fee';
-export { evidenceOf, verificationOf, verificationSummary, VERIFY_METHODS, VERIFY_RESULTS } from './verify.js?v=a3325fee';
-export { VerifySession, applyVerification, verificationReport } from './verify-session.js?v=a3325fee';
-export { pickOutput, reselectOutput, EchoGuard, isLive } from './ports.js?v=a3325fee';
-export { ScoreMidi } from './score-out.js?v=a3325fee';
-export { MidiController } from './controller.js?v=a3325fee';
-export { MidiControllers, controllerRoutes } from './manager.js?v=a3325fee';
-export { linkControllers } from './link.js?v=a3325fee';
-export { createVirtualMIDIAccess, virtualRequestMIDIAccess } from './virtual-access.js?v=a3325fee';
-export { PROFILES, profileById } from './profiles/index.js?v=a3325fee';
-export { IMPORTED } from './profiles/imported.js?v=a3325fee';
-export { ControllerView, VIEW_CSS } from './view.js?v=a3325fee';
-export { mountMidiPanel, PANEL_CSS } from './panel.js?v=a3325fee';
-export { ControllerCanvas, CANVAS_THEME, controllerGeometry, keyboardGeometry, keyWindow, followMidiSignals, touchText, midiNoteName, fadeLevel } from './canvas.js?v=a3325fee';
+import { parseMessage, genericSignals, publish, describe } from './parse.js?v=569950c3a';
+import { MidiControllers } from './manager.js?v=569950c3a';
+import { ControllerView } from './view.js?v=569950c3a';
+import { PROFILES } from './profiles/index.js?v=569950c3a';
+import { track } from './telemetry.js?v=569950c3a';
+import { reselectOutput, inputFilter, EchoGuard } from './ports.js?v=569950c3a';
+import { sysexMessage } from './sysex.js?v=569950c3a';
+import { resolveProfile, findProfile, withChannel, findPort, controlDetail, setControl, valuesOf, restValue, embedChannel, rechannel, tdChannel, SentNotes } from './embed.js?v=569950c3a';
+export { parseMessage, encodeMessage, relativeDelta, relativeValue, bendToUnit, unitToBend, genericSignals, eventOfSignal, publish, describe, RELATIVE_MODES, BEND_CENTER } from './parse.js?v=569950c3a';
+export { validateProfile, normalizeProfile, matchProfile, pickPort, profileSignals, groupsOf, indexProfile, CONTROL_TYPES, RESERVED_IDS } from './profiles.js?v=569950c3a';
+export { parseHex, formatHex, sysexBytes, sysexMessage, ledSysex, parseDeviceInquiry, DEVICE_INQUIRY, SYSEX_PURPOSES } from './sysex.js?v=569950c3a';
+export { evidenceOf, verificationOf, verificationSummary, VERIFY_METHODS, VERIFY_RESULTS } from './verify.js?v=569950c3a';
+export { VerifySession, applyVerification, verificationReport } from './verify-session.js?v=569950c3a';
+export { pickOutput, reselectOutput, EchoGuard, isLive } from './ports.js?v=569950c3a';
+export { ScoreMidi } from './score-out.js?v=569950c3a';
+export { MidiController } from './controller.js?v=569950c3a';
+export { MidiControllers, controllerRoutes } from './manager.js?v=569950c3a';
+export { linkControllers } from './link.js?v=569950c3a';
+export { createVirtualMIDIAccess, virtualRequestMIDIAccess } from './virtual-access.js?v=569950c3a';
+export { PROFILES, profileById } from './profiles/index.js?v=569950c3a';
+export { IMPORTED } from './profiles/imported.js?v=569950c3a';
+export { ControllerView, VIEW_CSS } from './view.js?v=569950c3a';
+export { mountMidiPanel, PANEL_CSS } from './panel.js?v=569950c3a';
+export { ControllerCanvas, CANVAS_THEME, controllerGeometry, keyboardGeometry, keyWindow, followMidiSignals, touchText, midiNoteName, fadeLevel } from './canvas.js?v=569950c3a';
 export { parseEmbedOptions, resolveProfile, controlDetail, describeDetail, describeMessage, setControl, valuesOf, findPort, preferredAspect,
   toParent, fromParent, toFrame, fromFrame, EMBED_ATTRS, EMBED_EVENTS, FRAME_COMMANDS, POST_SOURCE,
-  VIRTUAL_PORTS, isVirtualPort, virtualPort, tdChannel, tdMap, rechannel, SentNotes } from './embed.js?v=a3325fee';
+  VIRTUAL_PORTS, isVirtualPort, virtualPort, tdChannel, tdMap, rechannel, SentNotes } from './embed.js?v=569950c3a';
 
 export class Midi {
   /**
    * @param {object} opts
-   * @param {import('../core/src/signals.js?v=a3325fee').Signals} [opts.signals] publish inputs here
+   * @param {import('../core/src/signals.js?v=569950c3a').Signals} [opts.signals] publish inputs here
    * @param {string|RegExp} [opts.filterOut] regex (source) of input NAMES never to listen to, so what we send into a virtual bus
    *        does not come back as input (default: IAC, the macOS bus you send into Ableton / TouchDesigner)
    * @param {number} [opts.echoWindow=40] ms: an input message identical to one we just SENT is our own echo and is dropped
@@ -315,7 +315,7 @@ export function loadProfile(ref, o = {}) { return resolveProfile(ref, { profiles
  * @param {string|object} profile        id ('akai-lpd8'), short ('lpd8') or a profile object (loadProfile() for URLs)
  * @param {object} [o]
  * @param {object[]} [o.profiles]        the profiles a picker / `follow` may switch to (default: every shipped one)
- * @param {import('../core/src/signals.js?v=a3325fee').Signals} [o.signals]   also publish midi/<short>/… into a show
+ * @param {import('../core/src/signals.js?v=569950c3a').Signals} [o.signals]   also publish midi/<short>/… into a show
  * @param {number} [o.channel]           move every control to this MIDI channel (your unit is set to another one)
  * @param {boolean} [o.follow]           plug a different known device in → show that one
  * @param {Midi} [o.midi]                use this engine (a show's) instead of the page-shared one

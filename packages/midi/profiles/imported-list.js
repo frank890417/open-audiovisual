@@ -44,5 +44,5 @@ export function importedRow(ref) {
  *  this one (the lab's bundle) the import fails and the answer is null, so only the shipped profiles are offered. */
 export async function importedUrlOf(ref) {
   if (!importedRow(ref)) return null;
-  try { return (await import('./imported.js?v=a3325fee')).importedUrl(ref); } catch { return null; }
+  try { return (await import('./imported.js?v=569950c3a')).importedUrl(ref); } catch { return null; }
 }

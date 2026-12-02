@@ -16,7 +16,7 @@
 // rotate    0, 90, 180 or 270, clockwise              overscan  0 … 0.45: a black border, as a fraction of each side
 // soft      0 … 0.5: the picture's edges fade to black over this fraction of each side (not edge blending)
 
-import { checkQuad } from './pin.js?v=a3325fee';
+import { checkQuad } from './pin.js?v=569950c3a';
 
 export const OUTPUT_FORMAT = 'open-audiovisual/output@1';
 /** The calibration file of @openav/align (and of art-align before it): its four-corner part converts, through the align layout. */
