@@ -115,7 +115,7 @@ test('"how to use": element and iframe snippets name the device; p5 names follow
   assert.match(page('generic-keys61', 'en'), /notePressed\(note, velocity\)/);
 });
 
-test('sitemap.xml lists every page, both languages, with hreflang and a lastmod taken from the profile\'s last commit', () => {
+test('sitemap.xml lists every page, both languages, with hreflang and a lastmod taken from the last commit of its profile (and hardware facts)', () => {
   const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const blocks = [...sm.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
   for (const { id, lang } of pages) {
@@ -123,7 +123,8 @@ test('sitemap.xml lists every page, both languages, with hreflang and a lastmod 
     assert.ok(b, `sitemap lacks ${u}`);
     assert.ok(b.includes(`hreflang="en" href="${url(id, 'en')}"`) && b.includes(`hreflang="zh-Hant" href="${url(id, 'zh')}"`) && b.includes(`hreflang="x-default" href="${url(id, 'en')}"`));
     let want = '';
-    try { want = execFileSync('git', ['log', '-1', '--format=%cs', '--', `packages/midi/profiles/${fileOf(id)}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* no git */ }
+    // the page's sources: the profile, and the cited facts about the box when it has some (packages/midi/profiles/hardware/<id>.json)
+    try { want = execFileSync('git', ['log', '-1', '--format=%cs', '--', `packages/midi/profiles/${fileOf(id)}`, `packages/midi/profiles/hardware/${id}.json`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* no git */ }
     if (want) assert.ok(b.includes(`<lastmod>${want}</lastmod>`), `${u}: lastmod should be ${want}`);
   }
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
