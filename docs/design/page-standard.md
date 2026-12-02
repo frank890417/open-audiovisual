@@ -224,7 +224,7 @@ Scores are this checker's, on the pages of `ff9a1165` (before) and of this relea
 | 5 | `/controllers/` | 88 | 100 | the real count (55 units, a page each), a "where next" block, its own card |
 | 6 | `/controllers/novation-launchpad-mk2/` | 85 | 95 | `#connect`, its own card (the maker's pages say nothing citable about the box: §6.2) |
 | 7 | `/controllers/arturia-minilab3/` | 85 | 100 | `#connect` with Arturia's own words (class compliant, USB-C, size, weight, editor), its own card |
-| 8 | `/controllers/pmj-9-faders-controller/` | 85 | 95 | `#connect`, its own card (no maker page found: §6.2) |
+| 8 | `/controllers/pmj-9-faders-controller/` | 85 | 100 | `#connect`; the faceplate drawn as the unit is (one row of nine faders) and the box facts, both from PMJ's own product page v19f, found in the Wayback Machine (the model is no longer sold) |
 | 10 | `/controllers/akai-lpd8/` | 85 | 100 | `#connect` with Akai's FAQ (class compliant, bus powered) |
 | 12 | `/controllers/m-vave-smc-pad/` | 85 | 100 | `#connect` with M-VAVE's specs (USB-C, battery, size, weight) |
 | 13 | `/zh/docs/` | 85 | 100 | as `/docs/` |
@@ -244,7 +244,6 @@ and the 55 Chinese ones lost their `；`. The Chinese handbook (`docs/zh/*.md`) 
 |---|---|---|---|
 | 3 | `/llms-full.txt` | (not an HTML page) | it ranks for odd queries at position ~21; leave it, or add `X-Robots-Tag: noindex` at Cloudflare (a person, RELEASING.md) |
 | 6 | `/controllers/novation-launchpad-mk2/` | `model.hardware` | Novation retired the product page; the guides give no specs. Needs the printed manual or a unit |
-| 8 | `/controllers/pmj-9-faders-controller/` | `model.hardware` | no maker page found (pmjcontroller.es lists no 9-fader model); the data is QLC+'s only |
 | 9 | `/webtoe/` | `all.og-own` `all.next-step` `all.links` `doc.copy` `doc.try` | a card, a next-step block, links into the docs, a copy button on the snippets, the live editor embedded |
 | 11, 14, 31 | `webtoe.openaudiovisual.com/…` | (another site) | its own repository; `/docs/importing/` and `/docs/toe-format/` are its pages |
 | 15 | `/devices/audinate-dante-virtual-soundcard/` | `all.title` `all.og-own` | a shorter title (89 wide); device cards in `make-og.mjs` |
@@ -273,6 +272,7 @@ The whole list, page by page, is `node tools/check-pages.mjs`; the ledger says w
 - **Adding a rule.** Add it at `should` with a new id, run `--prune --force` (the pages that fail it get it in their entry),
   say in the commit which pages fail it. When most pages pass it, promote it to `must` in a major version. An id is never
   reused: a rule that changes meaning gets a new id, the old one is retired.
+- **A layout nobody drew.** A controller imported from QLC+ has a generated faceplate (`face.auto`) that does not look like the unit. When someone finds the unit's picture (the maker's page, also in the Wayback Machine for a retired model), draw it in `tools/qlc/faces.mjs`: the importer keeps it, and the test checks the profile carries it.
 - **How old pages catch up.** Fix the generator or the data, not the HTML (AGENTS.md: the shell never knows the work), run the
   generators, run `--prune`. The upgrade queue (§6) says which pages first; rerun `node tools/search-console.mjs` before each
   batch (monthly is enough at this traffic) and update §6.
