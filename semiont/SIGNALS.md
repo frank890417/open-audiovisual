@@ -15,7 +15,8 @@
 | `live/*` | `signals.mjs` 的 `live`：首頁、`/zh/controllers/`、`/p5/oav-p5.js` 的狀態碼 | 200 | 不是 200 ⇒ C2，先排除探針被擋（同一個網址用瀏覽器 UA 再打一次） |
 | `usage/*` | `signals.mjs` 的 `usage`（就是 `tools/usage-ledger.mjs`）：星、fork、14 天 traffic、外部程式碼引用、jsDelivr、作品數、verified | 週一寫進帳本一列 | `code.total` 或 `madeWith.byOthers` 從 0 變 1 ⇒ 里程碑，寫進 TIMELINE 與 MONITOR |
 | `traffic/*` | 作者的站點量測腳本（GA4 近 28 天 vs 前 28 天、Search Console 延遲 3 天），只取總量 | — | 工作階段或 SC 點擊比上週掉 30% 以上 |
-| `completeness/*` | **上游還沒上線。** 頁面完整度標準與檢查腳本由另一條線在做（2026-12-02 開工）。`signals.mjs` 的 `semiont.upstreamCheck` 每天找 `tools/`、`docs/` 裡名字像它的檔 | — | 找到了 ⇒ 當天的成長就是把它接進來：讀它的說明，把指令、輸出格式、門檻寫進這一列，再把 `completeness` 加進回報 |
+| `completeness/*` | `signals.mjs` 的 `completeness`：跑上游的 `node tools/check-pages.mjs --json` 與 `--check`（頁面標準 [docs/design/page-standard.md](../docs/design/page-standard.md)，另一條線寫的，semiont 只讀）。每種頁（model／collection／doc）的頁數、平均分、過全部必備的頁數，最常缺的五條規則，棘輪有沒有守住 | 平均分只升不降，`ratchet: holds` | `ratchet: lost ground`（有頁面比帳本退步）⇒ 當天第一個候選（紅燈日只看 CI 與線上探針）：讀 `--check` 的輸出看哪一頁退了哪一條。最常缺的規則可以當 L2 候選，但頁面內容的大改先問作者 |
+| `author/replies` | OAV 專案頻道裡作者本人在上一則回報之後的訊息（只讀，在作者的 Muse 系統取） | 空 | 有 ⇒ 標成「回了、待記下」寫進演出日誌與回報（答案仍只認知識庫的答案表） |
 | `course/*` | 作者的課程筆記與課表（作者知識庫） | — | 明天有課 ⇒ C5，課後筆記寫到 OAV 的缺口 ⇒ TBD |
 
 ## 感官缺一格時

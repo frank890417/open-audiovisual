@@ -111,6 +111,33 @@ export function semiont() {
   return { missingOrgans: missing, lastInventory: inventories.at(-1)?.slice(0, 10) ?? null, upstreamCheck: upstream };
 }
 
+/**
+ * Page completeness from the page standard (docs/design/page-standard.md, tools/check-pages.mjs; another line of work
+ * wrote it, the semiont only reads it). Per kind: pages, average score, how many pass every `must`; the rules missed
+ * most often; and whether any page lost ground against the ledger (--check, the ratchet).
+ */
+export function summarizeScores(scores) {
+  const kinds = {}; const missing = {};
+  for (const s of scores) {
+    const k = (kinds[s.kind] ||= { pages: 0, sum: 0, passMust: 0 });
+    k.pages++; k.sum += s.score; if (s.must) k.passMust++;
+    for (const id of [...(s.failed || []), ...(s.never || [])]) missing[id] = (missing[id] || 0) + 1;
+  }
+  const byKind = Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, { pages: v.pages, average: Math.round((v.sum / v.pages) * 10) / 10, passMust: v.passMust }]));
+  const top = Object.entries(missing).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id, n]) => ({ id, pages: n }));
+  return { pages: scores.length, byKind, topMissing: top };
+}
+
+export function completeness(notes) {
+  if (!fs.existsSync(path.join(ROOT, 'tools/check-pages.mjs'))) { notes.push('completeness: tools/check-pages.mjs is not on this branch'); return null; }
+  try {
+    const j = JSON.parse(run('node', ['tools/check-pages.mjs', '--json'], { timeout: 120_000, maxBuffer: 256 * 1024 * 1024 }));
+    let ratchet = 'holds';
+    try { run('node', ['tools/check-pages.mjs', '--check'], { timeout: 120_000, maxBuffer: 64 * 1024 * 1024 }); } catch { ratchet = 'lost ground'; }
+    return { standard: j.version, ratchet, ...summarizeScores(j.scores || []) };
+  } catch (e) { notes.push(`completeness: ${String(e.message || e).split('\n')[0]}`); return null; }
+}
+
 function gh(args) { return JSON.parse(run('gh', args)); }
 
 export function github(notes) {
@@ -145,12 +172,12 @@ export function usage(notes) {
 export async function signals({ offline = false } = {}) {
   const notes = [];
   const s = { date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }), body: body(), git: git(), semiont: semiont() };
+  s.completeness = completeness(notes);
   if (offline) { notes.push('offline: github, live site and usage skipped'); } else {
     s.github = github(notes);
     s.live = await live(notes);
     s.usage = usage(notes);
   }
-  if (!s.semiont.upstreamCheck.length) notes.push('completeness: the page-standard check is not on this branch yet (semiont/SIGNALS.md)');
   s.notes = notes;
   return s;
 }

@@ -62,4 +62,4 @@ LEARN 這個名字來自 OAV 的對應功能：按 learn、動任何東西，它
 
 - 公開 repo：不寫客戶與未公開商案的名字、作者的私人資訊、機器名與網路位址、權杖與頻道 ID。
 - 器官不當第二份正本：規則在 `AGENTS.md`，部署在 `RELEASING.md`，路線在 `docs/roadmap.md`。器官指過去，只寫那些檔沒有的東西。
-- 頁面標準與完整度檢查由另一條線負責（`docs/` 與檢查腳本），semiont 讀它，不改它。
+- 頁面標準與完整度檢查由另一條線負責（`docs/design/page-standard.md`、`tools/check-pages.mjs`），semiont 讀它的分數，不改它。

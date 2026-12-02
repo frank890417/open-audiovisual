@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ORGANS, signals, uncheckedItems, othersCommits } from '../semiont/signals.mjs';
+import { ORGANS, signals, uncheckedItems, othersCommits, summarizeScores } from '../semiont/signals.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -58,6 +58,17 @@ test('a whole release by the soundcheck is all its own, including the commits re
   assert.deepEqual(othersCommits(someoneElse).map((c) => c.sha), ['h2', 'h1']);
 });
 
+test('completeness: per kind, the rules missed most, from the page standard scores', () => {
+  const s = summarizeScores([
+    { kind: 'model', score: 90, must: true, failed: ['all.og-own'], never: [] },
+    { kind: 'model', score: 80, must: false, failed: ['all.og-own', 'model.hardware'], never: [] },
+    { kind: 'doc', score: 100, must: true, failed: [], never: ['never.zh-punct'] },
+  ]);
+  assert.deepEqual(s.byKind.model, { pages: 2, average: 85, passMust: 1 });
+  assert.equal(s.topMissing[0].id, 'all.og-own');
+  assert.equal(s.topMissing[0].pages, 2);
+});
+
 test('signals --offline answers from the checkout alone', async () => {
   const s = await signals({ offline: true });
   assert.match(s.date, /^\d{4}-\d{2}-\d{2}$/);
@@ -66,4 +77,5 @@ test('signals --offline answers from the checkout alone', async () => {
   assert.deepEqual(s.semiont.missingOrgans, []);
   assert.equal(s.github, undefined);
   assert.ok(s.notes.some((n) => n.startsWith('offline')));
+  if (fs.existsSync(path.join(ROOT, 'tools/check-pages.mjs'))) assert.ok(s.completeness && s.completeness.pages > 0, 'reads the page standard when it is there');
 });

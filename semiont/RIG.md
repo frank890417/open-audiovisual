@@ -44,7 +44,7 @@ GitHub Pages 直接送 `main`，前面是 Cloudflare。推 main 就是部署，�
 | 瀏覽器冒煙 | `p5/test/*.cjs`（Playwright） | CI |
 | 產生器 `--check` | `tools/build-*.mjs --check` | release 第 6 步 |
 | 線上 SEO 檢查 | `tools/seo-check.sh` | release 第 9 步 |
-| 頁面完整度 | 另一條線在做（還沒上 main） | 上線後由 soundcheck 每天讀 |
+| 頁面完整度 | `tools/check-pages.mjs`（標準 `docs/design/page-standard.md`）、`tests/page-standard.test.js` | 每次測試；soundcheck 每天讀分數 |
 
 ## semiont 自己的部位
 
