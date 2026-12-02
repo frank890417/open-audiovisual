@@ -37,7 +37,7 @@ const listOf = (x, what) => {
 
 /**
  * The params that drive an engine, and the function that hands their values to it.
- * @param {import('./engine.js?v=b950c899b').DmxEngine} engine
+ * @param {import('./engine.js?v=e516f9f76').DmxEngine} engine
  * @param {object} [options]
  * @param {string} [options.prefix='dmx']   the first part of every key
  * @param {string[]|object} [options.groups]   group names, or { group: { hue, saturation } } with the colour to start from

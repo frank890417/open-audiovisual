@@ -15,8 +15,8 @@
 // player did not press (your keyboard, the on-screen piano, a phone), the take
 // falls silent and you take over; `resumeAfter` brings it back after you stop.
 
-import { EventLog } from './events.js?v=b950c899b';
-import { normalizeTake, noteOf, noteOffFor } from './take.js?v=b950c899b';
+import { EventLog } from './events.js?v=e516f9f76';
+import { normalizeTake, noteOf, noteOffFor } from './take.js?v=e516f9f76';
 
 const defaultNow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 const PEDAL = /\/cc\/64$/;

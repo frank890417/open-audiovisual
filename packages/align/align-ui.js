@@ -20,8 +20,8 @@
 //   Backspace        the picked handle back home; Shift+Backspace the whole zone
 //   Ctrl/⌘+S  Ctrl/⌘+Z  L (backups: click one to restore)  X export  I import
 //   D                next display (in an app with a bridge)
-import { handlesOf, normalizeZone, defaultZone, resampleMesh, warpPoint, squareToQuad, quadOk, featherAt, rotateZone } from './warp.js?v=b950c899b';
-import { PATTERN_SOURCES, SOURCE_LABELS } from './pattern-texture.js?v=b950c899b';
+import { handlesOf, normalizeZone, defaultZone, resampleMesh, warpPoint, squareToQuad, quadOk, featherAt, rotateZone } from './warp.js?v=e516f9f76';
+import { PATTERN_SOURCES, SOURCE_LABELS } from './pattern-texture.js?v=e516f9f76';
 
 const MODES = ['corner', 'mesh', 'feather', 'mask'];
 const SIDES = ['l', 'r', 't', 'b'];

@@ -1,7 +1,7 @@
 // Vibraphone · aluminium bars, a motor-driven tremolo and a damper. Bars ring for
 // seconds; releasing a key damps it (hold the sustain pedal, CC 64, to let it ring).
 // sound/tremolo sets how deep the motor fans pulse the sound.
-import { modalInstrument } from './modal.js?v=b950c899b';
+import { modalInstrument } from './modal.js?v=e516f9f76';
 
 export const vibraphone = modalInstrument({
   id: 'vibraphone',
