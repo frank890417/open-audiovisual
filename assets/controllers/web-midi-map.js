@@ -2,7 +2,7 @@
 // A @openav/surface widget says "surface/main/f1 = 0.5"; this file turns that into MIDI bytes and into the channel name
 // TouchDesigner's MIDI In CHOP will show for it (ch1ctrl20, ch1n36), so a student sees on the page the name to look for in TD.
 
-import { tdChannel } from '../../packages/midi/embed.js?v=638f96c8';
+import { tdChannel } from '../../packages/midi/embed.js?v=a3325fee';
 
 /** What the page sends unless the visitor changes it. CC 20–23 and notes 36–43 are free on most synths and DAWs;
  *  CC 74 is the one TouchDesigner tutorials (and the Hahow lesson 8 demo) already listen to. */

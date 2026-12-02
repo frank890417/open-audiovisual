@@ -10,9 +10,9 @@
 // knob turned on the desk. Which device to show: the show's config "midi" ({profile}), unless
 // the player picked one here.
 
-import { MidiControllers } from './manager.js?v=638f96c8';
-import { mountMidiPanel } from './panel.js?v=638f96c8';
-import { PROFILES } from './profiles/index.js?v=638f96c8';
+import { MidiControllers } from './manager.js?v=a3325fee';
+import { mountMidiPanel } from './panel.js?v=a3325fee';
+import { PROFILES } from './profiles/index.js?v=a3325fee';
 
 /**
  * @param {HTMLElement} el      the tab page

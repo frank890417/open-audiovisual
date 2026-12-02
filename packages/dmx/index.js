@@ -13,16 +13,16 @@
 //   new FlashGuard(patch)                           that guard on its own, for a path of your own
 //   mountDmxMonitor(el, { patch })                  the channels and the fixtures on the page, no light needed
 //   dmxParams(engine, { groups, effects, chases })  the engine's control points as params (MIDI, the timeline, the mic drive them)
-export { Universe, Universes } from './universe.js?v=638f96c8';
-export { validateFixture, loadFixture } from './fixture.js?v=638f96c8';
-export { rgbToChannels } from './color.js?v=638f96c8';
-export { Patch } from './patch.js?v=638f96c8';
-export { DmxEngine } from './engine.js?v=638f96c8';
-export { encodeArtDmx, decodeArtDmx } from './protocol/artnet.js?v=638f96c8';
-export { encodeSacn, decodeSacn, sacnAddress } from './protocol/sacn.js?v=638f96c8';
-export { encodeEnttecDmx, decodeEnttecDmx } from './protocol/enttec.js?v=638f96c8';
-export { FIXTURES, fixtureById } from './fixtures/index.js?v=638f96c8';
-export { FlashGuard } from './flash-guard.js?v=638f96c8';
-export { dmxTransport } from './transport.js?v=638f96c8';
-export { mountDmxMonitor } from './monitor.js?v=638f96c8';
-export { dmxParams } from './params.js?v=638f96c8';
+export { Universe, Universes } from './universe.js?v=a3325fee';
+export { validateFixture, loadFixture } from './fixture.js?v=a3325fee';
+export { rgbToChannels } from './color.js?v=a3325fee';
+export { Patch } from './patch.js?v=a3325fee';
+export { DmxEngine } from './engine.js?v=a3325fee';
+export { encodeArtDmx, decodeArtDmx } from './protocol/artnet.js?v=a3325fee';
+export { encodeSacn, decodeSacn, sacnAddress } from './protocol/sacn.js?v=a3325fee';
+export { encodeEnttecDmx, decodeEnttecDmx } from './protocol/enttec.js?v=a3325fee';
+export { FIXTURES, fixtureById } from './fixtures/index.js?v=a3325fee';
+export { FlashGuard } from './flash-guard.js?v=a3325fee';
+export { dmxTransport } from './transport.js?v=a3325fee';
+export { mountDmxMonitor } from './monitor.js?v=a3325fee';
+export { dmxParams } from './params.js?v=a3325fee';
