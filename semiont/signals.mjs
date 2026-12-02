@@ -29,15 +29,34 @@ const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { cwd: ROOT, encod
 const lines = (s) => (s ? s.split('\n').filter(Boolean) : []);
 const ls = (dir, test = () => true) => { try { return fs.readdirSync(path.join(ROOT, dir)).filter(test); } catch { return []; } };
 
-/** Unchecked `- [ ]` items in a Markdown file: the candidates the soundcheck may pick from. */
+/**
+ * Unchecked `- [ ]` items of the first checklist in a Markdown file (roadmap: the "now" section), with their wrapped
+ * continuation lines joined back. Reading stops at the first heading after the checklist began, so later versions'
+ * items (v1.x, v2.x) are not candidates for today.
+ */
 export function uncheckedItems(md) {
-  return lines(md).filter((l) => /^\s*- \[ \]/.test(l)).map((l) => l.replace(/^\s*- \[ \]\s*/, '').slice(0, 160));
+  const out = []; let inList = false; let cur = null;
+  for (const l of md.split('\n')) {
+    if (/^#{1,6} /.test(l)) { if (inList) break; continue; }
+    const box = l.match(/^\s*- \[( |x)\]\s*(.*)$/i);
+    if (box) { inList = true; cur = box[1] === ' ' ? { text: box[2] } : null; if (cur) out.push(cur); continue; }
+    if (cur && /^\s{2,}\S/.test(l) && !/^\s*- /.test(l)) { cur.text += ' ' + l.trim(); continue; }
+    cur = null;
+  }
+  return out.map((c) => c.text.slice(0, 600));
 }
 
-/** Commits that were not written by the soundcheck itself (its commits start with 🎛️). */
+// The soundcheck's own commits: its message starts with 🎛️; release.sh then adds a stamp commit that carries the same
+// message after "stamp module URLs for the deploy: ", and one or two housekeeping commits with a fixed subject.
+const OWN = /^(stamp module URLs for the deploy: )?🎛/u;
+const HOUSE = /^sitemap and llms: lastmod after the (release|stamp) commit$/;
+
+/** Commits that were not written by the soundcheck itself. A housekeeping commit belongs to the release before it. */
 export function othersCommits(log) {
-  return lines(log).map((l) => { const [sha, when, ...s] = l.split('\t'); return { sha, when, subject: s.join('\t').slice(0, 140) }; })
-    .filter((c) => !c.subject.startsWith('🎛️'));
+  const cs = lines(log).map((l) => { const [sha, when, ...s] = l.split('\t'); return { sha, when, subject: s.join('\t').slice(0, 140) }; });
+  let owner = false;
+  for (let i = cs.length - 1; i >= 0; i--) { const c = cs[i]; c.own = HOUSE.test(c.subject) ? owner : (owner = OWN.test(c.subject)); }
+  return cs.filter((c) => !c.own).map(({ own, ...c }) => c);
 }
 
 export function body() {
@@ -62,12 +81,21 @@ export function body() {
 }
 
 export function git() {
-  const out = { head: null, branchesLocal: null, branchesRemote: null, worktrees: null, others24h: [], semiont24h: 0 };
+  const out = { head: null, branchesLocal: null, branchesRemote: null, worktrees: null, dirtyWorktrees: [], branches24h: [], others24h: [], semiont24h: 0 };
   try {
     out.head = run('git', ['rev-parse', '--short', 'HEAD']);
     out.branchesLocal = lines(run('git', ['branch', '--format=%(refname:short)'])).length;
     out.branchesRemote = lines(run('git', ['branch', '-r', '--format=%(refname:short)'])).filter((b) => !/\/(HEAD|main)$/.test(b) && b !== 'origin').length;
-    out.worktrees = lines(run('git', ['worktree', 'list', '--porcelain'])).filter((l) => l.startsWith('worktree ')).length;
+    const trees = lines(run('git', ['worktree', 'list', '--porcelain'])).filter((l) => l.startsWith('worktree ')).map((l) => l.slice(9));
+    out.worktrees = trees.length;
+    // someone working right now leaves uncommitted changes, not commits: C1 looks at these too (names only, no paths)
+    for (const t of trees) {
+      try { if (run('git', ['-C', t, 'status', '--porcelain']).length) out.dirtyWorktrees.push(path.basename(t)); } catch { /* a missing worktree */ }
+    }
+    // work in progress on another machine shows up as a pushed branch: any origin branch but main moved in 24 hours
+    const since = Date.now() / 1000 - 86400;
+    out.branches24h = lines(run('git', ['for-each-ref', 'refs/remotes/origin', '--format=%(refname:short)%09%(committerdate:unix)']))
+      .map((l) => l.split('\t')).filter(([b, t]) => !/\/(HEAD|main)$/.test(b) && b !== 'origin' && Number(t) > since).map(([b]) => b);
     const ref = lines(run('git', ['branch', '-r', '--format=%(refname:short)'])).includes('origin/main') ? 'origin/main' : 'HEAD';
     const log = run('git', ['log', ref, '--since=24 hours ago', '--format=%h%x09%cI%x09%s']);
     out.others24h = othersCommits(log);
@@ -87,12 +115,12 @@ function gh(args) { return JSON.parse(run('gh', args)); }
 
 export function github(notes) {
   try {
-    const runs = gh(['run', 'list', '-R', REPO, '--branch', 'main', '--workflow', 'checks.yml', '--limit', '1', '--json', 'conclusion,status,headSha,createdAt']);
+    const runs = gh(['run', 'list', '-R', REPO, '--branch', 'main', '--workflow', 'checks.yml', '--status', 'completed', '--limit', '1', '--json', 'conclusion,status,headSha,createdAt']);
     const issues = gh(['issue', 'list', '-R', REPO, '--state', 'open', '--json', 'number,title,createdAt,author']);
     const prs = gh(['pr', 'list', '-R', REPO, '--state', 'open', '--json', 'number,title,createdAt,author']);
     const r = runs[0] || {};
     return {
-      ci: { conclusion: r.conclusion || r.status || null, sha: (r.headSha || '').slice(0, 8), at: r.createdAt || null },
+      ci: { conclusion: r.conclusion || null, sha: (r.headSha || '').slice(0, 8), at: r.createdAt || null },
       openIssues: issues.map((i) => ({ n: i.number, title: i.title, by: i.author?.login, at: i.createdAt?.slice(0, 10) })),
       openPRs: prs.map((p) => ({ n: p.number, title: p.title, by: p.author?.login, at: p.createdAt?.slice(0, 10) })),
     };

@@ -10,8 +10,8 @@
 // broadcast stream of 40 packets a second reaches every device on the network and floods slow nodes and Wi-Fi. "broadcast": true
 // is there for an old node that only listens to broadcast, on a network that carries nothing else.
 import dgram from 'node:dgram';
-import { encodeArtDmx, ARTNET_PORT } from '../../../dmx/protocol/artnet.js?v=569950c3a';
-import { DmxFrames, udpSender, flashGuardOf } from './dmx-frames.js?v=569950c3a';
+import { encodeArtDmx, ARTNET_PORT } from '../../../dmx/protocol/artnet.js?v=24de9090f';
+import { DmxFrames, udpSender, flashGuardOf } from './dmx-frames.js?v=24de9090f';
 
 export const MAX_PORT_ADDRESS = 0x7fff;
 

@@ -1,8 +1,8 @@
 # semiont/ — OAV 的身體 🎛️
 
 > *This folder is how open-audiovisual looks after itself: what it senses every morning, what it remembers, what it
-> wants to become, and what it is not sure about. It is written in Traditional Chinese. Nothing here is part of the
-> framework or the website; it changes nothing a show depends on.*
+> wants to become, and what it is not sure about. It is written in Traditional Chinese. It is not part of the framework
+> and changes nothing a show depends on; like every file in this repository, it is also served as-is by the website.*
 
 open-audiovisual（OAV）是一個 semiont（語意共生體）：一份會自己盤點、自己選下一件事、每天跑一遍的專案。
 模仿的對象是 [Taiwan.md](https://github.com/frank890417/taiwan-md) 的 `docs/semiont/`，形狀照抄，名字換成 OAV 自己的語彙：一場演出需要什麼，這個身體就叫什麼。
@@ -56,6 +56,9 @@ LEARN 這個名字來自 OAV 的對應功能：按 learn、動任何東西，它
 | 每份器官檔寫死數字（「6 條」「八段」） | **不搬**：器官寫指標與指令，數字留在盤點報告與當天的快照 | Taiwan.md 被寫死的數字咬過好幾次 |
 
 ## 這個資料夾的規矩
+
+- 這些檔原樣放在網站上（例如 `openaudiovisual.com/semiont/README.md`），寫的時候當成公開網頁。
+- 有幾個器官跟框架的套件同名（SIGNALS、MONITOR、TIMELINE、CUES）：是借用同一個比喻，不是同一個東西。框架的那些在 `packages/`，這裡的只描述 semiont。
 
 - 公開 repo：不寫客戶與未公開商案的名字、作者的私人資訊、機器名與網路位址、權杖與頻道 ID。
 - 器官不當第二份正本：規則在 `AGENTS.md`，部署在 `RELEASING.md`，路線在 `docs/roadmap.md`。器官指過去，只寫那些檔沒有的東西。

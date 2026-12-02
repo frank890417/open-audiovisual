@@ -8,6 +8,7 @@
 |---|---|---|---|
 | `body/*` | `node semiont/signals.mjs --offline` 的 `body`：版本、套件、範例、設定檔、verified、sitemap、未寫條目、roadmap 未勾 | 跟上一份快照比，只會增加 | `undocumented` > 0（建置會紅），sitemap 數字減少 |
 | `git/others24h` | `signals.mjs` 的 `git.others24h`：24 小時內不是 soundcheck 寫的 commit | 空或有 | 有 ⇒ 套 C1「有人在場」，只決定今天能做到哪一級 |
+| `git/elsewhere` | `git.branches24h`（origin 上 24 小時內動過的非 main 分支）、`git.dirtyWorktrees`（這台機器上有未提交改動的工作樹） | 空 | 有 ⇒ 也算 C1「有人在場」：別的機器上的工作只會以推上去的分支出現 |
 | `git/branches` | `git.branchesLocal`、`branchesRemote`、`worktrees` | 慢慢清掉 | 比上週多 5 以上 |
 | `ci/main` | `signals.mjs` 的 `github.ci`（`gh run list --branch main --workflow checks.yml`） | `success` | 不是 success ⇒ C2 |
 | `github/open` | `github.openIssues`、`openPRs` | — | 有新的外部 issue 或 PR（作者以外的人開的）⇒ 等作者 |

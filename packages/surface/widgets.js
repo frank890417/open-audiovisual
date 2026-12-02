@@ -18,8 +18,8 @@
 //   text                    surface/<page>/<id>                   (string, as a pulse)
 //   label meter             — receive-only (feedback)
 
-import { KeysPiano } from '../keys/index.js?v=569950c3a';
-import { planKeyboard } from './kbplan.js?v=569950c3a';
+import { KeysPiano } from '../keys/index.js?v=24de9090f';
+import { planKeyboard } from './kbplan.js?v=24de9090f';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const decimalsOf = (step) => { if (!step) return 2; const s = String(step); return s.includes('.') ? s.split('.')[1].length : 0; };

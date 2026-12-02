@@ -6,8 +6,8 @@
  *  hardware or panel did, so the phone's knobs follow, and (3) mirrors the phone's plays on this screen
  *  (`midi/virtual` → state + view only — nothing is published twice). Shared with the lab's midi module. */
 /** @param {{config:Function, feedback:Function}} relay   a runner RelayClient
- *  @param {import('../core/src/signals.js?v=569950c3a').Signals} signals
- *  @param {import('./manager.js?v=569950c3a').MidiControllers} controllers */
+ *  @param {import('../core/src/signals.js?v=24de9090f').Signals} signals
+ *  @param {import('./manager.js?v=24de9090f').MidiControllers} controllers */
 export function linkControllers(relay, signals, controllers) {
   const dirty = new Map();
   const watched = new Set();

@@ -40,13 +40,22 @@ test('the public folder carries no private addresses or chat IDs', () => {
   }
 });
 
-test('roadmap candidates: only unchecked items', () => {
-  assert.deepEqual(uncheckedItems('- [x] done\n- [ ] next thing\n  - [ ] nested\ntext'), ['next thing', 'nested']);
+test('roadmap candidates: unchecked items of the first checklist, wrapped lines joined, later sections left out', () => {
+  const md = '## now\n- [x] done\n- [ ] next thing that\n  wraps here\n  - [ ] nested\n## v1.x\n- [ ] later';
+  assert.deepEqual(uncheckedItems(md), ['next thing that wraps here', 'nested']);
 });
 
 test("the soundcheck's own commits are told apart from everyone else's", () => {
   const log = 'a1\t2026-12-02T06:10:00+08:00\t🎛️ fix the guide card\nb2\t2026-12-02T01:00:00+08:00\tcontrollers: a new page';
   assert.deepEqual(othersCommits(log).map((c) => c.sha), ['b2']);
+});
+
+test('a whole release by the soundcheck is all its own, including the commits release.sh adds by itself', () => {
+  const release = ['s4\tT\tsitemap and llms: lastmod after the stamp commit', 's3\tT\tstamp module URLs for the deploy: 🎛️ fix the guide card',
+    's2\tT\tsitemap and llms: lastmod after the release commit', 's1\tT\t🎛️ fix the guide card'].join('\n');
+  assert.deepEqual(othersCommits(release), []);
+  const someoneElse = ['h2\tT\tsitemap and llms: lastmod after the release commit', 'h1\tT\tcontrollers: a new page'].join('\n');
+  assert.deepEqual(othersCommits(someoneElse).map((c) => c.sha), ['h2', 'h1']);
 });
 
 test('signals --offline answers from the checkout alone', async () => {

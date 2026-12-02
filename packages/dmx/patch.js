@@ -3,10 +3,10 @@
 // RGBW par the red is the third channel and that this moving head wants pan as two bytes. Nobody writing a work should have
 // to remember that channel 37 is red.
 
-import { loadFixture, isLoaded } from './fixture.js?v=569950c3a';
-import { rgbToChannels } from './color.js?v=569950c3a';
-import { Universes, SLOTS } from './universe.js?v=569950c3a';
-import { FIXTURES } from './fixtures/index.js?v=569950c3a';
+import { loadFixture, isLoaded } from './fixture.js?v=24de9090f';
+import { rgbToChannels } from './color.js?v=24de9090f';
+import { Universes, SLOTS } from './universe.js?v=24de9090f';
+import { FIXTURES } from './fixtures/index.js?v=24de9090f';
 
 export const PATCH_FORMAT = 'open-audiovisual/patch@1';
 /** The properties every fixture understands (each 0..1; color is [r, g, b]). Any other name is a channel key of the profile. */
