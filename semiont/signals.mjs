@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+// semiont/signals.mjs — what OAV senses about itself this morning, as one JSON object.
+//
+//   node semiont/signals.mjs              # everything: repo, git, GitHub (needs `gh`), the live site, the usage row
+//   node semiont/signals.mjs --offline    # only what the checkout itself can answer (the tests run this)
+//   node semiont/signals.mjs --out f.json # also write it to a file
+//
+// It reads and never writes (except --out). Each section that cannot be reached says so in `notes` instead of
+// guessing: a sense that is missing today is reported as missing (semiont/CHASSIS.md, gene 6).
+// Not part of the framework, the site build or the release. The daily soundcheck (semiont/SOUNDCHECK.md) runs it
+// first; the traffic numbers come from the author's analytics, outside this repository.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { isMain } from '../tools/site/is-main.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REPO = 'frank890417/open-audiovisual';
+const SITE = 'https://openaudiovisual.com';
+export const PROBES = ['/', '/zh/controllers/', '/p5/oav-p5.js'];
+export const ORGANS = ['README', 'PROGRAM-NOTE', 'RIG', 'CHASSIS', 'CUES', 'TEMPO', 'SOUNDCHECK', 'SIGNALS', 'MONITOR',
+  'TIMELINE', 'SHOWLOG', 'WISHES', 'TBD', 'LEARN'];
+// the page-standard check another line of work is building (2026-12-02); found by name until SIGNALS.md names it
+export const UPSTREAM_CHECK = /(page[-_]?standard|completeness|page[-_]?score|check[-_]?pages)/i;
+
+const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 60_000, ...opts }).trim();
+const lines = (s) => (s ? s.split('\n').filter(Boolean) : []);
+const ls = (dir, test = () => true) => { try { return fs.readdirSync(path.join(ROOT, dir)).filter(test); } catch { return []; } };
+
+/** Unchecked `- [ ]` items in a Markdown file: the candidates the soundcheck may pick from. */
+export function uncheckedItems(md) {
+  return lines(md).filter((l) => /^\s*- \[ \]/.test(l)).map((l) => l.replace(/^\s*- \[ \]\s*/, '').slice(0, 160));
+}
+
+/** Commits that were not written by the soundcheck itself (its commits start with 🎛️). */
+export function othersCommits(log) {
+  return lines(log).map((l) => { const [sha, when, ...s] = l.split('\t'); return { sha, when, subject: s.join('\t').slice(0, 140) }; })
+    .filter((c) => !c.subject.startsWith('🎛️'));
+}
+
+export function body() {
+  const profiles = [...ls('packages/midi/profiles', (f) => f.endsWith('.json')).map((f) => `packages/midi/profiles/${f}`),
+    ...ls('packages/midi/profiles/imported', (f) => f.endsWith('.json')).map((f) => `packages/midi/profiles/imported/${f}`)];
+  let verified = 0;
+  for (const p of profiles) {
+    try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')); if ((j.verifications || []).some((v) => v.method === 'hardware')) verified++; } catch { /* a broken profile is the tests' job */ }
+  }
+  const sitemap = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? (fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length : null;
+  let undocumented = null;
+  try { const u = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/reference/undocumented.json'), 'utf8')); undocumented = Array.isArray(u) ? u.length : Array.isArray(u.names) ? u.names.length : (u.names ?? null); } catch { /* absent */ }
+  const roadmap = fs.existsSync(path.join(ROOT, 'docs/roadmap.md')) ? uncheckedItems(fs.readFileSync(path.join(ROOT, 'docs/roadmap.md'), 'utf8')) : [];
+  return {
+    version: JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version,
+    packages: ls('packages', (f) => fs.statSync(path.join(ROOT, 'packages', f)).isDirectory()).length,
+    examples: ls('examples', (f) => fs.statSync(path.join(ROOT, 'examples', f)).isDirectory()).length,
+    profiles: profiles.length, verified, sitemap, undocumented,
+    testFiles: ls('tests', (f) => f.endsWith('.test.js')).length,
+    roadmapOpen: roadmap,
+  };
+}
+
+export function git() {
+  const out = { head: null, branchesLocal: null, branchesRemote: null, worktrees: null, others24h: [], semiont24h: 0 };
+  try {
+    out.head = run('git', ['rev-parse', '--short', 'HEAD']);
+    out.branchesLocal = lines(run('git', ['branch', '--format=%(refname:short)'])).length;
+    out.branchesRemote = lines(run('git', ['branch', '-r', '--format=%(refname:short)'])).filter((b) => !/\/(HEAD|main)$/.test(b) && b !== 'origin').length;
+    out.worktrees = lines(run('git', ['worktree', 'list', '--porcelain'])).filter((l) => l.startsWith('worktree ')).length;
+    const ref = lines(run('git', ['branch', '-r', '--format=%(refname:short)'])).includes('origin/main') ? 'origin/main' : 'HEAD';
+    const log = run('git', ['log', ref, '--since=24 hours ago', '--format=%h%x09%cI%x09%s']);
+    out.others24h = othersCommits(log);
+    out.semiont24h = lines(log).length - out.others24h.length;
+  } catch (e) { out.error = String(e.message || e).split('\n')[0]; }
+  return out;
+}
+
+export function semiont() {
+  const missing = ORGANS.filter((o) => !fs.existsSync(path.join(ROOT, 'semiont', `${o}.md`)));
+  const inventories = ls('semiont/inventory', (f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort();
+  const upstream = [...ls('tools').map((f) => `tools/${f}`), ...ls('docs').map((f) => `docs/${f}`)].filter((f) => UPSTREAM_CHECK.test(f));
+  return { missingOrgans: missing, lastInventory: inventories.at(-1)?.slice(0, 10) ?? null, upstreamCheck: upstream };
+}
+
+function gh(args) { return JSON.parse(run('gh', args)); }
+
+export function github(notes) {
+  try {
+    const runs = gh(['run', 'list', '-R', REPO, '--branch', 'main', '--workflow', 'checks.yml', '--limit', '1', '--json', 'conclusion,status,headSha,createdAt']);
+    const issues = gh(['issue', 'list', '-R', REPO, '--state', 'open', '--json', 'number,title,createdAt,author']);
+    const prs = gh(['pr', 'list', '-R', REPO, '--state', 'open', '--json', 'number,title,createdAt,author']);
+    const r = runs[0] || {};
+    return {
+      ci: { conclusion: r.conclusion || r.status || null, sha: (r.headSha || '').slice(0, 8), at: r.createdAt || null },
+      openIssues: issues.map((i) => ({ n: i.number, title: i.title, by: i.author?.login, at: i.createdAt?.slice(0, 10) })),
+      openPRs: prs.map((p) => ({ n: p.number, title: p.title, by: p.author?.login, at: p.createdAt?.slice(0, 10) })),
+    };
+  } catch (e) { notes.push(`github: ${String(e.message || e).split('\n')[0]}`); return null; }
+}
+
+export async function live(notes) {
+  const out = {};
+  for (const p of PROBES) {
+    try {
+      const res = await fetch(SITE + p, { method: 'GET', redirect: 'manual', signal: AbortSignal.timeout(15_000), headers: { 'user-agent': 'oav-semiont-soundcheck' } });
+      out[p] = res.status;
+    } catch (e) { out[p] = null; notes.push(`live ${p}: ${e.name}`); }
+  }
+  return out;
+}
+
+export function usage(notes) {
+  try { return JSON.parse(run('node', ['tools/usage-ledger.mjs'], { timeout: 120_000 })); } catch (e) { notes.push(`usage: ${String(e.message || e).split('\n')[0]}`); return null; }
+}
+
+export async function signals({ offline = false } = {}) {
+  const notes = [];
+  const s = { date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }), body: body(), git: git(), semiont: semiont() };
+  if (offline) { notes.push('offline: github, live site and usage skipped'); } else {
+    s.github = github(notes);
+    s.live = await live(notes);
+    s.usage = usage(notes);
+  }
+  if (!s.semiont.upstreamCheck.length) notes.push('completeness: the page-standard check is not on this branch yet (semiont/SIGNALS.md)');
+  s.notes = notes;
+  return s;
+}
+
+if (isMain(import.meta.url)) {
+  const argv = process.argv.slice(2);
+  const outAt = argv.indexOf('--out');
+  const s = await signals({ offline: argv.includes('--offline') });
+  const json = JSON.stringify(s, null, 2);
+  if (outAt >= 0 && argv[outAt + 1]) fs.writeFileSync(argv[outAt + 1], json + '\n');
+  console.log(json);
+}

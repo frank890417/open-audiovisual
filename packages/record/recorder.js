@@ -8,8 +8,8 @@
 // stream them somewhere (the lab POSTs each one to its server, so an hour-long
 // 4K take never sits in the tab's memory) and/or keep them for a Blob at the end.
 
-import { pickMime, extFor } from './mime.js?v=638f96c8';
-import { recommendedBitrate } from './layout.js?v=638f96c8';
+import { pickMime, extFor } from './mime.js?v=a3325fee';
+import { recommendedBitrate } from './layout.js?v=a3325fee';
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 const MR = () => globalThis.MediaRecorder;

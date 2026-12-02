@@ -3,8 +3,8 @@
 // swaps the live faceplate in over the static one, wires the copy buttons and the Send MIDI panel (web-out.js).
 // Nothing here asks for MIDI: the element's Connect button does, or Send MIDI, when the visitor presses it.
 
-import { PROFILES } from '../../packages/midi/element.js?v=638f96c8';
-import { mountWebOut } from './web-out.js?v=638f96c8';
+import { PROFILES } from '../../packages/midi/element.js?v=a3325fee';
+import { mountWebOut } from './web-out.js?v=a3325fee';
 
 const T = JSON.parse(document.getElementById('ctl-i18n').textContent);
 if (!T.imported && !PROFILES.some((p) => p.id === T.profile)) console.warn('[controllers] unknown profile', T.profile);
