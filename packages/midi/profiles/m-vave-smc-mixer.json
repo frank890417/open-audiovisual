@@ -183,8 +183,8 @@
    "cc": 17,
    "relative": "signbit",
    "label": "Encoder 2",
-   "verified": false,
-   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 17 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it."
+   "verified": true,
+   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 17 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1."
   },
   {
    "id": "encoder-3",
@@ -194,8 +194,8 @@
    "cc": 18,
    "relative": "signbit",
    "label": "Encoder 3",
-   "verified": false,
-   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 18 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it."
+   "verified": true,
+   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 18 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1."
   },
   {
    "id": "encoder-4",
@@ -205,8 +205,8 @@
    "cc": 19,
    "relative": "signbit",
    "label": "Encoder 4",
-   "verified": false,
-   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 19 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it."
+   "verified": true,
+   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 19 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1."
   },
   {
    "id": "encoder-5",
@@ -216,8 +216,8 @@
    "cc": 20,
    "relative": "signbit",
    "label": "Encoder 5",
-   "verified": false,
-   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 20 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it."
+   "verified": true,
+   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 20 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1."
   },
   {
    "id": "encoder-6",
@@ -227,8 +227,8 @@
    "cc": 21,
    "relative": "signbit",
    "label": "Encoder 6",
-   "verified": false,
-   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 21 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it."
+   "verified": true,
+   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 21 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1."
   },
   {
    "id": "encoder-7",
@@ -238,8 +238,8 @@
    "cc": 22,
    "relative": "signbit",
    "label": "Encoder 7",
-   "verified": false,
-   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 22 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it."
+   "verified": true,
+   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 22 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1."
   },
   {
    "id": "encoder-8",
@@ -249,8 +249,8 @@
    "cc": 23,
    "relative": "signbit",
    "label": "Encoder 8",
-   "verified": false,
-   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 23 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it."
+   "verified": true,
+   "note": "QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 23 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1."
   },
   {
    "id": "mute-1",
@@ -1293,6 +1293,189 @@
     "fader-6": "match",
     "fader-7": "match",
     "fader-8": "match"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "by": "jcguevarap",
+   "method": "hardware",
+   "firmware": "012",
+   "os": "Windows",
+   "browser": "Chrome 158",
+   "port": "SMC-Mixer",
+   "tool": "openaudiovisual.com/controllers/verify/",
+   "note": "The run asked for after https://github.com/frank890417/open-audiovisual/pull/9: every control (encoders 2-8 included), then the lights.",
+   "results": {
+    "encoder-1": "match",
+    "encoder-2": "match",
+    "encoder-3": "match",
+    "encoder-4": "match",
+    "encoder-5": "match",
+    "encoder-6": "match",
+    "encoder-7": "match",
+    "encoder-8": "match",
+    "mute-1": {
+     "result": "match",
+     "led": "match"
+    },
+    "mute-2": {
+     "result": "match",
+     "led": "match"
+    },
+    "mute-3": {
+     "result": "match",
+     "led": "match"
+    },
+    "mute-4": {
+     "result": "match",
+     "led": "match"
+    },
+    "mute-5": {
+     "result": "match",
+     "led": "match"
+    },
+    "mute-6": {
+     "result": "match",
+     "led": "match"
+    },
+    "mute-7": {
+     "result": "match",
+     "led": "match"
+    },
+    "mute-8": {
+     "result": "match",
+     "led": "match"
+    },
+    "solo-1": {
+     "result": "match",
+     "led": "match"
+    },
+    "solo-2": {
+     "result": "match",
+     "led": "match"
+    },
+    "solo-3": {
+     "result": "match",
+     "led": "match"
+    },
+    "solo-4": {
+     "result": "match",
+     "led": "match"
+    },
+    "solo-5": {
+     "result": "match",
+     "led": "match"
+    },
+    "solo-6": {
+     "result": "match",
+     "led": "match"
+    },
+    "solo-7": {
+     "result": "match",
+     "led": "match"
+    },
+    "solo-8": {
+     "result": "match",
+     "led": "match"
+    },
+    "record-1": {
+     "result": "match",
+     "led": "match"
+    },
+    "record-2": {
+     "result": "match",
+     "led": "match"
+    },
+    "record-3": {
+     "result": "match",
+     "led": "match"
+    },
+    "record-4": {
+     "result": "match",
+     "led": "match"
+    },
+    "record-5": {
+     "result": "match",
+     "led": "match"
+    },
+    "record-6": {
+     "result": "match",
+     "led": "match"
+    },
+    "record-7": {
+     "result": "match",
+     "led": "match"
+    },
+    "record-8": {
+     "result": "match",
+     "led": "match"
+    },
+    "stop-1": {
+     "result": "match",
+     "led": "match"
+    },
+    "stop-2": {
+     "result": "match",
+     "led": "match"
+    },
+    "stop-3": {
+     "result": "match",
+     "led": "match"
+    },
+    "stop-4": {
+     "result": "match",
+     "led": "match"
+    },
+    "stop-5": {
+     "result": "match",
+     "led": "match"
+    },
+    "stop-6": {
+     "result": "match",
+     "led": "match"
+    },
+    "stop-7": {
+     "result": "match",
+     "led": "match"
+    },
+    "stop-8": {
+     "result": "match",
+     "led": "match"
+    },
+    "fader-1": "match",
+    "fader-2": "match",
+    "fader-3": "match",
+    "fader-4": "match",
+    "fader-5": "match",
+    "fader-6": "match",
+    "fader-7": "match",
+    "fader-8": "match",
+    "play": {
+     "result": "match",
+     "led": "match"
+    },
+    "pause": {
+     "result": "match",
+     "led": "match"
+    },
+    "record": {
+     "result": "match",
+     "led": "match"
+    },
+    "rewind": {
+     "result": "match",
+     "led": "match"
+    },
+    "forward": {
+     "result": "match",
+     "led": "match"
+    },
+    "previous": "match",
+    "next": "match",
+    "up": "match",
+    "down": "match",
+    "left": "match",
+    "right": "match"
    }
   }
  ]

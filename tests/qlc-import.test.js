@@ -104,24 +104,30 @@ test('a file a check on a unit corrected leaves imported/, keeps where it came f
   assert.match(raw.sources[0].title, /QLC\+ input profile M-VAVE-SMC-Mixer\.qxi/);
   assert.equal(raw.face.auto, undefined, 'its owner drew the faceplate from the unit (PR #9): not a generated layout any more');
   assert.deepEqual(validateProfile(raw), []);
-  // two sittings with one unit, firmware V012 (issue #7): a MIDI monitor on 2026-11-23 (posted in PR #9), then the verification page on 2026-11-24
+  // three sittings with one unit, firmware 012 (issue #7): a MIDI monitor on 2026-11-23 (posted in PR #9), the verification
+  // page on 2026-11-24 (it skipped encoders 2-8, typed as buttons then), and the page again on 2026-11-27, asked for after PR #9
   const tally = (v) => { const r = Object.values(v.results).map((x) => (typeof x === 'string' ? x : x.result)); return [r.filter((x) => x === 'match').length, r.filter((x) => x === 'corrected').length, r.length]; };
-  assert.deepEqual(raw.verifications.map((v) => [v.date, v.by, v.method, v.firmware]), [['2026-11-23', 'jcguevarap', 'hardware', 'V012'], ['2026-11-24', 'jcguevarap', 'hardware', 'V012']]);
+  assert.deepEqual(raw.verifications.map((v) => [v.date, v.by, v.method, v.firmware]), [['2026-11-23', 'jcguevarap', 'hardware', 'V012'], ['2026-11-24', 'jcguevarap', 'hardware', 'V012'], ['2026-11-27', 'jcguevarap', 'hardware', '012']]);
   const mon = raw.verifications.find((v) => v.date === '2026-11-23'), page = raw.verifications.find((v) => v.date === '2026-11-24');
+  const again = raw.verifications.find((v) => v.date === '2026-11-27');
   assert.match(mon.tool, /MIDI monitor/); assert.deepEqual(tally(mon), [52, 7, 59], 'every control; encoders 2-8 corrected from buttons');
   assert.equal(page.tool, 'openaudiovisual.com/controllers/verify/'); assert.match(page.note, /issues\/7/);
   assert.deepEqual(tally(page), [51, 1, 52], 'Match 51 · corrected 1, as the issue says; it skipped encoders 2-8, typed as buttons then');
+  assert.equal(again.tool, 'openaudiovisual.com/controllers/verify/'); assert.match(again.note, /pull\/9/);
+  assert.deepEqual(tally(again), [59, 0, 59], 'every control matched, encoders 2-8 included');
+  const lit = Object.values(again.results).filter((x) => typeof x === 'object' && x.led === 'match').length;
+  assert.equal(lit, p.controls.filter((c) => c.led).length, 'and every light the file can reach came on');
   const enc = p.controls.filter((c) => /^encoder-/.test(c.id));
   assert.equal(enc.length, 8); assert.ok(enc.every((c) => c.type === 'encoder' && c.relative === 'signbit'), 'all eight are relative encoders (1 one way, 65 the other)');
   assert.equal(enc[0].verified, true, 'encoder 1: corrected on the verification page');
   for (const c of enc.slice(1)) {
-    assert.equal(c.verified, false, `${c.id}: the page skipped it, and the monitor sitting flips no mark`);
-    assert.ok(!(c.id in page.results)); assert.equal(mon.results[c.id].result, 'corrected');
-    assert.match(c.note, /2026-11-23/); assert.match(c.note, new RegExp(`CC ${c.cc} on channel 1`));
+    assert.equal(c.verified, true, `${c.id}: matched on the verification page on 2026-11-27`);
+    assert.ok(!(c.id in page.results)); assert.equal(mon.results[c.id].result, 'corrected'); assert.equal(again.results[c.id], 'match');
+    assert.match(c.note, /2026-11-27/); assert.match(c.note, new RegExp(`CC ${c.cc} on channel 1`));
   }
   const marked = p.controls.filter((c) => c.verified === true);
-  assert.equal(marked.length, 52);
-  assert.deepEqual(marked.map((c) => c.id).sort(), Object.keys(page.results).sort(), 'the marks are exactly what the verification page confirmed');
+  assert.equal(marked.length, 59);
+  assert.deepEqual(marked.map((c) => c.id).sort(), Object.keys(again.results).sort(), 'the marks are exactly what the verification page confirmed');
   for (const [lang, base] of [['en', ''], ['zh', 'zh/']]) assert.match(read(`${base}controllers/${id}/index.html`), /Apache-2\.0/, `${lang}: the page says whose data it is`);
 });
 
