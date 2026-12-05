@@ -206,12 +206,17 @@ test('device(): a MIDI controller is its profile, mapper routes and a MidiContro
   const imp = await device('akai-apc20');
   assert.equal(imp.record.license, 'Apache-2.0'); assert.equal(imp.record.data.ref.file, 'midi/profiles/imported/akai-apc20.json');
   const smc = await device('m-vave-smc-mixer');
-  assert.equal(smc.record.verified, false, 'a hardware log that left controls unchecked is not a verified device');
+  assert.equal(smc.record.verified, true, 'the SMC-Mixer: every control confirmed on a unit (the verification page, 2026-11-27)');
   assert.equal(smc.record.verifications[0].method, 'hardware');
   const p = structuredClone(mini.profile);
   p.verifications = [{ date: '2026-11-25', by: 'a test', method: 'hardware', firmware: 'x', os: 'x', browser: 'x', results: Object.fromEntries(p.controls.map((x) => [x.id, 'match'])) }];
   p.controls.forEach((x) => { x.verified = true; });
   assert.equal(fromMidiProfile(p, { file: 'x.json' }).verified, true, 'every control checked on a unit: verified');
+  // the same log with one control left unchecked (as the SMC-Mixer was until 2026-11-27)
+  const partial = structuredClone(p);
+  const left = partial.controls[partial.controls.length - 1];
+  left.verified = false; delete partial.verifications[0].results[left.id];
+  assert.equal(fromMidiProfile(partial, { file: 'x.json' }).verified, false, 'a hardware log that left controls unchecked is not a verified device');
   await assert.rejects(device('minilab3'), /unknown device "minilab3" \(did you mean arturia-minilab3/, 'a short name is not an id');
 });
 

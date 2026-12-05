@@ -90,8 +90,8 @@
     <div class="hero-cols">
       <div class="lede d-lede">
         <p>M-VAVE SMC-Mixer is a MIDI hardware controller by M-VAVE: 8 encoders, 8 faders and 43 buttons.</p>
-        <p>It sends CC, Note and Pitch bend on channels 1, 2, 3, 4, 5, 6, 7, 8. The profile cites 2 sources. 7 of its controls are marked <em>unverified</em>: the number is our best reading, and Learn rebinds it in one move.</p>
-        <ul class="badges"><li class="b-maker">Manufacturer docs</li><li class="b-comm">Community notes</li><li class="b-led">LED feedback</li><li class="b-comm">From QLC+</li><li class="b-unv">7 unverified</li></ul>
+        <p>It sends CC, Note and Pitch bend on channels 1, 2, 3, 4, 5, 6, 7, 8. The profile cites 2 sources. No control is flagged unverified.</p>
+        <ul class="badges"><li class="b-maker">Manufacturer docs</li><li class="b-comm">Community notes</li><li class="b-led">LED feedback</li><li class="b-comm">From QLC+</li></ul>
       </div>
       <div class="hero-facts">
         <dl class="d-facts">
@@ -102,7 +102,7 @@
           <div><dt>MIDI channels</dt><dd>1, 2, 3, 4, 5, 6, 7, 8</dd></div>
           <div><dt>LED feedback</dt><dd>yes, lights are driven by MIDI</dd></div>
           <div><dt>Data licence</dt><dd>Apache-2.0, from QLC+ (<a href="https://github.com/frank890417/open-audiovisual/blob/main/NOTICE">NOTICE</a>)</dd></div>
-          <div><dt>Checked on hardware</dt><dd>52 of 59 controls, last on 2026-11-24</dd></div>
+          <div><dt>Checked on hardware</dt><dd>59 of 59 controls, last on 2026-11-27</dd></div>
           <div><dt>Signals</dt><dd><code>midi/smcmixer/…</code></dd></div>
           <div><dt>Port name matches</dt><dd><code>/^smc[\s-]*mixer(\s+(midi|port))*(\s+\d+)?$/i</code></dd></div>
         </dl>
@@ -197,9 +197,9 @@
             <td><code class="td" data-td="cc:16" data-ch="1">ch1ctrl16</code></td>
             <td><code>midi/smcmixer/encoder-1</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
-          <tr class="unv">
+          <tr>
             <th scope="row">Encoder 2 <code class="cid">encoder-2</code></th>
             <td>encoder</td>
             <td>CC · relative (signbit)</td>
@@ -208,9 +208,9 @@
             <td><code class="td" data-td="cc:17" data-ch="1">ch1ctrl17</code></td>
             <td><code>midi/smcmixer/encoder-2</code></td>
             <td>—</td>
-            <td><span class="tag-unv" title="QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 17 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.">unverified</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
-          <tr class="unv">
+          <tr>
             <th scope="row">Encoder 3 <code class="cid">encoder-3</code></th>
             <td>encoder</td>
             <td>CC · relative (signbit)</td>
@@ -219,9 +219,9 @@
             <td><code class="td" data-td="cc:18" data-ch="1">ch1ctrl18</code></td>
             <td><code>midi/smcmixer/encoder-3</code></td>
             <td>—</td>
-            <td><span class="tag-unv" title="QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 18 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.">unverified</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
-          <tr class="unv">
+          <tr>
             <th scope="row">Encoder 4 <code class="cid">encoder-4</code></th>
             <td>encoder</td>
             <td>CC · relative (signbit)</td>
@@ -230,9 +230,9 @@
             <td><code class="td" data-td="cc:19" data-ch="1">ch1ctrl19</code></td>
             <td><code>midi/smcmixer/encoder-4</code></td>
             <td>—</td>
-            <td><span class="tag-unv" title="QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 19 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.">unverified</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
-          <tr class="unv">
+          <tr>
             <th scope="row">Encoder 5 <code class="cid">encoder-5</code></th>
             <td>encoder</td>
             <td>CC · relative (signbit)</td>
@@ -241,9 +241,9 @@
             <td><code class="td" data-td="cc:20" data-ch="1">ch1ctrl20</code></td>
             <td><code>midi/smcmixer/encoder-5</code></td>
             <td>—</td>
-            <td><span class="tag-unv" title="QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 20 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.">unverified</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
-          <tr class="unv">
+          <tr>
             <th scope="row">Encoder 6 <code class="cid">encoder-6</code></th>
             <td>encoder</td>
             <td>CC · relative (signbit)</td>
@@ -252,9 +252,9 @@
             <td><code class="td" data-td="cc:21" data-ch="1">ch1ctrl21</code></td>
             <td><code>midi/smcmixer/encoder-6</code></td>
             <td>—</td>
-            <td><span class="tag-unv" title="QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 21 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.">unverified</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
-          <tr class="unv">
+          <tr>
             <th scope="row">Encoder 7 <code class="cid">encoder-7</code></th>
             <td>encoder</td>
             <td>CC · relative (signbit)</td>
@@ -263,9 +263,9 @@
             <td><code class="td" data-td="cc:22" data-ch="1">ch1ctrl22</code></td>
             <td><code>midi/smcmixer/encoder-7</code></td>
             <td>—</td>
-            <td><span class="tag-unv" title="QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 22 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.">unverified</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
-          <tr class="unv">
+          <tr>
             <th scope="row">Encoder 8 <code class="cid">encoder-8</code></th>
             <td>encoder</td>
             <td>CC · relative (signbit)</td>
@@ -274,7 +274,7 @@
             <td><code class="td" data-td="cc:23" data-ch="1">ch1ctrl23</code></td>
             <td><code>midi/smcmixer/encoder-8</code></td>
             <td>—</td>
-            <td><span class="tag-unv" title="QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 23 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.">unverified</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Mute 1 <code class="cid">mute-1</code></th>
@@ -285,7 +285,7 @@
             <td><code class="td" data-td="note:16" data-ch="1">ch1n16</code></td>
             <td><code>midi/smcmixer/mute-1</code></td>
             <td>note 16 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Mute 2 <code class="cid">mute-2</code></th>
@@ -296,7 +296,7 @@
             <td><code class="td" data-td="note:17" data-ch="1">ch1n17</code></td>
             <td><code>midi/smcmixer/mute-2</code></td>
             <td>note 17 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Mute 3 <code class="cid">mute-3</code></th>
@@ -307,7 +307,7 @@
             <td><code class="td" data-td="note:18" data-ch="1">ch1n18</code></td>
             <td><code>midi/smcmixer/mute-3</code></td>
             <td>note 18 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Mute 4 <code class="cid">mute-4</code></th>
@@ -318,7 +318,7 @@
             <td><code class="td" data-td="note:19" data-ch="1">ch1n19</code></td>
             <td><code>midi/smcmixer/mute-4</code></td>
             <td>note 19 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Mute 5 <code class="cid">mute-5</code></th>
@@ -329,7 +329,7 @@
             <td><code class="td" data-td="note:20" data-ch="1">ch1n20</code></td>
             <td><code>midi/smcmixer/mute-5</code></td>
             <td>note 20 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Mute 6 <code class="cid">mute-6</code></th>
@@ -340,7 +340,7 @@
             <td><code class="td" data-td="note:21" data-ch="1">ch1n21</code></td>
             <td><code>midi/smcmixer/mute-6</code></td>
             <td>note 21 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Mute 7 <code class="cid">mute-7</code></th>
@@ -351,7 +351,7 @@
             <td><code class="td" data-td="note:22" data-ch="1">ch1n22</code></td>
             <td><code>midi/smcmixer/mute-7</code></td>
             <td>note 22 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Mute 8 <code class="cid">mute-8</code></th>
@@ -362,7 +362,7 @@
             <td><code class="td" data-td="note:23" data-ch="1">ch1n23</code></td>
             <td><code>midi/smcmixer/mute-8</code></td>
             <td>note 23 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Solo 1 <code class="cid">solo-1</code></th>
@@ -373,7 +373,7 @@
             <td><code class="td" data-td="note:8" data-ch="1">ch1n8</code></td>
             <td><code>midi/smcmixer/solo-1</code></td>
             <td>note 8 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Solo 2 <code class="cid">solo-2</code></th>
@@ -384,7 +384,7 @@
             <td><code class="td" data-td="note:9" data-ch="1">ch1n9</code></td>
             <td><code>midi/smcmixer/solo-2</code></td>
             <td>note 9 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Solo 3 <code class="cid">solo-3</code></th>
@@ -395,7 +395,7 @@
             <td><code class="td" data-td="note:10" data-ch="1">ch1n10</code></td>
             <td><code>midi/smcmixer/solo-3</code></td>
             <td>note 10 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Solo 4 <code class="cid">solo-4</code></th>
@@ -406,7 +406,7 @@
             <td><code class="td" data-td="note:11" data-ch="1">ch1n11</code></td>
             <td><code>midi/smcmixer/solo-4</code></td>
             <td>note 11 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Solo 5 <code class="cid">solo-5</code></th>
@@ -417,7 +417,7 @@
             <td><code class="td" data-td="note:12" data-ch="1">ch1n12</code></td>
             <td><code>midi/smcmixer/solo-5</code></td>
             <td>note 12 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Solo 6 <code class="cid">solo-6</code></th>
@@ -428,7 +428,7 @@
             <td><code class="td" data-td="note:13" data-ch="1">ch1n13</code></td>
             <td><code>midi/smcmixer/solo-6</code></td>
             <td>note 13 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Solo 7 <code class="cid">solo-7</code></th>
@@ -439,7 +439,7 @@
             <td><code class="td" data-td="note:14" data-ch="1">ch1n14</code></td>
             <td><code>midi/smcmixer/solo-7</code></td>
             <td>note 14 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Solo 8 <code class="cid">solo-8</code></th>
@@ -450,7 +450,7 @@
             <td><code class="td" data-td="note:15" data-ch="1">ch1n15</code></td>
             <td><code>midi/smcmixer/solo-8</code></td>
             <td>note 15 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rec 1 <code class="cid">record-1</code></th>
@@ -461,7 +461,7 @@
             <td><code class="td" data-td="note:0" data-ch="1">ch1n0</code></td>
             <td><code>midi/smcmixer/record-1</code></td>
             <td>note 0 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rec 2 <code class="cid">record-2</code></th>
@@ -472,7 +472,7 @@
             <td><code class="td" data-td="note:1" data-ch="1">ch1n1</code></td>
             <td><code>midi/smcmixer/record-2</code></td>
             <td>note 1 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rec 3 <code class="cid">record-3</code></th>
@@ -483,7 +483,7 @@
             <td><code class="td" data-td="note:2" data-ch="1">ch1n2</code></td>
             <td><code>midi/smcmixer/record-3</code></td>
             <td>note 2 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rec 4 <code class="cid">record-4</code></th>
@@ -494,7 +494,7 @@
             <td><code class="td" data-td="note:3" data-ch="1">ch1n3</code></td>
             <td><code>midi/smcmixer/record-4</code></td>
             <td>note 3 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rec 5 <code class="cid">record-5</code></th>
@@ -505,7 +505,7 @@
             <td><code class="td" data-td="note:4" data-ch="1">ch1n4</code></td>
             <td><code>midi/smcmixer/record-5</code></td>
             <td>note 4 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rec 6 <code class="cid">record-6</code></th>
@@ -516,7 +516,7 @@
             <td><code class="td" data-td="note:5" data-ch="1">ch1n5</code></td>
             <td><code>midi/smcmixer/record-6</code></td>
             <td>note 5 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rec 7 <code class="cid">record-7</code></th>
@@ -527,7 +527,7 @@
             <td><code class="td" data-td="note:6" data-ch="1">ch1n6</code></td>
             <td><code>midi/smcmixer/record-7</code></td>
             <td>note 6 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rec 8 <code class="cid">record-8</code></th>
@@ -538,7 +538,7 @@
             <td><code class="td" data-td="note:7" data-ch="1">ch1n7</code></td>
             <td><code>midi/smcmixer/record-8</code></td>
             <td>note 7 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Select 1 <code class="cid">stop-1</code></th>
@@ -549,7 +549,7 @@
             <td><code class="td" data-td="note:24" data-ch="1">ch1n24</code></td>
             <td><code>midi/smcmixer/stop-1</code></td>
             <td>note 24 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Select 2 <code class="cid">stop-2</code></th>
@@ -560,7 +560,7 @@
             <td><code class="td" data-td="note:25" data-ch="1">ch1n25</code></td>
             <td><code>midi/smcmixer/stop-2</code></td>
             <td>note 25 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Select 3 <code class="cid">stop-3</code></th>
@@ -571,7 +571,7 @@
             <td><code class="td" data-td="note:26" data-ch="1">ch1n26</code></td>
             <td><code>midi/smcmixer/stop-3</code></td>
             <td>note 26 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Select 4 <code class="cid">stop-4</code></th>
@@ -582,7 +582,7 @@
             <td><code class="td" data-td="note:27" data-ch="1">ch1n27</code></td>
             <td><code>midi/smcmixer/stop-4</code></td>
             <td>note 27 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Select 5 <code class="cid">stop-5</code></th>
@@ -593,7 +593,7 @@
             <td><code class="td" data-td="note:28" data-ch="1">ch1n28</code></td>
             <td><code>midi/smcmixer/stop-5</code></td>
             <td>note 28 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Select 6 <code class="cid">stop-6</code></th>
@@ -604,7 +604,7 @@
             <td><code class="td" data-td="note:29" data-ch="1">ch1n29</code></td>
             <td><code>midi/smcmixer/stop-6</code></td>
             <td>note 29 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Select 7 <code class="cid">stop-7</code></th>
@@ -615,7 +615,7 @@
             <td><code class="td" data-td="note:30" data-ch="1">ch1n30</code></td>
             <td><code>midi/smcmixer/stop-7</code></td>
             <td>note 30 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Select 8 <code class="cid">stop-8</code></th>
@@ -626,7 +626,7 @@
             <td><code class="td" data-td="note:31" data-ch="1">ch1n31</code></td>
             <td><code>midi/smcmixer/stop-8</code></td>
             <td>note 31 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Fader 1 <code class="cid">fader-1</code></th>
@@ -637,7 +637,7 @@
             <td><span class="td-none" title="Not measured in TouchDesigner yet: only CCs and notes have been">–</span></td>
             <td><code>midi/smcmixer/fader-1</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Fader 2 <code class="cid">fader-2</code></th>
@@ -648,7 +648,7 @@
             <td><span class="td-none" title="Not measured in TouchDesigner yet: only CCs and notes have been">–</span></td>
             <td><code>midi/smcmixer/fader-2</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Fader 3 <code class="cid">fader-3</code></th>
@@ -659,7 +659,7 @@
             <td><span class="td-none" title="Not measured in TouchDesigner yet: only CCs and notes have been">–</span></td>
             <td><code>midi/smcmixer/fader-3</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Fader 4 <code class="cid">fader-4</code></th>
@@ -670,7 +670,7 @@
             <td><span class="td-none" title="Not measured in TouchDesigner yet: only CCs and notes have been">–</span></td>
             <td><code>midi/smcmixer/fader-4</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Fader 5 <code class="cid">fader-5</code></th>
@@ -681,7 +681,7 @@
             <td><span class="td-none" title="Not measured in TouchDesigner yet: only CCs and notes have been">–</span></td>
             <td><code>midi/smcmixer/fader-5</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Fader 6 <code class="cid">fader-6</code></th>
@@ -692,7 +692,7 @@
             <td><span class="td-none" title="Not measured in TouchDesigner yet: only CCs and notes have been">–</span></td>
             <td><code>midi/smcmixer/fader-6</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Fader 7 <code class="cid">fader-7</code></th>
@@ -703,7 +703,7 @@
             <td><span class="td-none" title="Not measured in TouchDesigner yet: only CCs and notes have been">–</span></td>
             <td><code>midi/smcmixer/fader-7</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Fader 8 <code class="cid">fader-8</code></th>
@@ -714,7 +714,7 @@
             <td><span class="td-none" title="Not measured in TouchDesigner yet: only CCs and notes have been">–</span></td>
             <td><code>midi/smcmixer/fader-8</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Play <code class="cid">play</code></th>
@@ -725,7 +725,7 @@
             <td><code class="td" data-td="note:94" data-ch="1">ch1n94</code></td>
             <td><code>midi/smcmixer/play</code></td>
             <td>note 94 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Stop <code class="cid">pause</code></th>
@@ -736,7 +736,7 @@
             <td><code class="td" data-td="note:93" data-ch="1">ch1n93</code></td>
             <td><code>midi/smcmixer/pause</code></td>
             <td>note 93 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Record <code class="cid">record</code></th>
@@ -747,7 +747,7 @@
             <td><code class="td" data-td="note:95" data-ch="1">ch1n95</code></td>
             <td><code>midi/smcmixer/record</code></td>
             <td>note 95 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Rewind <code class="cid">rewind</code></th>
@@ -758,7 +758,7 @@
             <td><code class="td" data-td="note:91" data-ch="1">ch1n91</code></td>
             <td><code>midi/smcmixer/rewind</code></td>
             <td>note 91 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Forward <code class="cid">forward</code></th>
@@ -769,7 +769,7 @@
             <td><code class="td" data-td="note:92" data-ch="1">ch1n92</code></td>
             <td><code>midi/smcmixer/forward</code></td>
             <td>note 92 · on 127 / off 0</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Bank − <code class="cid">previous</code></th>
@@ -780,7 +780,7 @@
             <td><code class="td" data-td="note:46" data-ch="1">ch1n46</code></td>
             <td><code>midi/smcmixer/previous</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Bank + <code class="cid">next</code></th>
@@ -791,7 +791,7 @@
             <td><code class="td" data-td="note:47" data-ch="1">ch1n47</code></td>
             <td><code>midi/smcmixer/next</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Up <code class="cid">up</code></th>
@@ -802,7 +802,7 @@
             <td><code class="td" data-td="note:96" data-ch="1">ch1n96</code></td>
             <td><code>midi/smcmixer/up</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Down <code class="cid">down</code></th>
@@ -813,7 +813,7 @@
             <td><code class="td" data-td="note:97" data-ch="1">ch1n97</code></td>
             <td><code>midi/smcmixer/down</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Left <code class="cid">left</code></th>
@@ -824,7 +824,7 @@
             <td><code class="td" data-td="note:98" data-ch="1">ch1n98</code></td>
             <td><code>midi/smcmixer/left</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           <tr>
             <th scope="row">Right <code class="cid">right</code></th>
@@ -835,7 +835,7 @@
             <td><code class="td" data-td="note:99" data-ch="1">ch1n99</code></td>
             <td><code>midi/smcmixer/right</code></td>
             <td>—</td>
-            <td><span class="tag-hw">hardware 2026-11-24</span></td>
+            <td><span class="tag-hw">hardware 2026-11-27</span></td>
           </tr>
           </tbody>
         </table>
@@ -843,7 +843,7 @@
     <p class="verify-cta">Have this unit? It takes a few minutes to check this data. <a href="../../controllers/verify/?profile=m-vave-smc-mixer">Verify M-VAVE SMC-Mixer with your unit →</a></p>
     <p class="led-line" data-led="yes">LED feedback is modeled for 37 of its controls: the LED column says which message lights each one.</p>
     <h3>Notes on single controls</h3>
-    <ul class="cnotes"><li><code>encoder-2</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 17 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.</li><li><code>encoder-3</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 18 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.</li><li><code>encoder-4</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 19 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.</li><li><code>encoder-5</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 20 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.</li><li><code>encoder-6</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 21 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.</li><li><code>encoder-7</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 22 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.</li><li><code>encoder-8</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 (the first entry in verifications): CC 23 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1. The verification page skipped it on 2026-11-24 because the file had it as a button, so it stays unconfirmed until a run on that page turns it.</li></ul>
+    <ul class="cnotes"><li><code>encoder-2</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 17 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1.</li><li><code>encoder-3</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 18 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1.</li><li><code>encoder-4</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 19 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1.</li><li><code>encoder-5</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 20 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1.</li><li><code>encoder-6</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 21 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1.</li><li><code>encoder-7</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 22 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1.</li><li><code>encoder-8</code> QLC+ lists it as a button. The owner turned it with a MIDI monitor on 2026-11-23 and on the verification page on 2026-11-27 (the third entry in verifications): CC 23 on channel 1, relative with a sign bit (1 clockwise, 65 counter-clockwise), like encoder 1.</li></ul>
     <div class="spec-grid">
       <div>
         <h3>Sources</h3>
