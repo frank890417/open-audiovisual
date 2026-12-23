@@ -18,6 +18,7 @@
   "lab": {
     "module": "sound",
     "files": [
+      "core/src/writes.js",
       "sound/index.js",
       "sound/registry.js",
       "sound/picker.js",

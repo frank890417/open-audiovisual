@@ -16,6 +16,7 @@
     "module": "mapping",
     "files": [
       "chop/index.js",
+      "core/src/writes.js",
       "mapping/index.js"
     ],
     "exports": [
