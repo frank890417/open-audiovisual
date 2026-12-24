@@ -47,6 +47,8 @@
 
 每支手機會在 `localStorage` 存一個短短的隨機 id，也就是 `phone/<id>/…` 裡的 `<id>`。
 
+**手機送不進 TouchDesigner 的 MIDI。** 手機沒有虛擬 MIDI 線，它的 MIDI 分頁彈的東西，是經過中繼以訊號的形式到演出頁。演出頁會把這些動作畫在自己的控制器上，但不會再往外送：電腦上的 **送出 MIDI** 只轉送在那一頁自己的面板上彈的東西。現在想用手機控 TouchDesigner，要把手機的訊號對應到參數，再用 OSC 送出去（[OSC 輸出](show-control.md#osc-output)、[TouchDesigner 當接收端](show-control.md#touchdesigner-as-the-receiver)），`modules.remote` 不會自己做這件事。手機經 OSC 到 TouchDesigner 這條路還沒實際試過。
+
 ## iOS 與 HTTPS
 
 iOS Safari 只把動作感測器和鏡頭開放給透過 `https://` 提供的頁面。觸控、琴鍵和控制面板，在區域網路上用一般的 `http://` 就能用。要在 iPhone 上用傾斜和敲擊，請透過 HTTPS 通道（tunnel，把本機的服務開成一個 https 網址）連到 `serve.js`，在手機上打開通道的網址。中繼會跟著頁面的來源（origin）走，HTTPS 頁面就用 `wss://`。鏡頭的部分，Android Chrome 也一樣。

@@ -78,6 +78,17 @@ room, the phone's id) and tabs:
 Each phone keeps a short random id in `localStorage`; it is the `<id>` in
 `phone/<id>/…`.
 
+**A phone does not reach TouchDesigner as MIDI.** A phone has no virtual MIDI
+cable, and what its MIDI tab plays reaches the show page as signals over the
+relay. The show page draws those plays on its own controller but does not pass
+them on: **Send MIDI** on the computer forwards only what is played on that
+page's own panel. To drive TouchDesigner from a phone today, map the phone's
+signals to params and send them on as OSC
+([OSC output](show-control.md#osc-output),
+[TouchDesigner as the receiver](show-control.md#touchdesigner-as-the-receiver));
+`modules.remote` does not do that by itself. Phone to OSC to TouchDesigner is
+still to be tried.
+
 ## iOS and HTTPS
 
 iOS Safari only gives motion sensors and the camera to pages served over
