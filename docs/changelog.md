@@ -165,6 +165,14 @@ The first tagged version; it gathers 0.1 to 0.2.4 (from 2026-10-13).
 
 ## Framework and site
 
+### 2026-12-24
+
+- **What you play on a controller reaches TouchDesigner: 0.14.0.** A page pinned to this version gets everything under 2026-12-01 below: `<oav-controller>` with `midi-out="virtual"` or `midi-out="ask"`, Release all, the `sent` event, and nine new names in `@openav/midi`. Nothing was renamed or removed. [MIDI controllers & embedding](https://openaudiovisual.com/docs/controllers/)
+- **Two things to know when you move from 0.13.0.** With `midi-out="ask"`, the button now opens the first virtual cable (IAC Driver, loopMIDI) by itself, where before it waited for a choice in the port menu; the menu is still there. Changing or closing the output now sends one note-off for every note that went out through it since the last Release all. A show pinned to an older version is not touched.
+- **The M-VAVE SMC-Mixer is confirmed on the unit, all 59 controls.** jcguevarap turned encoders 2 to 8 on the verification page and sent the report as [#10](https://github.com/frank890417/open-audiovisual/pull/10), merged. [M-VAVE SMC-Mixer](https://openaudiovisual.com/controllers/m-vave-smc-mixer/)
+- **Controller pages say how to plug the unit in.** The connector, the power, the maker's own words about drivers and a link to where they were read, for the units whose maker publishes them; what could not be read says so. The PMJ 9 Faders Controller is drawn as it is: one row of nine faders. [AKAI LPD8](https://openaudiovisual.com/controllers/akai-lpd8/#connect)
+- **What a phone does not do, written down.** What you play on a phone's MIDI tab does not leave the computer as MIDI, so it does not reach TouchDesigner that way. The Phones chapter says why, and that mapping it to params and sending OSC is the way open today (not tried end to end yet). [Phones](https://openaudiovisual.com/docs/phones/)
+
 ### 2026-12-01
 
 - **No controller? The browser is one.** [The Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/) is a page of faders, knobs, an XY pad and eight pads that send real MIDI through a virtual cable (the IAC Driver on a Mac, loopMIDI on Windows) into TouchDesigner, Ableton or Resolume. Every move shows what was sent and the channel name TouchDesigner's MIDI In CHOP shows for it (`ch1ctrl20`, `ch1n36`, measured on TouchDesigner 2025.33230). The numbers can be changed on the page or in its link (`?ch=1&cc=20,21,22,23&xy=74,71&note=36`). [Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/)

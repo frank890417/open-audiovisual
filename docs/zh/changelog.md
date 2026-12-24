@@ -144,6 +144,14 @@
 
 ## 框架與網站
 
+### 2026-12-24
+
+- **在控制器上彈的，送得進 TouchDesigner：0.14.0。** 固定在這一版的頁面，會拿到下面 2026-12-01 的全部內容：`<oav-controller>` 的 `midi-out="virtual"` 和 `midi-out="ask"`、全部放開、`sent` 事件，以及 `@openav/midi` 的九個新名稱。沒有任何名稱被改名或拿掉。[MIDI 控制器與嵌入](https://openaudiovisual.com/zh/docs/controllers/)
+- **從 0.13.0 換過來，要知道兩件事。** 用 `midi-out="ask"` 時，按下按鈕會直接打開第一條虛擬 MIDI 線（IAC Driver、loopMIDI），以前是停在埠選單等你選，選單現在也還在。換掉或關掉輸出時，會替上次全部放開之後送出過的每個音，各送一則 note-off。固定在舊版本的演出不受影響。
+- **M-VAVE SMC-Mixer 的 59 個控制項全部在真機上確認過。** jcguevarap 在驗證頁轉過編碼器 2 到 8，用 [#10](https://github.com/frank890417/open-audiovisual/pull/10) 送來結果，已合併。[M-VAVE SMC-Mixer](https://openaudiovisual.com/zh/controllers/m-vave-smc-mixer/)
+- **控制器頁寫明怎麼接上。** 原廠有公開資料的機器，會列出接頭、供電、原廠對驅動程式的說法，並連到讀到的那一頁，查不到的也會寫明。PMJ 9 Faders Controller 照實機畫成一排九支推桿。[AKAI LPD8](https://openaudiovisual.com/zh/controllers/akai-lpd8/#connect)
+- **手機做不到的事，寫清楚了。** 在手機的 MIDI 分頁彈的東西，不會從電腦以 MIDI 送出去，所以這樣進不了 TouchDesigner。手冊〈手機〉一章寫了原因，以及現在能走的路：對應到參數，再用 OSC 送出（整條路還沒實際試過）。[手機](https://openaudiovisual.com/zh/docs/phones/)
+
 ### 2026-12-01
 
 - **沒有控制器？瀏覽器就是一台。**[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/)是一頁推桿、旋鈕、XY 板和八個打擊墊，送出真的 MIDI，經過虛擬 MIDI 線（Mac 的 IAC Driver、Windows 的 loopMIDI）進到 TouchDesigner、Ableton 或 Resolume。每動一下都會寫出送了什麼，以及 TouchDesigner 的 MIDI In CHOP 會顯示的頻道名稱（`ch1ctrl20`、`ch1n36`，在 TouchDesigner 2025.33230 實測）。編號可以在頁面上改，也能放在網址裡（`?ch=1&cc=20,21,22,23&xy=74,71&note=36`）。[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/)
