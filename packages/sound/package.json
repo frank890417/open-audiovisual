@@ -33,7 +33,8 @@
       "sound/instruments/vibraphone.js",
       "sound/instruments/glockenspiel.js",
       "sound/instruments/musicbox.js",
-      "sound/instruments/synth.js"
+      "sound/instruments/synth.js",
+      "core/src/writes.js"
     ],
     "exports": [
       "Sound",
