@@ -61,12 +61,13 @@ guard_untracked() {
   [[ -z "$bad" ]] || { echo "✗ untracked files outside the site, not committing:" >&2; echo "$bad" >&2; exit 1; }
 }
 commit_if_changed() {
+  # RELEASE_COAUTHOR: the model that ran the release, when it is not the default
   guard_untracked
   git add -A
   if git diff --cached --quiet; then return 0; fi
   git commit -q -m "$1
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+Co-Authored-By: ${RELEASE_COAUTHOR:-Claude Opus 5.5} <noreply@anthropic.com>"
   echo "  commit $(git rev-parse --short HEAD) · $1"
 }
 

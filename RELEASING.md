@@ -34,6 +34,20 @@ tools/release.sh "…" --no-push               # everything up to the push
   in the middle of a merge) writes no date; one more round after the commit settles it.
 - **Exit codes.** `npm test | tail` exits with `tail`'s code. The script captures the test runner's own exit code.
 
+## Somebody's pull request
+
+Do not merge it with GitHub's button. The sitemap's `lastmod` is the date of the last commit that touched a page's sources, and
+"Squash and merge" writes a new commit dated the day of the click: a pull request that was green turns `main` red as soon as the
+two days differ (#10, opened 2026-12-03, squashed 2026-12-05: `main` stayed red until 0.14.0). Merge it on a branch and release that:
+
+```bash
+git fetch origin pull/<n>/head && git switch -c pr-<n> origin/main && git merge FETCH_HEAD
+tools/release.sh "what it brings (#<n>)"     # regenerates the sitemap after the merge, tests, pushes main
+```
+
+GitHub marks the pull request merged by itself once its commits are in `main`. The same holds for a release prepared as a pull
+request with `--no-push`: finish it with `git push origin <the commit CI passed>:main`, a fast-forward, then steps 8 and 9.
+
 ## Undo
 
 The script prints the commits of the release and the revert command:
