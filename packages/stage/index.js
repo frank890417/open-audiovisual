@@ -22,8 +22,8 @@ export class Stage {
   /**
    * @param {object} deps
    * @param {HTMLElement} deps.container
-   * @param {import('../core/src/params.js?v=e516f9f76').Params} deps.params
-   * @param {import('../core/src/signals.js?v=e516f9f76').Signals} deps.signals
+   * @param {import('../core/src/params.js?v=0e2180deb').Params} deps.params
+   * @param {import('../core/src/signals.js?v=0e2180deb').Signals} deps.signals
    * @param {object} [deps.io] extra io handles passed to update (midi, osc…)
    */
   constructor({ container, params, signals, io = {} }) {

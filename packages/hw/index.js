@@ -5,10 +5,10 @@
 //   Hw.diagram(spec)  → '<svg …>'
 //   Hw.bom(spec)      → { have, buy, unknown }
 //   Hw.parts / Hw.part(key)   the parts library (every value from a datasheet; null = 待查)
-import { PARTS } from './parts.js?v=e516f9f76';
-import { check, partOf, resolvePin, netsOf } from './check.js?v=e516f9f76';
-import { diagram } from './diagram.js?v=e516f9f76';
-import { bom } from './bom.js?v=e516f9f76';
+import { PARTS } from './parts.js?v=0e2180deb';
+import { check, partOf, resolvePin, netsOf } from './check.js?v=0e2180deb';
+import { diagram } from './diagram.js?v=0e2180deb';
+import { bom } from './bom.js?v=0e2180deb';
 
 /** The parts library, keyed by part id (the same object as Hw.parts). */
 export const HW_PARTS = PARTS;
