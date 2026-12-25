@@ -338,6 +338,16 @@ export default {
       p5Sketch: 'p5.js 草圖',
       p5Docs: 'p5.js 完整說明',
     },
+    start: {
+      title: '{name} 在你的 p5.js 草圖裡',
+      text: '這是一整份草圖，貼進 OpenProcessing 或你自己的網頁就能跑。第一行會把 {name} 放到畫面上，還沒接機器也能彈。',
+      names: '可以讀的全部名稱',
+    },
+    take: {
+      title: '把 {name} 帶進你的草圖',
+      copy: '複製草圖', file: '下載成一個檔', send: '把草圖傳到電腦', sent: '已複製連結', example: '看範例 {num}', close: '關閉',
+      fileTitle: '{name} 的 p5.js 草圖',
+    },
     next: {
       title: '在 p5.js 裡用 {name}',
       lede: '貼進 p5.js 草圖，OpenProcessing 或你自己的網頁都可以。第一行打開 🎹 面板，螢幕上就是 {name}，第二行載入 oav-p5。',

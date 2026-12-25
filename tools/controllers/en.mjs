@@ -339,6 +339,16 @@ export default {
       p5Sketch: 'p5.js sketch',
       p5Docs: 'The whole p5.js page',
     },
+    start: {
+      title: '{name} in your p5.js sketch',
+      text: 'A whole sketch: paste it into OpenProcessing or your own page. The first line puts {name} on screen, so it plays before anything is plugged in.',
+      names: 'Every name you can read',
+    },
+    take: {
+      title: 'Take {name} into your own sketch',
+      copy: 'Copy the sketch', file: 'Download one file', send: 'Send the sketch to your computer', sent: 'Link copied', example: 'See example {num}', close: 'Close',
+      fileTitle: '{name} in p5.js',
+    },
     next: {
       title: 'Use {name} in p5.js',
       lede: 'Paste it into a p5.js sketch, on OpenProcessing or your own page. The first line opens the 🎹 panel with {name} on screen, the second loads oav-p5.',

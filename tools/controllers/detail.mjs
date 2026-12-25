@@ -16,6 +16,7 @@ import { verificationSummary } from '../../packages/midi/verify.js';
 import { LOADER } from '../reference/model.mjs';
 import { byId as exampleById, L as pick } from '../examples/catalog.mjs';
 import { nextLink } from '../site/next-step.mjs';
+import { startSketch } from './start.mjs';
 import { ISSUE_NEW, CONTRIBUTING, noMidiStrip, catalog, faceSvg, specParts, nameOf, countsText, detailPath, detailUrl, fill, noteName, TYPE_ORDER, PROFILE_DIR } from './page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -131,6 +132,8 @@ export function p5NextSketch(d, names = p5Names(d)) {
 
 /** The example a device page points to next, by what the device has most of. A rule on the profile, not a list per device. */
 export const NEXT_EXAMPLE = { keys: '16-p5-sound', pads: '18-p5-drums', controls: '09-midi-controllers' };
+/** The example the row after the first move points to: a whole p5 sketch played by one line. */
+export const TAKE_EXAMPLE = '15-p5-one-line';
 export function nextExampleOf(d) {
   const n = (k) => d.counts.get(k) || 0;
   if (n('keys')) return exampleById.get(NEXT_EXAMPLE.keys);                                  // a keybed: play it with sound
@@ -343,7 +346,7 @@ export function renderDetail(t, home, locale, d, cat) {
   const rel = related(cat, d);
   const sp = specParts(t, d, c, locale);
   const names = p5Names(d);
-  const nextEx = nextExampleOf(d);
+  const nextEx = nextExampleOf(d), takeEx = exampleById.get(TAKE_EXAMPLE);
 
   // copy: data-oav-copy says what assets/track.js counts it as (a block without one is classified from its code)
   const copyBtn = (cid, kind) => `<button type="button" class="copy" data-copy="${cid}"${kind ? ` data-oav-copy="${kind}"` : ''}>${home.ui.copy}</button>`;
@@ -396,7 +399,7 @@ export function renderDetail(t, home, locale, d, cat) {
   const sn = snippets(base, p), snOut = snippets({ ...base, midiOut: 'IAC' }, p);
   const inject = `document.head.prepend(Object.assign(document.createElement('script'), { src: '${P5_SRC}?profile=${id}' }));`;
   const issueUrl = `${REPO}/issues/new?title=${encodeURIComponent(fill(D.report.issueTitle, { name, id }))}`;
-  const runtime = { lang: locale, copy: home.ui.copy, copied: home.ui.copied, profile: id, imported: d.prov.imported, sysex: p.sysex ? D.sysex.status : null, out: { ...D.out.run, on: D.out.on, stop: D.out.stop, pickOption: D.out.pickOption } };
+  const runtime = { lang: locale, copy: home.ui.copy, copied: home.ui.copied, profile: id, imported: d.prov.imported, sysex: p.sysex ? D.sysex.status : null, take: { fileTitle: fill(D.take.fileTitle, { name }), sent: D.take.sent }, out: { ...D.out.run, on: D.out.on, stop: D.out.stop, pickOption: D.out.pickOption } };
 
   const head = headBasics(home, c, { title, description, ogDescription: description, ogImage: ogImageOf('controllers/' + id), ogImageAlt: title, robots: 'index, follow, max-image-preview:large, max-snippet:-1', ld, pageType: 'controller', pageId: id, sendBar: { [c.locale]: home.ui.send } });
   return guardEmail(`<!DOCTYPE html>
@@ -427,17 +430,20 @@ ${topBar(home, c)}
     <div class="hero-cols">
       <div class="lede d-lede">
         <p>${lede1}</p>${lede2 ? `\n        <p>${lede2}</p>` : ''}
-        <ul class="badges">${badgeLi.join('')}</ul>
       </div>
-      <div class="hero-facts">
-        <dl class="d-facts">
-          ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n          ')}
-        </dl>
-      </div>
+      <ul class="badges">${badgeLi.join('')}</ul>
     </div>
 
     <div class="stage">
       <oav-controller id="d-ctl" profile="${id}" hardware="ask" readout data-oav-event="controller_play">${faceSvg(p, fill(t.catalog.faceLabel, { name }))}</oav-controller>
+    </div>
+    <div class="take" id="take" role="region" aria-labelledby="take-title" hidden>
+      <p class="take-title" id="take-title">${fill(D.take.title, { name: esc(name) })}</p>
+      <button type="button" class="copy take-main" data-copy="snip-p5-start" data-oav-copy="loader">${D.take.copy}</button>
+      <button type="button" class="take-file" data-oav-event="export_download" data-oav-format="p5" data-oav-id="${id}">${D.take.file}</button>
+      <button type="button" class="take-send">${D.take.send}</button>
+      ${nextLink(`${c.root}${takeEx.dir}`, 'example', `${esc(fill(D.take.example, { num: takeEx.num }))} →`, 'take-ex')}
+      <button type="button" class="take-x" aria-label="${attr(D.take.close)}">×</button>
     </div>
     <div class="stage-foot">
       <p class="stage-meta"><b>${fill(D.play.title, { name: esc(name) })}</b> <a class="js-only" href="#send-midi">${D.out.jump} ↓</a> ${d.prov.imported ? '' : `<a href="${c.root}examples/09-midi-controllers/?view=controller&amp;profile=${id}">${D.play.full} ↗</a> `}<a href="${c.root}${jsonRel}">${D.report.raw} ↗</a> <a href="${c.to('controllers')}">${D.play.back}</a></p>
@@ -445,6 +451,20 @@ ${topBar(home, c)}
     ${d.prov.auto ? `<p class="auto-note">${D.play.autoNote}</p>` : ''}
     <p class="hint js-only">${D.play.hint}</p>
     <noscript><p class="noscript">${D.play.noscript}</p></noscript>
+
+    <div class="hero-use">
+      <div class="p5-start" id="p5-start">
+        <h2>${fill(D.start.title, { name: esc(name) })}</h2>
+        <p>${fill(D.start.text, { name: esc(name) })}</p>
+        ${term(D.use.p5Sketch, 'snip-p5-start', startSketch(p), 'loader')}
+        <p><a class="more" href="#p5">${D.start.names} ↓</a></p>
+      </div>
+      <div class="hero-facts">
+        <dl class="d-facts">
+          ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n          ')}
+        </dl>
+      </div>
+    </div>
   </section>
 
   ${connectSection(t, c, d, sec, ports)}

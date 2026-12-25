@@ -91,7 +91,54 @@
       <div class="lede d-lede">
         <p>Korg nanoKEY2 是 KORG 的 MIDI 硬體控制器：25 個琴鍵、2 顆按鈕、1 條觸控條。</p>
         <p>它在 頻道 1 送出 彎音、CC、音符，設定檔引用了 3 份出處。 其中 25 個控制項標了<em>未確認</em>：數字是照目前出處的最佳判讀，按「學習」一次就能重新對應。</p>
-        <ul class="badges"><li class="b-maker">原廠文件</li><li class="b-unv">25 個未確認</li></ul>
+      </div>
+      <ul class="badges"><li class="b-maker">原廠文件</li><li class="b-unv">25 個未確認</li></ul>
+    </div>
+
+    <div class="stage">
+      <oav-controller id="d-ctl" profile="korg-nanokey2" hardware="ask" readout data-oav-event="controller_play"><svg class="fp" viewBox="0 0 100 25.5" role="img" aria-label="Korg nanoKEY2 的面板" focusable="false" preserveAspectRatio="xMidYMid meet"><rect class="fp-body" width="100" height="25.5" rx="0.89" fill="#1c1c1f"/><text class="fp-fl" x="2" y="2.29">NANOKEY2</text><rect class="fp-btn" x="2.5" y="9.5" width="5.7" height="5" rx="0.4"/><text class="fp-bl fp-small" x="5.35" y="12.35">OCT−</text><rect class="fp-btn" x="8.8" y="9.5" width="5.7" height="5" rx="0.4"/><text class="fp-bl fp-small" x="11.65" y="12.35">OCT+</text><rect class="fp-btn" x="15.5" y="9.5" width="6.5" height="5" rx="0.75"/><rect class="fp-strip" x="6.4" y="15.5" width="4.2" height="6.3" rx="0.76"/><rect class="fp-thumb" x="6.7" y="18.3" width="3.6" height="0.7" rx="0.35" fill="#e8ecf5"/><text class="fp-cl" x="8.5" y="23.2">Pitch −/+</text><rect class="fp-btn" x="15.5" y="16" width="6.5" height="5" rx="0.75"/><text class="fp-bl" x="18.75" y="18.95">MOD</text><rect class="fp-kw" x="24" y="2" width="4.97" height="22"/><rect class="fp-kw" x="28.97" y="2" width="4.97" height="22"/><rect class="fp-kw" x="33.93" y="2" width="4.97" height="22"/><rect class="fp-kw" x="38.9" y="2" width="4.97" height="22"/><rect class="fp-kw" x="43.87" y="2" width="4.97" height="22"/><rect class="fp-kw" x="48.83" y="2" width="4.97" height="22"/><rect class="fp-kw" x="53.8" y="2" width="4.97" height="22"/><rect class="fp-kw" x="58.77" y="2" width="4.97" height="22"/><rect class="fp-kw" x="63.73" y="2" width="4.97" height="22"/><rect class="fp-kw" x="68.7" y="2" width="4.97" height="22"/><rect class="fp-kw" x="73.67" y="2" width="4.97" height="22"/><rect class="fp-kw" x="78.63" y="2" width="4.97" height="22"/><rect class="fp-kw" x="83.6" y="2" width="4.97" height="22"/><rect class="fp-kw" x="88.57" y="2" width="4.97" height="22"/><rect class="fp-kw" x="93.53" y="2" width="4.97" height="22"/><rect class="fp-kb" x="27.43" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="32.39" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="42.33" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="47.29" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="52.26" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="62.19" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="67.16" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="77.09" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="82.06" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="87.03" y="2" width="3.08" height="13.2"/></svg></oav-controller>
+    </div>
+    <div class="take" id="take" role="region" aria-labelledby="take-title" hidden>
+      <p class="take-title" id="take-title">把 Korg nanoKEY2 帶進你的草圖</p>
+      <button type="button" class="copy take-main" data-copy="snip-p5-start" data-oav-copy="loader">複製草圖</button>
+      <button type="button" class="take-file" data-oav-event="export_download" data-oav-format="p5" data-oav-id="korg-nanokey2">下載成一個檔</button>
+      <button type="button" class="take-send">把草圖傳到電腦</button>
+      <a class="take-ex" href="../../../examples/15-p5-one-line/" data-oav-event="next_step" data-oav-to="example">看範例 15 →</a>
+      <button type="button" class="take-x" aria-label="關閉">×</button>
+    </div>
+    <div class="stage-foot">
+      <p class="stage-meta"><b>在畫面上彈 Korg nanoKEY2</b> <a class="js-only" href="#send-midi">送進 TouchDesigner ↓</a> <a href="../../../examples/09-midi-controllers/?view=controller&amp;profile=korg-nanokey2">全螢幕 ↗</a> <a href="../../../packages/midi/profiles/korg-nanokey2.json">原始 JSON ↗</a> <a href="../../../zh/controllers/">全部控制器</a></p>
+    </div>
+    
+    <p class="hint js-only">拖曳旋鈕和推桿 · 點打擊墊和琴鍵 · 或接上真機按「接上」。按下面的「送出 MIDI」之前，什麼都不會送出去。</p>
+    <noscript><p class="noscript">這是一台可以彈的控制器，打開 JavaScript 才能彈。完整的 MIDI 對照表在下面的表格裡。</p></noscript>
+
+    <div class="hero-use">
+      <div class="p5-start" id="p5-start">
+        <h2>Korg nanoKEY2 在你的 p5.js 草圖裡</h2>
+        <p>這是一整份草圖，貼進 OpenProcessing 或你自己的網頁就能跑。第一行會把 Korg nanoKEY2 放到畫面上，還沒接機器也能彈。</p>
+        <div class="term"><div class="term-bar"><span>p5.js 草圖</span><button type="button" class="copy" data-copy="snip-p5-start" data-oav-copy="loader">複製</button></div><pre id="snip-p5-start"><code>document.head.prepend(Object.assign(document.createElement(<span class="ts">'script'</span>), { src: <span class="ts">'https://openaudiovisual.com/p5/oav-p5.js?profile=korg-nanokey2&amp;panel=open'</span> }));
+
+<span class="tk">let</span> hits = [];
+
+<span class="tk">function</span> setup() {
+  createCanvas(windowWidth, windowHeight);
+}
+
+<span class="tk">function</span> draw() {
+  background(20);
+  circle(width / 2, height / 2, 60 + 20 * sin(frameCount * 0.05));
+  for (<span class="tk">const</span> h of hits) {
+    circle(h.x, h.y, h.size);
+    h.size *= 0.95;   <span class="tc">// each hit fades</span>
+  }
+  hits = hits.filter((h) =&gt; h.size &gt; 1);
+}
+
+<span class="tk">function</span> notePressed(note, velocity) {   <span class="tc">// a key goes down</span>
+  hits.push({ x: random(width), y: random(height), size: 40 + velocity * 160 });
+}</code></pre></div>
+        <p><a class="more" href="#p5">可以讀的全部名稱 ↓</a></p>
       </div>
       <div class="hero-facts">
         <dl class="d-facts">
@@ -107,16 +154,6 @@
         </dl>
       </div>
     </div>
-
-    <div class="stage">
-      <oav-controller id="d-ctl" profile="korg-nanokey2" hardware="ask" readout data-oav-event="controller_play"><svg class="fp" viewBox="0 0 100 25.5" role="img" aria-label="Korg nanoKEY2 的面板" focusable="false" preserveAspectRatio="xMidYMid meet"><rect class="fp-body" width="100" height="25.5" rx="0.89" fill="#1c1c1f"/><text class="fp-fl" x="2" y="2.29">NANOKEY2</text><rect class="fp-btn" x="2.5" y="9.5" width="5.7" height="5" rx="0.4"/><text class="fp-bl fp-small" x="5.35" y="12.35">OCT−</text><rect class="fp-btn" x="8.8" y="9.5" width="5.7" height="5" rx="0.4"/><text class="fp-bl fp-small" x="11.65" y="12.35">OCT+</text><rect class="fp-btn" x="15.5" y="9.5" width="6.5" height="5" rx="0.75"/><rect class="fp-strip" x="6.4" y="15.5" width="4.2" height="6.3" rx="0.76"/><rect class="fp-thumb" x="6.7" y="18.3" width="3.6" height="0.7" rx="0.35" fill="#e8ecf5"/><text class="fp-cl" x="8.5" y="23.2">Pitch −/+</text><rect class="fp-btn" x="15.5" y="16" width="6.5" height="5" rx="0.75"/><text class="fp-bl" x="18.75" y="18.95">MOD</text><rect class="fp-kw" x="24" y="2" width="4.97" height="22"/><rect class="fp-kw" x="28.97" y="2" width="4.97" height="22"/><rect class="fp-kw" x="33.93" y="2" width="4.97" height="22"/><rect class="fp-kw" x="38.9" y="2" width="4.97" height="22"/><rect class="fp-kw" x="43.87" y="2" width="4.97" height="22"/><rect class="fp-kw" x="48.83" y="2" width="4.97" height="22"/><rect class="fp-kw" x="53.8" y="2" width="4.97" height="22"/><rect class="fp-kw" x="58.77" y="2" width="4.97" height="22"/><rect class="fp-kw" x="63.73" y="2" width="4.97" height="22"/><rect class="fp-kw" x="68.7" y="2" width="4.97" height="22"/><rect class="fp-kw" x="73.67" y="2" width="4.97" height="22"/><rect class="fp-kw" x="78.63" y="2" width="4.97" height="22"/><rect class="fp-kw" x="83.6" y="2" width="4.97" height="22"/><rect class="fp-kw" x="88.57" y="2" width="4.97" height="22"/><rect class="fp-kw" x="93.53" y="2" width="4.97" height="22"/><rect class="fp-kb" x="27.43" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="32.39" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="42.33" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="47.29" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="52.26" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="62.19" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="67.16" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="77.09" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="82.06" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="87.03" y="2" width="3.08" height="13.2"/></svg></oav-controller>
-    </div>
-    <div class="stage-foot">
-      <p class="stage-meta"><b>在畫面上彈 Korg nanoKEY2</b> <a class="js-only" href="#send-midi">送進 TouchDesigner ↓</a> <a href="../../../examples/09-midi-controllers/?view=controller&amp;profile=korg-nanokey2">全螢幕 ↗</a> <a href="../../../packages/midi/profiles/korg-nanokey2.json">原始 JSON ↗</a> <a href="../../../zh/controllers/">全部控制器</a></p>
-    </div>
-    
-    <p class="hint js-only">拖曳旋鈕和推桿 · 點打擊墊和琴鍵 · 或接上真機按「接上」。按下面的「送出 MIDI」之前，什麼都不會送出去。</p>
-    <noscript><p class="noscript">這是一台可以彈的控制器，打開 JavaScript 才能彈。完整的 MIDI 對照表在下面的表格裡。</p></noscript>
   </section>
 
   <!-- ═════ plug it in: cable, browser, the driver question, the unit's own facts ═════ -->
@@ -449,7 +486,7 @@ document.head.prepend(Object.assign(document.createElement(<span class="ts">'scr
   </div>
 </footer>
 
-<script type="application/json" id="ctl-i18n">{"lang":"zh","copy":"複製","copied":"已複製","profile":"korg-nanokey2","imported":false,"sysex":null,"out":{"off":"關閉中。按「送出 MIDI」之前，什麼都不會離開這一頁。可以先彈彈看，送出的訊息會寫在這裡。","asking":"等瀏覽器允許 MIDI…","noMidi":"這個瀏覽器沒有 Web MIDI，或請求被擋下了。請用電腦的 Chrome 或 Edge，並在網址列允許 MIDI。","noPorts":"找不到 MIDI 輸出。Mac 請先打開 IAC Driver，Windows 請先在 loopMIDI 新增一個埠，開好之後會自己出現在這裡。","pick":"找不到 IAC 或 loopMIDI 的埠，所以沒有幫你選。請選一個輸出埠，選好才會送出。","ready":"送到 {port} · {ch}","chOwn":"照機器本來的頻道","chOne":"全部改到頻道 {ch}","released":"已放開 {n} 個音","portGone":"{port} 不見了，選另一個埠，或重新接上。","notSent":"（沒有送出）","held":"按下","let":"放開（回 0）","tdNone":"還沒在 TouchDesigner 實測過","on":"送出 MIDI","stop":"停止送出","pickOption":"選擇輸出埠…"}}</script>
+<script type="application/json" id="ctl-i18n">{"lang":"zh","copy":"複製","copied":"已複製","profile":"korg-nanokey2","imported":false,"sysex":null,"take":{"fileTitle":"Korg nanoKEY2 的 p5.js 草圖","sent":"已複製連結"},"out":{"off":"關閉中。按「送出 MIDI」之前，什麼都不會離開這一頁。可以先彈彈看，送出的訊息會寫在這裡。","asking":"等瀏覽器允許 MIDI…","noMidi":"這個瀏覽器沒有 Web MIDI，或請求被擋下了。請用電腦的 Chrome 或 Edge，並在網址列允許 MIDI。","noPorts":"找不到 MIDI 輸出。Mac 請先打開 IAC Driver，Windows 請先在 loopMIDI 新增一個埠，開好之後會自己出現在這裡。","pick":"找不到 IAC 或 loopMIDI 的埠，所以沒有幫你選。請選一個輸出埠，選好才會送出。","ready":"送到 {port} · {ch}","chOwn":"照機器本來的頻道","chOne":"全部改到頻道 {ch}","released":"已放開 {n} 個音","portGone":"{port} 不見了，選另一個埠，或重新接上。","notSent":"（沒有送出）","held":"按下","let":"放開（回 0）","tdNone":"還沒在 TouchDesigner 實測過","on":"送出 MIDI","stop":"停止送出","pickOption":"選擇輸出埠…"}}</script>
 <script type="module" src="../../../assets/controllers/detail.js?v=ec41e332f"></script>
 <!--/email_off-->
 </body>
