@@ -13,7 +13,7 @@
 // — @openav/midi's ControllerCanvas draws the controller being played, live, in
 // vector at the output size. setPanel(null) brings the camera back.
 
-import { layoutRects, resolveSize, LAYOUTS } from './layout.js?v=bac705389';
+import { layoutRects, resolveSize, LAYOUTS } from './layout.js?v=874841dd7';
 
 const dims = (s) => {
   if (!s) return [0, 0];

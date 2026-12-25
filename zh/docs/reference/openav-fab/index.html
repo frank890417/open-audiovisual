@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/fab｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/fab 的 15 個公開名稱，附參數、範例與原始碼位置：candidateUrls()、checkMesh()、DEFAULT_URLS、exportAs()、Fab、fromMeshLike()、fromStlBytes()、loadKernel()…">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-fab/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-fab/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-fab/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-fab/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/fab｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/fab 的 15 個公開名稱，附參數、範例與原始碼位置：candidateUrls()、checkMesh()、DEFAULT_URLS、exportAs()、Fab、fromMeshLike()、fromStlBytes()、loadKernel()…">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-fab/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/fab｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/fab 的 15 個公開名稱，附參數、範例與原始碼位置：candidateUrls()、checkMesh()、DEFAULT_URLS、exportAs()、Fab、fromMeshLike()、fromStlBytes()、loadKernel()…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css?v=874841dd7">
+<script type="module" src="../../../../assets/search/search.js?v=874841dd7"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-fab">
+<script defer src="../../../../assets/track.js?v=874841dd7"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-fab/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-fab/","name":"@openav/fab｜套件參考｜open-audiovisual","description":"@openav/fab 的 15 個公開名稱，附參數、範例與原始碼位置：candidateUrls()、checkMesh()、DEFAULT_URLS、exportAs()、Fab、fromMeshLike()、fromStlBytes()、loadKernel()…","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/fab","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["數位製造（@openav/fab）"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-fab/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-fab/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/fab","item":"https://openaudiovisual.com/zh/docs/reference/openav-fab/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=874841dd7">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=874841dd7">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-fab/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-fab/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/fab</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-fab"><a href="#cat-fab"><span class="t">數位製造（@openav/fab）</span></a>
+          <ol class="toc-secs">
+            <li><a href="#candidateUrls"><code>candidateUrls()</code></a></li>
+            <li><a href="#checkMesh"><code>checkMesh()</code></a></li>
+            <li><a href="#DEFAULT_URLS"><code>DEFAULT_URLS</code></a></li>
+            <li><a href="#exportAs"><code>exportAs()</code></a></li>
+            <li><a href="#Fab"><code>Fab</code></a></li>
+            <li><a href="#fromMeshLike"><code>fromMeshLike()</code></a></li>
+            <li><a href="#fromStlBytes"><code>fromStlBytes()</code></a></li>
+            <li><a href="#loadKernel"><code>loadKernel()</code></a></li>
+            <li><a href="#meshOf"><code>meshOf()</code></a></li>
+            <li><a href="#meshOfAsync"><code>meshOfAsync()</code></a></li>
+            <li><a href="#MIME"><code>MIME</code></a></li>
+            <li><a href="#toGlbBytes"><code>toGlbBytes()</code></a></li>
+            <li><a href="#toObjText"><code>toObjText()</code></a></li>
+            <li><a href="#toStlBytes"><code>toStlBytes()</code></a></li>
+            <li><a href="#weldMesh"><code>weldMesh()</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/fab</h1>
+      <p class="docs-lede">@openav/fab 的每一個公開名稱（15 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-fab">手冊裡的 @openav/fab →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-fab" aria-labelledby="cat-fab">
+<h2 id="cat-fab">數位製造（@openav/fab）<a class="anchor" href="#cat-fab" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="candidateUrls" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="candidateUrls"><code>candidateUrls()</code><a class="anchor" href="#candidateUrls" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>candidateUrls(kind, opts = {})</code></pre>
+<p class="ref-summary"><a href="#loadKernel"><code>loadKernel()</code></a> 載入核心時依序嘗試的網址清單：你給的 <code>urls</code>、<code>window.__LAB__.vendor</code>、最後是 unpkg 預設的。</p>
+<div class="ref-body"><p>這個順序讓頁面可以決定核心從哪裡來，而不用動到使用它們的程式：單一頁面傳 <code>urls</code>，整個主機就設 <code>window.__LAB__.vendor</code>（實驗室就是這樣做，自己提供核心），unpkg 預設是最後的辦法。自己呼叫它，可以看出一個頁面會去哪些地方找。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>'smlib' | 'manifold'</code></td><td>哪一個核心。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><code>urls</code>：<code>{ smlib, manifold }</code>，每一項是一個網址或一串網址。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>string[]</code> 網址清單，最先要試的排最前面，沒有重複。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { candidateUrls } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+window.__LAB__ = { vendor: { smlib: <span class="ts">'https://lab.example/vendor/smlib.js'</span> } };   <span class="tc">// what a host may set</span>
+<span class="tk">const</span> rows = [
+  <span class="ts">'mine first: '</span> + candidateUrls(<span class="ts">'smlib'</span>, { urls: { smlib: <span class="ts">'https://mine.example/smlib.js'</span> } }).join(<span class="ts">'  →  '</span>),
+  <span class="ts">'manifold: '</span> + candidateUrls(<span class="ts">'manifold'</span>).join(<span class="ts">'  →  '</span>),
+];
+delete window.__LAB__;
+document.getElementById(<span class="ts">'app'</span>).innerHTML = rows.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 依序印出 smlib 的三個網址（你的、主機的、unpkg），以及 manifold 只有 unpkg 的網址，因為沒有人設定它。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#loadKernel"><code>loadKernel()</code></a> <span>從第一個能用的網址 import CAD 核心（smlibwasm 或 manifold-3d），結果是可以直接用的模組。</span></li><li><a href="#DEFAULT_URLS"><code>DEFAULT_URLS</code></a> <span>沒有別的指定時，CAD 核心從哪裡載入：smlibwasm 0.3.0 和 manifold-3d 3.5.4，都是從 unpkg。</span></li><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { candidateUrls } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/kernel.js#L10">packages/fab/kernel.js 第 10 行</a></p></article>
+<article class="ref" data-name="checkMesh" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="checkMesh"><code>checkMesh()</code><a class="anchor" href="#checkMesh" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>checkMesh(input, opts = {})</code></pre>
+<p class="ref-summary">替三角形網格量 3D 列印要看的數字：封不封閉、體積、重量、懸空、最薄的壁、放不放得進列印床，每個問題有一句白話警告。</p>
+<div class="ref-body"><p>純函式、同步，不碰 DOM。重複的頂點會先合併（距離在包圍盒對角線的 1e-6 以內），因為不這樣做，每個沒有索引的網格（three.js 的 <code>toNonIndexed()</code>、STL、任何三角形湯）都會被看成有開口。報告裡有：<code>triangles</code>（合併之後的數量，塌掉的面會被丟掉）、<code>bbox</code>（<code>{ min, max, size }</code>，單位毫米）、<code>volume</code>（單位 mm³，一定是正的，繞法反了的網格也會用正確的方向去量）、<code>watertight</code>（每條邊剛好被兩個面用到、而且方向相反），背後是 <code>openEdges</code>、<code>nonManifoldEdges</code>、<code>inconsistentEdges</code> 三個計數，還有 <code>grams</code>：<code>{ PETG, PLA }</code>，把體積當成實心塑膠算出的重量（1.27 和 1.24 g/cm³）。</p><p><code>overhang</code> 是 <code>{ angle, area, ratio }</code>：朝下的程度超過 <code>angle</code> 容許範圍的面的面積（mm²），以及它佔整個表面的比例。貼在最低 0.2 毫米內（也就是貼在床上）的面不算。<code>minWall</code> 是 <code>{ value, min, median, samples }</code> 或 <code>null</code>：從取樣的面朝零件裡面射線，<code>value</code> 是量到的厚度的第 5 百分位，也就是大部分壁有多薄。<code>min</code> 是單一最薄的樣本，在有斜著鑽孔的零件上，它會是刀口，對壁厚說不了什麼，所以另外有比較溫和的提示。</p><p><code>warnings</code> 是一串警告，每項一句話：網格不水密（附三個計數）、懸空超過 <code>overhangWarn</code>、壁比 <code>minWall</code> 薄、刀口比它的一半還薄、尺寸超出 <code>bed</code>。清單是空的就表示沒有要回報的事。<code>fab.check(x)</code> 就是 <code>checkMesh(meshOf(x), opts)</code>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>input</code></td><td><code>TriMesh</code></td><td>網格 <code>{ vertices, triangles, units? }</code>：<code>vertices</code> 是 x, y, z, x, y, z … 的 <code>Float32Array</code> 或 <code>Float64Array</code>，<code>triangles</code> 是每個面三個頂點編號的 <code>Uint32Array</code>，從外面看逆時針，Z 向上，單位毫米。要從別的東西得到網格，用 <a href="#meshOf"><code>meshOf()</code></a>。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><code>angle</code>（45）：懸空角度，單位度。<code>minWall</code>（1.2）：允許的最薄壁，單位毫米。<code>bed</code>（<code>[320, 320, 325]</code>）：列印床的大小，單位毫米。<code>wallSamples</code>（2000）：量壁厚時取樣的面數，少一點比較快。<code>overhangWarn</code>（0.15）：懸空面積佔多少比例才警告。<code>weld</code>（<code>true</code>）：先把重複的頂點合併，<code>false</code> 就跳過。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ units, triangles, bbox, volume, watertight, openEdges, nonManifoldEdges, inconsistentEdges, overhang, minWall, grams, warnings }</code>。見說明。</p></div><div class="ref-sec"><h4>注意</h4><ul><li><code>grams</code> 是實心零件的重量：它不知道填充率或外殼層數，所以切片列印出來的會比較輕。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { checkMesh } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+  units: <span class="ts">'mm'</span>,
+};
+<span class="tk">const</span> r = checkMesh(tetra);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'closed: '</span> + r.watertight + <span class="ts">' (open edges '</span> + r.openEdges + <span class="ts">')'</span>,
+  <span class="ts">'size: '</span> + r.bbox.size.join(<span class="ts">' x '</span>) + <span class="ts">' mm'</span>,
+  <span class="ts">'volume: '</span> + r.volume.toFixed(2) + <span class="ts">' mm³, PLA '</span> + r.grams.PLA + <span class="ts">' g'</span>,
+  <span class="ts">'thinnest wall (5th percentile): '</span> + r.minWall.value.toFixed(2) + <span class="ts">' mm'</span>,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 closed: true、尺寸 10 x 10 x 10 mm、體積 166.67 mm³、PLA 0.207 公克，壁厚 3.33 mm。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { checkMesh } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// the same tetrahedron with its bottom face left out: a hole in the mesh</span>
+<span class="tk">const</span> open = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 1, 3, 0, 3, 2, 1, 2, 3]),
+  units: <span class="ts">'mm'</span>,
+};
+<span class="tk">const</span> r = checkMesh(open, { bed: [5, 5, 5] });   <span class="tc">// and a printer bed that is too small</span>
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'watertight: '</span> + r.watertight + <span class="ts">', open edges: '</span> + r.openEdges,
+  <span class="ts">'warnings: '</span> + r.warnings.length,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 watertight: false、3 條開放邊，以及 2 個警告：網格有開口，以及 10 毫米的零件放不進 5 毫米的床。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { checkMesh } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// the same tetrahedron, but with every triangle listed again for each corner: 12 vertices, none shared (a "triangle soup")</span>
+<span class="tk">const</span> tetra = [0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10];
+<span class="tk">const</span> faces = [[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]];
+<span class="tk">const</span> soup = {
+  vertices: Float64Array.<span class="tk">from</span>(faces.flatMap((f) =&gt; f.flatMap((i) =&gt; tetra.slice(i * 3, i * 3 + 3)))),
+  triangles: Uint32Array.<span class="tk">from</span>({ length: 12 }, (_, i) =&gt; i),
+  units: <span class="ts">'mm'</span>,
+};
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'merged first (default): '</span> + checkMesh(soup).watertight,
+  <span class="ts">'weld: false: '</span> + checkMesh(soup, { weld: <span class="tk">false</span> }).watertight,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 預設會合併，印出 true，用 weld: false 印出 false：一堆散的三角形，在頂點合併之前看起來是開的。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li><li><a href="#weldMesh"><code>weldMesh()</code></a> <span>把靠得比容差還近的頂點合併，並丟掉塌掉的面，回傳一個頂點有共用的新網格。</span></li><li><a href="#meshOf"><code>meshOf()</code></a> <span>把你做的東西變成三角形網格 <code>{ vertices, triangles, units }</code>：網格、three.js 物件、像網格的物件，或 smlibwasm 的形狀。</span></li><li><a href="#toStlBytes"><code>toStlBytes()</code></a> <span>把三角形網格寫成二進位 STL 檔：84 位元組加上每個面 50 位元組，每個面的法線都會算出來。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { checkMesh } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/checks.js#L236">packages/fab/checks.js 第 236 行</a></p></article>
+<article class="ref" data-name="DEFAULT_URLS" data-kind="constant" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="DEFAULT_URLS"><code>DEFAULT_URLS</code><a class="anchor" href="#DEFAULT_URLS" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>DEFAULT_URLS = object, 2 keys</code></pre>
+<p class="ref-summary">沒有別的指定時，CAD 核心從哪裡載入：smlibwasm 0.3.0 和 manifold-3d 3.5.4，都是從 unpkg。</p>
+<div class="ref-body"><p><a href="#candidateUrls"><code>candidateUrls()</code></a> 的最後一項。版本是釘死的，所以頁面拿到的核心不會在它底下悄悄改變。要用別的副本，請把 <code>urls</code> 傳給 <a href="#Fab"><code>Fab</code></a> 或 <a href="#loadKernel"><code>loadKernel()</code></a>，不要去改這個物件。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p>兩個網址：<code>{ smlib: 'https://unpkg.com/@classcad/smlibwasm@0.3.0/dist/index.js', manifold: 'https://unpkg.com/manifold-3d@3.5.4/manifold.js' }</code>。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { DEFAULT_URLS } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).innerHTML = Object.entries(DEFAULT_URLS).map(([kind, url]) =&gt; kind + <span class="ts">': '</span> + url).join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出兩個 unpkg 位址，位址裡有版本號。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#candidateUrls"><code>candidateUrls()</code></a> <span><a href="#loadKernel"><code>loadKernel()</code></a> 載入核心時依序嘗試的網址清單：你給的 <code>urls</code>、<code>window.__LAB__.vendor</code>、最後是 unpkg 預設的。</span></li><li><a href="#loadKernel"><code>loadKernel()</code></a> <span>從第一個能用的網址 import CAD 核心（smlibwasm 或 manifold-3d），結果是可以直接用的模組。</span></li><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { DEFAULT_URLS } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/kernel.js#L5">packages/fab/kernel.js 第 5 行</a></p></article>
+<article class="ref" data-name="exportAs" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="exportAs"><code>exportAs()</code><a class="anchor" href="#exportAs" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code><span class="tk">async</span> exportAs(x, fmt, opts = {}, kernel = <span class="tk">null</span>)</code></pre>
+<p class="ref-summary">把形狀輸出成 STL、OBJ、GLB、STEP 或 DXF，結果是 <code>{ bytes, mime, ext, report }</code>：跟 <code>fab.export()</code> 一樣，只是不用 <code>Fab</code> 類別。</p>
+<div class="ref-body"><p><code>stl</code>、<code>obj</code>、<code>glb</code> 由網格產生：<a href="#toStlBytes"><code>toStlBytes()</code></a>、<a href="#toObjText"><code>toObjText()</code></a>、<a href="#toGlbBytes"><code>toGlbBytes()</code></a>。<code>step</code> 和 <code>dxf</code> 直接來自 smlibwasm 核心（<code>toStep</code>、<code>toDxf</code>），不是核心形狀的東西會被拒絕，因為網格沒有曲面可以寫，錯誤訊息會這樣說。核心實體的 <code>glb</code> 在核心有 <code>toGlb</code> 的時候會用它。報告是順便做出來的，所以檔案和它的檢查結果一定一致。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>Object</code></td><td>形狀：<a href="#meshOf"><code>meshOf()</code></a> 接受的任何東西。<code>step</code> 要用 smlibwasm 的 <code>Part</code>，<code>dxf</code> 要用 smlibwasm 的 <code>Shape</code> 或 <code>Sketch</code>。 </td></tr><tr><td><code>fmt</code></td><td><code>String</code></td><td><code>'stl'</code>、<code>'obj'</code>、<code>'step'</code>、<code>'dxf'</code> 或 <code>'glb'</code>，大小寫都可以。<code>'stp'</code> 等於 step，<code>'gltf'</code> 等於 glb。其他的字會丟出列出可用格式的 <code>Error</code>。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><a href="#meshOf"><code>meshOf()</code></a> 的選項（<code>scale</code>、<code>tessellator</code>）、<a href="#checkMesh"><code>checkMesh()</code></a> 的選項（<code>angle</code>、<code>minWall</code>、<code>bed</code> …），以及 <code>name</code>，也就是 OBJ 檔裡的物件名稱。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr><tr><td><code>kernel</code></td><td><code>{ smlib }</code></td><td><code>{ smlib: () =&gt; Promise&lt;module&gt; }</code>，<code>step</code>、<code>dxf</code> 和 <code>Part</code> 的 <code>glb</code> 要從哪裡拿 smlibwasm 模組。<code>fab.export()</code> 會傳它自己的。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Promise&lt;Object&gt;</code> <code>bytes</code> 是 <code>Uint8Array</code>，<code>mime</code> 來自 <a href="#MIME"><code>MIME</code></a>，<code>ext</code> 是不含點的副檔名（就算你要的是 <code>'stp'</code> 也是 <code>'step'</code>），<code>report</code> 是這個網格的 <a href="#checkMesh"><code>checkMesh()</code></a> 報告（<code>step</code> 和 <code>dxf</code> 在形狀切不成網格，例如 2D 草圖時，可能是 <code>null</code>）。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { exportAs } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+<span class="tk">const</span> rows = [];
+<span class="tk">for</span> (<span class="tk">const</span> fmt <span class="tk">of</span> [<span class="ts">'STL'</span>, <span class="ts">'obj'</span>, <span class="ts">'gltf'</span>]) {
+  <span class="tk">const</span> out = <span class="tk">await</span> exportAs(tetra, fmt);
+  rows.push(fmt + <span class="ts">' → '</span> + out.ext + <span class="ts">', '</span> + out.mime + <span class="ts">', '</span> + out.bytes.length + <span class="ts">' bytes, watertight '</span> + out.report.watertight);
+}
+document.getElementById(<span class="ts">'app'</span>).innerHTML = rows.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出三個輸出：STL 變成 stl（284 位元組）、obj，以及別名 gltf 變成 glb，每個都附上報告的結論。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { exportAs } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+<span class="tk">let</span> step, xyz;
+<span class="tk">try</span> { <span class="tk">await</span> exportAs(tetra, <span class="ts">'step'</span>); } <span class="tk">catch</span> (e) { step = e.message; }
+<span class="tk">try</span> { <span class="tk">await</span> exportAs(tetra, <span class="ts">'xyz'</span>); } <span class="tk">catch</span> (e) { xyz = e.message; }
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [step, xyz].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 兩個拒絕，各有一則中文訊息：網格不能變成 STEP（它沒有曲面），「xyz」也不是格式。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { exportAs } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// a stand-in for the smlibwasm kernel: STEP only works for a kernel solid, and the kernel writes it</span>
+<span class="tk">const</span> solid = { faces: () =&gt; [], bbox: () =&gt; ({}), tessellate: () =&gt; ({ positions: [0, 0, 0, 10, 0, 0, 0, 10, 0], indices: [0, 1, 2] }) };
+<span class="tk">const</span> kernel = { smlib: <span class="tk">async</span> () =&gt; ({ toStep: () =&gt; <span class="ts">'ISO-10303-21;'</span> }) };
+<span class="tk">const</span> out = <span class="tk">await</span> exportAs(solid, <span class="ts">'stp'</span>, {}, kernel);
+document.getElementById(<span class="ts">'app'</span>).textContent = out.ext + <span class="ts">' ('</span> + out.mime + <span class="ts">'): '</span> + <span class="tk">new</span> TextDecoder().decode(out.bytes);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 <code>step (model/step): ISO-10303-21;</code>，表示別名 stp 被認得了，位元組來自核心的 toStep。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li><li><a href="#MIME"><code>MIME</code></a> <span>每種輸出格式的媒體類型：<code>MIME.stl</code> 是 <code>'model/stl'</code>，<code>obj</code>、<code>step</code>、<code>dxf</code>、<code>glb</code> 也一樣。</span></li><li><a href="#toStlBytes"><code>toStlBytes()</code></a> <span>把三角形網格寫成二進位 STL 檔：84 位元組加上每個面 50 位元組，每個面的法線都會算出來。</span></li><li><a href="#toObjText"><code>toObjText()</code></a> <span>把三角形網格寫成 OBJ 文字：先合併頂點（<code>v x y z</code>），再寫面（<code>f a b c</code>），一個物件，單位毫米。</span></li><li><a href="#toGlbBytes"><code>toGlbBytes()</code></a> <span>把三角形網格寫成最精簡的二進位 glTF（<code>.glb</code>）：一個網格，位置已合併並帶索引，單位毫米。</span></li><li><a href="#checkMesh"><code>checkMesh()</code></a> <span>替三角形網格量 3D 列印要看的數字：封不封閉、體積、重量、懸空、最薄的壁、放不放得進列印床，每個問題有一句白話警告。</span></li><li><a href="#loadKernel"><code>loadKernel()</code></a> <span>從第一個能用的網址 import CAD 核心（smlibwasm 或 manifold-3d），結果是可以直接用的模組。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { exportAs } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/export.js#L95">packages/fab/export.js 第 95 行</a></p></article>
+<article class="ref" data-name="Fab" data-kind="class" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="Fab"><code>Fab</code><a class="anchor" href="#Fab" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Fab(opts = {})</code></pre>
+<p class="ref-summary">檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</p>
+<div class="ref-body"><p>做一個 <code>Fab</code>，把你做出來的東西交給它：<code>fab.check(x)</code> 回傳製造性報告（封不封閉、用了多少材料、有多少懸空、最薄的壁多薄、幾公克），<code>await fab.export(x, 'stl')</code> 以位元組回傳檔案。<code>x</code> 可以是單純的三角形網格 <code>{ vertices, triangles }</code>、three.js 的 <code>Mesh</code>、<code>Object3D</code> 或 <code>BufferGeometry</code>（靠形狀辨認，從不 import three.js），或 smlibwasm 的 <code>Part</code> 或 <code>Shape</code>。<a href="#meshOf"><code>meshOf()</code></a> 說明了到底接受什麼。</p><p>格式：<code>stl</code>、<code>obj</code>、<code>glb</code> 任何輸入都行。<code>step</code> 只能從 smlibwasm 的 <code>Part</code> 輸出，<code>dxf</code> 只能從 smlibwasm 的 <code>Shape</code> 或 <code>Sketch</code> 輸出，因為網格沒有曲面資訊。CAD 核心沒有打包在裡面：第一次需要時，<code>fab.smlib()</code> 或 <code>fab.manifold()</code> 才從網址（預設是 unpkg）import 進來，並且記住。</p><p><code>fab.save()</code> 如果你設了 <code>fab.saver</code>（實驗室的開發伺服器就會設）就透過它寫檔，沒有的話就當成瀏覽器下載。沒有任何執行期相依套件：在你要求核心之前，不會抓任何東西。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>網格和 three.js 物件不需要任何前置動作。smlibwasm 的 <code>Part</code> 要由核心來切成網格：在同步的 <code>check()</code> 之前先 <code>await fab.smlib()</code> 一次，或改用會自動載入的 <code>checkAsync()</code>、<code>meshOfAsync()</code> 和 <code>export()</code>。載入需要網路，或是 <code>urls</code>、<code>window.__LAB__.vendor</code> 指向有這個核心的地方。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>opts</code></td><td><code>Object</code></td><td><code>{ scale, urls, importer, download, context }</code>，每一項都可省略。<code>scale</code> 是 three.js 物件每個單位多少毫米（<code>10</code> 表示 three.js 的一個單位是 10 毫米）。<code>urls</code> 是 <code>{ smlib, manifold }</code>，一個網址或一串網址，用來載入 CAD 核心。<code>importer(url)</code> 取代載入核心用的動態 <code>import()</code>。<code>download(bytes, info)</code> 取代 <code>save()</code> 退而求其次用的瀏覽器下載。<code>context()</code> 回傳 <code>{ id, params }</code>，讓 <code>save()</code> 放進 <code>info</code>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L30"><code>smlib()</code></a></td><td><span class="ref-tag">method</span></td><td><code>smlib()</code>：smlibwasm 模組的 promise，第一次呼叫時 import 並記住（之後拿到同一個 promise）。載入失敗不會被記住，所以下次呼叫會再試一次。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L31"><code>manifold()</code></a></td><td><span class="ref-tag">method</span></td><td><code>manifold()</code>：manifold-3d 也一樣。WebAssembly 會替你初始化（呼叫 <code>setup()</code>），結果是可以直接用的模組。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L35"><code>meshOf(x, opts = {})</code></a></td><td><span class="ref-tag">method</span></td><td><code>meshOf(x, opts?)</code>：跟 <a href="#meshOf"><code>meshOf()</code></a> 一樣，另外帶上這個 <code>Fab</code> 的 <code>scale</code>，以及 <code>smlib()</code> 載入之後核心的切網格函式。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L36"><code>meshOfAsync(x, opts = {})</code></a></td><td><span class="ref-tag">method</span></td><td><code>meshOfAsync(x, opts?)</code>：跟 <a href="#meshOfAsync"><code>meshOfAsync()</code></a> 一樣，需要時會自己載入 smlib 核心。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L37"><code>check(x, opts = {})</code></a></td><td><span class="ref-tag">method</span></td><td><code>check(x, opts?)</code>：同步。先 <code>meshOf(x)</code> 再 <a href="#checkMesh"><code>checkMesh()</code></a>：回傳報告。<code>opts</code> 是兩者的選項合在一起（<code>scale</code>、<code>angle</code>、<code>minWall</code>、<code>bed</code> …）。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L38"><code>checkAsync(x, opts = {})</code></a></td><td><span class="ref-tag">method</span></td><td><code>checkAsync(x, opts?)</code>：同樣的事，但透過 <code>meshOfAsync</code>，所以 smlibwasm 的 <code>Part</code> 不用先載入核心也能用。回傳報告的 promise。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L40"><code>export(x, fmt, opts = {})</code></a></td><td><span class="ref-tag">method</span></td><td><code>export(x, fmt, opts?)</code>：<code>{ bytes, mime, ext, report }</code> 的 promise，見 <a href="#exportAs"><code>exportAs()</code></a>。它會用這個 <code>Fab</code> 的 <code>scale</code>，<code>step</code>、<code>dxf</code> 和 <code>Part</code> 的 <code>glb</code> 需要時會載入核心。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L44"><code>save(x, fmt, { name, params, note, ...rest } = {})</code></a></td><td><span class="ref-tag">method</span></td><td><code>save(x, fmt, { name, params, note, … }?)</code>：先輸出，然後如果 <code>fab.saver</code> 是函式，就把位元組交給 <code>fab.saver(bytes, info)</code>，<code>info</code> 是 <code>{ id, fmt, ext, mime, name, params, note, report }</code>。saver 不存在、丟出錯誤、或什麼都沒回傳的話，就改成下載，透過 <code>opts.download</code> 或點一個 <code>&lt;a download&gt;</code>。回傳 saver 回傳的東西，或 <code>{ downloaded: true, file }</code>，另外附上 <code>report</code>。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>公開的欄位有 <code>opts</code> 和 <code>saver</code>（設成 <code>async (bytes, info) =&gt; ({ file, … })</code>，一開始是 <code>null</code>）。<code>save()</code> 的檔名是 <code>name</code>，沒有的話是 <code>context()</code> 給的 <code>id</code>，再沒有就是 <code>fab</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Fab } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// a tetrahedron: three 10 mm edges meeting at the origin (x, y, z), counter-clockwise faces seen from outside</span>
+<span class="tk">const</span> mesh = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+  units: <span class="ts">'mm'</span>,
+};
+<span class="tk">const</span> report = <span class="tk">new</span> Fab().check(mesh);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'watertight: '</span> + report.watertight,
+  <span class="ts">'volume: '</span> + report.volume.toFixed(1) + <span class="ts">' mm³'</span>,
+  <span class="ts">'PETG: '</span> + report.grams.PETG + <span class="ts">' g'</span>,
+  <span class="ts">'overhang: '</span> + Math.round(report.overhang.ratio * 100) + <span class="ts">'%'</span>,
+  <span class="ts">'warnings: '</span> + report.warnings.length,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 watertight: true、體積 166.7 mm³（10 × 10 × 10 ÷ 6）、PETG 0.212 公克、沒有懸空、沒有警告。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Fab } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> mesh = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+  units: <span class="ts">'mm'</span>,
+};
+<span class="tk">const</span> fab = <span class="tk">new</span> Fab();
+<span class="tk">const</span> stl = <span class="tk">await</span> fab.<span class="tk">export</span>(mesh, <span class="ts">'stl'</span>);
+<span class="tk">const</span> obj = <span class="tk">await</span> fab.<span class="tk">export</span>(mesh, <span class="ts">'obj'</span>, { name: <span class="ts">'tetra'</span> });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  stl.ext + <span class="ts">' ('</span> + stl.mime + <span class="ts">'): '</span> + stl.bytes.length + <span class="ts">' bytes'</span>,
+  obj.ext + <span class="ts">' ('</span> + obj.mime + <span class="ts">'): '</span> + <span class="tk">new</span> TextDecoder().decode(obj.bytes).split(<span class="ts">'\n'</span>).slice(0, 4).join(<span class="ts">' | '</span>),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 STL 是 284 位元組（84 + 50 × 4），以及 OBJ 的前幾行：註解、「o tetra」和前兩個頂點。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Fab } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> mesh = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+  units: <span class="ts">'mm'</span>,
+};
+<span class="tk">const</span> seen = [];
+<span class="tk">const</span> fab = <span class="tk">new</span> Fab({ download: (bytes, info) =&gt; seen.push(<span class="ts">'download '</span> + info.name + <span class="ts">'.'</span> + info.ext + <span class="ts">' ('</span> + bytes.length + <span class="ts">' bytes)'</span>) });
+
+<span class="tk">const</span> first = <span class="tk">await</span> fab.save(mesh, <span class="ts">'stl'</span>, { name: <span class="ts">'tetra'</span> });          <span class="tc">// no saver: a download</span>
+fab.saver = <span class="tk">async</span> (bytes, info) =&gt; ({ file: info.name + <span class="ts">'.'</span> + info.ext, n: 1 });   <span class="tc">// e.g. the lab's /api/fab</span>
+<span class="tk">const</span> second = <span class="tk">await</span> fab.save(mesh, <span class="ts">'obj'</span>, { name: <span class="ts">'tetra'</span> });         <span class="tc">// the saver wins</span>
+seen.push(<span class="ts">'first: '</span> + JSON.stringify({ downloaded: first.downloaded, file: first.file }));
+seen.push(<span class="ts">'second: '</span> + JSON.stringify({ file: second.file, n: second.n }));
+document.getElementById(<span class="ts">'app'</span>).innerHTML = seen.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 tetra.stl 的下載（替身 <code>download</code> 取代了瀏覽器的下載），然後是 saver 對 tetra.obj 的回答。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">待確認</p><p>這一條沒有實際跑過 STEP 和 DXF 輸出，以及真正的 smlibwasm <code>Part</code> 切網格：它們需要 unpkg 上的真正核心。範例用一個替身核心來示範流程。</p></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#checkMesh"><code>checkMesh()</code></a> <span>替三角形網格量 3D 列印要看的數字：封不封閉、體積、重量、懸空、最薄的壁、放不放得進列印床，每個問題有一句白話警告。</span></li><li><a href="#exportAs"><code>exportAs()</code></a> <span>把形狀輸出成 STL、OBJ、GLB、STEP 或 DXF，結果是 <code>{ bytes, mime, ext, report }</code>：跟 <code>fab.export()</code> 一樣，只是不用 <code>Fab</code> 類別。</span></li><li><a href="#meshOf"><code>meshOf()</code></a> <span>把你做的東西變成三角形網格 <code>{ vertices, triangles, units }</code>：網格、three.js 物件、像網格的物件，或 smlibwasm 的形狀。</span></li><li><a href="#loadKernel"><code>loadKernel()</code></a> <span>從第一個能用的網址 import CAD 核心（smlibwasm 或 manifold-3d），結果是可以直接用的模組。</span></li><li><a href="#toStlBytes"><code>toStlBytes()</code></a> <span>把三角形網格寫成二進位 STL 檔：84 位元組加上每個面 50 位元組，每個面的法線都會算出來。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Fab } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/index.js#L16">packages/fab/index.js 第 16 行</a></p></article>
+<article class="ref" data-name="fromMeshLike" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="fromMeshLike"><code>fromMeshLike()</code><a class="anchor" href="#fromMeshLike" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>fromMeshLike(m, scale = 1)</code></pre>
+<p class="ref-summary">把像網格的物件（位置和索引用常見的任何名稱）變成三角形網格，位置會乘上 <code>scale</code>。</p>
+<div class="ref-body"><p><a href="#meshOf"><code>meshOf()</code></a> 處理核心的切網格結果時用的就是它，不管核心怎麼拼那些名稱。<code>m</code> 是空的、或沒有位置的話，會丟出 <code>Error</code>（中文訊息）。它不檢查面是不是朝外、網格有沒有封閉：那是 <a href="#checkMesh"><code>checkMesh()</code></a> 的工作。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>m</code></td><td><code>Object</code></td><td>一個物件，點放在 <code>positions</code>、<code>vertices</code>、<code>points</code> 或 <code>position</code> 底下，面放在 <code>indices</code>、<code>triangles</code>、<code>faces</code>、<code>index</code> 或 <code>triVerts</code> 底下。點可以是攤平的數字、巢狀陣列（<code>[[x, y, z], …]</code>）或物件（<code>{ x, y, z }</code>）。沒有面的話，每三個點是一個三角形。<code>m.units</code> 會保留（預設 <code>'mm'</code>）。 </td></tr><tr><td><code>scale</code></td><td><code>Number</code></td><td>乘在每個位置上，例如每個單位多少毫米。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>1</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>TriMesh</code> 回傳 <code>{ vertices: Float64Array, triangles: Uint32Array, units }</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromMeshLike } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// no faces given: every three points are one triangle; positions in centimetres, scaled to millimetres</span>
+<span class="tk">const</span> mesh = fromMeshLike({ positions: [0, 0, 0, 1, 0, 0, 0, 1, 0] }, 10);
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">'vertices: '</span> + [...mesh.vertices].join(<span class="ts">', '</span>) + <span class="ts">' | triangles: '</span> + [...mesh.triangles].join(<span class="ts">', '</span>) + <span class="ts">' | '</span> + mesh.units;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「vertices: 0, 0, 0, 10, 0, 0, 0, 10, 0 | triangles: 0, 1, 2 | mm」。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#meshOf"><code>meshOf()</code></a> <span>把你做的東西變成三角形網格 <code>{ vertices, triangles, units }</code>：網格、three.js 物件、像網格的物件，或 smlibwasm 的形狀。</span></li><li><a href="#meshOfAsync"><code>meshOfAsync()</code></a> <span>跟 <code>meshOf()</code> 一樣，但它會等回傳 promise 的 <code>tessellate()</code>，也能載入 smlibwasm 核心來切實體。</span></li><li><a href="#checkMesh"><code>checkMesh()</code></a> <span>替三角形網格量 3D 列印要看的數字：封不封閉、體積、重量、懸空、最薄的壁、放不放得進列印床，每個問題有一句白話警告。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { fromMeshLike } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/mesh.js#L22">packages/fab/mesh.js 第 22 行</a></p></article>
+<article class="ref" data-name="fromStlBytes" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="fromStlBytes"><code>fromStlBytes()</code><a class="anchor" href="#fromStlBytes" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>fromStlBytes(bytes)</code></pre>
+<p class="ref-summary">把二進位 STL 檔讀回三角形網格：每個面有自己的三個頂點，32 位元浮點數。</p>
+<div class="ref-body"><p>它讀的是 <a href="#toStlBytes"><code>toStlBytes()</code></a> 寫出的東西，或任何二進位 STL：法線和兩個屬性位元組會跳過，結果是一堆三角形湯。把它交給會自己合併頂點的 <a href="#checkMesh"><code>checkMesh()</code></a>，或交給 <a href="#weldMesh"><code>weldMesh()</code></a>。以 <code>solid</code> 開頭的文字（ASCII）格式 STL 不支援，讀進來會是亂碼。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>bytes</code></td><td><code>Uint8Array</code></td><td>二進位 STL 檔的內容。面數從檔頭讀，不會拿檔案長度去對照。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>TriMesh</code> <code>{ vertices: Float32Array（每個面 9 個）, triangles: Uint32Array（0, 1, 2, 3, 4, 5 …）, units: 'mm' }</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toStlBytes, fromStlBytes, checkMesh } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+<span class="tk">const</span> back = fromStlBytes(toStlBytes(tetra));   <span class="tc">// a round trip through the file format</span>
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'faces: '</span> + back.triangles.length / 3 + <span class="ts">', vertices: '</span> + back.vertices.length / 3,
+  <span class="ts">'still closed after the check merges them: '</span> + checkMesh(back).watertight,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 4 個面和 12 個頂點（沒有共用），以及「true」：檢查時把它們合併後，發現形狀是封閉的。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#toStlBytes"><code>toStlBytes()</code></a> <span>把三角形網格寫成二進位 STL 檔：84 位元組加上每個面 50 位元組，每個面的法線都會算出來。</span></li><li><a href="#weldMesh"><code>weldMesh()</code></a> <span>把靠得比容差還近的頂點合併，並丟掉塌掉的面，回傳一個頂點有共用的新網格。</span></li><li><a href="#checkMesh"><code>checkMesh()</code></a> <span>替三角形網格量 3D 列印要看的數字：封不封閉、體積、重量、懸空、最薄的壁、放不放得進列印床，每個問題有一句白話警告。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { fromStlBytes } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/export.js#L33">packages/fab/export.js 第 33 行</a></p></article>
+<article class="ref" data-name="loadKernel" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="loadKernel"><code>loadKernel()</code><a class="anchor" href="#loadKernel" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code><span class="tk">async</span> loadKernel(kind, opts = {})</code></pre>
+<p class="ref-summary">從第一個能用的網址 import CAD 核心（smlibwasm 或 manifold-3d），結果是可以直接用的模組。</p>
+<div class="ref-body"><p>核心沒有打包，因為 open-audiovisual 沒有相依套件、也沒有建置步驟：頁面第一次需要的時候，才從網址 import 進來。順序是 <a href="#candidateUrls"><code>candidateUrls()</code></a>：<code>opts.urls[kind]</code>，然後 <code>window.__LAB__.vendor[kind]</code>，最後是 unpkg（<a href="#DEFAULT_URLS"><code>DEFAULT_URLS</code></a>）。每個網址都失敗的話，它會用 <code>Error</code>（中文）reject，訊息列出每個網址和失敗原因。它自己什麼都不記：<code>fab.smlib()</code> 和 <code>fab.manifold()</code> 會替你留著 promise，除非你想自己管理，不然呼叫那兩個。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>要有網路，或是 <code>urls</code> 指向有提供核心的地方（實驗室用的是 <code>window.__LAB__.vendor</code>），或是一個會回傳核心的 <code>importer</code>。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>'smlib' | 'manifold'</code></td><td>哪一個核心：<code>'smlib'</code> 是 smlibwasm（實體建模、STEP 和 DXF），<code>'manifold'</code> 是 manifold-3d（快速的網格布林運算）。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><code>urls</code>：<code>{ smlib, manifold }</code>，每個核心一個網址或一串網址。<code>importer</code>：<code>async (url) =&gt; module</code>，用來取代動態的 <code>import()</code>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Promise&lt;Object&gt;</code> smlibwasm 模組原樣，或已經把 WebAssembly 啟動（呼叫過 <code>setup()</code>）的 manifold-3d 模組。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { loadKernel } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tried = [];
+<span class="tc">// a stand-in importer so nothing is fetched: the first URL fails, the second one works</span>
+<span class="tk">const</span> importer = <span class="tk">async</span> (url) =&gt; {
+  tried.push(url);
+  <span class="tk">if</span> (url.includes(<span class="ts">'mirror-down'</span>)) <span class="tk">throw</span> <span class="tk">new</span> Error(<span class="ts">'503'</span>);
+  <span class="tk">return</span> { name: <span class="ts">'manifold stand-in'</span>, <span class="tk">default</span>: <span class="tk">async</span> () =&gt; ({ setup() { tried.push(<span class="ts">'setup() called'</span>); } }) };
+};
+<span class="tk">const</span> wasm = <span class="tk">await</span> loadKernel(<span class="ts">'manifold'</span>, { urls: { manifold: [<span class="ts">'https://mirror-down.example/m.js'</span>, <span class="ts">'https://mirror.example/m.js'</span>] }, importer });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = tried.join(<span class="ts">'&lt;br&gt;'</span>) + <span class="ts">'&lt;br&gt;result has setup: '</span> + (<span class="tk">typeof</span> wasm.setup);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 依嘗試的順序印出兩個網址，然後是「setup() called」：manifold 的 WebAssembly 會替你啟動。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { loadKernel } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">let</span> message;
+<span class="tk">try</span> {
+  <span class="tk">await</span> loadKernel(<span class="ts">'smlib'</span>, { urls: { smlib: <span class="ts">'https://nowhere.example/a.js'</span> }, importer: <span class="tk">async</span> () =&gt; { <span class="tk">throw</span> <span class="tk">new</span> Error(<span class="ts">'no network'</span>); } });
+} <span class="tk">catch</span> (e) { message = e.message; }
+document.getElementById(<span class="ts">'app'</span>).textContent = message;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 每個網址都失敗的時候，錯誤訊息會一個一個列出來，你的在前、unpkg 預設的在後，並附上原因（用中文寫的句子）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#candidateUrls"><code>candidateUrls()</code></a> <span><a href="#loadKernel"><code>loadKernel()</code></a> 載入核心時依序嘗試的網址清單：你給的 <code>urls</code>、<code>window.__LAB__.vendor</code>、最後是 unpkg 預設的。</span></li><li><a href="#DEFAULT_URLS"><code>DEFAULT_URLS</code></a> <span>沒有別的指定時，CAD 核心從哪裡載入：smlibwasm 0.3.0 和 manifold-3d 3.5.4，都是從 unpkg。</span></li><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li><li><a href="#meshOfAsync"><code>meshOfAsync()</code></a> <span>跟 <code>meshOf()</code> 一樣，但它會等回傳 promise 的 <code>tessellate()</code>，也能載入 smlibwasm 核心來切實體。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { loadKernel } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/kernel.js#L17">packages/fab/kernel.js 第 17 行</a></p></article>
+<article class="ref" data-name="meshOf" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="meshOf"><code>meshOf()</code><a class="anchor" href="#meshOf" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>meshOf(x, opts = {})</code></pre>
+<p class="ref-summary">把你做的東西變成三角形網格 <code>{ vertices, triangles, units }</code>：網格、three.js 物件、像網格的物件，或 smlibwasm 的形狀。</p>
+<div class="ref-body"><p>每種東西都靠形狀辨認，什麼都不 import，所以 three.js 和 smlibwasm 絕對不會被替你載入。three.js 物件會套用它的 <code>matrixWorld</code>（鏡射的物件仍會讓面朝外），有沒有索引都行，Y 向上會換成 Z 向上，換法是 <code>(x, y, z) → (x, −z, y)</code>，然後全部乘上 <code>scale</code>。沒有給輸入、或它讀不懂的東西，會丟出 <code>Error</code>，訊息（中文）會說明該怎麼辦。</p><p>它是同步的，所以不能等核心：沒有 <code>opts.tessellator</code> 的 smlibwasm 實體會丟出一則叫你先載入核心的訊息，<code>tessellate()</code> 回傳 promise 也會丟出錯誤。這些情況請用 <a href="#meshOfAsync"><code>meshOfAsync()</code></a>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>Object</code></td><td>要轉換的東西。接受的類型，依這個順序比對：網格 <code>{ vertices, triangles }</code>（原樣傳回），three.js 的 <code>Mesh</code>、<code>Object3D</code>（底下每個看得見的網格）或 <code>BufferGeometry</code>，任何有 <code>tessellate()</code> 方法的東西，有 <code>positions</code>／<code>vertices</code>／<code>points</code>，以及可有可無的 <code>indices</code>／<code>triangles</code>／<code>faces</code>／<code>index</code> 的物件，smlibwasm 的實體或形狀（要給 <code>opts.tessellator</code>）。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><code>scale</code>：three.js 或像網格的輸入，每個單位多少毫米（預設 1）。<code>{ vertices, triangles }</code> 的網格不會被縮放。<code>tessellator(shape)</code>：把 smlibwasm 形狀變成網格的函式（<code>Fab</code> 類別在核心載入後會傳入核心的那個）。<code>tessellate</code>：傳給形狀自己的 <code>tessellate()</code> 的參數。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>TriMesh</code> <code>{ vertices, triangles, units }</code>：從外面看逆時針的面，Z 向上，單位毫米。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { meshOf } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// what a three.js Mesh looks like to fab: a triangle in the XY plane, no index, an identity matrixWorld</span>
+<span class="tk">const</span> threeLike = {
+  isMesh: <span class="tk">true</span>,
+  geometry: { attributes: { position: { array: <span class="tk">new</span> Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]), itemSize: 3, count: 3 } }, index: <span class="tk">null</span> },
+  matrixWorld: { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] },
+};
+<span class="tk">const</span> m = meshOf(threeLike, { scale: 10 });   <span class="tc">// one three.js unit is 10 mm</span>
+document.getElementById(<span class="ts">'app'</span>).textContent = <span class="ts">'vertices: '</span> + [...m.vertices].join(<span class="ts">', '</span>) + <span class="ts">' ('</span> + m.units + <span class="ts">')'</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「vertices: 0, 0, 0, 10, 0, 0, 0, 0, 10 (mm)」：乘上 10，three.js 的向上（y = 1）變成 fab 的向上（z = 10）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { meshOf } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// a mesh-like object: nested points and faces, as some libraries hand them out</span>
+<span class="tk">const</span> m = meshOf({ points: [[0, 0, 0], [20, 0, 0], [0, 20, 0]], faces: [[0, 1, 2]] });
+<span class="tc">// the vertices come back flat, as numbers: x, y, z, x, y, z …</span>
+document.getElementById(<span class="ts">'app'</span>).textContent = [...m.vertices].join(<span class="ts">' '</span>) + <span class="ts">' | faces: '</span> + [...m.triangles].join(<span class="ts">' '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出三個角的九個數字，以及面「0 1 2」：巢狀陣列會被攤平。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#meshOfAsync"><code>meshOfAsync()</code></a> <span>跟 <code>meshOf()</code> 一樣，但它會等回傳 promise 的 <code>tessellate()</code>，也能載入 smlibwasm 核心來切實體。</span></li><li><a href="#fromMeshLike"><code>fromMeshLike()</code></a> <span>把像網格的物件（位置和索引用常見的任何名稱）變成三角形網格，位置會乘上 <code>scale</code>。</span></li><li><a href="#checkMesh"><code>checkMesh()</code></a> <span>替三角形網格量 3D 列印要看的數字：封不封閉、體積、重量、懸空、最薄的壁、放不放得進列印床，每個問題有一句白話警告。</span></li><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { meshOf } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/mesh.js#L83">packages/fab/mesh.js 第 83 行</a></p></article>
+<article class="ref" data-name="meshOfAsync" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="meshOfAsync"><code>meshOfAsync()</code><a class="anchor" href="#meshOfAsync" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code><span class="tk">async</span> meshOfAsync(x, opts = {})</code></pre>
+<p class="ref-summary">跟 <code>meshOf()</code> 一樣，但它會等回傳 promise 的 <code>tessellate()</code>，也能載入 smlibwasm 核心來切實體。</p>
+<div class="ref-body"><p>轉換可能得等的時候用它：<code>tessellate()</code> 是非同步的形狀，或核心還沒載入的 smlibwasm <code>Part</code>。有給 <code>opts.kernel.smlib</code> 的話，它會等模組載好，用它的 <code>tessellate(part)</code>。模組沒有這個函式的話會丟出說明的錯誤。其他東西都交給 <a href="#meshOf"><code>meshOf()</code></a>。<code>fab.meshOfAsync()</code> 會替你填好 <code>kernel</code>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>Object</code></td><td>要轉換的東西，見 <a href="#meshOf"><code>meshOf()</code></a>。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><a href="#meshOf"><code>meshOf()</code></a> 的選項，另外有 <code>kernel</code>：<code>{ smlib: () =&gt; Promise&lt;module&gt; }</code>，遇到實體要切、又沒給 <code>tessellator</code> 時，從哪裡拿 smlibwasm 模組。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Promise&lt;TriMesh&gt;</code> 跟 <a href="#meshOf"><code>meshOf()</code></a> 會給的一樣的網格。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { meshOfAsync } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// a shape whose tessellate() answers later, the way a kernel running in a worker would</span>
+<span class="tk">const</span> shape = { tessellate: <span class="tk">async</span> () =&gt; ({ positions: [0, 0, 0, 5, 0, 0, 0, 5, 0], indices: [0, 1, 2] }) };
+<span class="tk">const</span> mesh = <span class="tk">await</span> meshOfAsync(shape);
+document.getElementById(<span class="ts">'app'</span>).textContent = mesh.vertices.length / 3 + <span class="ts">' vertices, '</span> + mesh.triangles.length / 3 + <span class="ts">' face'</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「3 vertices, 1 face」：promise 被等到了，結果也轉成了網格。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { meshOfAsync } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tc">// a stand-in for the smlibwasm module: a solid has no tessellate() of its own, the module's function cuts it</span>
+<span class="tk">const</span> part = { faces: () =&gt; [], bbox: () =&gt; ({}) };
+<span class="tk">const</span> kernel = { smlib: <span class="tk">async</span> () =&gt; ({ tessellate: (p) =&gt; ({ vertices: [0, 0, 0, 5, 0, 0, 0, 5, 0], triangles: [0, 1, 2] }) }) };
+<span class="tk">const</span> mesh = <span class="tk">await</span> meshOfAsync(part, { kernel });
+document.getElementById(<span class="ts">'app'</span>).textContent = <span class="ts">'tessellated by the kernel: '</span> + mesh.triangles.length / 3 + <span class="ts">' face'</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「tessellated by the kernel: 1 face」：透過 <code>kernel.smlib()</code> 取得模組，由它的 <code>tessellate</code> 完成。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#meshOf"><code>meshOf()</code></a> <span>把你做的東西變成三角形網格 <code>{ vertices, triangles, units }</code>：網格、three.js 物件、像網格的物件，或 smlibwasm 的形狀。</span></li><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li><li><a href="#loadKernel"><code>loadKernel()</code></a> <span>從第一個能用的網址 import CAD 核心（smlibwasm 或 manifold-3d），結果是可以直接用的模組。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { meshOfAsync } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/mesh.js#L102">packages/fab/mesh.js 第 102 行</a></p></article>
+<article class="ref" data-name="MIME" data-kind="constant" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="MIME"><code>MIME</code><a class="anchor" href="#MIME" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>MIME = object, 5 keys</code></pre>
+<p class="ref-summary">每種輸出格式的媒體類型：<code>MIME.stl</code> 是 <code>'model/stl'</code>，<code>obj</code>、<code>step</code>、<code>dxf</code>、<code>glb</code> 也一樣。</p>
+<div class="ref-body"><p>自己處理位元組的時候，拿來當 <code>Blob</code> 的 <code>type</code> 或上傳的 <code>Content-Type</code>：<code>new Blob([bytes], { type: MIME.stl })</code>。<a href="#exportAs"><code>exportAs()</code></a> 的結果裡已經附上正確的那一個。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p><code>{ stl: 'model/stl', obj: 'model/obj', step: 'model/step', dxf: 'image/vnd.dxf', glb: 'model/gltf-binary' }</code>。它的鍵就是 <a href="#exportAs"><code>exportAs()</code></a> 接受的格式。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { MIME, toStlBytes } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+<span class="tk">const</span> blob = <span class="tk">new</span> Blob([toStlBytes(tetra)], { type: MIME.stl });
+document.getElementById(<span class="ts">'app'</span>).textContent = Object.keys(MIME).join(<span class="ts">', '</span>) + <span class="ts">' | blob: '</span> + blob.type + <span class="ts">', '</span> + blob.size + <span class="ts">' bytes'</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出五種格式，以及一個類型是 model/stl、284 位元組的 blob。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#exportAs"><code>exportAs()</code></a> <span>把形狀輸出成 STL、OBJ、GLB、STEP 或 DXF，結果是 <code>{ bytes, mime, ext, report }</code>：跟 <code>fab.export()</code> 一樣，只是不用 <code>Fab</code> 類別。</span></li><li><a href="#toStlBytes"><code>toStlBytes()</code></a> <span>把三角形網格寫成二進位 STL 檔：84 位元組加上每個面 50 位元組，每個面的法線都會算出來。</span></li><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { MIME } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/export.js#L5">packages/fab/export.js 第 5 行</a></p></article>
+<article class="ref" data-name="toGlbBytes" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="toGlbBytes"><code>toGlbBytes()</code><a class="anchor" href="#toGlbBytes" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>toGlbBytes(mesh)</code></pre>
+<p class="ref-summary">把三角形網格寫成最精簡的二進位 glTF（<code>.glb</code>）：一個網格，位置已合併並帶索引，單位毫米。</p>
+<div class="ref-body"><p>頂點會先用 <a href="#weldMesh"><code>weldMesh()</code></a> 合併。檔案裡只有 <code>POSITION</code> 和索引：沒有法線、材質、顏色，所以檢視器會用平面著色，或自己算法線。位置維持毫米、Z 向上，<code>asset.extras</code> 寫著 <code>{ units: 'mm', up: 'Z' }</code>。glTF 本身假設 Y 向上，所以不讀 extras 的檢視器會把零件顯示成躺在側面。</p><p>smlibwasm 的 <code>Part</code> 用 <code>await fab.export(part, 'glb')</code> 的話，核心有自己的 <code>toGlb</code> 就用它，沒有才用這個函式。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>mesh</code></td><td><code>TriMesh</code></td><td>網格 <code>{ vertices, triangles }</code>，單位毫米。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Uint8Array</code> glTF 2.0 二進位檔：<code>glTF</code> 檔頭、一個 JSON 區塊、一個放 32 位元浮點數位置和 32 位元索引的二進位區塊。長度是 4 的倍數。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toGlbBytes } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+<span class="tk">const</span> glb = toGlbBytes(tetra);
+<span class="tk">const</span> dv = <span class="tk">new</span> DataView(glb.buffer);
+<span class="tk">const</span> json = JSON.parse(<span class="tk">new</span> TextDecoder().decode(glb.subarray(20, 20 + dv.getUint32(12, <span class="tk">true</span>))));
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'magic: '</span> + <span class="tk">new</span> TextDecoder().decode(glb.subarray(0, 4)) + <span class="ts">', '</span> + glb.length + <span class="ts">' bytes'</span>,
+  <span class="ts">'vertices: '</span> + json.accessors[0].count + <span class="ts">', indices: '</span> + json.accessors[1].count,
+  <span class="ts">'bounds: '</span> + json.accessors[0].max.join(<span class="ts">' x '</span>),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出魔術字串「glTF」和大小、4 個頂點配 12 個索引，以及範圍 10 x 10 x 10。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#toStlBytes"><code>toStlBytes()</code></a> <span>把三角形網格寫成二進位 STL 檔：84 位元組加上每個面 50 位元組，每個面的法線都會算出來。</span></li><li><a href="#toObjText"><code>toObjText()</code></a> <span>把三角形網格寫成 OBJ 文字：先合併頂點（<code>v x y z</code>），再寫面（<code>f a b c</code>），一個物件，單位毫米。</span></li><li><a href="#exportAs"><code>exportAs()</code></a> <span>把形狀輸出成 STL、OBJ、GLB、STEP 或 DXF，結果是 <code>{ bytes, mime, ext, report }</code>：跟 <code>fab.export()</code> 一樣，只是不用 <code>Fab</code> 類別。</span></li><li><a href="#weldMesh"><code>weldMesh()</code></a> <span>把靠得比容差還近的頂點合併，並丟掉塌掉的面，回傳一個頂點有共用的新網格。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { toGlbBytes } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/export.js#L54">packages/fab/export.js 第 54 行</a></p></article>
+<article class="ref" data-name="toObjText" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="toObjText"><code>toObjText()</code><a class="anchor" href="#toObjText" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>toObjText(mesh, name = <span class="ts">'fab'</span>)</code></pre>
+<p class="ref-summary">把三角形網格寫成 OBJ 文字：先合併頂點（<code>v x y z</code>），再寫面（<code>f a b c</code>），一個物件，單位毫米。</p>
+<div class="ref-body"><p>頂點會先用 <a href="#weldMesh"><code>weldMesh()</code></a> 合併，所以三角形湯寫出來有共用的頂點，檔案也小。沒有法線、沒有貼圖座標、沒有材質。<code>await fab.export(x, 'obj', { name })</code> 是同一件事，並且替你做了轉換。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>mesh</code></td><td><code>TriMesh</code></td><td>網格 <code>{ vertices, triangles }</code>，單位毫米。 </td></tr><tr><td><code>name</code></td><td><code>String</code></td><td><code>o</code> 那一行的物件名稱。空格會變成底線。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>'fab'</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>String</code> 文字內容：一行註解、<code>o &lt;name&gt;</code>、每個合併後的頂點一行 <code>v</code>（最多 6 位小數）、每個面一行 <code>f</code>，頂點編號從 1 開始。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toObjText } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+document.getElementById(<span class="ts">'app'</span>).innerHTML = toObjText(tetra, <span class="ts">'my part'</span>).trim().split(<span class="ts">'\n'</span>).join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出註解、「o my_part」、四行 v 和四行 f：「f 1 3 2」是第一個面。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#toStlBytes"><code>toStlBytes()</code></a> <span>把三角形網格寫成二進位 STL 檔：84 位元組加上每個面 50 位元組，每個面的法線都會算出來。</span></li><li><a href="#toGlbBytes"><code>toGlbBytes()</code></a> <span>把三角形網格寫成最精簡的二進位 glTF（<code>.glb</code>）：一個網格，位置已合併並帶索引，單位毫米。</span></li><li><a href="#exportAs"><code>exportAs()</code></a> <span>把形狀輸出成 STL、OBJ、GLB、STEP 或 DXF，結果是 <code>{ bytes, mime, ext, report }</code>：跟 <code>fab.export()</code> 一樣，只是不用 <code>Fab</code> 類別。</span></li><li><a href="#weldMesh"><code>weldMesh()</code></a> <span>把靠得比容差還近的頂點合併，並丟掉塌掉的面，回傳一個頂點有共用的新網格。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { toObjText } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/export.js#L45">packages/fab/export.js 第 45 行</a></p></article>
+<article class="ref" data-name="toStlBytes" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="toStlBytes"><code>toStlBytes()</code><a class="anchor" href="#toStlBytes" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>toStlBytes(mesh)</code></pre>
+<p class="ref-summary">把三角形網格寫成二進位 STL 檔：84 位元組加上每個面 50 位元組，每個面的法線都會算出來。</p>
+<div class="ref-body"><p>每個面各自佔 50 位元組：STL 沒有共用頂點。法線是從角的順序（右手定則）算出來的，所以從外面看逆時針的面，法線就朝外。位置原樣寫成 float32，不會換算成毫米，所以請給它已經是毫米的網格。<code>await fab.export(x, 'stl')</code> 是同一件事，並且替你做了轉換和檢查。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>mesh</code></td><td><code>TriMesh</code></td><td>網格 <code>{ vertices, triangles }</code>，單位毫米。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Uint8Array</code> 檔案內容：80 位元組的檔頭（文字 <code>open-audiovisual fab STL (mm)</code>）、面數（小端序的 32 位元整數），然後每個面是法線和三個角（32 位元浮點數）加上兩個零位元組。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toStlBytes } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+<span class="tk">const</span> bytes = toStlBytes(tetra);
+<span class="tk">const</span> faces = <span class="tk">new</span> DataView(bytes.buffer).getUint32(80, <span class="tk">true</span>);
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  bytes.length + <span class="ts">' bytes = 84 + 50 × '</span> + faces + <span class="ts">' faces, header "'</span> + <span class="tk">new</span> TextDecoder().decode(bytes.subarray(0, 29)) + <span class="ts">'"'</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 284 位元組 = 84 + 50 × 4 個面，以及檔頭文字。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toStlBytes } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+<span class="tk">const</span> bytes = toStlBytes(tetra);
+<span class="tk">const</span> link = document.createElement(<span class="ts">'a'</span>);
+link.href = URL.createObjectURL(<span class="tk">new</span> Blob([bytes], { type: <span class="ts">'model/stl'</span> }));
+link.download = <span class="ts">'tetra.stl'</span>;
+link.textContent = <span class="ts">'download tetra.stl ('</span> + bytes.length + <span class="ts">' bytes)'</span>;
+document.getElementById(<span class="ts">'app'</span>).append(link);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個下載檔案的連結：用切片軟體或 3D 檢視器打開，會看到一個有直角的小金字塔。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#fromStlBytes"><code>fromStlBytes()</code></a> <span>把二進位 STL 檔讀回三角形網格：每個面有自己的三個頂點，32 位元浮點數。</span></li><li><a href="#exportAs"><code>exportAs()</code></a> <span>把形狀輸出成 STL、OBJ、GLB、STEP 或 DXF，結果是 <code>{ bytes, mime, ext, report }</code>：跟 <code>fab.export()</code> 一樣，只是不用 <code>Fab</code> 類別。</span></li><li><a href="#toObjText"><code>toObjText()</code></a> <span>把三角形網格寫成 OBJ 文字：先合併頂點（<code>v x y z</code>），再寫面（<code>f a b c</code>），一個物件，單位毫米。</span></li><li><a href="#toGlbBytes"><code>toGlbBytes()</code></a> <span>把三角形網格寫成最精簡的二進位 glTF（<code>.glb</code>）：一個網格，位置已合併並帶索引，單位毫米。</span></li><li><a href="#Fab"><code>Fab</code></a> <span>檢查一個形狀能不能 3D 列印，並輸出成 STL、OBJ、GLB、STEP 或 DXF，吃網格、three.js 物件或 smlibwasm 的實體。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { toStlBytes } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/export.js#L9">packages/fab/export.js 第 9 行</a></p></article>
+<article class="ref" data-name="weldMesh" data-kind="function" data-pkg="@openav/fab" data-cat="fab"><header class="ref-head"><h3 id="weldMesh"><code>weldMesh()</code><a class="anchor" href="#weldMesh" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/fab</span></span></header><pre class="ref-sig"><code>weldMesh(mesh, tolerance)</code></pre>
+<p class="ref-summary">把靠得比容差還近的頂點合併，並丟掉塌掉的面，回傳一個頂點有共用的新網格。</p>
+<div class="ref-body"><p>三角形湯，也就是每個面都有自己的三個頂點（STL 檔或 three.js 的 <code>toNonIndexed()</code> 給的就是這樣），在拓撲上沒有鄰居：每條邊都看起來是開的。合併頂點讓面共用頂點，<a href="#checkMesh"><code>checkMesh()</code></a> 才看得出它們是接在一起的。<a href="#checkMesh"><code>checkMesh()</code></a>、<a href="#toObjText"><code>toObjText()</code></a> 和 <a href="#toGlbBytes"><code>toGlbBytes()</code></a> 會自己呼叫它，<a href="#toStlBytes"><code>toStlBytes()</code></a> 用不到。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>mesh</code></td><td><code>TriMesh</code></td><td>網格 <code>{ vertices, triangles }</code>。不會被改動。 </td></tr><tr><td><code>tolerance</code></td><td><code>Number</code></td><td>距離（x、y、z 各自）小於這個值的頂點會變成一個，單位跟網格一樣。不給的話是包圍盒對角線的 1e-6 倍。 <span class="ref-tag">可省略</span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>TriMesh</code> <code>{ vertices: Float64Array, triangles: Uint32Array, units }</code>，每個位置只出現一次，也沒有任何一個面有兩個角落在同一個頂點上。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { weldMesh, fromStlBytes, toStlBytes } <span class="tk">from</span> <span class="ts">'@openav/fab'</span>;
+
+<span class="tk">const</span> tetra = {
+  vertices: <span class="tk">new</span> Float64Array([0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10]),
+  triangles: <span class="tk">new</span> Uint32Array([0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]),
+};
+<span class="tk">const</span> soup = fromStlBytes(toStlBytes(tetra));   <span class="tc">// reading an STL gives every face its own vertices</span>
+<span class="tk">const</span> welded = weldMesh(soup);
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">'soup: '</span> + soup.vertices.length / 3 + <span class="ts">' vertices, welded: '</span> + welded.vertices.length / 3 + <span class="ts">' vertices, '</span> + welded.triangles.length / 3 + <span class="ts">' faces'</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「soup: 12 vertices, welded: 4 vertices, 4 faces」。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#checkMesh"><code>checkMesh()</code></a> <span>替三角形網格量 3D 列印要看的數字：封不封閉、體積、重量、懸空、最薄的壁、放不放得進列印床，每個問題有一句白話警告。</span></li><li><a href="#fromStlBytes"><code>fromStlBytes()</code></a> <span>把二進位 STL 檔讀回三角形網格：每個面有自己的三個頂點，32 位元浮點數。</span></li><li><a href="#toObjText"><code>toObjText()</code></a> <span>把三角形網格寫成 OBJ 文字：先合併頂點（<code>v x y z</code>），再寫面（<code>f a b c</code>），一個物件，單位毫米。</span></li><li><a href="#toGlbBytes"><code>toGlbBytes()</code></a> <span>把三角形網格寫成最精簡的二進位 glTF（<code>.glb</code>）：一個網格，位置已合併並帶索引，單位毫米。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { weldMesh } from '@openav/fab';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/fab/checks.js#L22">packages/fab/checks.js 第 22 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/fab 的範例</h2>
+      
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=874841dd7"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=874841dd7"></script>
+<!--/email_off-->
+</body>
+</html>

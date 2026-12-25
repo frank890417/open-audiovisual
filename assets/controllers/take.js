@@ -4,7 +4,7 @@
 // where a sketch cannot be pasted anywhere useful, the link sent on to a computer instead (controllers.css swaps the buttons).
 
 /** The sketch as one page that runs from any static server, or by opening the file. */
-export function standalonePage(sketch, { title, page, lang = 'en' }) {
+export function standalonePage(sketch, { title, page, lang = 'en', about = 'every control of this one' }) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return `<!DOCTYPE html>
 <html lang="${esc(lang)}">
@@ -16,7 +16,7 @@ export function standalonePage(sketch, { title, page, lang = 'en' }) {
 <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
 </head>
 <body>
-<!-- every control of this one: ${esc(page)} -->
+<!-- ${esc(about)}: ${esc(page)} -->
 <script>
 ${String(sketch).replace(/<\/(script)/gi, '<\\/$1')}
 </script>

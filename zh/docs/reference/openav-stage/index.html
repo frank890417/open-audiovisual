@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/stage｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/stage 的 2 個公開名稱，附參數、範例與原始碼位置：createCanvas()、Stage。">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-stage/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-stage/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-stage/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-stage/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/stage｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/stage 的 2 個公開名稱，附參數、範例與原始碼位置：createCanvas()、Stage。">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-stage/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/stage｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/stage 的 2 個公開名稱，附參數、範例與原始碼位置：createCanvas()、Stage。">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css?v=874841dd7">
+<script type="module" src="../../../../assets/search/search.js?v=874841dd7"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-stage">
+<script defer src="../../../../assets/track.js?v=874841dd7"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-stage/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-stage/","name":"@openav/stage｜套件參考｜open-audiovisual","description":"@openav/stage 的 2 個公開名稱，附參數、範例與原始碼位置：createCanvas()、Stage。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/stage","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["核心：訊號、參數、舞台、演出"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-stage/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-stage/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/stage","item":"https://openaudiovisual.com/zh/docs/reference/openav-stage/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=874841dd7">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=874841dd7">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-stage/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-stage/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/stage</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-core"><a href="#cat-core"><span class="t">核心：訊號、參數、舞台、演出</span></a>
+          <ol class="toc-secs">
+            <li><a href="#createCanvas"><code>createCanvas()</code></a></li>
+            <li><a href="#Stage"><code>Stage</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/stage</h1>
+      <p class="docs-lede">@openav/stage 的每一個公開名稱（2 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-stage">手冊裡的 @openav/stage →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-core" aria-labelledby="cat-core">
+<h2 id="cat-core">核心：訊號、參數、舞台、演出<a class="anchor" href="#cat-core" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="createCanvas" data-kind="function" data-pkg="@openav/stage" data-cat="core"><header class="ref-head"><h3 id="createCanvas"><code>createCanvas()</code><a class="anchor" href="#createCanvas" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/stage</span></span></header><pre class="ref-sig"><code>createCanvas(container, { alpha = <span class="tk">false</span> } = {})</code></pre>
+<p class="ref-summary">做出一個填滿容器、並隨容器大小調整的 2D 畫布，解析度最高到裝置像素比的 2 倍。</p>
+<div class="ref-body"><p>給用 2D 畫布 API 繪圖的世界的小幫手。世界可以用，也可以不用。畫布是 <code>display: block</code>，跟容器一樣大。<code>fit()</code> 把它的像素大小設成容器大小乘以裝置像素比（最多 2），並縮放 context，讓你繼續用 CSS 像素繪圖。在 <code>render()</code> 開頭呼叫 <code>fit()</code>：只有大小改變時它才會做事，而且會回傳畫圖要用的 <code>{ w, h }</code>。容器改變大小時，<code>ResizeObserver</code> 也會呼叫它。</p><p>在世界的 <code>dispose()</code> 裡呼叫 <code>dispose()</code>：它會停掉觀察器並移除畫布。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>container</code></td><td><code>HTMLElement</code></td><td>要放畫布的元素（通常是世界的 <code>container</code>）。 </td></tr><tr><td><code>alpha</code></td><td><code>Boolean</code></td><td>畫布可不可以是透明的。預設 <code>false</code> 比較快，畫布是不透明的。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>false</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ canvas, ctx, fit, dispose }</code>：<code>&lt;canvas&gt;</code>、它的 2D context、<code>fit()</code> 和 <code>dispose()</code>。<code>fit()</code> 回傳 <code>{ w, h }</code>，也就是容器以 CSS 像素計的大小。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>如果容器沒有高度（一般排版流程裡的空 <code>&lt;div&gt;</code> 高度是 0 像素），畫布就是 0 × 0，什麼都看不到。請給容器一個大小，或是用在 <a href="#Stage"><code>Stage</code></a> 裡，它的圖層會填滿舞台。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { createCanvas } <span class="tk">from</span> <span class="ts">'@openav/stage'</span>;
+
+<span class="tk">const</span> container = document.getElementById(<span class="ts">'app'</span>);
+container.style.cssText = <span class="ts">'width: 100%; height: 200px; background: #111;'</span>;
+<span class="tk">const</span> view = createCanvas(container);
+
+<span class="tk">function</span> render(time) {
+  <span class="tk">const</span> { w, h } = view.fit();                         <span class="tc">// the size in CSS pixels; cheap when nothing changed</span>
+  view.ctx.clearRect(0, 0, w, h);
+  view.ctx.fillStyle = <span class="ts">'#7ea6ff'</span>;
+  view.ctx.fillRect(w / 2 - 30 + Math.sin(time / 500) * (w / 3), h / 2 - 30, 60, 60);
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個藍色方塊在填滿頁面 200 像素高橫條的畫布上左右滑動，視窗大小改變時依然清晰。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Stage"><code>Stage</code></a> <span>一次執行一個世界：登記世界和它們的參數、在世界之間切換，並在每個畫面解析參數、呼叫世界的 <code>update</code> 和 <code>render</code>。</span></li><li><a href="../openav-show/#createShow"><code>createShow()</code></a> <span>一個呼叫就替世界組好整場演出：訊號、參數、舞台、時間軸、映射、你開啟的模組、控台、後台資料和影格迴圈。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { createCanvas } from '@openav/stage';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/stage/index.js#L76">packages/stage/index.js 第 76 行</a></p></article>
+<article class="ref" data-name="Stage" data-kind="class" data-pkg="@openav/stage" data-cat="core"><header class="ref-head"><h3 id="Stage"><code>Stage</code><a class="anchor" href="#Stage" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/stage</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Stage({ container, params, signals, io = {} })</code></pre>
+<p class="ref-summary">一次執行一個世界：登記世界和它們的參數、在世界之間切換，並在每個畫面解析參數、呼叫世界的 <code>update</code> 和 <code>render</code>。</p>
+<div class="ref-body"><p><strong>世界</strong>就是任何符合這個形狀的系統，每個方法都是選填的：</p><div class="term" data-lang="js"><div class="term-bar"><span>js</span></div><pre><code class="language-js">{
+  name: <span class="ts">'garden'</span>,                                   <span class="tc">// unique: the stage registers worlds by name</span>
+  params: [{ key: <span class="ts">'growth'</span>, min: 0, max: 1, def: 0.5 }],   <span class="tc">// what it can be performed with</span>
+  init({ container, signals, params }) {},           <span class="tc">// when it becomes active (may be async)</span>
+  update(dt, state, io) {},                          <span class="tc">// every frame: state = the resolved params</span>
+  render() {},                                       <span class="tc">// every frame, right after update</span>
+  dispose() {},                                      <span class="tc">// when another world is activated</span>
+}</code></pre></div><p>舞台負責生命週期和參數的彙整，而刻意<strong>不</strong>負責繪圖：用 2D 畫布、p5、three.js、SVG、DOM，隨你高興。外殼永遠不知道作品是什麼：換作品就是換掉世界和它的資料，外殼不動。</p><p>世界從 <code>state</code>（參數）取得連續控制，可以訂閱 <code>signals</code> 來接離散事件（按下一個音、一個和弦解決）。如果它在 <code>update()</code> 裡讀 <code>signals.get('midi/cc/74')</code>，今天用你的控制器是行的，但時間軸、手或別的控制器就再也驅動不了它。在演出裡，<a href="../openav-show/#createShow"><code>createShow()</code></a> 依 <code>world</code> 和 <code>worlds</code> 選項建好舞台，用 <code>show.stage</code> 回傳。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>先登記你的世界，再 <code>await stage.activate(name)</code> 一次。在有世界啟用之前，<code>frame()</code> 會回傳 <code>null</code>，什麼都不做。之後每個畫面呼叫 <code>stage.frame(dt, baseState)</code>（演出的迴圈會做）。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>container</code></td><td><code>HTMLElement</code></td><td>世界要畫進去的元素。如果它原本是 static，會被改成 <code>position: relative</code>。舞台會在裡面加一個自己的圖層，所以你放在容器裡的覆蓋物（提示、開始按鈕）在切換世界的時候不會被清掉。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>params</code></td><td><code>Params</code></td><td>世界的 schema 要併進去、也是 <code>frame()</code> 要解析的 <a href="../openav-core/#Params"><code>Params</code></a>。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>signals</code></td><td><code>Signals</code></td><td>交給每個世界的 <a href="../openav-core/#Signals"><code>Signals</code></a> 登錄表，讓世界可以訂閱事件。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>io</code></td><td><code>Object</code></td><td>給世界的 <code>update(dt, state, io)</code> 用的額外輸出把手，例如 <code>{ midi, osc }</code>。<code>signals</code> 一定在裡面。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/stage/index.js#L46"><code>register(world)</code></a></td><td><span class="ref-tag">method</span></td><td>依 <code>name</code> 登記一個世界，並把它的 <code>params</code> 加進共用的 <a href="../openav-core/#Params"><code>Params</code></a>（已經存在的 key 保留最先的宣告）。回傳舞台本身。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/stage/index.js#L53"><code>activate(name)</code></a></td><td><span class="ref-tag">method</span></td><td>切換到這個名字的世界。它是非同步的：先讓前一個世界 dispose（它的 <code>dispose()</code> 出錯只會記錄，不會丟出），清空舞台圖層，再等新世界的 <code>init({ container, signals, params })</code> 完成。那個世界已經啟用的話就什麼都不做。名字從沒登記過，則以 "unknown world" 被拒絕（reject）。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/stage/index.js#L66"><code>frame(dt, baseState)</code></a></td><td><span class="ref-tag">method</span></td><td>每個畫面：<code>frame(dt, baseState)</code> 先做 <code>params.resolve(baseState)</code>（有覆寫用覆寫，否則用基準值，再不然用 <code>def</code>），呼叫目前世界的 <code>update(dt, state, io)</code>，接著呼叫 <code>render()</code>，並回傳解析後的狀態。沒有世界啟用就回傳 <code>null</code>。兩個呼叫裡任何一個丟出例外，都會被接住、記成 <code>[stage] update:</code> 或 <code>[stage] render:</code>，演出繼續進行。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>啟用之前請先確認名字：<code>activate('nope')</code> 會<strong>先</strong>讓目前的世界 dispose，之後才被拒絕，而舞台仍然指著那個已經 dispose 的世界（<code>active</code> 和 <code>activeName</code> 沒有改變），所以下一次 <code>frame()</code> 還是會呼叫它的 <code>update()</code> 和 <code>render()</code>。</li><li>可以讀的欄位：<code>active</code>（目前啟用的世界物件）、<code>activeName</code>、<code>worlds</code>（名字對應世界的 <code>Map</code>）、<code>container</code>、<code>layer</code>（世界被放進去的元素），以及 <code>io</code>（<code>{ signals, ...io }</code>，也就是 <code>update</code> 收到的東西，之後可以用 <code>stage.io.osc = osc</code> 補上把手）。</li><li><code>init()</code> 裡的例外不會被接住：<code>activate()</code> 會被拒絕。<code>update()</code> 和 <code>render()</code> 裡的例外會被接住。世界必須在 <code>dispose()</code> 裡釋放它拿走的東西（GPU 物件、DOM、訂閱），因為世界是可以現場切換的。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Stage } <span class="tk">from</span> <span class="ts">'@openav/stage'</span>;
+
+<span class="tk">const</span> container = document.getElementById(<span class="ts">'app'</span>);
+container.style.cssText = <span class="ts">'width: 400px; height: 120px;'</span>;          <span class="tc">// give the stage some room</span>
+
+<span class="tk">const</span> stage = <span class="tk">new</span> Stage({ container, params: <span class="tk">new</span> Params(), signals: <span class="tk">new</span> Signals() });
+stage.register({
+  name: <span class="ts">'label'</span>,
+  params: [{ key: <span class="ts">'size'</span>, min: 10, max: 60, def: 20 }],
+  init({ container }) { <span class="tk">this</span>.el = document.createElement(<span class="ts">'div'</span>); container.appendChild(<span class="tk">this</span>.el); },
+  update(dt, state) { <span class="tk">this</span>.size = state.size; },
+  render() { <span class="tk">this</span>.el.style.cssText = <span class="ts">'color: #7ea6ff; font: '</span> + <span class="tk">this</span>.size + <span class="ts">'px monospace'</span>; <span class="tk">this</span>.el.textContent = <span class="ts">'size '</span> + <span class="tk">this</span>.size; },
+  dispose() { <span class="tk">this</span>.el.remove(); },
+});
+<span class="tk">await</span> stage.activate(<span class="ts">'label'</span>);                      <span class="tc">// init runs now</span>
+console.log(stage.frame(0.016, { size: 40 }));      <span class="tc">// { size: 40 }: the base state, since nothing overrides it</span>
+console.log(stage.frame(0.016, {}));                <span class="tc">// { size: 20 }: no base either, so def</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>{ size: 40 }</code>，然後是 <code>{ size: 20 }</code>，頁面上用藍色顯示文字 <code>size 20</code>：世界依解析後的參數畫出了自己。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Stage } <span class="tk">from</span> <span class="ts">'@openav/stage'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> stage = <span class="tk">new</span> Stage({ container: document.getElementById(<span class="ts">'app'</span>), params: <span class="tk">new</span> Params(), signals });
+<span class="tk">const</span> world = (name) =&gt; ({
+  name, params: [{ key: <span class="ts">'calm'</span>, min: 0, max: 1, def: 0.5 }],
+  init() { console.log(name, <span class="ts">'init'</span>); },
+  dispose() { console.log(name, <span class="ts">'dispose'</span>); },
+});
+stage.register(world(<span class="ts">'calm'</span>)).register(world(<span class="ts">'storm'</span>));
+<span class="tk">await</span> stage.activate(<span class="ts">'calm'</span>);                  <span class="tc">// calm init</span>
+<span class="tk">await</span> stage.activate(<span class="ts">'storm'</span>);                 <span class="tc">// calm dispose, then storm init</span>
+<span class="tk">await</span> stage.activate(<span class="ts">'storm'</span>);                 <span class="tc">// already active: nothing happens</span>
+console.log(stage.activeName, stage.params.schema.length);     <span class="tc">// storm 1: both worlds share the one 'calm' param</span>
+<span class="tk">await</span> stage.activate(<span class="ts">'nope'</span>).<span class="tk">catch</span>((error) =&gt; console.log(error.message));   <span class="tc">// unknown world: storm is disposed first, then this rejects</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>calm init</code>、<code>calm dispose</code>、<code>storm init</code>，然後是 <code>storm 1</code>（共用的參數只登記一次），接著是 <code>storm dispose</code> 和未知世界的錯誤訊息：失敗的切換已經先讓正在跑的世界 dispose 了。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#createCanvas"><code>createCanvas()</code></a> <span>做出一個填滿容器、並隨容器大小調整的 2D 畫布，解析度最高到裝置像素比的 2 倍。</span></li><li><a href="../openav-show/#createShow"><code>createShow()</code></a> <span>一個呼叫就替世界組好整場演出：訊號、參數、舞台、時間軸、映射、你開啟的模組、控台、後台資料和影格迴圈。</span></li><li><a href="../openav-core/#Params"><code>Params</code></a> <span>世界所聽的那些值：一份宣告好的參數清單，每個參數每個畫面都解析成一個數字，除非有手、旋鈕或路由把它蓋掉。</span></li><li><a href="../openav-core/#Signals"><code>Signals</code></a> <span>所有輸入都寫進去、其他東西都從這裡讀的登錄表：一個個有名字的值，不是持續的數值（continuous），就是一次性的事件（pulse）。</span></li><li><a href="../openav-world-webtoe/#webtoeWorld"><code>webtoeWorld()</code></a> <span>把一份 WebToe 節點圖變成世界：節點圖在 iframe 裡執行，每個改變的參數都會被送進去。</span></li><li><a href="../openav-timeline/#Timeline"><code>Timeline</code></a> <span>用關鍵影格回答「時間 t 的時候，每個參數是多少？」，並在外面包一層播放控制：播放、跳轉、場景、hold、循環、cue 和錄製。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Stage } from '@openav/stage';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/stage/index.js#L21">packages/stage/index.js 第 21 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/stage 的範例</h2>
+      <dl class="next-groups">
+        <div><dt>@openav/stage</dt><dd><a href="../../../../examples/01-hello-particles/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">01</span> 哈囉粒子</a><a href="../../../../examples/09-midi-controllers/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">09</span> MIDI 控制器</a><a href="../../../../examples/02-chord-garden/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">02</span> 和弦花園</a><a href="../../../../examples/03-pose-field/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">03</span> 手的樂器</a></dd></div>
+      </dl>
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=874841dd7"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=874841dd7"></script>
+<!--/email_off-->
+</body>
+</html>

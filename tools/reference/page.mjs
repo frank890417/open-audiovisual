@@ -1,12 +1,14 @@
 // The reference page template — one structure, rendered once per language by tools/build-reference.mjs.
 // The records arrive merged (tools/reference/model.mjs): what the code says plus what a person wrote.
 //
-// The one page is the index of every name. An oav-p5 name has a page of its own (tools/reference/name-page.mjs,
-// /docs/reference/<slug>/) with its full entry and its examples, so on this page it is a short card: its signature, its summary,
-// its heading linked to that page (entryHtml mode 'brief'). A package export keeps its full entry here.
+// The one page is the index of every name: one line each (rowHtml), its name linked to where its full entry is. An oav-p5 name
+// has a page of its own (tools/reference/name-page.mjs, /docs/reference/<slug>/); the exports of a package share one
+// (tools/reference/package-page.mjs, /docs/reference/openav-<package>/#<id>). The full entries used to be here: 3.1 MB of HTML,
+// the heaviest page of the site. Every #name that ever pointed at this page still arrives: the row keeps the id, and HASH_JUMP
+// sends the reader on to the entry.
 //
-// Static HTML on purpose: crawlers and AI agents read every entry without JavaScript. assets/reference/reference.js adds
-// the search box, the live examples (a sandboxed iframe, on demand) and the copy buttons; assets/docs/docs.js (the
+// Static HTML on purpose: crawlers and AI agents read every name without JavaScript. assets/reference/reference.js adds
+// the search box (and, on the entries' pages, the live examples and the copy buttons); assets/docs/docs.js (the
 // handbook's) adds the categories drawer, scroll-spy and copy-link on anchors, because this page is built on the same frame.
 
 import { SITE, BLOB, SOFTWARE_ID, esc, attr, headBasics, pageNode, breadcrumbNode, homeUrl, topBar, siteFooter, guardEmail } from '../site/chrome.mjs';
@@ -16,7 +18,7 @@ import { CATEGORIES } from './categories.mjs';
 import { LOADER, P5, parseParams, signatureOf } from './model.mjs';
 import { examplesUsing } from '../examples/uses.mjs';
 import { usesBlock } from '../site/next-step.mjs';
-import { nameSlug, namePages, NAME_BASE } from './slug.mjs';
+import { entryPath, packageSlug, namePages, packagePages, NAME_BASE } from './slug.mjs';
 
 const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 export const P5_VERSIONS = ['1.11.11', '2.3.4'];
@@ -104,24 +106,20 @@ export const hasPage = (r) => r.ns === P5 && !!r.entry;
 
 /**
  * One entry card.
- *   mode     'full' (the card with everything, a package export on the index), 'brief' (an oav-p5 name on the index: signature,
- *            summary, the heading linked to its page) or 'page' (the name's own page: the heading is the page's h1)
+ *   mode     'full' (a card among others: a package export on its package's page) or 'page' (the name's own page: the heading
+ *            is the page's h1)
  *   lk       how links in the entry's text resolve (a name's page sits one level down: [x](#micLevel) is ../mic-level/ there)
  *   relHref  where a related name links (default: its card on this page)
- *   pageHref the name's own page, for 'brief'
  */
-export function entryHtml(r, L, t, byKey, { mode = 'full', lk = link, relHref = (x) => `#${x.id}`, pageHref = '' } = {}) {
+export function entryHtml(r, L, t, byKey, { mode = 'full', lk = link, relHref = (x) => `#${x.id}` } = {}) {
   const e = r.entry;
   const kindLabel = t.kinds[r.kind] || r.kind;
   const showName = showNameOf(r);
   const sig = signatureOf(r);
   const aliases = r.covers.filter((c) => c !== r.key);
-  const searchNames = [r.key, ...aliases, ...(r.key.startsWith('OAVp5') ? [r.key.replace(/^OAVp5/, 'midi'), ...aliases.map((a) => a.replace(/^OAVp5/, 'midi'))] : [])];
-  const kw = e && e.keywords ? [...(e.keywords.en || []), ...(e.keywords.zh || [])] : [];
-  const attrs = `data-name="${attr(r.key.replace(/^option:/, ''))}" data-names="${attr(searchNames.join(' '))}" data-kw="${attr(kw.join(' '))}" data-kind="${r.kind}" data-pkg="${attr(r.pkg)}" data-cat="${r.category}"`;
+  const attrs = `data-name="${attr(r.key.replace(/^option:/, ''))}" data-kind="${r.kind}" data-pkg="${attr(r.pkg)}" data-cat="${r.category}"`;
   const hTag = mode === 'page' ? 'h1' : 'h3';
-  const title = mode === 'brief' && pageHref ? `<a href="${attr(pageHref)}"><code>${esc(showName)}</code></a>` : `<code>${esc(showName)}</code>`;
-  const head = `<header class="ref-head"><${hTag} id="${attr(r.id)}">${title}<a class="anchor" href="#${attr(r.id)}" aria-label="${attr(t.anchorLabel)}">#</a></${hTag}>
+  const head = `<header class="ref-head"><${hTag} id="${attr(r.id)}"><code>${esc(showName)}</code><a class="anchor" href="#${attr(r.id)}" aria-label="${attr(t.anchorLabel)}">#</a></${hTag}>
 <span class="ref-badges"><span class="badge badge-kind" data-kind="${r.kind}" title="${attr(t.kindHelp[r.kind] || '')}">${esc(kindLabel)}</span><span class="badge badge-pkg">${esc(r.pkg)}</span></span></header>`;
   const aliasAnchors = r.aliasIds.map((id) => `<span id="${attr(id)}" class="ref-alias-anchor"></span>`).join('');
   const sigHtml = `<pre class="ref-sig"><code>${highlight(sig, 'js')}</code></pre>`;
@@ -129,11 +127,6 @@ export function entryHtml(r, L, t, byKey, { mode = 'full', lk = link, relHref = 
   const sourceHtml = `<p class="ref-source">${r.import ? `<code class="ref-import">${esc(r.import)}</code> ` : ''}${r.item.alsoFrom && r.item.alsoFrom.length ? `<span class="ref-tag">${esc(t.sec.alsoFrom)} ${esc(r.item.alsoFrom.join(', '))}</span> ` : ''}<a href="${attr(r.source.url)}">${esc(fill(t.sourceLine, { file: r.source.file, line: r.source.line }))}</a></p>`;
   if (!e) {
     return `<article class="ref ref-stub" ${attrs}>${aliasAnchors}${head}${sigHtml}${alsoHtml}<p class="ref-nodoc">${esc(t.noDoc)}</p>${r.item.doc && L === 'en' ? `<p class="ref-srcdoc">${esc(r.item.doc)}</p>` : ''}${membersHtml(r, null, L, t)}${sourceHtml}</article>`;
-  }
-  if (mode === 'brief') {
-    return `<article class="ref ref-brief" ${attrs}>${aliasAnchors}${head}${sigHtml}${alsoHtml}
-<p class="ref-summary">${inline(e.summary[L], lk)}</p>
-<p class="ref-more"><a href="${attr(pageHref)}">${esc(t.name.more)} →</a></p></article>`;
   }
   const related = (e.related || []).map((k) => byKey.get(k)).filter(Boolean);
   const relHtml = related.length ? `<div class="ref-sec ref-rel"><h4>${esc(t.sec.related)}</h4><ul>${related.map((x) => `<li><a href="${attr(relHref(x))}"><code>${esc(x.name.replace(/^option:/, ''))}${x.kind === 'function' || x.kind === 'event' ? '()' : ''}</code></a> <span>${x.entry ? inline(x.entry.summary[L], lk) : ''}</span></li>`).join('')}</ul></div>` : '';
@@ -147,14 +140,50 @@ export function entryHtml(r, L, t, byKey, { mode = 'full', lk = link, relHref = 
 ${valueHtml(r, e, L, t, lk)}${needs}${paramsHtml(r, e, L, t, lk)}${returns}${membersHtml(r, e, L, t, lk)}${notes}${examplesHtml(r, e, L, t, lk)}${tbd}${relHtml}${sourceHtml}</article>`;
 }
 
-/** "Every sketch starts with one line": the loader line with its copy button, the p5 version the live examples use, run-on-scroll. */
-export function loaderAside(t) {
+/**
+ * How links resolve on a page one level below the index (a name's page, a package's page): in an entry's text ([x](#micLevel)) and
+ * in "related". `isHere(record)`: is that record's entry on this page (then #id is enough)?
+ */
+export function linksBelow(records, isHere) {
+  const owner = new Map();
+  for (const x of records) for (const id of [x.id, ...x.aliasIds]) owner.set(id, x);
+  const hrefOf = (x, anchor = x.id) => (isHere(x) ? '#' + anchor : '../' + entryPath(x.id, x.pkg, anchor));
+  return {
+    hrefOf,
+    lk: { resolveLink: (h) => { const x = h && h.startsWith('#') && owner.get(h.slice(1)); return x ? hrefOf(x, h.slice(1)) : h && h.startsWith('#') ? '../' + h : h; } },
+  };
+}
+
+/**
+ * One name on the index: the name linked to its entry, what kind of thing it is, one line. The anchor (#micLevel) is on the row, not on
+ * the heading: docs.js follows headings with an id, and the language switch would carry #micLevel along and jump off the index.
+ * data-names, data-kw: what the search box matches beyond the text (aliases, both languages' keywords, a class's members).
+ */
+export function rowHtml(r, L, t, lk = link) {
+  const e = r.entry;
+  const aliases = r.covers.filter((c) => c !== r.key).map((a) => a.replace(/^option:/, ''));
+  const midi = [r.key, ...aliases].filter((a) => a.startsWith('OAVp5')).map((a) => a.replace(/^OAVp5/, 'midi'));
+  const names = [r.key, ...aliases, ...midi].join(' ');
+  const name = r.key.replace(/^option:/, '');
+  const kw = [...(e && e.keywords ? [...(e.keywords.en || []), ...(e.keywords.zh || [])] : []), ...(r.item.members || []).map((m) => m.name)].join(' ');
+  const summary = e ? inline(e.summary[L], lk) : esc(t.noDoc);
+  return `<article class="ref ref-row" id="${attr(r.id)}" data-name="${attr(name)}"${names !== name ? ` data-names="${attr(names)}"` : ''}${kw ? ` data-kw="${attr(kw)}"` : ''}>${r.aliasIds.map((id) => `<i id="${attr(id)}"></i>`).join('')}<h3><a href="${attr(entryPath(r.id, r.pkg))}">${esc(showNameOf(r))}</a></h3><span class="ref-kind">${esc(t.kinds[r.kind] || r.kind)}</span><p class="ref-summary">${summary}</p></article>`;
+}
+
+/** An old address, /docs/reference/#micLevel: on to the entry. Inline and right after the rows, so it does not wait for a module. */
+export const HASH_JUMP = `<script>(function(){function go(){var id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+var el=id&&document.getElementById(id),row=el&&el.closest('.ref-row'),a=row&&row.querySelector('h3 a');if(!a)return;
+location.replace(a.href.split('#')[0]+(el===row?a.hash:'#'+id))}go();addEventListener('hashchange',go)})()</script>`;
+
+/** "Every sketch starts with one line": the loader line with its copy button, the p5 version the live examples use, run-on-scroll
+ *  (examples: false, on the index: there are none to set). */
+export function loaderAside(t, { examples = true } = {}) {
   return `<aside class="ref-loader">
       <p class="ref-loader-title">${esc(t.loaderTitle)}</p>
       <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="ref-loader-copy" hidden>${esc(t.loaderCopy)}</button></div><pre><code class="language-js">${highlight(LOADER, 'js')}</code></pre></div>
-      <p class="ref-loader-body">${esc(t.loaderBody)}</p>
+      <p class="ref-loader-body">${esc(examples ? t.loaderBody : t.loaderIndex)}</p>${examples ? `
       <label class="ref-p5v" hidden>${esc(t.p5Version)} <select></select></label>
-      <label class="ref-auto" hidden><input type="checkbox"> ${esc(t.ex.auto)}</label>
+      <label class="ref-auto" hidden><input type="checkbox"> ${esc(t.ex.auto)}</label>` : ''}
     </aside>`;
 }
 
@@ -183,7 +212,11 @@ export function keyMap(records) {
 
 export function renderReferencePage(t, home, { c, records, version, p5Version, assets, guideHref }) {
   const L = c.locale;
-  const byKey = keyMap(records);
+  const base = SITE + (L === 'zh' ? 'zh/' : '') + NAME_BASE;
+  const pages = [...namePages().map((n) => ({ name: n.id, url: base + n.slug + '/' })), ...packagePages().map((p) => ({ name: p.pkg, url: base + p.slug + '/' }))];
+  const anchors = new Map();
+  for (const x of records) for (const id of [x.id, ...x.aliasIds]) anchors.set(id, x);
+  const lk = { resolveLink: (h) => { const x = h && h.startsWith('#') && anchors.get(h.slice(1)); return x ? entryPath(x.id, x.pkg, h.slice(1)) : h; } };
   const cats = CATEGORIES.filter((cat) => records.some((r) => r.category === cat.id));
   const written = records.filter((r) => r.entry).length, waiting = records.length - written;
   const ld = [
@@ -193,10 +226,10 @@ export function renderReferencePage(t, home, { c, records, version, p5Version, a
       breadcrumb: { '@id': c.self + '#breadcrumb' },
     }),
     breadcrumbNode(c, [['open-audiovisual', homeUrl(c)], [home.ui.nav.docs, SITE + (L === 'zh' ? 'zh/' : '') + 'docs/'], [t.eyebrow, c.self]]),
-    // the page is also the index of the names that have a page of their own (/docs/reference/<name>/): say so, as a list
+    // the page is the index of the pages below it, one per oav-p5 name and one per package: say so, as a list
     { '@type': 'CollectionPage', '@id': c.self + '#names', url: c.self, name: t.meta.title, isPartOf: { '@id': c.self + '#article' },
-      mainEntity: { '@type': 'ItemList', numberOfItems: namePages().length,
-        itemListElement: namePages().map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n.id, url: SITE + (L === 'zh' ? 'zh/' : '') + NAME_BASE + n.slug + '/' })) } },
+      mainEntity: { '@type': 'ItemList', numberOfItems: pages.length,
+        itemListElement: pages.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url })) } },
   ];
   const runtime = {
     copy: t.copy, copied: t.copied, linkCopied: t.linkCopied, tocButton: t.tocButton, tocClose: t.tocClose,
@@ -215,9 +248,9 @@ export function renderReferencePage(t, home, { c, records, version, p5Version, a
     const rs = records.filter((r) => r.category === cat.id);
     let lastPkg = null;
     const body = rs.map((r) => {
-      const head = r.pkg !== lastPkg ? `<p class="ref-pkg-head">${esc(r.pkg)}</p>` : '';
+      const head = r.pkg === lastPkg ? '' : `<p class="ref-pkg-head">${r.ns === P5 ? esc(r.pkg) : `<a href="${packageSlug(r.pkg)}/">${esc(r.pkg)}</a>`}</p>\n`;
       lastPkg = r.pkg;
-      return head + entryHtml(r, L, t, byKey, hasPage(r) ? { mode: 'brief', pageHref: `${nameSlug(r.id)}/` } : {});
+      return head + rowHtml(r, L, t, lk);
     }).join('\n');
     return `<section class="chapter ref-cat" data-chapter="cat-${cat.id}" aria-labelledby="cat-${cat.id}">
 <h2 id="cat-${cat.id}">${esc(cat[L])}<a class="anchor" href="#cat-${cat.id}" aria-label="${attr(t.anchorLabel)}">#</a></h2>
@@ -276,11 +309,12 @@ ${topBar(home, c)}
       <p class="ref-search-status" role="status" aria-live="polite"></p>
     </div>
 
-    ${loaderAside(t)}
+    ${loaderAside(t, { examples: false })}
 
     <div id="ref-list" class="ref-list">
 ${sections}
     </div>
+    ${HASH_JUMP}
     <p class="ref-none" hidden></p>
 
     ${usesBlock({ c, locale: L, home, title: t.next.title, groups })}

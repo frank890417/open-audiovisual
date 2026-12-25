@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/monitor · package reference · open-audiovisual</title>
+<meta name="description" content="@openav/monitor: 4 public names with parameters, examples and source lines: cleanExtra(), defaultMonitorUrl(), MonitorFeed, snapshotOf().">
+<link rel="canonical" href="https://openaudiovisual.com/docs/reference/openav-monitor/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-monitor/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-monitor/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-monitor/">
+<link rel="describedby" href="../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/monitor · package reference · open-audiovisual">
+<meta property="og:description" content="@openav/monitor: 4 public names with parameters, examples and source lines: cleanExtra(), defaultMonitorUrl(), MonitorFeed, snapshotOf().">
+<meta property="og:url" content="https://openaudiovisual.com/docs/reference/openav-monitor/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/monitor · package reference · open-audiovisual">
+<meta name="twitter:description" content="@openav/monitor: 4 public names with parameters, examples and source lines: cleanExtra(), defaultMonitorUrl(), MonitorFeed, snapshotOf().">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/home/home.css?v=874841dd7">
+<script type="module" src="../../../assets/search/search.js?v=874841dd7"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-monitor">
+<script defer src="../../../assets/track.js?v=874841dd7"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/reference/openav-monitor/#article","url":"https://openaudiovisual.com/docs/reference/openav-monitor/","name":"@openav/monitor · package reference · open-audiovisual","description":"@openav/monitor: 4 public names with parameters, examples and source lines: cleanExtra(), defaultMonitorUrl(), MonitorFeed, snapshotOf().","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/monitor","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["Console and monitor"],"breadcrumb":{"@id":"https://openaudiovisual.com/docs/reference/openav-monitor/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/reference/openav-monitor/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"API reference","item":"https://openaudiovisual.com/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/monitor","item":"https://openaudiovisual.com/docs/reference/openav-monitor/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=874841dd7">
+<link rel="stylesheet" href="../../../assets/reference/reference.css?v=874841dd7">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../../../" aria-label="open-audiovisual home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../../../#play">Play</a>
+    <a href="../../../#how">How it works</a>
+    <a href="../../../#works">Works</a>
+    <a href="../../../controllers/">Controllers</a>
+    <a href="../../../docs/" aria-current="page">Docs</a>
+    <a href="../../../webtoe/">WebToe</a>
+    <a href="../../../#agents">For agents</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../docs/reference/" data-search data-placeholder="Search the API reference, handbook, examples…" data-loading="Loading the index…" aria-label="Search the whole site" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">Search</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <a href="../../../docs/reference/openav-monitor/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../../../zh/docs/reference/openav-monitor/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">Categories</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="Reference categories">
+      <p class="toc-title">@openav/monitor</p>
+      <p class="toc-ref"><a href="../">All names</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-backstage"><a href="#cat-backstage"><span class="t">Console and monitor</span></a>
+          <ol class="toc-secs">
+            <li><a href="#cleanExtra"><code>cleanExtra()</code></a></li>
+            <li><a href="#defaultMonitorUrl"><code>defaultMonitorUrl()</code></a></li>
+            <li><a href="#MonitorFeed"><code>MonitorFeed</code></a></li>
+            <li><a href="#snapshotOf"><code>snapshotOf()</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">Package reference</a></p>
+      <h1>@openav/monitor</h1>
+      <p class="docs-lede">Every public name of @openav/monitor (4), read from the code on each build: what it does, its parameters, an example to copy and the line it is defined on.</p>
+      <p class="docs-note"><a href="../../../docs/packages/#packages-openav-monitor">@openav/monitor in the handbook →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-backstage" aria-labelledby="cat-backstage">
+<h2 id="cat-backstage">Console and monitor<a class="anchor" href="#cat-backstage" aria-label="Link to this entry">#</a></h2>
+<article class="ref" data-name="cleanExtra" data-kind="function" data-pkg="@openav/monitor" data-cat="backstage"><header class="ref-head"><h3 id="cleanExtra"><code>cleanExtra()</code><a class="anchor" href="#cleanExtra" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/monitor</span></span></header><pre class="ref-sig"><code>cleanExtra(x)</code></pre>
+<p class="ref-summary">Tidies the numbers a work sends backstage into something that always survives JSON and has a size limit. Returns <code>null</code> when nothing is left.</p>
+<div class="ref-body"><p>One bad value must not stop a whole snapshot from being sent, so every field is checked. A number that is not finite (<code>NaN</code>, <code>Infinity</code>) becomes <code>null</code>. A string is cut to 80 characters. Booleans and <code>null</code> pass, and <code>undefined</code> becomes <code>null</code>. Anything else (a function, a nested object, an array, a BigInt) is dropped. A <code>{ v, min, max, warn }</code> value keeps <code>v</code> (by the same rules, <code>null</code> when it cannot be kept), <code>min</code> and <code>max</code> only when they are finite numbers, and <code>warn</code> only when it is exactly <code>true</code>.</p><p>At most 64 fields are kept, in the object's own order, and a field name is cut to 48 characters. A getter that throws loses only its own field. <a href="#snapshotOf"><code>snapshotOf()</code></a> and <a href="#MonitorFeed"><code>MonitorFeed</code></a> call it for you; call it yourself when you build a snapshot by hand.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>Object | Function</code></td><td><code>{ field: value }</code>, or a function that returns it. A value is a number, a string, a boolean, <code>null</code> or <code>undefined</code>, or <code>{ v, min, max, warn }</code>. </td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object | null</code> A new plain object with the fields that were kept, or <code>null</code> when <code>x</code> is not an object (an array counts as not one), when the function throws, or when no field is left.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { cleanExtra } <span class="tk">from</span> <span class="ts">'@openav/monitor'</span>;
+
+console.log(JSON.stringify(cleanExtra({
+  <span class="ts">'sim/tick'</span>: 1200,
+  <span class="ts">'sim/drift'</span>: { v: 0.004, min: 0, max: 0.1, warn: <span class="tk">false</span> },   <span class="tc">// a bar from 0 to 0.1</span>
+  world: <span class="ts">'garden'</span>,
+  broken: NaN,                                                  <span class="tc">// becomes null</span>
+  nested: { a: 1 },                                             <span class="tc">// dropped</span>
+})));
+console.log(cleanExtra(() =&gt; { <span class="tk">throw</span> <span class="tk">new</span> Error(<span class="ts">'no numbers today'</span>); }), cleanExtra({}));</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> The console prints <code>{"sim/tick":1200,"sim/drift":{"v":0.004,"min":0,"max":0.1},"world":"garden","broken":null}</code>, then <code>null null</code>: a provider that throws and an empty object both give nothing.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#snapshotOf"><code>snapshotOf()</code></a> <span>Builds the usual snapshot of a show from its parts: clock, scene, world, frame rate, resolved params, overrides and every signal.</span></li><li><a href="#MonitorFeed"><code>MonitorFeed</code></a> <span>Streams snapshots of the running show to the backstage relay over a WebSocket, at most <code>hz</code> times a second, and quietly keeps trying when there is no relay.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { cleanExtra } from '@openav/monitor';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/monitor/index.js#L47">packages/monitor/index.js, line 47</a></p></article>
+<article class="ref" data-name="defaultMonitorUrl" data-kind="function" data-pkg="@openav/monitor" data-cat="backstage"><header class="ref-head"><h3 id="defaultMonitorUrl"><code>defaultMonitorUrl()</code><a class="anchor" href="#defaultMonitorUrl" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/monitor</span></span></header><pre class="ref-sig"><code>defaultMonitorUrl(loc = globalThis.location)</code></pre>
+<p class="ref-summary">Where the backstage relay is unless told otherwise: the page's own host on port 7457 as a <code>ws://</code> address, and <code>null</code> on an https page or where there is no page.</p>
+<div class="ref-body"><p>It is the default <code>url</code> of <a href="#MonitorFeed"><code>MonitorFeed</code></a>. Not on an https page: the browser blocks <code>ws://</code> there (mixed content, logged as an error), and a page published over https (openaudiovisual.com, a tunnel) has no relay beside it. A show that runs one behind TLS passes <code>{ url: 'wss://…' }</code> explicitly.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>loc</code></td><td><code>Object</code></td><td>Anything with <code>protocol</code> and <code>hostname</code>, like <code>location</code>. Pass a fake one to test. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>globalThis.location</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>String | null</code> <code>'ws://&lt;hostname&gt;:7457'</code>, or <code>null</code> when <code>loc</code> is missing or its protocol is <code>https:</code>.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { defaultMonitorUrl } <span class="tk">from</span> <span class="ts">'@openav/monitor'</span>;
+
+console.log(defaultMonitorUrl({ protocol: <span class="ts">'http:'</span>, hostname: <span class="ts">'192.168.1.20'</span> }));        <span class="tc">// ws://192.168.1.20:7457</span>
+console.log(defaultMonitorUrl({ protocol: <span class="ts">'https:'</span>, hostname: <span class="ts">'openaudiovisual.com'</span> })); <span class="tc">// null</span>
+console.log(defaultMonitorUrl(<span class="tk">null</span>));                                                    <span class="tc">// null: no page</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> The console prints <code>ws://192.168.1.20:7457</code>, then <code>null</code> twice.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#MonitorFeed"><code>MonitorFeed</code></a> <span>Streams snapshots of the running show to the backstage relay over a WebSocket, at most <code>hz</code> times a second, and quietly keeps trying when there is no relay.</span></li><li><a href="#snapshotOf"><code>snapshotOf()</code></a> <span>Builds the usual snapshot of a show from its parts: clock, scene, world, frame rate, resolved params, overrides and every signal.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { defaultMonitorUrl } from '@openav/monitor';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/monitor/index.js#L23">packages/monitor/index.js, line 23</a></p></article>
+<article class="ref" data-name="MonitorFeed" data-kind="class" data-pkg="@openav/monitor" data-cat="backstage"><header class="ref-head"><h3 id="MonitorFeed"><code>MonitorFeed</code><a class="anchor" href="#MonitorFeed" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="Create one with new.">class</span><span class="badge badge-pkg">@openav/monitor</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> MonitorFeed({ url = defaultMonitorUrl(), hz = 15, extra = <span class="tk">null</span> } = {})</code></pre>
+<p class="ref-summary">Streams snapshots of the running show to the backstage relay over a WebSocket, at most <code>hz</code> times a second, and quietly keeps trying when there is no relay.</p>
+<div class="ref-body"><p>A show without a backstage is a rehearsal. Run the relay on the machine that serves the show (<code>node packages/monitor/server.js</code>, port 7457, which also serves the backstage page at <code>/</code> and <code>GET /health</code>), and a stage manager's phone or laptop on the same network opens <code>http://&lt;that machine&gt;:7457/</code> to see the clock, the scene, the world, the frame rate, the overrides and every signal and param live, with a red "stage feed lost" banner when the stage stops sending for 4 seconds. The show page joins as <code>?role=stage</code>; every other socket is a monitor. <a href="../openav-show/#createShow"><code>createShow()</code></a> already creates and connects one, so you only build a <code>MonitorFeed</code> for a show you assembled by hand.</p><p>It is made to cost nothing when left on: with no relay it reconnects with a growing delay (about 5 seconds, growing by 1.6 each time up to 30), though the browser logs each refused connection, and that message is expected. <code>frame()</code> throttles itself, so call it every frame with a snapshot (see <a href="#snapshotOf"><code>snapshotOf()</code></a>).</p><p>A work can send numbers of its own (a simulation tick, a drift, a count of bad values), and the backstage shows them in a <strong>Work</strong> panel. There are three ways in, and a show that uses none sends not one byte more: <code>feed.extra(fn)</code>, the <code>extra</code> field of <a href="#snapshotOf"><code>snapshotOf()</code></a>, and a <code>monitor()</code> method on the active world. A value is a number, a string, a boolean or <code>null</code>, or <code>{ v, min, max, warn }</code>: with <code>min</code> and <code>max</code> the backstage draws a bar, and <code>warn: true</code> turns it red. <a href="#cleanExtra"><code>cleanExtra()</code></a> is the filter they all pass through.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Before you call it</p><p>Call <code>connect()</code> once (a show does), then <code>frame(snapshot)</code> every frame. <code>frame()</code> does nothing while <code>connected</code> is false. The relay must be reachable from the page: on an https page the browser blocks <code>ws://</code> (mixed content), so give a <code>wss://</code> address explicitly.</p></div><div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>url</code></td><td><code>String | null</code></td><td>The relay address, such as <code>'ws://192.168.1.20:7457'</code> (<code>?role=stage</code> is added for you). The default comes from <a href="#defaultMonitorUrl"><code>defaultMonitorUrl()</code></a>: the page's own host on port 7457, and <code>null</code> on an https page. With <code>null</code>, <code>connect()</code> does nothing. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>defaultMonitorUrl()</code></span></td></tr><tr><td><code>hz</code></td><td><code>Number</code></td><td>The most snapshots sent per second. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>15</code></span></td></tr><tr><td><code>extra</code></td><td><code>Function | null</code></td><td>The same as calling <code>feed.extra(fn)</code> once: a function that returns the work's own numbers, <code>{ field: value }</code>, for the backstage <strong>Work</strong> panel. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Members</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th></th><th>Description</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/monitor/index.js#L91"><code>extra(fn)</code></a></td><td><span class="ref-tag">method</span></td><td><code>extra(fn)</code>: add a provider, <code>fn() → { field: value }</code>. It is asked only when a frame is really sent (a throttled call does not ask), so a costly measurement is cheaper here than in <code>snapshotOf()</code>. Its fields are laid over <code>snapshot.extra</code>; with several providers, the one added later wins a shared name. Returns a function that removes it. Anything that is not a function is ignored.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/monitor/index.js#L97"><code>connect()</code></a></td><td><span class="ref-tag">method</span></td><td>Open the socket. Does nothing without a <code>url</code>. If the connection drops or cannot be made, it tries again after a growing delay. The <code>onStatus(ok)</code> hook is called when it connects and when it drops.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/monitor/index.js#L113"><code>frame(snapshot)</code></a></td><td><span class="ref-tag">method</span></td><td>Send a snapshot (anything that survives <code>JSON.stringify</code>; <code>snapshotOf()</code> builds the usual one). The message is <code>{ at: Date.now(), ...snapshot }</code>. Throttled to <code>hz</code>: calls closer together than that are dropped, and nothing is sent while disconnected.</td></tr></tbody></table></div></div><div class="ref-sec"><h4>Notes</h4><ul><li>Fields to read and set: <code>url</code> (with <code>?role=stage</code> appended, or <code>null</code>), <code>hz</code>, <code>connected</code>, <code>ws</code>, and the hook <code>onStatus = (ok) =&gt; {}</code>.</li><li>On a public https page a hand-assembled show that connects to <code>ws://127.0.0.1:7457</code> meets Chrome's Local Network Access prompt (from Chrome 147 for WebSockets, per the package README): press Allow, or open the page from <code>http://localhost</code>.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { MonitorFeed } <span class="tk">from</span> <span class="ts">'@openav/monitor'</span>;
+
+<span class="tk">class</span> FakeSocket {                                   <span class="tc">// stands in for the relay, so this runs anywhere</span>
+  constructor(url) { console.log(<span class="ts">'connecting'</span>, url); setTimeout(() =&gt; <span class="tk">this</span>.onopen(), 0); }
+  send(text) { console.log(<span class="ts">'sent'</span>, Object.keys(JSON.parse(text)).join(<span class="ts">' '</span>)); }
+}
+globalThis.WebSocket = FakeSocket;
+
+<span class="tk">const</span> monitor = <span class="tk">new</span> MonitorFeed({ url: <span class="ts">'ws://192.168.1.20:7457'</span>, hz: 15 });
+monitor.onStatus = (ok) =&gt; console.log(<span class="ts">'connected'</span>, ok);
+monitor.connect();
+setTimeout(() =&gt; {
+  <span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 5; i++) monitor.frame({ t: i, scene: <span class="ts">'Dawn'</span> });     <span class="tc">// five calls in the same instant</span>
+}, 20);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> The console prints <code>connecting ws://192.168.1.20:7457?role=stage</code>, <code>connected true</code>, and then only one <code>sent at t scene</code>: the other four calls came inside one throttle interval and were dropped.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="static">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Loop } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { MonitorFeed, snapshotOf } <span class="tk">from</span> <span class="ts">'@openav/monitor'</span>;
+
+<span class="tc">// a hand-assembled show: timeline, params, signals, stage and loop are yours</span>
+<span class="tk">const</span> monitor = <span class="tk">new</span> MonitorFeed({ url: <span class="ts">'ws://192.168.1.20:7457'</span> });
+monitor.connect();
+<span class="tk">const</span> loop = <span class="tk">new</span> Loop((dt) =&gt; {
+  timeline.advance(dt);
+  <span class="tk">const</span> state = stage.frame(dt, timeline.state());
+  monitor.frame(snapshotOf({ timeline, params, signals, stage, loop }, state));   <span class="tc">// throttled for you</span>
+});
+loop.start();</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> With the relay running (<code>node packages/monitor/server.js</code>), a phone on the same network that opens <code>http://&lt;this machine&gt;:7457/</code> sees the clock, the scene, the frame rate and every signal and param move.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">To be confirmed</p><p>The relay itself (<code>packages/monitor/server.js</code>) and the backstage page were not run here; the examples use a stand-in socket.</p></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#snapshotOf"><code>snapshotOf()</code></a> <span>Builds the usual snapshot of a show from its parts: clock, scene, world, frame rate, resolved params, overrides and every signal.</span></li><li><a href="#cleanExtra"><code>cleanExtra()</code></a> <span>Tidies the numbers a work sends backstage into something that always survives JSON and has a size limit. Returns <code>null</code> when nothing is left.</span></li><li><a href="#defaultMonitorUrl"><code>defaultMonitorUrl()</code></a> <span>Where the backstage relay is unless told otherwise: the page's own host on port 7457 as a <code>ws://</code> address, and <code>null</code> on an https page or where there is no page.</span></li><li><a href="../openav-show/#createShow"><code>createShow()</code></a> <span>Builds a whole show around a world in one call: signals, params, stage, timeline, mapper, the modules you switch on, the console, the backstage feed and the frame loop.</span></li><li><a href="../openav-console/#mountConsole"><code>mountConsole()</code></a> <span>Mounts the director's desk into an element: transport and scrubber, layers overview, inputs, mapping, param sliders, signal meters and a fullscreen performance mode.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { MonitorFeed } from '@openav/monitor';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/monitor/index.js#L73">packages/monitor/index.js, line 73</a></p></article>
+<article class="ref" data-name="snapshotOf" data-kind="function" data-pkg="@openav/monitor" data-cat="backstage"><header class="ref-head"><h3 id="snapshotOf"><code>snapshotOf()</code><a class="anchor" href="#snapshotOf" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/monitor</span></span></header><pre class="ref-sig"><code>snapshotOf({ timeline, params, signals, stage, loop, extra }, state)</code></pre>
+<p class="ref-summary">Builds the usual snapshot of a show from its parts: clock, scene, world, frame rate, resolved params, overrides and every signal.</p>
+<div class="ref-body"><p>The data that <a href="#MonitorFeed"><code>MonitorFeed.frame()</code></a> sends and the backstage page draws. Each part is optional and read with a safe fallback, so a hand-assembled show can pass only what it has. The snapshot is plain JSON, so you can also log it, store it for a rehearsal recording or show it in your own page.</p><p><code>snapshot.extra</code> is filled from two places: the <code>extra</code> you pass, and the active world's optional <code>monitor()</code> method (<code>stage.active.monitor()</code>), so a world can report its own health without any wiring. Where both use the same name, <code>extra</code> wins. With neither, or with nothing in them, the snapshot has no <code>extra</code> at all.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>timeline</code></td><td><code>Timeline</code></td><td>The <a href="../openav-timeline/#Timeline"><code>Timeline</code></a>: gives <code>t</code>, <code>playing</code>, <code>holding</code>, <code>total</code>, <code>sceneIndex</code> and <code>scene</code>. <span class="ref-tag">optional</span></td></tr><tr><td><code>params</code></td><td><code>Params</code></td><td>The <a href="../openav-core/#Params"><code>Params</code></a>: gives the list of keys that are overridden. <span class="ref-tag">optional</span></td></tr><tr><td><code>signals</code></td><td><code>Signals</code></td><td>The <a href="../openav-core/#Signals"><code>Signals</code></a>: every signal as <code>{ n, v, k }</code> (name, value, kind). <span class="ref-tag">optional</span></td></tr><tr><td><code>stage</code></td><td><code>Stage</code></td><td>The <a href="../openav-stage/#Stage"><code>Stage</code></a>: gives the active world's name. <span class="ref-tag">optional</span></td></tr><tr><td><code>loop</code></td><td><code>Loop</code></td><td>The <a href="../openav-core/#Loop"><code>Loop</code></a>: gives the frame rate. <span class="ref-tag">optional</span></td></tr><tr><td><code>extra</code></td><td><code>Object | Function</code></td><td>The work's own numbers, <code>{ field: value }</code>, or a function that returns them (asked on every call). They land under <code>snapshot.extra</code>, after <a href="#cleanExtra"><code>cleanExtra()</code></a> has tidied them. <span class="ref-tag">optional</span></td></tr><tr><td><code>state</code></td><td><code>Object</code></td><td>The resolved param values of this frame (what <code>stage.frame()</code> returns). <code>{}</code> when you pass nothing. </td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ t, playing, holding, total, sceneIndex, scene, world, fps, state, overrides, signals }</code>. <code>scene</code> is the current scene's title (or its id); <code>holding</code> is true while the show waits at a hold; <code>signals</code> is <code>[{ n, v, k }]</code> with numbers rounded to 3 decimals. A part you leave out gives zeros, empty strings and empty lists. There is an <code>extra</code> field only when the work sent numbers of its own.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Timeline } <span class="tk">from</span> <span class="ts">'@openav/timeline'</span>;
+<span class="tk">import</span> { snapshotOf } <span class="tk">from</span> <span class="ts">'@openav/monitor'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 200 }]);
+<span class="tk">const</span> timeline = <span class="tk">new</span> Timeline({ params, total: 60, scenes: [{ id: <span class="ts">'dawn'</span>, t: 0, title: <span class="ts">'Dawn'</span> }, { id: <span class="ts">'noon'</span>, t: 30 }] });
+signals.<span class="tk">set</span>(<span class="ts">'midi/cc/74'</span>, 0.4567);
+params.override(<span class="ts">'hue'</span>, 90);
+timeline.seek(35);
+
+<span class="tk">const</span> snapshot = snapshotOf({ timeline, params, signals, stage: { activeName: <span class="ts">'garden'</span> }, loop: { fps: 60 } }, params.resolve(timeline.state()));
+console.log(snapshot);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> The console prints the snapshot: <code>t: 35</code>, <code>scene: 'noon'</code> (a scene without a title shows its id), <code>world: 'garden'</code>, <code>fps: 60</code>, <code>state: { hue: 90 }</code>, <code>overrides: [ 'hue' ]</code> and <code>signals: [ { n: 'midi/cc/74', v: 0.457, k: 'continuous' } ]</code>.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#MonitorFeed"><code>MonitorFeed</code></a> <span>Streams snapshots of the running show to the backstage relay over a WebSocket, at most <code>hz</code> times a second, and quietly keeps trying when there is no relay.</span></li><li><a href="#cleanExtra"><code>cleanExtra()</code></a> <span>Tidies the numbers a work sends backstage into something that always survives JSON and has a size limit. Returns <code>null</code> when nothing is left.</span></li><li><a href="../openav-timeline/#Timeline"><code>Timeline</code></a> <span>Answers "what is every param at time t?" from keyframes, and runs the transport around it: play, seek, scenes, holds, loops, cues and recording.</span></li><li><a href="../openav-core/#Params"><code>Params</code></a> <span>The values a world listens to: a list of declared params, each resolved every frame from the timeline, unless a hand, a knob or a route has overridden it.</span></li><li><a href="../openav-core/#Signals"><code>Signals</code></a> <span>The registry every input writes into and everything else reads from: named values that are either a level (continuous) or an event (pulse).</span></li><li><a href="../openav-stage/#Stage"><code>Stage</code></a> <span>Runs one world at a time: registers worlds and their params, switches between them, and each frame resolves the params and calls the world's <code>update</code> and <code>render</code>.</span></li><li><a href="../openav-core/#Loop"><code>Loop</code></a> <span>The frame clock: calls your function every animation frame with the seconds since the last one, and keeps ticking when the tab is hidden.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { snapshotOf } from '@openav/monitor';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/monitor/index.js#L133">packages/monitor/index.js, line 133</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">The other packages</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">Next step</p>
+      <h2 id="next-step-title">Examples that use @openav/monitor</h2>
+      
+      <p class="next-made"><a class="more" href="../../../made-with/" data-oav-event="next_step" data-oav-to="made_with">Made with →</a> <span>Works, tools and classes that run on open-audiovisual, and how to add yours.</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ Back to top</a> · <a href="../">All names</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT license. Made by <a href="https://cheyuwu.com">Che-Yu Wu 吳哲宇</a>.</p>
+      <p class="note">Examples 05 to 07 integrate artworks © Che-Yu Wu, all rights reserved.</p>
+    </div>
+    <nav aria-label="Pages">
+      <a href="../../../">Home</a>
+      <a href="../../../examples/">Examples</a>
+      <a href="../../../controllers/">Controllers</a>
+      <a href="../../../docs/">Docs</a>
+      <a href="../../../p5/">p5.js in one line</a>
+      <a href="../../../webtoe/">WebToe</a>
+      <a href="../../../made-with/">Made with</a>
+      <a href="../../../changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="For machines">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Categories","tocClose":"Close categories"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ Run","stop":"■ Stop","copy":"Copy","copied":"Copied","copyTitle":"Copies the example with the line that loads oav-p5 on top","open":"OpenProcessing ↗","frameTitle":"Live example","notRun":"Not run on this page (a module): run it in your own page, or see the examples.","needsMic":"Asks for the microphone","reset":"↺ Reset","auto":"Run the examples as they scroll into view","editHint":"Edit the code: the example reruns as you type","micOn":"🎤 Click to use the microphone"},"searchNone":"Nothing matches “{q}”. Try a shorter word, or browse the categories on the left.","searchCount":"{n} of {total}","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../p5/oav-p5.js","lang":"en"}</script>
+<script type="module" src="../../../assets/docs/docs.js?v=874841dd7"></script>
+<script type="module" src="../../../assets/reference/reference.js?v=874841dd7"></script>
+<!--/email_off-->
+</body>
+</html>

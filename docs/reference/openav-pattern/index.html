@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/pattern · package reference · open-audiovisual</title>
+<meta name="description" content="@openav/pattern: 10 public names with parameters, examples and source lines: compile(), euclid(), fromGrid(), fromStrudel(), parse(), SHORT, strudelUrl(), toGrid()…">
+<link rel="canonical" href="https://openaudiovisual.com/docs/reference/openav-pattern/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-pattern/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-pattern/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-pattern/">
+<link rel="describedby" href="../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/pattern · package reference · open-audiovisual">
+<meta property="og:description" content="@openav/pattern: 10 public names with parameters, examples and source lines: compile(), euclid(), fromGrid(), fromStrudel(), parse(), SHORT, strudelUrl(), toGrid()…">
+<meta property="og:url" content="https://openaudiovisual.com/docs/reference/openav-pattern/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/pattern · package reference · open-audiovisual">
+<meta name="twitter:description" content="@openav/pattern: 10 public names with parameters, examples and source lines: compile(), euclid(), fromGrid(), fromStrudel(), parse(), SHORT, strudelUrl(), toGrid()…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/home/home.css?v=874841dd7">
+<script type="module" src="../../../assets/search/search.js?v=874841dd7"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-pattern">
+<script defer src="../../../assets/track.js?v=874841dd7"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/reference/openav-pattern/#article","url":"https://openaudiovisual.com/docs/reference/openav-pattern/","name":"@openav/pattern · package reference · open-audiovisual","description":"@openav/pattern: 10 public names with parameters, examples and source lines: compile(), euclid(), fromGrid(), fromStrudel(), parse(), SHORT, strudelUrl(), toGrid()…","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/pattern","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["Drum machine and rhythm"],"breadcrumb":{"@id":"https://openaudiovisual.com/docs/reference/openav-pattern/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/reference/openav-pattern/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"API reference","item":"https://openaudiovisual.com/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/pattern","item":"https://openaudiovisual.com/docs/reference/openav-pattern/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=874841dd7">
+<link rel="stylesheet" href="../../../assets/reference/reference.css?v=874841dd7">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../../../" aria-label="open-audiovisual home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../../../#play">Play</a>
+    <a href="../../../#how">How it works</a>
+    <a href="../../../#works">Works</a>
+    <a href="../../../controllers/">Controllers</a>
+    <a href="../../../docs/" aria-current="page">Docs</a>
+    <a href="../../../webtoe/">WebToe</a>
+    <a href="../../../#agents">For agents</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../docs/reference/" data-search data-placeholder="Search the API reference, handbook, examples…" data-loading="Loading the index…" aria-label="Search the whole site" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">Search</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <a href="../../../docs/reference/openav-pattern/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../../../zh/docs/reference/openav-pattern/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">Categories</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="Reference categories">
+      <p class="toc-title">@openav/pattern</p>
+      <p class="toc-ref"><a href="../">All names</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-drums"><a href="#cat-drums"><span class="t">Drum machine and rhythm</span></a>
+          <ol class="toc-secs">
+            <li><a href="#compile"><code>compile()</code></a></li>
+            <li><a href="#euclid"><code>euclid()</code></a></li>
+            <li><a href="#fromGrid"><code>fromGrid()</code></a></li>
+            <li><a href="#fromStrudel"><code>fromStrudel()</code></a></li>
+            <li><a href="#parse"><code>parse()</code></a></li>
+            <li><a href="#SHORT"><code>SHORT</code></a></li>
+            <li><a href="#strudelUrl"><code>strudelUrl()</code></a></li>
+            <li><a href="#toGrid"><code>toGrid()</code></a></li>
+            <li><a href="#toStrudel"><code>toStrudel()</code></a></li>
+            <li><a href="#WORDS"><code>WORDS</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">Package reference</a></p>
+      <h1>@openav/pattern</h1>
+      <p class="docs-lede">Every public name of @openav/pattern (10), read from the code on each build: what it does, its parameters, an example to copy and the line it is defined on.</p>
+      <p class="docs-note"><a href="../../../docs/packages/#packages-openav-pattern">@openav/pattern in the handbook →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-drums" aria-labelledby="cat-drums">
+<h2 id="cat-drums">Drum machine and rhythm<a class="anchor" href="#cat-drums" aria-label="Link to this entry">#</a></h2>
+<article class="ref" data-name="compile" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="compile"><code>compile()</code><a class="anchor" href="#compile" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>compile(src, { words = WORDS } = {})</code></pre>
+<p class="ref-summary">Reads one line of rhythm text, like 'bd*4, [~ sd]*2, hh*8', and gives back the drum hits of any bar you ask for. It never throws.</p>
+<div class="ref-body"><p><code>compile()</code> is the one function you need to turn a line of rhythm into hits. <code>compile('bd sd hh').eventsInBar(1)</code> answers "what happens in bar 1?" with a list of hits, sorted by <code>pos</code>. Bars count from 1, and one bar is one cycle of the line: the words share the bar equally, so <code>bd sd hh</code> puts a kick at 0, a snare at 1/3 and a hat at 2/3.</p><p>Each hit from <code>eventsInBar(bar, { seed })</code> is <code>{ word, voice, n, pos, dur, vel, layer, token }</code>. <code>word</code> is what was written, <code>voice</code> the drum it plays (<code>'kick'</code>), <code>pos</code> where in the bar, 0 up to (not including) 1. <code>dur</code> is how long it lasts, in bars, and may run past the bar (<code>bd/2</code> lasts two). <code>vel</code> is always 1. <code>layer</code> is the index of the comma part it came from. <code>token</code> is <code>{ start, end }</code>, the character range of the word in <code>src</code>, so you can light the word while it sounds. <code>n</code> is the sample number from <code>bd:2</code>, or <code>null</code>. <code>n</code> is kept for you but does not change the sound.</p><p>It never throws. A line it cannot read comes back as <code>{ ok: false, error }</code>, and <code>eventsInBar()</code> returns <code>[]</code> for every bar, so check <code>ok</code> before you trust the hits. <code>error.index</code> and <code>error.length</code> mark the characters that are wrong, <code>error.message</code> and <code>error.hint</code> are English sentences, and <code>error.code</code> is one of <code>empty</code>, <code>unclosed</code>, <code>unexpected</code>, <code>bad-number</code>, <code>bad-euclid</code>, <code>unknown-word</code> or <code>unsupported</code>. An <code>unknown-word</code> error also carries <code>suggestion</code>, the closest word or <code>null</code>. The words and the symbols you can write are listed below.</p><div class="term" data-lang="text"><div class="term-bar"><span>text</span></div><pre><code class="language-text">bd sd hh      steps share the bar equally
+~  or  -       a rest
+[bd sd]        a group takes one step and splits it again
+bd*4           faster: 4 times in its step (decimals work: bd*1.5)
+bd/2           slower: once every 2 bars
+&lt;bd sd&gt;        one per bar, in turn
+bd, hh*8       a comma stacks layers
+bd(3,8)        Euclidean: 3 hits spread over 8 steps
+bd(3,8,2)      the same, starting 2 steps later
+bd!2  bd !     repeat the step (each copy takes a step)
+bd@3  bd _ _   make the step 3 times as long
+hh*8?  hh*8?0.3   drop each hit by chance (1/2, or 0.3)
+bd:2           sample number, kept in n</code></pre></div><p>Modifiers chain in the order written (<code>bd(3,8)*2</code>, <code>hh*8?</code>). Word case does not matter (<code>BD</code> is <code>bd</code>). <code>?</code> is decided by <code>seed</code> and the time of the hit, so the same seed and bar always give the same hits, while other bars and other seeds differ. Not supported, and refused with an <code>unsupported</code> error and a hint: <code>.</code> (Strudel's grouping), <code>|</code>, <code>{ }</code>, <code>%</code>, <code>..</code> and <code>^</code>. A dot matters most: lane strings like <code>'x...x...'</code> are not a line of rhythm, and a rest is <code>~</code>.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String</code></td><td>The line of rhythm, for example <code>'bd sd hh'</code>. Anything that is not a string is turned into one (<code>null</code> and <code>undefined</code> become an empty line, which is an error). </td></tr><tr><td><code>words</code></td><td><code>Object</code></td><td>Which words mean which drum: <code>{ word: voice }</code>. The default is <a href="#WORDS"><code>WORDS</code></a>. To add a word, spread the default: <code>{ ...WORDS, boom: 'kick' }</code>. The voice should be one the drum kit plays, see <a href="../openav-drums/#GM"><code>GM</code></a>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>WORDS</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ ok, error, src, voices, layers, period, eventsInBar(bar, { seed }) }</code>. <code>ok</code> is true when the line was read. <code>error</code> is <code>null</code>, or <code>{ code, index, length, message, hint }</code>. <code>voices</code> lists the drums the line uses, in the order they first appear. <code>layers</code> counts the comma parts. <code>period</code> is the number of bars until the written rhythm repeats.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>Time inside is exact fractions, and each bar is computed on its own. Bar 1 000 000 of <code>[bd sd sn]*3</code> lands on the same ninths as bar 1, and asking for bar 500 is as cheap as asking for bar 2.</li><li>From a p5 sketch you do not call it: <a href="../start-drums/"><code>startDrums()</code></a> takes the line and compiles it for you. Use <code>compile()</code> yourself when you want the hits as data, for a score, a drawing or a test.</li><li>The way of writing comes from TidalCycles and Strudel. This is an independent implementation written from their public documentation. Where it differs from strudel.cc on purpose (a rotation of <code>n</code> steps or more wraps around, <code>*0</code> and <code>(9,8)</code> are errors, unknown names are errors), the package README says so.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> p = compile(<span class="ts">'bd sd hh'</span>);
+<span class="tk">for</span> (<span class="tk">const</span> e <span class="tk">of</span> p.eventsInBar(1)) console.log(e.word, e.voice, e.pos.toFixed(2));
+<span class="tc">// bd kick 0.00</span>
+<span class="tc">// sd snare 0.33</span>
+<span class="tc">// hh hat 0.67</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Logs the three hits of bar 1: the word, the drum it plays, and where in the bar. Open the console to see them.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> p = compile(<span class="ts">'&lt;bd sd&gt;, hh*4'</span>);
+console.log(p.period);                                   <span class="tc">// 2</span>
+<span class="tk">for</span> (<span class="tk">const</span> bar <span class="tk">of</span> [1, 2, 3]) {
+  <span class="tk">const</span> words = p.eventsInBar(bar).filter((e) =&gt; e.layer === 0).map((e) =&gt; e.word);
+  console.log(<span class="ts">'bar'</span>, bar, words.join(<span class="ts">' '</span>));
+}
+<span class="tc">// bar 1 bd</span>
+<span class="tc">// bar 2 sd</span>
+<span class="tc">// bar 3 bd</span>
+
+<span class="tk">const</span> bad = compile(<span class="ts">'bd [sd'</span>);
+console.log(bad.ok, bad.error.code, bad.error.index);   <span class="tc">// false unclosed 3</span>
+console.log(bad.eventsInBar(1));                         <span class="tc">// []</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A line that changes every bar: <code>&lt;bd sd&gt;</code> alternates, so <code>period</code> is 2. A line with a mistake comes back with <code>ok: false</code>, the error code and the character it starts at.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> p = compile(<span class="ts">'bd(3,8), [~ sd]*2, hh*8'</span>);
+<span class="tk">const</span> g = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+g.fillStyle = <span class="ts">'#111'</span>; g.fillRect(0, 0, 400, 300);
+<span class="tk">const</span> colors = [<span class="ts">'#ff7b54'</span>, <span class="ts">'#ffd166'</span>, <span class="ts">'#6f9bff'</span>];
+<span class="tk">for</span> (<span class="tk">const</span> e <span class="tk">of</span> p.eventsInBar(1)) {
+  g.fillStyle = colors[e.layer];
+  g.fillRect(20 + e.pos * 360, 40 + e.layer * 70, e.dur * 360 - 4, 40);   <span class="tc">// dur is in bars</span>
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Draws bar 1 on the canvas, one row per comma part: each hit is a block at its position, as long as it lasts.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#parse"><code>parse()</code></a> <span>Reads a line of rhythm into a tree of nodes, each with its character range. It does not look words up in the drum kit.</span></li><li><a href="#WORDS"><code>WORDS</code></a> <span>The drum words a line of rhythm may use and the drum each one plays: <code>bd</code> is <code>kick</code>, <code>sd</code> is <code>snare</code>, <code>hh</code> is <code>hat</code>.</span></li><li><a href="#euclid"><code>euclid()</code></a> <span>Spreads a number of hits as evenly as possible over a number of steps, the Euclidean rhythm. <code>euclid(3, 8)</code> is the tresillo.</span></li><li><a href="#toGrid"><code>toGrid()</code></a> <span>Shows one bar of a line of rhythm on a grid of steps, and tells you what the grid cannot hold.</span></li><li><a href="../openav-drums/#DrumScheduler"><code>DrumScheduler</code></a> <span>Pure drum logic with no timers and no audio: a grid or a line of rhythm goes in, timed events come out, ahead of time, on any clock you pass.</span></li><li><a href="../start-drums/"><code>startDrums()</code></a> <span>Starts a drum machine: a 16-step grid on the page that plays a preset, your own grid or one line of rhythm, and counts the bars for your sketch.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { compile } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L498">packages/pattern/index.js, line 498</a></p></article>
+<article class="ref" data-name="euclid" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="euclid"><code>euclid()</code><a class="anchor" href="#euclid" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>euclid(pulses, steps, rotate = 0)</code></pre>
+<p class="ref-summary">Spreads a number of hits as evenly as possible over a number of steps, the Euclidean rhythm. <code>euclid(3, 8)</code> is the tresillo.</p>
+<div class="ref-body"><p>It is the function behind <code>bd(3,8)</code> in a line of rhythm: <a href="#compile"><code>compile()</code></a> calls it for every <code>(k,n)</code>. Use it on its own when you want the pattern as data, for a drawing or your own sequencer. <code>euclid(3, 8)</code> is <code>x..x..x.</code>, and <code>euclid(5, 8)</code> is <code>x.xx.xx.</code>.</p><p>It follows Bjorklund's procedure as Toussaint (2005) describes it. <code>rotate</code> moves the pattern later, the direction strudel.cc plays: <code>euclid(3, 8, 2)</code> is <code>x.x..x..</code>, the hits of <code>euclid(3, 8)</code> moved two steps to the right.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>pulses</code></td><td><code>Number</code></td><td>How many hits. A negative number plays the gaps instead: <code>euclid(-3, 8)</code> is the five steps <code>euclid(3, 8)</code> leaves out. More hits than steps fills every step. The number is cut to a whole number. </td></tr><tr><td><code>steps</code></td><td><code>Number</code></td><td>How many steps. Fewer than 1 gives an empty array. </td></tr><tr><td><code>rotate</code></td><td><code>Number</code></td><td>Start the pattern this many steps later. Negative starts earlier, and a number of <code>steps</code> or more wraps around. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>0</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Boolean[]</code> An array of <code>steps</code> booleans, true where there is a hit.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { euclid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> show = (bits) =&gt; bits.map((b) =&gt; (b ? <span class="ts">'x'</span> : <span class="ts">'.'</span>)).join(<span class="ts">''</span>);
+console.log(show(euclid(3, 8)));      <span class="tc">// x..x..x.</span>
+console.log(show(euclid(5, 8)));      <span class="tc">// x.xx.xx.</span>
+console.log(show(euclid(3, 8, 2)));   <span class="tc">// x.x..x..</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Logs three rhythms as text: <code>x</code> is a hit and <code>.</code> is a rest. The third is the first one moved two steps later.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { euclid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> g = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+g.fillStyle = <span class="ts">'#111'</span>; g.fillRect(0, 0, 400, 300);
+g.fillStyle = <span class="ts">'#ffd166'</span>;
+euclid(5, 16).forEach((hit, i) =&gt; {          <span class="tc">// 5 hits on 16 steps</span>
+  g.globalAlpha = hit ? 1 : 0.2;
+  g.fillRect(12 + i * 23, 120, 18, 60);
+});
+console.log(euclid(5, 16).filter(Boolean).length);   <span class="tc">// 5</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Draws sixteen blocks and lights five of them, spread as evenly as sixteen steps allow.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#compile"><code>compile()</code></a> <span>Reads one line of rhythm text, like 'bd*4, [~ sd]*2, hh*8', and gives back the drum hits of any bar you ask for. It never throws.</span></li><li><a href="#toGrid"><code>toGrid()</code></a> <span>Shows one bar of a line of rhythm on a grid of steps, and tells you what the grid cannot hold.</span></li><li><a href="#fromGrid"><code>fromGrid()</code></a> <span>Turns a grid of steps, like the drum machine card, into the one line of rhythm a person would write for it.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { euclid } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L69">packages/pattern/index.js, line 69</a></p></article>
+<article class="ref" data-name="fromGrid" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="fromGrid"><code>fromGrid()</code><a class="anchor" href="#fromGrid" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>fromGrid(grid, { steps = 16, words = <span class="tk">null</span>, order = <span class="tk">null</span> } = {})</code></pre>
+<p class="ref-summary">Turns a grid of steps, like the drum machine card, into the one line of rhythm a person would write for it.</p>
+<div class="ref-body"><p>It is what happens when you click a cell of the drum machine card: the grid has to come back as text. Each lane becomes one layer, joined with <code>, </code>, and it picks the shortest honest spelling. Steady hits become <code>bd*4</code> or <code>hh*8</code>, one hit per group <code>[~ sd]*2</code>, a Euclidean rhythm <code>bd(3,8)</code>, and anything else is written beat by beat, like <code>bd [~ ~ ~ bd] bd*2 ~</code>. It never throws.</p><p>The line is exact: <a href="#compile"><code>compile()</code></a> of the result lands on the same steps, in every bar. The rules are in the package README, and the tests check a thousand random grids.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>grid</code></td><td><code>Object</code></td><td>The steps: <code>{ lane: 'x...x...' }</code> or <code>{ lane: [1, 0, 0, 0, …] }</code>. A lane is named by its drum (<code>kick</code>) or its word (<code>bd</code>). <code>x</code>, <code>X</code>, <code>1</code> and <code>true</code> are hits, <code>|</code> and spaces are ignored. A lane with no name the kit knows is left out. </td></tr><tr><td><code>steps</code></td><td><code>Number</code></td><td>How many steps each lane has. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>16</code></span></td></tr><tr><td><code>words</code></td><td><code>Object</code></td><td>Keep your own spelling: <code>{ kick: 'kick' }</code> writes <code>kick*4</code> instead of <code>bd*4</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr><tr><td><code>order</code></td><td><code>String[]</code></td><td>Drums to put first, in this order, for example <code>['kick', 'snare']</code>. The rest follow in the order of the grid's keys. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>String</code> One line of rhythm that plays exactly the grid. A grid with no hit anywhere gives <code>'~'</code>.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromGrid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(fromGrid({
+  kick: <span class="ts">'x...x...x...x...'</span>,
+  snare: <span class="ts">'....x.......x...'</span>,
+  hat: <span class="ts">'x.x.x.x.x.x.x.x.'</span>,
+}));
+<span class="tc">// bd*4, [~ sd]*2, hh*8</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Logs the line for a classic four-on-the-floor grid: a kick on every beat, a snare on 2 and 4, eight hats.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromGrid, compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> grid = { kick: [1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0], hat: <span class="ts">'x.x.x.x.x.x.x.x.'</span> };
+<span class="tk">const</span> line = fromGrid(grid, { order: [<span class="ts">'kick'</span>] });
+console.log(line);                          <span class="tc">// bd(3,8), hh*8</span>
+console.log(compile(line).ok);              <span class="tc">// true</span>
+console.log(fromGrid(grid, { words: { kick: <span class="ts">'kick'</span> } }));   <span class="tc">// kick(3,8), hh*8</span>
+console.log(fromGrid({}));                  <span class="tc">// ~</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A lane can be an array of 0 and 1. The hits at steps 0, 6 and 12 are recognised as a Euclidean rhythm. <code>words</code> keeps your own spelling, and an empty grid is one rest.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#toGrid"><code>toGrid()</code></a> <span>Shows one bar of a line of rhythm on a grid of steps, and tells you what the grid cannot hold.</span></li><li><a href="#compile"><code>compile()</code></a> <span>Reads one line of rhythm text, like 'bd*4, [~ sd]*2, hh*8', and gives back the drum hits of any bar you ask for. It never throws.</span></li><li><a href="#euclid"><code>euclid()</code></a> <span>Spreads a number of hits as evenly as possible over a number of steps, the Euclidean rhythm. <code>euclid(3, 8)</code> is the tresillo.</span></li><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>Turns a line of rhythm into Strudel code: OAV's drum words become Strudel's, with a tempo line and a comment if you give them.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { fromGrid } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L628">packages/pattern/index.js, line 628</a></p></article>
+<article class="ref" data-name="fromStrudel" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="fromStrudel"><code>fromStrudel()</code><a class="anchor" href="#fromStrudel" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>fromStrudel(code)</code></pre>
+<p class="ref-summary">Reads code copied from strudel.cc, like <code>s("bd*4").fast(2)</code>, into the line of rhythm OAV plays, plus the tempo it found.</p>
+<div class="ref-body"><p>It lets someone paste what they made in Strudel. It reads <code>s("…")</code> and <code>sound("…")</code> with <code>"</code>, <code>'</code> or backtick quotes. Several of them (also with a label like <code>$:</code> or <code>name:</code> in front) become layers. A <code>.fast(n)</code> or <code>.slow(n)</code> is folded into the line as <code>[…]*n</code> or <code>[…]/n</code>. <code>setcpm(x)</code> gives <code>bpm</code> as x times 4, <code>setcps(x)</code> as x times 240. <code>.bank(…)</code> goes to <code>ignored</code>, because OAV plays its own kit. Any other call or statement goes to <code>unsupported</code>, and the rest still plays. It never throws.</p><p>It only reshapes text: it does not check the words. <code>fromStrudel('s("bd kik")')</code> gives <code>ok: true</code> with <code>src: 'bd kik'</code>, so pass <code>src</code> to <a href="#compile"><code>compile()</code></a> and look at its <code>ok</code>. <a href="../start-drums/"><code>startDrums()</code></a> accepts Strudel code directly and does all of this for you.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>code</code></td><td><code>String</code></td><td>The Strudel code, as copied from the strudel.cc editor. </td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ strudel, ok, src, bpm, ignored, unsupported }</code>. <code>strudel</code> is false when the text has no <code>s(…)</code> or <code>sound(…)</code> in it. <code>ok</code> is true when there is a line of rhythm in <code>src</code>. <code>bpm</code> is the tempo from <code>setcpm()</code> or <code>setcps()</code>, else <code>null</code>. <code>ignored</code> lists what was left out on purpose (<code>.bank(…)</code>), <code>unsupported</code> what OAV does not do (<code>.jux(rev)</code>, <code>.gain(…)</code>).</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromStrudel, compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> r = fromStrudel(<span class="ts">'setcpm(110/4)\ns("bd*4, [~ sd]*2").bank("RolandTR909").fast(2).jux(rev)'</span>);
+console.log(r.src);            <span class="tc">// [bd*4, [~ sd]*2]*2</span>
+console.log(r.bpm);            <span class="tc">// 110</span>
+console.log(r.ignored);        <span class="tc">// ['.bank("RolandTR909")']</span>
+console.log(r.unsupported);    <span class="tc">// ['.jux(rev)']</span>
+console.log(compile(r.src).ok); <span class="tc">// true</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Reads a typical Strudel snippet: <code>.fast(2)</code> is folded into the line, the tempo is found, <code>.bank()</code> is ignored and <code>.jux()</code> is reported as unsupported.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromStrudel } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(fromStrudel(<span class="ts">'note("c e g")'</span>).strudel);   <span class="tc">// false, no s("…") in it</span>
+console.log(fromStrudel(<span class="ts">'s("bd kik")'</span>).ok);          <span class="tc">// true: the words are not checked</span>
+console.log(fromStrudel(<span class="ts">'setcps(0.5)\ns("bd")'</span>).bpm); <span class="tc">// 120</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> The edges: text with no <code>s(…)</code> is not Strudel for OAV, a misspelled word still passes, and <code>setcps(0.5)</code> is 120 bpm.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>Turns a line of rhythm into Strudel code: OAV's drum words become Strudel's, with a tempo line and a comment if you give them.</span></li><li><a href="#strudelUrl"><code>strudelUrl()</code></a> <span>Makes a strudel.cc link that opens the line of rhythm in the Strudel editor.</span></li><li><a href="#compile"><code>compile()</code></a> <span>Reads one line of rhythm text, like 'bd*4, [~ sd]*2, hh*8', and gives back the drum hits of any bar you ask for. It never throws.</span></li><li><a href="../start-drums/"><code>startDrums()</code></a> <span>Starts a drum machine: a 16-step grid on the page that plays a preset, your own grid or one line of rhythm, and counts the bars for your sketch.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { fromStrudel } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L727">packages/pattern/index.js, line 727</a></p></article>
+<article class="ref" data-name="parse" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="parse"><code>parse()</code><a class="anchor" href="#parse" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>parse(src)</code></pre>
+<p class="ref-summary">Reads a line of rhythm into a tree of nodes, each with its character range. It does not look words up in the drum kit.</p>
+<div class="ref-body"><p><code>parse()</code> is the first half of <a href="#compile"><code>compile()</code></a>: it checks the grammar and builds the tree, and stops there. Use it when you want to look at the structure of a line, for example to colour its words or find a mistake. For the hits, call <code>compile()</code>.</p><p>The root is always a <code>layer</code> whose <code>layers</code> are the top-level comma parts, and each of those is a <code>seq</code>. The node types are <code>step</code> <code>{ word, n }</code>, <code>rest</code>, <code>seq</code> <code>{ steps: [{ node, weight }] }</code>, <code>layer</code> <code>{ layers }</code>, <code>alt</code> <code>{ steps }</code> (one per bar), <code>fast</code> and <code>slow</code> <code>{ factor, node }</code>, <code>euclid</code> <code>{ pulses, slots, rotate, node }</code> and <code>maybe</code> <code>{ chance, id, node }</code>. Every node has <code>start</code> and <code>end</code>, its character range in <code>src</code>. Weights and factors are fractions <code>[numerator, denominator]</code>, so <code>bd*1.5</code> has the factor <code>[3, 2]</code>.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String</code></td><td>The line of rhythm, for example <code>'bd [sd sd]'</code>. </td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ ok: true, tree, error: null }</code>, or <code>{ ok: false, tree: null, error }</code> with the same <code>{ code, index, length, message, hint }</code> error as <a href="#compile"><code>compile()</code></a>.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>Because <code>parse()</code> never looks at the drum kit, <code>parse('kik')</code> succeeds while <code>compile('kik')</code> fails with <code>unknown-word</code>. Everything else (an unclosed bracket, <code>*0</code>, <code>(9,8)</code>) fails in both.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { parse } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> r = parse(<span class="ts">'bd [sd hh]*2'</span>);
+console.log(r.ok);                                          <span class="tc">// true</span>
+console.log(r.tree.layers[0].steps.map((s) =&gt; s.node.type)); <span class="tc">// ['step', 'fast']</span>
+console.log(parse(<span class="ts">'bd [sd'</span>).error.code);                    <span class="tc">// unclosed</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Logs the type of each step of the first layer (a plain step, then a group made faster), and the error code of a line with an unclosed bracket.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { parse } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tc">// light every word of the line: each step node knows its characters</span>
+<span class="tk">const</span> src = <span class="ts">'bd*4, [~ sd]*2, hh*8'</span>;
+<span class="tk">const</span> words = [];
+<span class="tk">const</span> walk = (node) =&gt; {
+  <span class="tk">if</span> (node.type === <span class="ts">'step'</span>) words.push(src.slice(node.start, node.end) + <span class="ts">'@'</span> + node.start);
+  <span class="tk">for</span> (<span class="tk">const</span> s <span class="tk">of</span> node.steps || []) walk(s.node);
+  <span class="tk">for</span> (<span class="tk">const</span> l <span class="tk">of</span> node.layers || []) walk(l);
+  <span class="tk">if</span> (node.node) walk(node.node);
+};
+walk(parse(src).tree);
+console.log(words.join(<span class="ts">' '</span>));   <span class="tc">// bd@0 sd@9 hh@16</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Walks the tree and logs each word with the character it starts at, the data you need to colour words in an editor.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#compile"><code>compile()</code></a> <span>Reads one line of rhythm text, like 'bd*4, [~ sd]*2, hh*8', and gives back the drum hits of any bar you ask for. It never throws.</span></li><li><a href="#toGrid"><code>toGrid()</code></a> <span>Shows one bar of a line of rhythm on a grid of steps, and tells you what the grid cannot hold.</span></li><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>Turns a line of rhythm into Strudel code: OAV's drum words become Strudel's, with a tempo line and a comment if you give them.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { parse } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L123">packages/pattern/index.js, line 123</a></p></article>
+<article class="ref" data-name="SHORT" data-kind="constant" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="SHORT"><code>SHORT</code><a class="anchor" href="#SHORT" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="A value the package exports.">constant</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>SHORT = object, 13 keys</code></pre>
+<p class="ref-summary">The short word Tidal and Strudel write for each drum: <code>kick</code> is <code>bd</code>, <code>snare</code> is <code>sd</code>. The other direction from <code>WORDS</code>.</p>
+<div class="ref-body"><p><a href="#fromGrid"><code>fromGrid()</code></a> writes with these words when you do not give it your own spelling, and <a href="#toStrudel"><code>toStrudel()</code></a> uses them (with <code>hh</code> for <code>pedalhat</code>) to speak Strudel.</p></div>
+<dl class="ref-value"><div><dt>Type</dt><dd><code>Object</code></dd></div></dl><p>A frozen object of 13 <code>{ voice: word }</code> pairs, one per drum of the kit. <code>pedalhat</code> has no short word, so it maps to <code>'pedalhat'</code>, OAV's own.</p><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { SHORT } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(SHORT.kick, SHORT.snare, SHORT.hat, SHORT.hightom);   <span class="tc">// bd sd hh ht</span>
+console.log(SHORT.pedalhat);                                       <span class="tc">// pedalhat</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Logs the short word for a few drums, and the one drum that has none.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#WORDS"><code>WORDS</code></a> <span>The drum words a line of rhythm may use and the drum each one plays: <code>bd</code> is <code>kick</code>, <code>sd</code> is <code>snare</code>, <code>hh</code> is <code>hat</code>.</span></li><li><a href="#fromGrid"><code>fromGrid()</code></a> <span>Turns a grid of steps, like the drum machine card, into the one line of rhythm a person would write for it.</span></li><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>Turns a line of rhythm into Strudel code: OAV's drum words become Strudel's, with a tempo line and a comment if you give them.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { SHORT } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L548">packages/pattern/index.js, line 548</a></p></article>
+<article class="ref" data-name="strudelUrl" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="strudelUrl"><code>strudelUrl()</code><a class="anchor" href="#strudelUrl" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>strudelUrl(src, opts = {})</code></pre>
+<p class="ref-summary">Makes a strudel.cc link that opens the line of rhythm in the Strudel editor.</p>
+<div class="ref-body"><p>The format is the one strudel.cc shows in its own address bar. It is what the drum machine card's <strong>Open in Strudel</strong> link uses. Open it in a <strong>new tab</strong>: a strudel.cc tab that is already open does not read a changed <code>#</code>.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String</code></td><td>The line of rhythm. </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td>The options of <a href="#toStrudel"><code>toStrudel()</code></a>: <code>{ bpm, comment, words }</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>String</code> A URL: <code>'https://strudel.cc/#'</code> and the code from <a href="#toStrudel"><code>toStrudel()</code></a>, as UTF-8 base64, URL-encoded.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>OAV only builds the link. No Strudel code runs in, or ships with, OAV.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { strudelUrl } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> url = strudelUrl(<span class="ts">'bd*4, [~ sd]*2, hh*8'</span>, { bpm: 110 });
+console.log(url.startsWith(<span class="ts">'https://strudel.cc/#'</span>));            <span class="tc">// true</span>
+<span class="tk">const</span> code = atob(decodeURIComponent(url.split(<span class="ts">'#'</span>)[1]));
+console.log(code);                                              <span class="tc">// setcpm(110/4)</span>
+                                                                <span class="tc">// s("bd*4, [~ sd]*2, hh*8")</span>
+
+<span class="tk">const</span> a = document.getElementById(<span class="ts">'app'</span>).appendChild(document.createElement(<span class="ts">'a'</span>));
+a.href = url; a.target = <span class="ts">'_blank'</span>; a.textContent = <span class="ts">'Open in Strudel'</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Builds the link, decodes it again to show the code inside, and puts it on the page as a link that opens in a new tab.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">To be confirmed</p><p>Not opened in strudel.cc from this build: the link format was read off strudel.cc's address bar on 2026-10-15 (README), and a strudel.cc change could break it.</p></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>Turns a line of rhythm into Strudel code: OAV's drum words become Strudel's, with a tempo line and a comment if you give them.</span></li><li><a href="#fromStrudel"><code>fromStrudel()</code></a> <span>Reads code copied from strudel.cc, like <code>s("bd*4").fast(2)</code>, into the line of rhythm OAV plays, plus the tempo it found.</span></li><li><a href="../openav-drums/#mountDrums"><code>mountDrums()</code></a> <span>Puts a drum machine on the page: a step grid, a transport and a line of rhythm you can type into. It publishes every hit as <code>drum/*</code> signals.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { strudelUrl } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L872">packages/pattern/index.js, line 872</a></p></article>
+<article class="ref" data-name="toGrid" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="toGrid"><code>toGrid()</code><a class="anchor" href="#toGrid" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>toGrid(p, { bar = 1, steps = 16, seed = 0, bars = 16, words = WORDS } = {})</code></pre>
+<p class="ref-summary">Shows one bar of a line of rhythm on a grid of steps, and tells you what the grid cannot hold.</p>
+<div class="ref-body"><p>It is the way back from <a href="#fromGrid"><code>fromGrid()</code></a>, and what the drum machine card uses to draw the cells of a line. Each hit goes to the step it is nearest to. The <code>lost</code> fields say what that cost: <code>offGrid</code> is the number of hits that sit between steps (triplets) and were moved to the nearest one. <code>stacked</code> counts two hits of one drum on one step. <code>varies</code> is true when other bars differ (<code>&lt; &gt;</code>, <code>/2</code>). <code>random</code> is true when the line has a <code>?</code>. <code>samples</code> is true when it has a sample number like <code>bd:2</code>. <code>exact</code> is true only when none of these happened.</p><p>A line that fails to compile does not throw: you get <code>ok: false</code>.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>p</code></td><td><code>String | Object</code></td><td>A line of rhythm, or the result of <a href="#compile"><code>compile()</code></a>. </td></tr><tr><td><code>bar</code></td><td><code>Number</code></td><td>Which bar to show, counting from 1. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>1</code></span></td></tr><tr><td><code>steps</code></td><td><code>Number</code></td><td>How many steps the grid has. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>16</code></span></td></tr><tr><td><code>seed</code></td><td><code>Number</code></td><td>Decides each <code>?</code>, the same way as in <code>eventsInBar()</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>0</code></span></td></tr><tr><td><code>bars</code></td><td><code>Number</code></td><td>How many bars to look through to find out whether the other bars differ (<code>lost.varies</code>). At most the line's <code>period</code>, and never more than 64. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>16</code></span></td></tr><tr><td><code>words</code></td><td><code>Object</code></td><td>Which words mean which drum, the same as in <a href="#compile"><code>compile()</code></a>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>WORDS</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ ok, grid, words, voices, exact, lost }</code>. <code>grid</code> is <code>{ voice: [0 or 1 × steps] }</code>. <code>words</code> is the word the line used for each drum. <code>voices</code> lists the drums. <code>exact</code> is true when the grid holds the bar completely. <code>lost</code> counts what it cannot: <code>{ offGrid, stacked, varies, random, samples }</code>. If the line cannot be read, <code>ok</code> is false and the rest is empty.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toGrid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> g = toGrid(<span class="ts">'bd*4, [~ sd]*2, hh*8'</span>);
+console.log(g.exact);                        <span class="tc">// true</span>
+console.log(g.grid.snare.join(<span class="ts">''</span>));          <span class="tc">// 0000100000001000</span>
+console.log(g.words);                        <span class="tc">// { kick: 'bd', snare: 'sd', hat: 'hh' }</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A line that fits the sixteen steps: <code>exact</code> is true, and each drum has its row of 0 and 1.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toGrid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(toGrid(<span class="ts">'bd [sd sd sd]'</span>).lost.offGrid);      <span class="tc">// 2, the triplet sits between steps</span>
+console.log(toGrid(<span class="ts">'&lt;bd sd&gt;'</span>, { bar: 2 }).lost.varies); <span class="tc">// true</span>
+console.log(toGrid(<span class="ts">'hh*8?'</span>).lost.random);               <span class="tc">// true</span>
+console.log(toGrid(<span class="ts">'bd:2'</span>).exact);                      <span class="tc">// false, the sample number is lost</span>
+console.log(toGrid(<span class="ts">'bd . sd'</span>).ok);                      <span class="tc">// false, not a line of rhythm</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Five lines and what each costs on a grid: triplets move, alternating bars and chance cannot be shown, and a line that does not compile has no grid at all.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#fromGrid"><code>fromGrid()</code></a> <span>Turns a grid of steps, like the drum machine card, into the one line of rhythm a person would write for it.</span></li><li><a href="#compile"><code>compile()</code></a> <span>Reads one line of rhythm text, like 'bd*4, [~ sd]*2, hh*8', and gives back the drum hits of any bar you ask for. It never throws.</span></li><li><a href="../openav-drums/#DrumScheduler"><code>DrumScheduler</code></a> <span>Pure drum logic with no timers and no audio: a grid or a line of rhythm goes in, timed events come out, ahead of time, on any clock you pass.</span></li><li><a href="../openav-drums/#mountDrums"><code>mountDrums()</code></a> <span>Puts a drum machine on the page: a step grid, a transport and a line of rhythm you can type into. It publishes every hit as <code>drum/*</code> signals.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { toGrid } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L656">packages/pattern/index.js, line 656</a></p></article>
+<article class="ref" data-name="toStrudel" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="toStrudel"><code>toStrudel()</code><a class="anchor" href="#toStrudel" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>toStrudel(src, { bpm = <span class="tk">null</span>, comment = <span class="ts">''</span>, words = WORDS } = {})</code></pre>
+<p class="ref-summary">Turns a line of rhythm into Strudel code: OAV's drum words become Strudel's, with a tempo line and a comment if you give them.</p>
+<div class="ref-body"><p>The words become the names Strudel's drum sounds use: <code>kick</code> becomes <code>bd</code>, <code>pedalhat</code> becomes <code>hh</code>. A rotation of <code>n</code> steps or more in a Euclidean part, like <code>bd(3,8,10)</code>, is written as the rotation OAV plays (<code>bd(3,8,2)</code>), because strudel.cc would play it unrotated. A line that does not read is passed through unchanged, so the result may not play in Strudel: check it with <a href="#compile"><code>compile()</code></a> first. It never throws.</p><p>To open the result in the Strudel editor, use <a href="#strudelUrl"><code>strudelUrl()</code></a>.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String</code></td><td>The line of rhythm. </td></tr><tr><td><code>bpm</code></td><td><code>Number</code></td><td>The tempo. When it is above 0 a <code>setcpm(bpm/4)</code> line is written, because one OAV bar is one Strudel cycle of four beats. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr><tr><td><code>comment</code></td><td><code>String</code></td><td>A line to put first as a <code>//</code> comment. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>''</code></span></td></tr><tr><td><code>words</code></td><td><code>Object</code></td><td>Which words mean which drum, the same as in <a href="#compile"><code>compile()</code></a>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>WORDS</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>String</code> The Strudel code, one to three lines, ending in <code>s("…")</code>.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toStrudel } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(toStrudel(<span class="ts">'kick*4, pedalhat*8'</span>, { bpm: 110, comment: <span class="ts">'from OAV'</span> }));
+<span class="tc">// // from OAV</span>
+<span class="tc">// setcpm(110/4)</span>
+<span class="tc">// s("bd*4, hh*8")</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Logs three lines of Strudel code: the comment, the tempo, and the pattern with Strudel's names for the drums.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toStrudel } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(toStrudel(<span class="ts">'bd(3,8,10)'</span>));   <span class="tc">// s("bd(3,8,2)")</span>
+console.log(toStrudel(<span class="ts">'bd . sd'</span>));      <span class="tc">// s("bd . sd"), a line that does not read passes through</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A rotation past the number of steps is written the way OAV plays it, and a line with a mistake is not touched.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#strudelUrl"><code>strudelUrl()</code></a> <span>Makes a strudel.cc link that opens the line of rhythm in the Strudel editor.</span></li><li><a href="#fromStrudel"><code>fromStrudel()</code></a> <span>Reads code copied from strudel.cc, like <code>s("bd*4").fast(2)</code>, into the line of rhythm OAV plays, plus the tempo it found.</span></li><li><a href="#compile"><code>compile()</code></a> <span>Reads one line of rhythm text, like 'bd*4, [~ sd]*2, hh*8', and gives back the drum hits of any bar you ask for. It never throws.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { toStrudel } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L832">packages/pattern/index.js, line 832</a></p></article>
+<article class="ref" data-name="WORDS" data-kind="constant" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="WORDS"><code>WORDS</code><a class="anchor" href="#WORDS" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="A value the package exports.">constant</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>WORDS = object, 26 keys</code></pre>
+<p class="ref-summary">The drum words a line of rhythm may use and the drum each one plays: <code>bd</code> is <code>kick</code>, <code>sd</code> is <code>snare</code>, <code>hh</code> is <code>hat</code>.</p>
+<div class="ref-body"><p>The short words are the ones TidalCycles and Strudel use: <code>bd</code> kick, <code>sd</code> and <code>sn</code> snare, <code>hh</code> hat, <code>oh</code> open hat, <code>cp</code> clap, <code>rim</code> and <code>rs</code> rim, <code>lt</code> low tom, <code>mt</code> tom, <code>ht</code> high tom, <code>cr</code> crash, <code>rd</code> ride, <code>cb</code> cowbell. Each drum's own name works too: <code>kick</code>, <code>snare</code>, <code>hat</code>, <code>openhat</code>, <code>pedalhat</code>, <code>clap</code>, <code>lowtom</code>, <code>tom</code>, <code>hightom</code>, <code>crash</code>, <code>ride</code>, <code>cowbell</code>. The values are the drum names of <a href="../openav-drums/#GM"><code>GM</code></a>.</p><p>It is the default of the <code>words</code> option of <a href="#compile"><code>compile()</code></a>, <a href="#toGrid"><code>toGrid()</code></a> and <a href="#toStrudel"><code>toStrudel()</code></a>. To teach a line a new word, pass a copy with your word added.</p></div>
+<dl class="ref-value"><div><dt>Type</dt><dd><code>Object</code></dd></div></dl><p>A frozen object of 26 <code>{ word: voice }</code> pairs. Keys are lowercase, and <a href="#compile"><code>compile()</code></a> ignores the case of what you write.</p><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { WORDS, compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(WORDS.bd, WORDS.sn, WORDS.rs, WORDS.mt);   <span class="tc">// kick snare rim tom</span>
+console.log(Object.keys(WORDS).length);                 <span class="tc">// 26</span>
+
+<span class="tk">const</span> mine = compile(<span class="ts">'boom tss boom tss'</span>, { words: { ...WORDS, boom: <span class="ts">'kick'</span>, tss: <span class="ts">'hat'</span> } });
+console.log(mine.ok, mine.voices.join(<span class="ts">' '</span>));            <span class="tc">// true kick hat</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Looks up a few words, counts them, and teaches a line two words of your own by spreading <code>WORDS</code> into a new object.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#SHORT"><code>SHORT</code></a> <span>The short word Tidal and Strudel write for each drum: <code>kick</code> is <code>bd</code>, <code>snare</code> is <code>sd</code>. The other direction from <code>WORDS</code>.</span></li><li><a href="#compile"><code>compile()</code></a> <span>Reads one line of rhythm text, like 'bd*4, [~ sd]*2, hh*8', and gives back the drum hits of any bar you ask for. It never throws.</span></li><li><a href="../openav-drums/#GM"><code>GM</code></a> <span>The General MIDI drum note each drum of the kit plays: <code>GM.kick</code> is 36, <code>GM.snare</code> is 38.</span></li><li><a href="../openav-drums/#voiceForNote"><code>voiceForNote()</code></a> <span>Tells which drum of the kit a General MIDI drum note plays, or <code>null</code> for a note it does not play.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { WORDS } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L31">packages/pattern/index.js, line 31</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">The other packages</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">Next step</p>
+      <h2 id="next-step-title">Examples that use @openav/pattern</h2>
+      
+      <p class="next-made"><a class="more" href="../../../made-with/" data-oav-event="next_step" data-oav-to="made_with">Made with →</a> <span>Works, tools and classes that run on open-audiovisual, and how to add yours.</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ Back to top</a> · <a href="../">All names</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT license. Made by <a href="https://cheyuwu.com">Che-Yu Wu 吳哲宇</a>.</p>
+      <p class="note">Examples 05 to 07 integrate artworks © Che-Yu Wu, all rights reserved.</p>
+    </div>
+    <nav aria-label="Pages">
+      <a href="../../../">Home</a>
+      <a href="../../../examples/">Examples</a>
+      <a href="../../../controllers/">Controllers</a>
+      <a href="../../../docs/">Docs</a>
+      <a href="../../../p5/">p5.js in one line</a>
+      <a href="../../../webtoe/">WebToe</a>
+      <a href="../../../made-with/">Made with</a>
+      <a href="../../../changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="For machines">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Categories","tocClose":"Close categories"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ Run","stop":"■ Stop","copy":"Copy","copied":"Copied","copyTitle":"Copies the example with the line that loads oav-p5 on top","open":"OpenProcessing ↗","frameTitle":"Live example","notRun":"Not run on this page (a module): run it in your own page, or see the examples.","needsMic":"Asks for the microphone","reset":"↺ Reset","auto":"Run the examples as they scroll into view","editHint":"Edit the code: the example reruns as you type","micOn":"🎤 Click to use the microphone"},"searchNone":"Nothing matches “{q}”. Try a shorter word, or browse the categories on the left.","searchCount":"{n} of {total}","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../p5/oav-p5.js","lang":"en"}</script>
+<script type="module" src="../../../assets/docs/docs.js?v=874841dd7"></script>
+<script type="module" src="../../../assets/reference/reference.js?v=874841dd7"></script>
+<!--/email_off-->
+</body>
+</html>

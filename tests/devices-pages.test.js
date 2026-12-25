@@ -244,6 +244,50 @@ test('the live helper asks for nothing on load: device.js touches the media devi
   for (const f of ['assets/devices/hub.js', 'assets/devices/fixture.js', 'assets/devices/copy.js']) assert.ok(!CALL.test(read(f)), `${f}: no device access`);
 });
 
+// ------------------------------------------------------------------ what people search, answered first
+test('the pages people find by searching answer it first: driver, connection, browser, each paragraph with its sources', async () => {
+  const { ANSWERS } = await import('../tools/devices/answers.mjs');
+  // the words typed most often, from Search Console (2026-09-24 to 2026-12-22): they open the title and the description
+  const asked = {
+    'ultraleap-leap-motion-controller-2': ['Leap Motion Controller 2', { en: 'driver', zh: '驅動' }, 'USB'],
+    'audinate-dante-virtual-soundcard': ['Dante Virtual Soundcard', { en: 'DVS', zh: '虛擬音效卡' }, 'Core Audio'],
+    wled: ['WLED', { en: 'driver', zh: '驅動' }, 'DDP'],
+    'pir-hc-sr501': ['HC-SR501', { en: 'pinout', zh: '腳位' }, 'OUT'],
+  };
+  assert.deepEqual(Object.keys(ANSWERS).sort(), Object.keys(asked).sort());
+  for (const [id, [name, word, fact]] of Object.entries(asked)) for (const lang of ['en', 'zh']) {
+    const d = DEVICES.find((x) => x.row.id === id), s = read(file(d.page, lang)), at = `${d.page} ${lang}`;
+    const title = unhtml(meta(s, /<title>([^<]*)<\/title>/)), desc = unhtml(meta(s, /<meta name="description" content="([^"]*)"/));
+    assert.ok(title.startsWith(name), `${at}: the title opens with "${name}": ${title}`);
+    assert.ok(desc.startsWith(name), `${at}: the description opens with "${name}": ${desc}`);
+    assert.ok(`${title} ${desc}`.includes(word[lang]), `${at}: says "${word[lang]}"`);
+    assert.ok(desc.includes(fact), `${at}: the description carries the fact "${fact}"`);
+    // the answer is the first thing under the h1, in the HTML, before the line that describes the page
+    const after = s.slice(s.indexOf('</h1>'));
+    const ps = [...after.matchAll(/<p class="d-answer">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+    assert.equal(ps.length, ANSWERS[id].paragraphs.length, `${at}: its paragraphs`);
+    assert.match(after, /^<\/h1>\s*<div class="hero-cols">\s*<div class="lede d-lede">\s*<p class="d-answer">/, `${at}: first under the h1`);
+    assert.ok(unhtml(ps.join(' ')).includes(lang === 'zh' ? '瀏覽器' : 'browser') || id === 'wled', `${at}: says what a browser gets`);
+    ANSWERS[id].paragraphs.forEach((p, i) => {
+      assert.ok(unhtml(ps[i]).startsWith(p[lang]), `${at}: paragraph ${i + 1}`);
+      if (lang === 'zh') assert.ok(!ZH_BAD.test(p.zh), `${at}: no ； or ——`);
+      for (const n of p.sources) assert.ok(d.record.sources[n] && ps[i].includes(`href="${d.record.sources[n].url.replace(/&/g, '&amp;')}"`), `${at}: paragraph ${i + 1} links source ${n}`);
+    });
+  }
+});
+
+test('every number in an answer is in the record or the part it describes', async () => {
+  const { ANSWERS } = await import('../tools/devices/answers.mjs');
+  for (const [id, a] of Object.entries(ANSWERS)) {
+    const d = DEVICES.find((x) => x.row.id === id);
+    // what the device is, not where it was read: urls, dates, the outline of a board and the links' file names say nothing about it
+    const { sources, size, ...rest } = d.row.from === 'hw-part' ? d.data : d.record;
+    const known = new Set((JSON.stringify([d.row.name, rest]).match(/\d+(\.\d+)?/g) || []).map(Number));
+    for (const text of [a.title, a.description, ...a.paragraphs].flatMap((x) => [x.en, x.zh]))
+      for (const n of text.match(/\d+(\.\d+)?/g) || []) assert.ok(known.has(Number(n)), `${id}: ${n} in "${text.slice(0, 60)}…" is not in its data`);
+  }
+});
+
 // ------------------------------------------------------------------ strings and the generator
 test('the string tables have one shape, and the Chinese has no ； or ——', async () => {
   const { shapeDiff } = await import('../tools/build-home.mjs');

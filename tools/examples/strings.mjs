@@ -81,6 +81,9 @@ export const STRINGS = {
       read: 'Read these lines', docs: 'In the docs', next: 'Next', last: 'That was the last one.', all: 'All examples',
       step: 'Next step', nextSame: 'Next on this route', nextRoute: 'Next route',
       p5: 'Take this input into your own p5 sketch: one line.', p5Example: 'Example 15', p5Docs: 'Docs: p5.js in one line',
+      copy: 'Copy this sketch', file: 'Download one file', copied: 'Copied', takeFailed: 'That did not work. Open sketch.js above and copy it by hand.',
+      takeNote: 'Paste it into OpenProcessing, the p5 editor or any page with p5.js. The file opens on its own. <a href="./sketch.js">sketch.js</a>',
+      source: 'Source code of this example', p5Too: 'Working in p5.js?', p5Line: 'p5.js in one line', handbook: 'All handbook chapters',
       copyright: 'Artwork credit',
     },
     p5: {
@@ -124,6 +127,9 @@ export const STRINGS = {
       read: '讀這幾行', docs: '文件裡', next: '下一個', last: '這是最後一個範例。', all: '所有範例',
       step: '下一步', nextSame: '這條路線的下一個', nextRoute: '下一條路線',
       p5: '把這個輸入帶進你自己的 p5 草圖：一行。', p5Example: '範例 15', p5Docs: '文件：p5.js 一行接上',
+      copy: '複製這張草圖', file: '下載成一個檔', copied: '已複製', takeFailed: '沒有成功。打開上面的 sketch.js，自己選取複製。',
+      takeNote: '貼進 OpenProcessing、p5 editor，或任何有 p5.js 的網頁。下載的檔可以直接打開。<a href="./sketch.js">sketch.js</a>',
+      source: '這個範例的原始碼', p5Too: '你用 p5.js？', p5Line: 'p5.js 一行接上', handbook: '手冊所有章節',
       copyright: '作品版權',
     },
     p5: {

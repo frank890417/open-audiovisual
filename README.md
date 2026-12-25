@@ -32,12 +32,13 @@ performance mode, a backstage view. This repo is that chassis.
 **Zero build step. Zero dependencies.** Clone it, run one file, you're on stage:
 
 ```bash
-git clone https://github.com/frank890417/open-audiovisual.git
+git clone --depth 1 https://github.com/frank890417/open-audiovisual.git
 cd open-audiovisual
 node serve.js          # → http://localhost:8080  (Chrome or Edge: Web MIDI + camera)
 ```
 
 Then open <http://localhost:8080/examples/01-hello-particles/> and read its `main.js`.
+One red console line is expected, `ws://localhost:7457` refused: that is the optional backstage monitor below, not started yet.
 Every example runs without hardware: an on-screen piano, QWERTY keys and a simulated performer stand in for instruments.
 
 Optional companions (each ~100 dependency-free lines, run in their own terminal):
@@ -446,7 +447,7 @@ L4 video/audio split, timeline, **Score &amp; Director**, console, backstage mon
 an MCP server, and a handbook site.
 
 <!-- facts:start (written by tools/build-examples.mjs) -->
-34 packages · 32 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1589 tests
+34 packages · 32 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1595 tests
 <!-- facts:end -->
 
 Planned ([full roadmap](docs/roadmap.md)):

@@ -13,9 +13,10 @@
 //
 // It reads docs/reference/reference.json (the dataset tools/build-reference.mjs writes from the code and the words beside it) and:
 //
-//   1. the PAGE, at 1440 and 390 wide: ?q=micLevel puts micLevel first; #micLevel lands on its card; the search box filters,
+//   1. the PAGE, at 1440 and 390 wide: ?q=micLevel puts micLevel first; #micLevel, the old address, arrives at mic-level/, and ten more old
+//      addresses (package exports, an alias) at their entries; the search box filters,
 //      "/" focuses it, a Chinese query finds an entry through its keywords; no sideways scroll. Then micLevel's own page
-//      (/docs/reference/mic-level/: an oav-p5 name's examples live on its page, the index keeps a short card): every example
+//      (/docs/reference/mic-level/: an oav-p5 name's examples live on its page, the index keeps one line): every example
 //      of the entry is there, one runs by itself when scrolled to, â–¶ Run puts a live sketch in the page
 //   2. every SKETCH example (run: 'sketch'), once per p5 version: the entry's code, with oav-p5 loaded before it as the loader line
 //      does, must run (frameCount moves, a canvas is drawn) with no page error and no console error. A fake microphone is the
@@ -136,8 +137,16 @@ const say = (ok, name, why) => { rows++; if (!ok) bad++; console.log(`${ok ? 'âœ
       // the anchor
       await page.goto(`${base}${root}#micLevel`, { waitUntil: 'load' });
       await page.waitForTimeout(900);
-      const a = await page.evaluate(() => { const e = document.getElementById('micLevel'); if (!e) return null; const b = e.getBoundingClientRect(); return { top: Math.round(b.top), h: innerHeight }; });
-      if (!a) bad1.push('#micLevel: no such anchor'); else if (a.top < 0 || a.top > a.h * 0.6) bad1.push(`#micLevel lands at y=${a.top} of ${a.h}`);
+      if (new URL(page.url()).pathname !== `${root}mic-level/`) bad1.push(`#micLevel arrives at ${page.url()}`);
+      for (const [id, to] of [['fader2', 'fader1/#fader2'], ['option-clock', 'option-clock/'], ['AudioAnalyzer', 'openav-audio/#AudioAnalyzer'], ['out-startBridge', 'openav-out/#out-startBridge'],
+        ['tdChannel', 'openav-midi/#tdChannel'], ['solveLayout', 'openav-tile/#solveLayout'], ['surface-validateLayout', 'openav-surface/#surface-validateLayout'], ['CONTRACT', 'openav-align/#CONTRACT'], ['VerifySession', 'openav-midi/#VerifySession'], ['VERSION', 'openav-core/#VERSION']]) {
+        await page.goto('about:blank');
+        await page.goto(`${base}${root}#${id}`, { waitUntil: 'load' });
+        await page.waitForTimeout(500);
+        const at = await page.evaluate((x) => { const e = document.getElementById(x); return { path: location.pathname + location.hash, top: e && Math.round(e.getBoundingClientRect().top), h: innerHeight }; }, id);
+        if (at.path !== root + to) bad1.push(`#${id} arrives at ${at.path}, not ${to}`);
+        else if (at.top === null || at.top < -40 || at.top > at.h * 0.6) bad1.push(`#${id} lands at y=${at.top} of ${at.h}`);
+      }
       await page.screenshot({ path: path.join(SHOTS, `reference-${lang}-${label}-hash.png`) });
       // typing, the "/" key, a Chinese word
       await page.goto(`${base}${root}`, { waitUntil: 'load' });
@@ -156,8 +165,8 @@ const say = (ok, name, why) => { rows++; if (!ok) bad++; console.log(`${ok ? 'âœ
       await page.waitForTimeout(300);
       if (!(await page.evaluate(() => !document.querySelector('.ref-none').hidden))) bad1.push('a query with no match shows no message');
       await page.screenshot({ path: path.join(SHOTS, `reference-${lang}-${label}-none.png`) });
-      // the live example, on micLevel's own page (tools/reference/name-page.mjs); the index carries a short card that links it
-      const card = await page.evaluate(() => { const a = document.querySelector('h3#micLevel a'); return a && a.getAttribute('href'); });
+      // the live example, on micLevel's own page (tools/reference/name-page.mjs); the index carries a line that links it
+      const card = await page.evaluate(() => { const a = document.querySelector('#micLevel h3 a'); return a && a.getAttribute('href'); });
       if (card !== 'mic-level/') bad1.push(`#micLevel's heading links ${card}, not mic-level/`);
       await page.goto(`${base}${root}mic-level/`, { waitUntil: 'load' });
       await page.waitForTimeout(500);

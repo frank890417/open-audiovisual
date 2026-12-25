@@ -17,6 +17,8 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const dirs = (rel) => fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
 const SITE = 'https://openaudiovisual.com/';
+/** What git itself says, once per path: hundreds of pages share a few hundred sources. */
+const lastDay = (() => { const m = new Map(); return (s) => { if (!m.has(s)) m.set(s, git('log', '-1', '--format=%cs', '--', s)); return m.get(s); }; })();
 const git = (...args) => { try { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
 
 /** Every generated page (not the hand-written example pages, which the examples workstream owns): { rel, html }. */
@@ -224,9 +226,9 @@ test('sitemap.xml: every url is in the register, every registered url is in the 
     const lm = b.match(/<lastmod>([^<]*)<\/lastmod>/);
     if (lm) {
       assert.match(lm[1], /^\d{4}-\d{2}-\d{2}$/, `${u.loc}: lastmod is a date`);
-      const src = u.entry.src.map((s) => git('log', '-1', '--format=%cs', '--', s)).filter(Boolean).sort().pop();
+      const src = u.entry.src.map(lastDay).filter(Boolean).sort().pop();
       assert.equal(lm[1], src, `${u.loc}: lastmod is the last commit that touched ${u.entry.src.join(', ')}`);
-    } else assert.ok(!u.entry.src.some((s) => git('log', '-1', '--format=%cs', '--', s)), `${u.loc}: a page with history has a lastmod`);
+    } else assert.ok(!u.entry.src.some(lastDay), `${u.loc}: a page with history has a lastmod`);
     const hreflangs = [...b.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => m.slice(1).join(' '));
     if (u.entry.langs.length === 2) assert.deepEqual(hreflangs, [`en ${SITE}${u.entry.path}`, `zh-Hant ${SITE}zh/${u.entry.path}`, `x-default ${SITE}${u.entry.path}`], `${u.loc}: hreflang trio`);
     else assert.deepEqual(hreflangs, [], `${u.loc}: a one-language page has no hreflang`);

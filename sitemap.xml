@@ -2801,6 +2801,482 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/oavp5-version/"/>
   </url>
   <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-align/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-align/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-align/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-align/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-align/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-align/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-align/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-align/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-audio/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-audio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-audio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-audio/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-audio/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-audio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-audio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-audio/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-chop/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-chop/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-chop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-chop/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-chop/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-chop/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-chop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-chop/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-chord/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-chord/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-chord/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-chord/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-chord/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-chord/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-chord/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-chord/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-console/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-console/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-console/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-console/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-console/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-console/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-console/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-console/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-core/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-core/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-core/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-core/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-core/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-core/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-core/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-core/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-devices/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-devices/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-devices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-devices/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-devices/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-devices/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-devices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-devices/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-dmx/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-dmx/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-dmx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-dmx/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-dmx/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-dmx/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-dmx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-dmx/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-drums/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-drums/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-drums/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-drums/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-drums/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-drums/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-drums/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-drums/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-fab/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-fab/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-fab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-fab/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-fab/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-fab/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-fab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-fab/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-hw/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-hw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-hw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-hw/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-hw/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-hw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-hw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-hw/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-keys/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-keys/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-keys/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-keys/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-keys/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-keys/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-keys/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-keys/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-leap/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-leap/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-leap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-leap/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-leap/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-leap/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-leap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-leap/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-mapping/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-mapping/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-mapping/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-mapping/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-mapping/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-mapping/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-mapping/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-mapping/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-mcp/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-mcp/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-mcp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-mcp/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-mcp/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-mcp/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-mcp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-mcp/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-midi/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-midi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-midi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-midi/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-midi/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-midi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-midi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-midi/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-monitor/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-monitor/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-monitor/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-monitor/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-osc/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-osc/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-osc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-osc/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-osc/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-osc/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-osc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-osc/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-out/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-out/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-out/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-out/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-output/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-output/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-output/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-output/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-output/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-output/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-output/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-output/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-pattern/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-pattern/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-pattern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-pattern/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-pattern/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-pattern/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-pattern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-pattern/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-pose/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-pose/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-pose/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-pose/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-pose/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-pose/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-pose/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-pose/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-record/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-record/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-record/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-record/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-record/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-record/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-record/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-record/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-relay/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-relay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-relay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-relay/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-relay/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-relay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-relay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-relay/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-remote/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-remote/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-remote/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-remote/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-remote/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-remote/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-remote/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-remote/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-score/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-score/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-score/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-score/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-score/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-score/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-score/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-score/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-show/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-show/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-show/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-show/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-show/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-show/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-show/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-show/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-sound/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-sound/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-sound/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-sound/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-sound/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-sound/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-sound/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-sound/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-stage/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-stage/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-stage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-stage/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-stage/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-stage/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-stage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-stage/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-surface/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-surface/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-surface/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-surface/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-surface/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-surface/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-surface/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-surface/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-sync/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-sync/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-sync/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-sync/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-sync/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-sync/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-sync/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-sync/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-tile/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-tile/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-tile/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-tile/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-tile/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-tile/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-tile/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-tile/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-timeline/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-timeline/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-timeline/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-timeline/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-timeline/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-timeline/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-timeline/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-timeline/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/docs/reference/openav-world-webtoe/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-world-webtoe/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-world-webtoe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-world-webtoe/"/>
+  </url>
+  <url>
+    <loc>https://openaudiovisual.com/zh/docs/reference/openav-world-webtoe/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-world-webtoe/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-world-webtoe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-world-webtoe/"/>
+  </url>
+  <url>
     <loc>https://openaudiovisual.com/docs/cheatsheet/</loc>
     <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/cheatsheet/"/>

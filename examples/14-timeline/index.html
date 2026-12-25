@@ -30,28 +30,28 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <meta name="oav-page-type" content="example" data-oav-id="14-timeline">
-<script defer src="../../assets/track.js?v=bac705389"></script>
-<script defer src="../../assets/send-bar.js?v=bac705389" data-strings="{&quot;en&quot;:{&quot;send&quot;:&quot;Send this page to your computer&quot;,&quot;copied&quot;:&quot;Link copied. Open it on your computer.&quot;,&quot;close&quot;:&quot;Close&quot;},&quot;zh&quot;:{&quot;send&quot;:&quot;把這一頁傳到電腦&quot;,&quot;copied&quot;:&quot;已複製連結，到電腦上打開。&quot;,&quot;close&quot;:&quot;關閉&quot;}}"></script>
+<script defer src="../../assets/track.js?v=874841dd7"></script>
+<script defer src="../../assets/send-bar.js?v=874841dd7" data-strings="{&quot;en&quot;:{&quot;send&quot;:&quot;Send this page to your computer&quot;,&quot;copied&quot;:&quot;Link copied. Open it on your computer.&quot;,&quot;close&quot;:&quot;Close&quot;},&quot;zh&quot;:{&quot;send&quot;:&quot;把這一頁傳到電腦&quot;,&quot;copied&quot;:&quot;已複製連結，到電腦上打開。&quot;,&quot;close&quot;:&quot;關閉&quot;}}"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"WebPage","@id":"https://openaudiovisual.com/examples/14-timeline/#webpage","url":"https://openaudiovisual.com/examples/14-timeline/","name":"Timeline · open-audiovisual example","description":"Automation you can see: five lanes of keyframe curves drive a ring of light, scenes cut it, cues fire one-shot flashes. Runs in the browser, no hardware needed.","inLanguage":["en","zh-Hant"],"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"about":{"@id":"https://openaudiovisual.com/#software"},"mainEntity":{"@id":"https://openaudiovisual.com/examples/14-timeline/#code"},"breadcrumb":{"@id":"https://openaudiovisual.com/examples/14-timeline/#breadcrumb"},"significantLink":"https://openaudiovisual.com/examples/18-p5-drums/"},{"@type":"SoftwareSourceCode","@id":"https://openaudiovisual.com/examples/14-timeline/#code","name":"Timeline (open-audiovisual example 14)","url":"https://github.com/frank890417/open-audiovisual/tree/main/examples/14-timeline","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","isPartOf":{"@id":"https://openaudiovisual.com/#software"},"author":{"@id":"https://cheyuwu.com/#person"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/examples/14-timeline/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://openaudiovisual.com/examples/"},{"@type":"ListItem","position":3,"name":"Timeline","item":"https://openaudiovisual.com/examples/14-timeline/"}]}]}</script>
-<link rel="stylesheet" href="../../assets/examples/guide.css?v=bac705389">
+<link rel="stylesheet" href="../../assets/examples/guide.css?v=874841dd7">
 <!-- /oav:head -->
 <script type="importmap">
 {
   "imports": {
-    "@openav/core": "../../packages/core/index.js?v=bac705389",
-    "@openav/midi": "../../packages/midi/index.js?v=bac705389",
-    "@openav/keys": "../../packages/keys/index.js?v=bac705389",
-    "@openav/chord": "../../packages/chord/index.js?v=bac705389",
-    "@openav/audio": "../../packages/audio/index.js?v=bac705389",
-    "@openav/pose": "../../packages/pose/index.js?v=bac705389",
-    "@openav/sound": "../../packages/sound/index.js?v=bac705389",
-    "@openav/mapping": "../../packages/mapping/index.js?v=bac705389",
-    "@openav/timeline": "../../packages/timeline/index.js?v=bac705389",
-    "@openav/stage": "../../packages/stage/index.js?v=bac705389",
-    "@openav/console": "../../packages/console/index.js?v=bac705389",
-    "@openav/monitor": "../../packages/monitor/index.js?v=bac705389",
-    "@openav/show": "../../packages/show/index.js?v=bac705389",
-    "@openav/world-webtoe": "../../packages/world-webtoe/index.js?v=bac705389"
+    "@openav/core": "../../packages/core/index.js?v=874841dd7",
+    "@openav/midi": "../../packages/midi/index.js?v=874841dd7",
+    "@openav/keys": "../../packages/keys/index.js?v=874841dd7",
+    "@openav/chord": "../../packages/chord/index.js?v=874841dd7",
+    "@openav/audio": "../../packages/audio/index.js?v=874841dd7",
+    "@openav/pose": "../../packages/pose/index.js?v=874841dd7",
+    "@openav/sound": "../../packages/sound/index.js?v=874841dd7",
+    "@openav/mapping": "../../packages/mapping/index.js?v=874841dd7",
+    "@openav/timeline": "../../packages/timeline/index.js?v=874841dd7",
+    "@openav/stage": "../../packages/stage/index.js?v=874841dd7",
+    "@openav/console": "../../packages/console/index.js?v=874841dd7",
+    "@openav/monitor": "../../packages/monitor/index.js?v=874841dd7",
+    "@openav/show": "../../packages/show/index.js?v=874841dd7",
+    "@openav/world-webtoe": "../../packages/world-webtoe/index.js?v=874841dd7"
   }
 }
 </script>
@@ -82,6 +82,7 @@
   <div class="g-body" id="g-body">
     <h1 id="g-title"><span lang="en">Timeline</span><span lang="zh-Hant">時間軸</span></h1>
     <p class="g-teaches"><span lang="en">Automation you can see: five lanes of keyframe curves drive a ring of light, scenes cut it, cues fire one-shot flashes.</span><span lang="zh-Hant">看得見的自動化。五條關鍵影格曲線帶動一圈光點，場景負責切換，cue 觸發一次性的閃光。</span></p>
+    <p class="g-take"><a class="g-source" href="https://github.com/frank890417/open-audiovisual/tree/main/examples/14-timeline" rel="noopener" data-oav-link="github"><span lang="en">Source code of this example ↗</span><span lang="zh-Hant">這個範例的原始碼 ↗</span></a></p>
     <h2><span lang="en">Try these three things</span><span lang="zh-Hant">試試這三件事</span></h2>
         <ol class="g-try" lang="en"><li>It plays as soon as it opens: watch the playhead run over five lanes of curves; scenes cut, and ◆ cues fire flashes and ripples. Space pauses, Space again goes on.</li><li>Drag a knob: it takes over from its lane (the amber dot is where you took it, the hollow one is where the curve would be).</li><li>Press ● to arm recording, play, move a knob, then press ● again (or ↩): the move is written into the lane as new keyframes.</li></ol>
         <ol class="g-try" lang="zh-Hant"><li>一打開就自己播：看播放頭走過五條曲線，場景切換，◆ cue 放出閃光與漣漪。按空白鍵暫停，再按一次繼續。</li><li>拖動一個旋鈕：它從曲線手上接手（琥珀色圓點是你接手的位置，空心圓點是曲線原本會在的位置）。</li><li>按 ● 準備錄製，播放時轉動旋鈕，再按一次 ●（或 ↩）：你的動作會寫成這條曲線上的新關鍵影格。</li></ol>
@@ -92,15 +93,16 @@
     <p class="g-row g-p5"><span lang="en"><b>Take this input into your own p5 sketch: one line.</b></span><span lang="zh-Hant"><b>把這個輸入帶進你自己的 p5 草圖：一行。</b></span> <span lang="en"><a href="../../examples/15-p5-one-line/" data-oav-event="next_step" data-oav-to="example">Example 15</a> · <a href="../../p5/" data-oav-event="next_step" data-oav-to="p5">Docs: p5.js in one line</a></span><span lang="zh-Hant"><a href="../../examples/15-p5-one-line/" data-oav-event="next_step" data-oav-to="example">範例 15</a> · <a href="../../zh/p5/" data-oav-event="next_step" data-oav-to="p5">文件：p5.js 一行接上</a></span></p>
     <p class="g-row"><span lang="en"><b>In the docs:</b> <a href="../../docs/show-control/#show-control-timeline" data-oav-event="next_step" data-oav-to="docs">Timeline</a></span><span lang="zh-Hant"><b>文件裡：</b><a href="../../zh/docs/show-control/#show-control-timeline" data-oav-event="next_step" data-oav-to="docs">時間軸</a></span></p>
     <p class="g-next"><span lang="en"><b>Next on this route:</b> <a href="../../examples/18-p5-drums/" data-oav-event="next_step" data-oav-to="example">18 p5 drums and bars →</a></span><span lang="zh-Hant"><b>這條路線的下一個：</b><a href="../../examples/18-p5-drums/" data-oav-event="next_step" data-oav-to="example">18 p5 鼓機與小節 →</a></span>
-    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span></p>
+    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span>
+    <span lang="en"><a href="../../docs/" data-oav-event="next_step" data-oav-to="docs">All handbook chapters</a></span><span lang="zh-Hant"><a href="../../zh/docs/" data-oav-event="next_step" data-oav-to="docs">手冊所有章節</a></span></p>
     
   </div>
 </aside>
-<script src="../../assets/examples/guide.js?v=bac705389"></script>
+<script src="../../assets/examples/guide.js?v=874841dd7"></script>
 <!-- /oav:guide -->
 <div id="left"><div id="stage"></div><div id="tl"></div></div>
 <div id="side"></div>
-<script type="module" src="./main.js?v=bac705389"></script>
+<script type="module" src="./main.js?v=874841dd7"></script>
 <noscript>A timeline you can see: five keyframe lanes (linear, eased and stepped curves) drive a ring of light, four scenes cut it, cues fire one-shot flashes and ripples, the playhead scrubs, and any knob you move takes over from the curve. Record a knob move to write a new curve.</noscript>
 </body>
 </html>

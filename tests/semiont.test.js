@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ORGANS, signals, uncheckedItems, othersCommits, summarizeScores } from '../semiont/signals.mjs';
+import { MACHINES, CONTROLLER_PAGE, FUNNEL, windows, requests, fold, traffic } from '../semiont/traffic.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -67,6 +68,52 @@ test('completeness: per kind, the rules missed most, from the page standard scor
   assert.deepEqual(s.byKind.model, { pages: 2, average: 85, passMust: 1 });
   assert.equal(s.topMissing[0].id, 'all.og-own');
   assert.equal(s.topMissing[0].pages, 2);
+});
+
+test('traffic: the windows are two runs of 28 days that touch and do not overlap', () => {
+  assert.deepEqual(windows('2026-12-24'), { now: { startDate: '2026-11-27', endDate: '2026-12-24' }, before: { startDate: '2026-10-30', endDate: '2026-11-26' } });
+  for (const bad of [undefined, 'yesterday', '2026-13-45']) assert.throws(() => windows(bad), /not a day/);
+});
+
+test('traffic: surface asks for everyone, net and the controller funnel leave the machines out', () => {
+  const q = requests(windows('2026-12-24'));
+  assert.equal(q['surface.now'].dimensionFilter, undefined);
+  for (const [name, r] of Object.entries(q)) {
+    if (name.startsWith('surface.')) continue;
+    const s = JSON.stringify(r.dimensionFilter);
+    for (const [field, values] of Object.entries(MACHINES)) assert.ok(s.includes(JSON.stringify({ notExpression: { filter: { fieldName: field, inListFilter: { values } } } })), `${name} leaves out ${field}`);
+  }
+  assert.ok(JSON.stringify(q['controllers.now.played']).includes('oav_controller_play'));
+  const page = new RegExp(`^${CONTROLLER_PAGE}$`);
+  for (const p of ['/controllers/akai-lpd8/', '/zh/controllers/akai-lpd8/']) assert.match(p, page);
+  for (const p of ['/controllers/', '/zh/controllers/', '/docs/controllers/']) assert.doesNotMatch(p, page);
+});
+
+test('traffic: the funnel counts events the site really sends', () => {
+  const track = read('assets/track.js');
+  for (const e of Object.values(FUNNEL).flat()) assert.match(track, new RegExp(`//   ${e}\\b`), e);
+});
+
+test('traffic: GA4 answers fold into two columns and a funnel; an empty report is zero, a missing one is an error', () => {
+  const asked = requests(windows('2026-12-24'));
+  const row = (...v) => ({ kind: 'analyticsData#runReport', rows: [{ metricValues: v.map((x) => ({ value: String(x) })) }] });
+  const answers = Object.fromEntries(Object.keys(asked).map((k) => [k, { kind: 'analyticsData#runReport' }]));
+  Object.assign(answers, { 'surface.now': row(900, 800, 70), 'net.now': row(300, 250, 60), 'controllers.now.visitors': row(40), 'controllers.now.played': row(9), 'controllers.now.copied': row(3) });
+  const t = fold(asked, answers);
+  assert.deepEqual(t.surface.now, { sessions: 900, activeUsers: 800, engagedSessions: 70 });
+  assert.equal(t.net.now.sessions, 300);
+  assert.deepEqual(t.net.before, { sessions: 0, activeUsers: 0, engagedSessions: 0 });
+  assert.deepEqual(t.controllers.now, { visitors: 40, played: 9, copied: 3, exported: 0, took: 0, sentToDesktop: 0, nextStep: 0 });
+  delete answers['controllers.now.nextStep'];
+  assert.throws(() => fold(asked, answers), /nextStep/);
+});
+
+test('traffic: without the key it is reported missing, and the note does not say where the key was looked for', async () => {
+  const notes = [];
+  assert.equal(await traffic(notes, { env: {} }), null);
+  assert.equal(await traffic(notes, { env: { OAV_GA_KEY: '/somewhere/private.json', OAV_GA_PROPERTY: '1' } }), null);
+  assert.equal(notes.length, 2);
+  assert.doesNotMatch(notes.join(), /somewhere/);
 });
 
 test('signals --offline answers from the checkout alone', async () => {
