@@ -14,7 +14,7 @@
 import { createShow } from '@openav/show';
 import { createCanvas } from '@openav/stage';
 import { loadSong } from '@openav/audio';
-import { renderTune, BPM } from './tune.js?v=ec41e332f';
+import { renderTune, BPM } from './tune.js?v=9dcf21a3a';
 
 const q = new URLSearchParams(location.search), TAU = Math.PI * 2;
 const COLORS = { low: '#ff7a3d', mid: '#ffd166', high: '#7cc7ff' };

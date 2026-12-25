@@ -19,8 +19,8 @@
 // Not here: an Enttec Open DMX or any bare FTDI cable (the computer has to time the DMX break itself, which a page cannot
 // do reliably), RDM, Art-Net discovery.
 
-import { encodeEnttecDmx } from './protocol/enttec.js?v=ec41e332f';
-import { FlashGuard, ChannelFlashGuard, universeList } from './flash-guard.js?v=ec41e332f';
+import { encodeEnttecDmx } from './protocol/enttec.js?v=9dcf21a3a';
+import { FlashGuard, ChannelFlashGuard, universeList } from './flash-guard.js?v=9dcf21a3a';
 
 const SLOTS = 512;
 const FRAME_MS = 25;            // 40 Hz at most to a serial widget

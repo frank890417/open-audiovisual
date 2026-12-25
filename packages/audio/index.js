@@ -25,19 +25,19 @@
 //
 // A song you already have does not need a detector: loadSong() (song.js) reads it before it plays.
 
-export { Song, loadSong } from './song.js?v=ec41e332f';
-export { analyzeSong, analyzeSongAsync, checkSongMap, SONG_MAP_FORMAT } from './analyze.js?v=ec41e332f';
-export { HeardClock } from './heard.js?v=ec41e332f';
-export { KnockDetector, Together } from './knock.js?v=ec41e332f';
+export { Song, loadSong } from './song.js?v=9dcf21a3a';
+export { analyzeSong, analyzeSongAsync, checkSongMap, SONG_MAP_FORMAT } from './analyze.js?v=9dcf21a3a';
+export { HeardClock } from './heard.js?v=9dcf21a3a';
+export { KnockDetector, Together } from './knock.js?v=9dcf21a3a';
 
-import { KnockDetector, knockBands } from './knock.js?v=ec41e332f';
+import { KnockDetector, knockBands } from './knock.js?v=9dcf21a3a';
 
 const HIT_RISE = 5, HIT_GATE = 0.12;   // hits: 'rise'. How many dB a band must climb, and the level (of the byte scale) below which it is only noise
 
 export class AudioAnalyzer {
   /**
    * @param {object} opts
-   * @param {import('../core/src/signals.js?v=ec41e332f').Signals} [opts.signals]
+   * @param {import('../core/src/signals.js?v=9dcf21a3a').Signals} [opts.signals]
    * @param {number} [opts.fftSize=2048]
    * @param {number} [opts.smooth=0.7] rms smoothing 0..1 (higher = smoother)
    * @param {'floor'|'rise'} [opts.hits='floor'] how kick, snare and hat are found. 'floor': louder than the band's recent average (what
