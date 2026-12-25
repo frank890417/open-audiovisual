@@ -215,7 +215,7 @@ import { webtoeWorld } from '@openav/world-webtoe';
 
 const world = webtoeWorld({
   name: 'garden-patch',
-  project: new URL('./garden.webtoe.json', location.href).href,   // the app fetches it: CORS must allow it
+  project: new URL('./garden.webtoe.json', location.href).href,   // a file beside your page
   params: [
     { key: 'speed', min: 0, max: 1, def: 0.5 },
     { key: 'hue', min: 0, max: 360, def: 205 },
@@ -225,7 +225,10 @@ const world = webtoeWorld({
 ```
 
 Options: `name` (default `'webtoe'`), `app` (default
-`https://webtoe.openaudiovisual.com/`), `project`, `params`, `extra`.
+`https://webtoe.openaudiovisual.com/`), `project`, `params`, `extra`. On a published
+`https://` page the app fetches `project` itself, so a patch on another origin needs CORS
+headers. On `node serve.js` your page reads the file and hands it over, because a browser
+does not let the https app open `http://localhost`.
 
 ### DOM, SVG, video
 

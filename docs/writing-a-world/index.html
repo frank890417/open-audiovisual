@@ -304,7 +304,7 @@ params are posted into it, and any patch parameter written as
 
 <span class="tk">const</span> world = webtoeWorld({
   name: <span class="ts">'garden-patch'</span>,
-  project: <span class="tk">new</span> URL(<span class="ts">'./garden.webtoe.json'</span>, location.href).href,   <span class="tc">// the app fetches it: CORS must allow it</span>
+  project: <span class="tk">new</span> URL(<span class="ts">'./garden.webtoe.json'</span>, location.href).href,   <span class="tc">// a file beside your page</span>
   params: [
     { key: <span class="ts">'speed'</span>, min: 0, max: 1, def: 0.5 },
     { key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 205 },
@@ -312,7 +312,10 @@ params are posted into it, and any patch parameter written as
   <span class="tc">// extra: (state, out) =&gt; { out.hueRad = state.hue * Math.PI / 180; },   // derive more ext() values</span>
 });</code></pre></div>
 <p>Options: <code>name</code> (default <code>'webtoe'</code>), <code>app</code> (default
-<code>https://webtoe.openaudiovisual.com/</code>), <code>project</code>, <code>params</code>, <code>extra</code>.</p>
+<code>https://webtoe.openaudiovisual.com/</code>), <code>project</code>, <code>params</code>, <code>extra</code>. On a published
+<code>https://</code> page the app fetches <code>project</code> itself, so a patch on another origin needs CORS
+headers. On <code>node serve.js</code> your page reads the file and hands it over, because a browser
+does not let the https app open <code>http://localhost</code>.</p>
 <h3 id="writing-a-world-dom-svg-video">DOM, SVG, video<a class="anchor" href="#writing-a-world-dom-svg-video" aria-label="Link to this section">#</a></h3>
 <p>Anything you append to <code>container</code> is fine. The stage only calls your functions.</p>
 <h2 id="writing-a-world-several-worlds-in-one-show">Several worlds in one show<a class="anchor" href="#writing-a-world-several-worlds-in-one-show" aria-label="Link to this section">#</a></h2>

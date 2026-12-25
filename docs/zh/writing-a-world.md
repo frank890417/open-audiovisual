@@ -187,7 +187,7 @@ import { webtoeWorld } from '@openav/world-webtoe';
 
 const world = webtoeWorld({
   name: 'garden-patch',
-  project: new URL('./garden.webtoe.json', location.href).href,   // the app fetches it: CORS must allow it
+  project: new URL('./garden.webtoe.json', location.href).href,   // a file beside your page
   params: [
     { key: 'speed', min: 0, max: 1, def: 0.5 },
     { key: 'hue', min: 0, max: 360, def: 205 },
@@ -196,7 +196,7 @@ const world = webtoeWorld({
 });
 ```
 
-選項：`name`（預設 `'webtoe'`）、`app`（預設 `https://webtoe.openaudiovisual.com/`）、`project`、`params`、`extra`。
+選項：`name`（預設 `'webtoe'`）、`app`（預設 `https://webtoe.openaudiovisual.com/`）、`project`、`params`、`extra`。已經上線的 `https://` 頁面，由 app 自己去抓 `project`，所以放在別的來源的節點網路要有 CORS 標頭。用 `node serve.js` 開的頁面，由你的頁面讀檔再交給 app，因為瀏覽器不讓 https 的 app 打開 `http://localhost`。
 
 ### DOM、SVG、影片
 

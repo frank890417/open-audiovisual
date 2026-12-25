@@ -320,6 +320,8 @@ projection window visible, on its own screen, in fullscreen (<kbd>F</kbd>).</p>
 point the script tags, the import map or the module options (<code>toneEngine({ cdn })</code>,
 <code>webtoeWorld({ app })</code>) at local copies.</p>
 <h2 id="troubleshooting-the-port-is-already-in-use">The port is already in use<a class="anchor" href="#troubleshooting-the-port-is-already-in-use" aria-label="Link to this section">#</a></h2>
+<p><code>port 8080 is already in use</code> means another copy is still running, often in a terminal you forgot. Stop it there with
+<kbd>Ctrl</kbd>+<kbd>C</kbd>, or use the port the message suggests:</p>
 <p><code>node serve.js 8081</code> serves on another port, and the OSC bridge takes one too:
 <code>node packages/osc/bridges/osc-bridge.js 7470</code> (then <code>new OscOut('http://127.0.0.1:7470')</code>).
 The backstage monitor is the exception: a <code>createShow()</code> page streams to

@@ -105,6 +105,12 @@ function encodeFrame(payload, opcode = 1) {
   return Buffer.concat([head, data]);
 }
 
+server.on('error', (e) => {
+  console.error(e.code === 'EADDRINUSE'
+    ? `[monitor] port ${PORT} is already in use: another monitor may still be running (look at http://localhost:${PORT}/).\n[monitor] Stop it, or see "The port is already in use" in docs/troubleshooting.md.`
+    : `[monitor] the monitor could not start: ${e.message}`);
+  process.exit(1);
+});
 server.listen(PORT, () => {
   console.log(`[monitor] ws+http on :${PORT} — backstage page: http://localhost:${PORT}/`);
   console.log(`[monitor] LAN devices: http://<this-machine-ip>:${PORT}/`);

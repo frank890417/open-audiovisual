@@ -66,6 +66,12 @@ const server = http.createServer((req, res) => {
   res.writeHead(404); res.end();
 });
 
+server.on('error', (e) => {
+  console.error(e.code === 'EADDRINUSE'
+    ? `[osc-bridge] port ${httpPort} is already in use: another osc-bridge may still be running.\n[osc-bridge] Stop it, or use another port: node packages/osc/bridges/osc-bridge.js ${Number(httpPort) + 1}`
+    : `[osc-bridge] the bridge could not start: ${e.message}`);
+  process.exit(1);
+});
 server.listen(Number(httpPort), () => {
   console.log(`[osc-bridge] http :${httpPort} → udp ${host}:${udpPort}`);
 });

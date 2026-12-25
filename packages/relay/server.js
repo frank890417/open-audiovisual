@@ -79,5 +79,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     res.writeHead(404); res.end();
   });
   const relay = attachRelay(server, { log: (s) => console.log('[relay]', s) });
+  server.on('error', (e) => {
+    console.error(e.code === 'EADDRINUSE'
+      ? `[relay] port ${PORT} is already in use: another relay may still be running.\n[relay] Stop it, or use another port: node packages/relay/server.js ${PORT + 1}`
+      : `[relay] the relay could not start: ${e.message}`);
+    process.exit(1);
+  });
   server.listen(PORT, HOST, () => console.log(`[relay] ws on ${HOST || '*'}:${PORT}/relay  (health: /health)`));
 }

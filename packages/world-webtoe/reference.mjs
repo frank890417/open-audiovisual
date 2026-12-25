@@ -21,8 +21,8 @@ export default {
       },
       {
         name: 'project', type: 'String | null', optional: true, default: 'null',
-        en: 'The address of a `.webtoe.json` patch file. It is handed to the app as `?project=<address>`, and the app fetches it, so the file\'s server must allow the app\'s origin (CORS). Make the address absolute, for example `new URL(\'./garden.webtoe.json\', location.href).href`.',
-        zh: '`.webtoe.json` 節點圖檔案的網址。它會用 `?project=<網址>` 交給應用程式，由應用程式去抓，所以檔案所在的伺服器必須允許應用程式的來源（CORS）。請寫成絕對網址，例如 `new URL(\'./garden.webtoe.json\', location.href).href`。',
+        en: 'The address of a `.webtoe.json` patch file. On an `https://` page it is handed to the app as `?project=<address>`, and the app fetches it, so the file\'s server must allow the app\'s origin (CORS). On an `http://` page, such as `node serve.js`, this page reads the file and posts its text to the app, because a browser does not let the https app open `http://localhost`. Make the address absolute, for example `new URL(\'./garden.webtoe.json\', location.href).href`.',
+        zh: '`.webtoe.json` 節點圖檔案的網址。在 `https://` 的頁面上，它會用 `?project=<網址>` 交給應用程式，由應用程式去抓，所以檔案所在的伺服器必須允許應用程式的來源（CORS）。在 `http://` 的頁面上，例如 `node serve.js`，由這一頁讀檔，再把內容送給應用程式，因為瀏覽器不讓 https 的應用程式打開 `http://localhost`。請寫成絕對網址，例如 `new URL(\'./garden.webtoe.json\', location.href).href`。',
       },
       {
         name: 'params', type: 'Array', optional: true, default: '[]',
@@ -46,8 +46,8 @@ export default {
         zh: '[WebToe](https://webtoe.openaudiovisual.com/) 是姊妹專案：一個網頁原生、以節點為基礎的資料流引擎，講的是 TouchDesigner 的語言。`webtoeWorld()` 把它的應用程式嵌進一個填滿舞台的 iframe（帶著 `allow="camera; microphone"`），每個畫面把解析後的參數用 `{ type: \'webtoe:ext\', values }` 送進 iframe。節點圖裡，任何寫成 `ext(\'name\', fallback)` 的參數，都會跟著名為 `name` 的值走，在值抵達之前用 `fallback`。',
       },
       {
-        en: 'The contract stays pure: the world reads params and never inputs. Which knob, hand or timeline drives `speed` is the mapper\'s business, as for any world. To send less, the world posts only when at least one value differs from the last post.',
-        zh: '約定維持純粹：世界讀的是參數，從不讀輸入。是哪個旋鈕、手或時間軸在驅動 `speed`，是映射的事，跟任何世界一樣。為了少送一點，世界只在至少有一個值跟上一次送出的不同時才會送。',
+        en: 'The contract stays pure: the world reads params and never inputs. Which knob, hand or timeline drives `speed` is the mapper\'s business, as for any world. To send less, the world posts only when at least one value differs from the last post, and once more when the app has loaded.',
+        zh: '約定維持純粹：世界讀的是參數，從不讀輸入。是哪個旋鈕、手或時間軸在驅動 `speed`，是映射的事，跟任何世界一樣。為了少送一點，世界只在至少有一個值跟上一次送出的不同時才會送，應用程式載入完成時會再送一次。',
       },
     ],
     needs: {
@@ -58,12 +58,6 @@ export default {
       {
         en: 'The message goes to the iframe with the target origin `*`, so any page the iframe happens to be showing receives the values. If you point `app` at a site you do not trust, it can read your params.',
         zh: '訊息是用目標來源 `*` 送給 iframe，所以 iframe 當時顯示的任何頁面都收得到這些值。如果你把 `app` 指向你不信任的網站，它就能讀到你的參數。',
-      },
-    ],
-    tbd: [
-      {
-        en: 'Not run against the real WebToe app here (the examples use a stand-in page, with no network). Because a value is only posted when it changed, a patch that finishes loading after the first frame may not receive values that never move again until one of them changes; whether that happens with the live app was not checked.',
-        zh: '這裡沒有對真正的 WebToe 應用程式跑過（範例用的是一個代替的頁面，不需要網路）。因為值只有在改變時才會送出，在第一個畫面之後才載入完成的節點圖，對於之後再也不動的值，可能要等到其中一個值改變才會收到。真正的應用程式會不會發生這種情況，沒有查證。',
       },
     ],
     examples: [
@@ -90,7 +84,7 @@ import { webtoeWorld } from '@openav/world-webtoe';
 
 const world = webtoeWorld({
   name: 'garden-patch',
-  project: new URL('./garden.webtoe.json', location.href).href,   // the app fetches it: CORS must allow it
+  project: new URL('./garden.webtoe.json', location.href).href,   // a file beside your page
   params: [
     { key: 'speed', min: 0, max: 1, def: 0.5 },
     { key: 'hue', min: 0, max: 360, def: 205 },

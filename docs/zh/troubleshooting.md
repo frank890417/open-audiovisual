@@ -146,6 +146,8 @@ p5（範例 05、06）、Tone.js（聲音）、MediaPipe（手、身體）和 We
 
 ## 連接埠已經被佔用
 
+看到 `port 8080 is already in use`，表示還有另一份在跑，常常是在你忘了關的終端機裡。到那裡按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 停掉，或照訊息建議的換一個埠：
+
 `node serve.js 8081` 會改用另一個埠，OSC 橋接也接受埠號參數：`node packages/osc/bridges/osc-bridge.js 7470`（再用 `new OscOut('http://127.0.0.1:7470')`）。後台監看是例外：用 `createShow()` 做的頁面，除非你另外指定，否則會串流到自己主機的 7457 埠，所以要把這個埠空出來，或用 `createShow({ monitor: { url: 'ws://host:7460' } })` 指到別處（自己組裝的演出則是 `new MonitorFeed({ url: 'ws://host:7460' })`），再用 `node packages/monitor/server.js 7460` 啟動中繼。
 
 ## 輸出視窗打不開，或一直是黑的

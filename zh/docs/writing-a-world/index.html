@@ -276,14 +276,14 @@
 
 <span class="tk">const</span> world = webtoeWorld({
   name: <span class="ts">'garden-patch'</span>,
-  project: <span class="tk">new</span> URL(<span class="ts">'./garden.webtoe.json'</span>, location.href).href,   <span class="tc">// the app fetches it: CORS must allow it</span>
+  project: <span class="tk">new</span> URL(<span class="ts">'./garden.webtoe.json'</span>, location.href).href,   <span class="tc">// a file beside your page</span>
   params: [
     { key: <span class="ts">'speed'</span>, min: 0, max: 1, def: 0.5 },
     { key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 205 },
   ],
   <span class="tc">// extra: (state, out) =&gt; { out.hueRad = state.hue * Math.PI / 180; },   // derive more ext() values</span>
 });</code></pre></div>
-<p>選項：<code>name</code>（預設 <code>'webtoe'</code>）、<code>app</code>（預設 <code>https://webtoe.openaudiovisual.com/</code>）、<code>project</code>、<code>params</code>、<code>extra</code>。</p>
+<p>選項：<code>name</code>（預設 <code>'webtoe'</code>）、<code>app</code>（預設 <code>https://webtoe.openaudiovisual.com/</code>）、<code>project</code>、<code>params</code>、<code>extra</code>。已經上線的 <code>https://</code> 頁面，由 app 自己去抓 <code>project</code>，所以放在別的來源的節點網路要有 CORS 標頭。用 <code>node serve.js</code> 開的頁面，由你的頁面讀檔再交給 app，因為瀏覽器不讓 https 的 app 打開 <code>http://localhost</code>。</p>
 <h3 id="writing-a-world-dom-svg-video">DOM、SVG、影片<a class="anchor" href="#writing-a-world-dom-svg-video" aria-label="這一節的連結">#</a></h3>
 <p>任何東西加進 <code>container</code> 都可以。舞台只負責呼叫你的函式。</p>
 <h2 id="writing-a-world-several-worlds-in-one-show">一場演出裡的多個世界<a class="anchor" href="#writing-a-world-several-worlds-in-one-show" aria-label="這一節的連結">#</a></h2>

@@ -432,7 +432,7 @@ L4 video/audio split, timeline, **Score &amp; Director**, console, backstage mon
 **oav-p5** (sound, a drum machine with one line of rhythm, recording, TouchDesigner-style lag, Strudel side by side),
 an MCP server, and a handbook site.
 
-34 packages · 31 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1528 tests
+34 packages · 31 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1539 tests
 
 Planned ([full roadmap](docs/roadmap.md)):
 
@@ -1468,7 +1468,7 @@ import { webtoeWorld } from '@openav/world-webtoe';
 
 const world = webtoeWorld({
   name: 'garden-patch',
-  project: new URL('./garden.webtoe.json', location.href).href,   // the app fetches it: CORS must allow it
+  project: new URL('./garden.webtoe.json', location.href).href,   // a file beside your page
   params: [
     { key: 'speed', min: 0, max: 1, def: 0.5 },
     { key: 'hue', min: 0, max: 360, def: 205 },
@@ -1478,7 +1478,10 @@ const world = webtoeWorld({
 ```
 
 Options: `name` (default `'webtoe'`), `app` (default
-`https://webtoe.openaudiovisual.com/`), `project`, `params`, `extra`.
+`https://webtoe.openaudiovisual.com/`), `project`, `params`, `extra`. On a published
+`https://` page the app fetches `project` itself, so a patch on another origin needs CORS
+headers. On `node serve.js` your page reads the file and hands it over, because a browser
+does not let the https app open `http://localhost`.
 
 ### DOM, SVG, video
 
@@ -6966,6 +6969,9 @@ point the script tags, the import map or the module options (`toneEngine({ cdn }
 `webtoeWorld({ app })`) at local copies.
 
 ## The port is already in use
+
+`port 8080 is already in use` means another copy is still running, often in a terminal you forgot. Stop it there with
+Ctrl+C, or use the port the message suggests:
 
 `node serve.js 8081` serves on another port, and the OSC bridge takes one too:
 `node packages/osc/bridges/osc-bridge.js 7470` (then `new OscOut('http://127.0.0.1:7470')`).

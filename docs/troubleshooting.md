@@ -234,6 +234,9 @@ point the script tags, the import map or the module options (`toneEngine({ cdn }
 
 ## The port is already in use
 
+`port 8080 is already in use` means another copy is still running, often in a terminal you forgot. Stop it there with
+<kbd>Ctrl</kbd>+<kbd>C</kbd>, or use the port the message suggests:
+
 `node serve.js 8081` serves on another port, and the OSC bridge takes one too:
 `node packages/osc/bridges/osc-bridge.js 7470` (then `new OscOut('http://127.0.0.1:7470')`).
 The backstage monitor is the exception: a `createShow()` page streams to

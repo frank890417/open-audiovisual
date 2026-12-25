@@ -17,9 +17,10 @@ function setup() {
   textFont('monospace');   // one family name: p5 reads a CSS list as a single (missing) font and falls back to serif
 }
 
-// Strudel 的每個音：音高決定顏色和位置，力度決定大小
+// 每個音：音高決定顏色和位置，力度決定大小。🎹 面板打開時會蓋住下半，圓就改從面板上緣冒出來
 function notePressed(n, v) {
-  drops.push({ x: map(n % 24, 0, 23, width * 0.15, width * 0.85), y: height * 0.75, r: 30 + v * 90, h: (n * 29) % 360, life: 1 });
+  const panel = document.getElementById('oav-p5-panel'), top = panel && panel.offsetHeight ? panel.getBoundingClientRect().top : height;
+  drops.push({ x: map(n % 24, 0, 23, width * 0.15, width * 0.85), y: top > height * 0.3 ? min(height * 0.75, top - 20) : height * 0.75, r: 30 + v * 90, h: (n * 29) % 360, life: 1 });
 }
 
 function draw() {

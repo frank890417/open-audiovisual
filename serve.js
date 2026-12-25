@@ -20,6 +20,10 @@ import { fileURLToPath } from 'node:url';
 import { attachRelay } from './packages/relay/server.js';
 
 const PORT = Number(process.argv[2] || 8080);
+if (!Number.isInteger(PORT) || PORT < 0 || PORT > 65535) {
+  console.error(`[openav] "${process.argv[2]}" is not a port number. Try: node serve.js 8081`);
+  process.exit(1);
+}
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -69,6 +73,13 @@ const server = http.createServer((req, res) => {
   });
 });
 attachRelay(server);          // ws://host:PORT/relay — room relay for phones/iPads (zero-dep)
+// the two starts that fail in a classroom: say what to type next, not a stack trace
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') console.error(`[openav] port ${PORT} is already in use: another "node serve.js" may still be running.\n[openav] Stop it (Ctrl+C in its terminal), or use another port: node serve.js ${PORT < 65535 ? PORT + 1 : 8080}`);
+  else if (e.code === 'EACCES') console.error(`[openav] this system does not allow port ${PORT}. Use one above 1024: node serve.js 8080`);
+  else console.error(`[openav] the server could not start: ${e.message}`);
+  process.exit(1);
+});
 server.listen(PORT, () => {
   console.log(`[openav] http://localhost:${PORT} — use Chrome for WebMIDI`);
   const ip = lanAddresses()[0];
