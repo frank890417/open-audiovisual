@@ -54,11 +54,11 @@ test('every controller page: the row is in the HTML, hidden, under the faceplate
 // ---------------------------------------------------------------------------- the sketch follows the device
 /** oav-p5 as this sketch's loader line loads it, then the sketch, with a p5 that only writes down what was drawn. */
 function run(code, profile) {
-  const drawn = { bg: 0, circles: [] };
+  const drawn = { bg: 0, circles: [], low: 0 };
   const win = {
     console: { info() {}, warn() {}, error() {} }, navigator: {}, location: { search: '' }, URL, URLSearchParams, Promise, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
     OAV_P5: { profile }, windowWidth: 800, windowHeight: 600, width: 800, height: 600, frameCount: 0,
-    createCanvas() {}, background(v) { drawn.bg = v; drawn.circles = []; }, circle(x, y, d) { drawn.circles.push(d); }, random: (n) => n / 2, sin: Math.sin,
+    createCanvas() {}, background(v) { drawn.bg = v; drawn.circles = []; }, circle(x, y, d) { drawn.circles.push(d); drawn.low = Math.max(drawn.low, y); }, random: (n) => n * 0.999, sin: Math.sin,
   };
   win.window = win; win.globalThis = win;
   vm.createContext(win);
@@ -77,12 +77,13 @@ test('every sketch moves when its own device is played: each knob, fader, pad or
     const p = d.p, id = p.id, code = startSketch(p), parts = startParts(p), dch = p.channel || 1;
     assert.equal(sketchOf(read(pageOf(id, 'en'))), code, `${id}: the page shows this sketch`);
     // a browser fetches the profile; here it is put with the ones oav-p5 carries itself, and everything after that is the real code
-    const { win, frame } = run(code, id);
+    const { win, frame, drawn } = run(code, id);
     win.OAVp5._builtin.splice(0, Infinity, p);
     const play = (c, v) => win.midi.input(bytesOf(c, c.ch || dch, v), 'hardware', id);
     const moves = [...parts.direct.map((x) => x.c), ...(parts.via ? [parts.via.c] : []), ...(parts.hits.length ? [p.controls.find((c) => (parts.hits[0] === 'pads' ? c.type === 'pad' : parts.hits[0] === 'keys' ? c.type === 'keys' : c.msg === 'note'))] : [])];
     assert.ok(moves.length, `${id}: something to play`);
     for (const c of moves) { play(c, 0); const before = frame(); play(c, 127); assert.notEqual(frame(), before, `${id}: ${c.id} (${c.msg}) moves the drawing`); n++; }
+    assert.ok(drawn.low <= win.height / 2, `${id}: drawn above the open panel, which covers the lower half`);
   }
   assert.ok(n >= PAGES.length, `${n} controls played`);
 });
@@ -209,6 +210,7 @@ test('browser: no row before the first move, a row after it, copy and next step 
       assert.ok(row.y >= ctl.y + ctl.height, `${id}: the row is under it`);
       assert.equal(await page.locator('.take-send').isVisible(), false, `${id}: the phone's button is only on a phone`);
       await page.evaluate(() => document.getElementById('take').scrollIntoView({ block: 'center', behavior: 'instant' }));
+      if (process.env.OAV_SHOTS) await page.waitForTimeout(400);   // let the scrolled-in part paint
       await shot(page, `take-${id}-desktop`);
       await page.click('.take-main');
       await page.evaluate(() => document.querySelector('.take-ex').addEventListener('click', (e) => e.preventDefault()));

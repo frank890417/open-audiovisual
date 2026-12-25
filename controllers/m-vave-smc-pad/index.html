@@ -127,7 +127,7 @@
 
 <span class="tk">function</span> draw() {
   background(knob2 * 120);   <span class="tc">// Knob 2 · CC 31</span>
-  circle(width / 2, height / 2, 60 + knob1 * 300);   <span class="tc">// Knob 1 · CC 30</span>
+  circle(width / 2, height / 4, 60 + knob1 * 300);   <span class="tc">// Knob 1 · CC 30</span>
   for (<span class="tk">const</span> h of hits) {
     circle(h.x, h.y, h.size);
     h.size *= 0.95;   <span class="tc">// each hit fades</span>
@@ -136,7 +136,7 @@
 }
 
 <span class="tk">function</span> padPressed(n, velocity) {   <span class="tc">// n = 1 to 32</span>
-  hits.push({ x: random(width), y: random(height), size: 40 + velocity * 160 });
+  hits.push({ x: random(width), y: random(height / 2), size: 40 + velocity * 160 });
 }</code></pre></div>
         <p><a class="more" href="#p5">Every name you can read ↓</a></p>
       </div>

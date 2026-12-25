@@ -128,7 +128,7 @@
 
 <span class="tk">function</span> draw() {
   background(20);
-  circle(width / 2, height / 2, 60 + level * 300);
+  circle(width / 2, height / 4, 60 + level * 300);
   for (<span class="tk">const</span> h of hits) {
     circle(h.x, h.y, h.size);
     h.size *= 0.95;   <span class="tc">// each hit fades</span>
@@ -141,7 +141,7 @@
 }
 
 <span class="tk">function</span> notePressed(note, velocity) {   <span class="tc">// a button goes down</span>
-  hits.push({ x: random(width), y: random(height), size: 40 + velocity * 160 });
+  hits.push({ x: random(width), y: random(height / 2), size: 40 + velocity * 160 });
 }</code></pre></div>
         <p><a class="more" href="#p5">可以讀的全部名稱 ↓</a></p>
       </div>

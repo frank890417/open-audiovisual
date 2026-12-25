@@ -36,7 +36,7 @@ export function startParts(profile) {
   return { direct: direct.slice(0, 2), via: via && { c: via, ch: via.ch || dch }, hits, pads: n.pad };
 }
 
-/** The whole sketch, as pasted. */
+/** The whole sketch, as pasted. It draws in the upper half: the open panel covers the lower one, and a hit behind it looks like nothing happened. */
 export function startSketch(profile) {
   const { direct, via, hits, pads } = startParts(profile);
   const [size, light] = direct;
@@ -47,12 +47,12 @@ export function startSketch(profile) {
   out.push('function setup() {', '  createCanvas(windowWidth, windowHeight);', '}', '');
   out.push('function draw() {');
   out.push(light ? `  background(${light.expr} * 120);   // ${light.what}` : '  background(20);');
-  if (size) out.push(`  circle(width / 2, height / 2, 60 + ${size.expr} * 300);   // ${size.what}`);
-  else if (via) out.push('  circle(width / 2, height / 2, 60 + level * 300);');
-  else out.push('  circle(width / 2, height / 2, 60 + 20 * sin(frameCount * 0.05));');
+  if (size) out.push(`  circle(width / 2, height / 4, 60 + ${size.expr} * 300);   // ${size.what}`);
+  else if (via) out.push('  circle(width / 2, height / 4, 60 + level * 300);');
+  else out.push('  circle(width / 2, height / 4, 60 + 20 * sin(frameCount * 0.05));');
   if (hits.length) out.push('  for (const h of hits) {', '    circle(h.x, h.y, h.size);', '    h.size *= 0.95;   // each hit fades', '  }', '  hits = hits.filter((h) => h.size > 1);');
   out.push('}');
-  const hit = '  hits.push({ x: random(width), y: random(height), size: 40 + velocity * 160 });';
+  const hit = '  hits.push({ x: random(width), y: random(height / 2), size: 40 + velocity * 160 });';
   if (via && via.c.msg === 'pitchbend') out.push('', `function pitchBend(value, channel) {   // ${nameOfControl(via.c)}: value is -1 to 1`, `  if (channel === ${via.ch}) level = (value + 1) / 2;`, '}');
   else if (via) out.push('', `function controlChange(cc, value) {   // ${nameOfControl(via.c)}: value is 0 to 1`, `  if (cc === ${via.c.cc}) level = value;`, '}');
   if (hits.includes('pads')) out.push('', `function padPressed(n, velocity) {   // n = 1 to ${pads}`, hit, '}');
