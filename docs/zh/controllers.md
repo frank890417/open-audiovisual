@@ -115,9 +115,9 @@ openaudiovisual.com 自己的頁面裝了 Google Analytics 4（同一個資源�
 | `oav_copy` | 按下「複製」，或在程式碼區塊裡按 ⌘C、Ctrl+C | `kind`（loader、code、import_map、other）、`page_type` |
 | `oav_outbound` | 點了連到別的網站的連結 | `kind`（github、vendor、work、course、openprocessing、other）、`host`、`page_type` |
 | `oav_controller_play` | 第一次動頁面上的螢幕控制器，每次瀏覽只記一次 | `controller`、`page_type` |
-| `oav_export_download` | 從控制器、燈具或設備頁下載 QLC+、Mixxx 或 JSON 檔，或把控制器的 p5.js 草圖下載成一個檔 | `format`（qlc、mixxx、json、p5）、`controller`（控制器、燈具或設備的 id）、`page_type` |
+| `oav_export_download` | 從控制器、燈具或設備頁下載 QLC+、Mixxx 或 JSON 檔，或把控制器、範例的 p5.js 草圖下載成一個檔 | `format`（qlc、mixxx、json、p5）、`controller`（控制器、燈具、設備或範例的 id）、`page_type` |
 | `oav_example_start` | 在範例裡第一次點擊或按鍵，每次瀏覽只記一次 | `example` |
-| `oav_next_step` | 點了頁面「下一步」區塊裡的連結，或控制器頁彈第一下之後那一列的連結 | `from`（頁面類型）、`to`（p5、example、docs、reference 等） |
+| `oav_next_step` | 點了頁面「下一步」區塊裡、範例帶路卡上的連結，或控制器頁彈第一下之後那一列的連結 | `from`（頁面類型）、`to`（p5、example、docs、reference 等） |
 | `oav_search` | 在搜尋框打下第一個字，每次瀏覽只記一次 | `page_type` |
 | `oav_lang_switch` | 按 EN 或中文 | `page_type`、`to`（en、zh） |
 | `oav_send_to_desktop` | 在手機上按下那一條「把這一頁傳到電腦」的按鈕，或控制器頁上「把草圖傳到電腦」 | `method`（share、copy）、`page_type` |

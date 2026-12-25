@@ -59,6 +59,12 @@
   <div class="g-body" id="g-body">
     <h1 id="g-title"><span lang="en">p5 with Strudel</span><span lang="zh-Hant">p5 跟 Strudel 一起</span></h1>
     <p class="g-teaches"><span lang="en">Strudel plays in another tab and this sketch draws: every note Strudel sends to OAV Virtual MIDI calls notePressed(), and its clock turns drumPhase.</span><span lang="zh-Hant">Strudel 在另一個分頁演奏，這份草圖畫畫面：Strudel 送到 OAV Virtual MIDI 的每個音都呼叫 notePressed()，它的時鐘推著 drumPhase 轉。</span></p>
+    <div class="g-take" data-title="p5 with Strudel" data-title-zh="p5 跟 Strudel 一起">
+      <button type="button" class="g-copy" data-oav-copy="loader" hidden><span lang="en">Copy this sketch</span><span lang="zh-Hant">複製這張草圖</span></button>
+      <button type="button" class="g-file" data-oav-event="export_download" data-oav-format="p5" data-oav-id="23-p5-with-strudel" hidden><span lang="en">Download one file</span><span lang="zh-Hant">下載成一個檔</span></button>
+      <p><span lang="en">Paste it into OpenProcessing, the p5 editor or any page with p5.js. The file opens on its own. <a href="./sketch.js">sketch.js</a></span><span lang="zh-Hant">貼進 OpenProcessing、p5 editor，或任何有 p5.js 的網頁。下載的檔可以直接打開。<a href="./sketch.js">sketch.js</a></span></p>
+      <p class="g-said" role="status" data-copied="Copied" data-copied-zh="已複製" data-failed="That did not work. Open sketch.js above and copy it by hand." data-failed-zh="沒有成功。打開上面的 sketch.js，自己選取複製。"></p>
+    </div>
     <h2><span lang="en">Try these three things</span><span lang="zh-Hant">試試這三件事</span></h2>
         <ol class="g-try" lang="en"><li>Open strudel.cc in another tab, paste lines 5 to 7 of sketch.js (the comment at the top, without the //) and press Ctrl+Enter: Strudel's notes rise here as circles.</li><li>Add ?room=your-name to this page's address and use the same name in Strudel: then only your two tabs share notes.</li><li>No Strudel open? Click the 🎹 and play: the same notePressed() draws them.</li></ol>
         <ol class="g-try" lang="zh-Hant"><li>在另一個分頁打開 strudel.cc，貼上 sketch.js 開頭註解的第 5 到 7 行（拿掉 //），按 Ctrl+Enter：Strudel 的音符會在這裡變成往上飄的圓。</li><li>在這一頁的網址後面加上 ?room=你的名字，Strudel 那邊也用同一個名字，就只有你的兩個分頁互通。</li><li>沒有開 Strudel？點 🎹 彈幾個音：同一個 notePressed() 也會畫出來。</li></ol>
@@ -67,10 +73,11 @@
     <h2><span lang="en">Read these lines</span><span lang="zh-Hant">讀這幾行</span></h2>
     <ul class="g-read"><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/23-p5-with-strudel/sketch.js#L9-L10"><code>sketch.js:9–10</code></a> <span lang="en">The room first, then the one line: pages in the same room hear each other's programs.</span><span lang="zh-Hant">先寫房間名，再寫那一行：同一個房間的頁面，聽得到彼此的程式。</span></li><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/23-p5-with-strudel/sketch.js#L21-L24"><code>sketch.js:21–24</code></a> <span lang="en">Strudel's notes arrive as notePressed(), at the moment Strudel stamped them.</span><span lang="zh-Hant">Strudel 的音符照它標的時間呼叫 notePressed()。</span></li><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/23-p5-with-strudel/sketch.js#L35"><code>sketch.js:35</code></a> <span lang="en">drumPhase follows Strudel's clock: once round a bar.</span><span lang="zh-Hant">drumPhase 跟著 Strudel 的時鐘走：一小節轉一圈。</span></li></ul>
     <h2><span lang="en">Next step</span><span lang="zh-Hant">下一步</span></h2>
-    
+    <p class="g-row"><span lang="en">Working in p5.js? <a href="../../p5/" data-oav-event="next_step" data-oav-to="p5">p5.js in one line →</a></span><span lang="zh-Hant">你用 p5.js？<a href="../../zh/p5/" data-oav-event="next_step" data-oav-to="p5">p5.js 一行接上 →</a></span></p>
     <p class="g-row"><span lang="en"><b>In the docs:</b> <a href="../../docs/strudel/#strudel-recipe-2-strudel-plays-a-p5-sketch-draws" data-oav-event="next_step" data-oav-to="docs">Recipe 2: Strudel plays, a p5 sketch draws</a> · <a href="../../docs/strudel/" data-oav-event="next_step" data-oav-to="docs">With Strudel</a></span><span lang="zh-Hant"><b>文件裡：</b><a href="../../zh/docs/strudel/#strudel-recipe-2-strudel-plays-a-p5-sketch-draws" data-oav-event="next_step" data-oav-to="docs">配方二：Strudel 演奏，p5 草圖畫畫面</a>、<a href="../../zh/docs/strudel/" data-oav-event="next_step" data-oav-to="docs">和 Strudel 一起用</a></span></p>
     <p class="g-next"><span lang="en"><b>Next on this route:</b> <a href="../../examples/24-p5-note-names/" data-oav-event="next_step" data-oav-to="example">24 p5 note names →</a></span><span lang="zh-Hant"><b>這條路線的下一個：</b><a href="../../examples/24-p5-note-names/" data-oav-event="next_step" data-oav-to="example">24 p5 音名 →</a></span>
-    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span></p>
+    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span>
+    <span lang="en"><a href="../../docs/" data-oav-event="next_step" data-oav-to="docs">All handbook chapters</a></span><span lang="zh-Hant"><a href="../../zh/docs/" data-oav-event="next_step" data-oav-to="docs">手冊所有章節</a></span></p>
     
   </div>
 </aside>

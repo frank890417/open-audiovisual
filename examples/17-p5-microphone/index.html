@@ -56,6 +56,12 @@
   <div class="g-body" id="g-body">
     <h1 id="g-title"><span lang="en">p5 microphone</span><span lang="zh-Hant">p5 麥克風</span></h1>
     <p class="g-teaches"><span lang="en">micLevel, bass and beat read the microphone the way p5 reads mouseX: a circle that grows when you speak, and no p5.sound.</span><span lang="zh-Hant">micLevel、bass、beat 像 mouseX 一樣讀麥克風：說話時圓會變大，不用 p5.sound。</span></p>
+    <div class="g-take" data-title="p5 microphone" data-title-zh="p5 麥克風">
+      <button type="button" class="g-copy" data-oav-copy="loader" hidden><span lang="en">Copy this sketch</span><span lang="zh-Hant">複製這張草圖</span></button>
+      <button type="button" class="g-file" data-oav-event="export_download" data-oav-format="p5" data-oav-id="17-p5-microphone" hidden><span lang="en">Download one file</span><span lang="zh-Hant">下載成一個檔</span></button>
+      <p><span lang="en">Paste it into OpenProcessing, the p5 editor or any page with p5.js. The file opens on its own. <a href="./sketch.js">sketch.js</a></span><span lang="zh-Hant">貼進 OpenProcessing、p5 editor，或任何有 p5.js 的網頁。下載的檔可以直接打開。<a href="./sketch.js">sketch.js</a></span></p>
+      <p class="g-said" role="status" data-copied="Copied" data-copied-zh="已複製" data-failed="That did not work. Open sketch.js above and copy it by hand." data-failed-zh="沒有成功。打開上面的 sketch.js，自己選取複製。"></p>
+    </div>
     <h2><span lang="en">Try these three things</span><span lang="zh-Hant">試試這三件事</span></h2>
         <ol class="g-try" lang="en"><li>Allow the microphone when the browser asks, then talk, clap or play music: the circle grows with how loud it sounds.</li><li>A low voice or a bass line turns the colour towards magenta: that is bass.</li><li>No microphone? 🎹 → 🥁 opens the drum machine; tick its “drum machine” box to play it: each kick and snare sets beat, and the ring bursts.</li></ol>
         <ol class="g-try" lang="zh-Hant"><li>瀏覽器問的時候允許麥克風，然後說話、拍手或放音樂：圓跟著聽起來多大聲變大。</li><li>低沉的聲音或貝斯，顏色會往紫紅走：那就是 bass。</li><li>沒有麥克風？🎹 → 🥁 打開鼓機，勾「鼓機」那一格才會開始打：每個大鼓、小鼓都讓 beat 變成 true，外圈彈出一圈。</li></ol>
@@ -64,10 +70,11 @@
     <h2><span lang="en">Read these lines</span><span lang="zh-Hant">讀這幾行</span></h2>
     <ul class="g-read"><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/17-p5-microphone/sketch.js#L17-L18"><code>sketch.js:17–18</code></a> <span lang="en">bass and micLevel: 0 to 1, read like mouseX.</span><span lang="zh-Hant">bass 和 micLevel：0 到 1，像 mouseX 一樣直接讀。</span></li><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/17-p5-microphone/sketch.js#L19"><code>sketch.js:19</code></a> <span lang="en">beat is true for one frame on each beat, like mouseIsPressed.</span><span lang="zh-Hant">beat 在每個拍子的那一格是 true，像 mouseIsPressed。</span></li><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/17-p5-microphone/sketch.js#L25"><code>sketch.js:25</code></a> <span lang="en">micIsOn: until the microphone runs, say what to do.</span><span lang="zh-Hant">micIsOn：麥克風開好之前，告訴看的人要做什麼。</span></li></ul>
     <h2><span lang="en">Next step</span><span lang="zh-Hant">下一步</span></h2>
-    
+    <p class="g-row"><span lang="en">Working in p5.js? <a href="../../p5/" data-oav-event="next_step" data-oav-to="p5">p5.js in one line →</a></span><span lang="zh-Hant">你用 p5.js？<a href="../../zh/p5/" data-oav-event="next_step" data-oav-to="p5">p5.js 一行接上 →</a></span></p>
     <p class="g-row"><span lang="en"><b>In the docs:</b> <a href="../../p5/#p5-the-microphone" data-oav-event="next_step" data-oav-to="docs">The microphone</a></span><span lang="zh-Hant"><b>文件裡：</b><a href="../../zh/p5/#p5-the-microphone" data-oav-event="next_step" data-oav-to="docs">麥克風</a></span></p>
     <p class="g-next"><span lang="en"><b>Next on this route:</b> <a href="../../examples/22-p5-lag/" data-oav-event="next_step" data-oav-to="example">22 p5 lag: smooth a jumpy value →</a></span><span lang="zh-Hant"><b>這條路線的下一個：</b><a href="../../examples/22-p5-lag/" data-oav-event="next_step" data-oav-to="example">22 p5 lag：讓跳動的數值變順 →</a></span>
-    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span></p>
+    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span>
+    <span lang="en"><a href="../../docs/" data-oav-event="next_step" data-oav-to="docs">All handbook chapters</a></span><span lang="zh-Hant"><a href="../../zh/docs/" data-oav-event="next_step" data-oav-to="docs">手冊所有章節</a></span></p>
     
   </div>
 </aside>
