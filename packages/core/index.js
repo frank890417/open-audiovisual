@@ -7,8 +7,8 @@
 //
 // Zero dependencies. ESM. Works from a <script type="module"> with no build step.
 
-export { Bus } from './src/bus.js?v=196b60a1c';
-export { Signals } from './src/signals.js?v=196b60a1c';
-export { Params } from './src/params.js?v=196b60a1c';
-export { Loop } from './src/loop.js?v=196b60a1c';
-export { VERSION, sign } from './src/signature.js?v=196b60a1c';
+export { Bus } from './src/bus.js?v=1c681d41f';
+export { Signals } from './src/signals.js?v=1c681d41f';
+export { Params } from './src/params.js?v=1c681d41f';
+export { Loop } from './src/loop.js?v=1c681d41f';
+export { VERSION, sign } from './src/signature.js?v=1c681d41f';

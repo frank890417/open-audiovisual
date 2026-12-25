@@ -12,8 +12,8 @@
 // {t, strength, late} · song/hit/low|mid|high/env · song/level · song/low|mid|high. Every one is a function of the song's second,
 // never of the frame rate: the same second gives the same value in rehearsal, on the night and in a frame-by-frame recording.
 
-import { HeardClock } from './heard.js?v=196b60a1c';
-import { analyzeSongAsync, checkSongMap } from './analyze.js?v=196b60a1c';
+import { HeardClock } from './heard.js?v=1c681d41f';
+import { analyzeSongAsync, checkSongMap } from './analyze.js?v=1c681d41f';
 
 const HITS = ['low', 'mid', 'high'];
 const FADE = 0.008;                  // seconds: a cut waveform clicks, 8 ms of ramp does not
@@ -26,7 +26,7 @@ export class Song {
    * @param {object} o.map                 from analyzeSong() or a file
    * @param {AudioBuffer} [o.buffer]       the sound; without it (or without ctx) the song is only its map: silent, signals still run
    * @param {AudioContext} [o.ctx]
-   * @param {import('../core/src/signals.js?v=196b60a1c').Signals} [o.signals]
+   * @param {import('../core/src/signals.js?v=1c681d41f').Signals} [o.signals]
    * @param {number} [o.at=0]              the show second at which the song starts
    * @param {number} [o.lead=0]            seconds the picture runs ahead of the sound: what your projector or screen delays it by
    * @param {number} [o.volume=1]

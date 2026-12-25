@@ -22,9 +22,9 @@
 //   keys                note range from..to                        /on /off pulses, n<note> while held
 //   wheel  strip        cc or pitchbend; spring returns to rest    0..1, or −1..1 when bipolar
 
-import { RELATIVE_MODES } from './parse.js?v=196b60a1c';
-import { validateSysexBlock } from './sysex.js?v=196b60a1c';
-import { validateVerifications } from './verify.js?v=196b60a1c';
+import { RELATIVE_MODES } from './parse.js?v=1c681d41f';
+import { validateSysexBlock } from './sysex.js?v=1c681d41f';
+import { validateVerifications } from './verify.js?v=1c681d41f';
 
 export const CONTROL_TYPES = ['knob', 'encoder', 'fader', 'pad', 'button', 'keys', 'wheel', 'strip'];
 export const MSG_TYPES = ['cc', 'note', 'pitchbend', 'chanat', 'program'];

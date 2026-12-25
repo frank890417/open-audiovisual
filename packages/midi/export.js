@@ -8,9 +8,9 @@
 // it binds controls to decks. So a .qxi is a faithful copy of the messages and LED values, and a .midi.xml is a starting point
 // that gives every control something to do, for someone to remap in Mixxx's own Learning Wizard.
 
-import { sysexBytes, sysexMessage } from './sysex.js?v=196b60a1c';
-import { normalizeProfile } from './profiles.js?v=196b60a1c';
-import { evidenceOf } from './verify.js?v=196b60a1c';
+import { sysexBytes, sysexMessage } from './sysex.js?v=1c681d41f';
+import { normalizeProfile } from './profiles.js?v=1c681d41f';
+import { evidenceOf } from './verify.js?v=1c681d41f';
 
 const SITE = 'https://openaudiovisual.com/';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -18,20 +18,20 @@
 // mountConsole(el, app) where app = { timeline, params, mapper, signals, stage, midi?, midiPanel?, score?, director? }
 // With a score + director the desk gains the Director panel; scenes with cues/hold draw them on the scrubber.
 
-import { css } from './src/theme.js?v=196b60a1c';
-import { buildTransport } from './src/transport.js?v=196b60a1c';
-import { buildParamPanel } from './src/params-panel.js?v=196b60a1c';
-import { buildSignalPanel } from './src/signals-panel.js?v=196b60a1c';
-import { buildSoundPanel } from './src/sound-panel.js?v=196b60a1c';
-import { buildLayersPanel } from './src/layers-panel.js?v=196b60a1c';
-import { buildInputPanel } from './src/input-panel.js?v=196b60a1c';
-import { buildMappingPanel } from './src/mapping-panel.js?v=196b60a1c';
-import { buildPerformanceMode } from './src/perf-mode.js?v=196b60a1c';
-import { buildDirectorPanel } from './src/director-panel.js?v=196b60a1c';
-import { buildCurvesPanel } from './src/curves-panel.js?v=196b60a1c';
-import { resolveKeys, handleKey } from './src/keys.js?v=196b60a1c';
+import { css } from './src/theme.js?v=1c681d41f';
+import { buildTransport } from './src/transport.js?v=1c681d41f';
+import { buildParamPanel } from './src/params-panel.js?v=1c681d41f';
+import { buildSignalPanel } from './src/signals-panel.js?v=1c681d41f';
+import { buildSoundPanel } from './src/sound-panel.js?v=1c681d41f';
+import { buildLayersPanel } from './src/layers-panel.js?v=1c681d41f';
+import { buildInputPanel } from './src/input-panel.js?v=1c681d41f';
+import { buildMappingPanel } from './src/mapping-panel.js?v=1c681d41f';
+import { buildPerformanceMode } from './src/perf-mode.js?v=1c681d41f';
+import { buildDirectorPanel } from './src/director-panel.js?v=1c681d41f';
+import { buildCurvesPanel } from './src/curves-panel.js?v=1c681d41f';
+import { resolveKeys, handleKey } from './src/keys.js?v=1c681d41f';
 
-export { DEFAULT_KEYS, KEY_ACTIONS, resolveKeys, keyLabel } from './src/keys.js?v=196b60a1c';
+export { DEFAULT_KEYS, KEY_ACTIONS, resolveKeys, keyLabel } from './src/keys.js?v=1c681d41f';
 
 // every .oav-panel header toggles its section — the universal collapsible
 // panel convention all examples follow

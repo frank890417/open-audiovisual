@@ -11,17 +11,17 @@
 // MiniLab and a real MiniLab are the SAME object: whichever hand moves it, the
 // work receives the same midi/minilab3/… signals.
 
-import { MidiController } from './controller.js?v=196b60a1c';
-import { matchProfile, pickPort } from './profiles.js?v=196b60a1c';
-import { IMPORTED, importedUrlOf } from './profiles/imported-list.js?v=196b60a1c';
+import { MidiController } from './controller.js?v=1c681d41f';
+import { matchProfile, pickPort } from './profiles.js?v=1c681d41f';
+import { IMPORTED, importedUrlOf } from './profiles/imported-list.js?v=1c681d41f';
 
 export class MidiControllers {
   /**
    * @param {object} o
    * @param {object[]} o.profiles             profile JSON list (packages/midi/profiles)
-   * @param {import('../core/src/signals.js?v=196b60a1c').Signals} [o.signals]
+   * @param {import('../core/src/signals.js?v=1c681d41f').Signals} [o.signals]
    * @param {(name:string, value:any, info:object)=>void} [o.sink]   publish here instead (a phone → relay)
-   * @param {import('./index.js?v=196b60a1c').Midi} [o.midi]   hardware engine (enabled or about to be)
+   * @param {import('./index.js?v=1c681d41f').Midi} [o.midi]   hardware engine (enabled or about to be)
    * @param {string} [o.initial]               profile id shown before any hardware
    * @param {Storage} [o.storage]              learned mappings & manual port assignments persist here
    * @param {object[]} [o.imported]            rows to recognise ports by when no profile claims them ([] = none); see _fetchImported
