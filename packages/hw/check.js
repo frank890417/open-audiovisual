@@ -9,7 +9,7 @@
 // }
 // A pin is '<instance>.<pin name or alias>' (case-insensitive aliases: 'mcu.SDA' = 'mcu.4' on a Feather).
 
-import { PARTS } from './parts.js?v=623d46433';
+import { PARTS } from './parts.js?v=6f2ef9fe5';
 
 const r2 = (x) => Math.round(x * 100) / 100;
 const r1 = (x) => Math.round(x * 10) / 10;

@@ -6,13 +6,13 @@
 // Pure (unit-tested): layout.js · mime.js · events.js · take.js · smf.js.
 // Browser: compositor.js · recorder.js · audio.js · camera.js · take-player.js (clock-injectable).
 
-export { LAYOUTS, PRESETS, presetById, resolveSize, layoutRects, framePoint, recommendedFps, recommendedBitrate } from './layout.js?v=623d46433';
-export { VIDEO_MIMES, AUDIO_MIMES, pickMime, extFor } from './mime.js?v=623d46433';
-export { EventLog, cleanValue } from './events.js?v=623d46433';
-export { TAKE_VERSION, normalizeTake, validateTake, trimSilence, quantizeTake, takeStats, midiEventsOf, signalsOfMidi, noteOf, noteOffFor } from './take.js?v=623d46433';
-export { toMidiFile, fromMidiFile } from './smf.js?v=623d46433';
-export { TakeRecorder, TakePlayer } from './take-player.js?v=623d46433';
-export { Compositor } from './compositor.js?v=623d46433';
-export { Recorder, mixTracks } from './recorder.js?v=623d46433';
-export { AudioTap } from './audio.js?v=623d46433';
-export { cameraConstraints, listCameras, listMicrophones, openCamera } from './camera.js?v=623d46433';
+export { LAYOUTS, PRESETS, presetById, resolveSize, layoutRects, framePoint, recommendedFps, recommendedBitrate } from './layout.js?v=6f2ef9fe5';
+export { VIDEO_MIMES, AUDIO_MIMES, pickMime, extFor } from './mime.js?v=6f2ef9fe5';
+export { EventLog, cleanValue } from './events.js?v=6f2ef9fe5';
+export { TAKE_VERSION, normalizeTake, validateTake, trimSilence, quantizeTake, takeStats, midiEventsOf, signalsOfMidi, noteOf, noteOffFor } from './take.js?v=6f2ef9fe5';
+export { toMidiFile, fromMidiFile } from './smf.js?v=6f2ef9fe5';
+export { TakeRecorder, TakePlayer } from './take-player.js?v=6f2ef9fe5';
+export { Compositor } from './compositor.js?v=6f2ef9fe5';
+export { Recorder, mixTracks } from './recorder.js?v=6f2ef9fe5';
+export { AudioTap } from './audio.js?v=6f2ef9fe5';
+export { cameraConstraints, listCameras, listMicrophones, openCamera } from './camera.js?v=6f2ef9fe5';

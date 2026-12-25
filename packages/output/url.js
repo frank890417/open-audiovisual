@@ -17,8 +17,8 @@
 //   fit      contain (default) · cover · stretch        follow   the channel of the show page that leads (see openOutput)
 //   via      relay (this server's /relay) or a ws:// / wss:// address      play   no value: play on load
 
-import { NAME_RE } from './layout.js?v=623d46433';
-import { normalizeCrop, FITS } from './crop.js?v=623d46433';
+import { NAME_RE } from './layout.js?v=6f2ef9fe5';
+import { normalizeCrop, FITS } from './crop.js?v=6f2ef9fe5';
 
 const CHANNEL_RE = /^[\w-]{1,32}$/;
 const KEYS = ['output', 'crop', 'aspect', 'fit', 'follow', 'via', 'play'];
