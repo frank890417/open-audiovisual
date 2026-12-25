@@ -27,6 +27,7 @@ export default {
 
   loaderTitle: 'Every sketch starts with one line',
   loaderBody: 'The examples below leave it out to stay short. Copy puts it at the top for you, so what you paste into OpenProcessing (or the p5 editor) runs as it is.',
+  loaderIndex: 'The examples leave it out to stay short: on a name\'s page, Copy puts it at the top for you, so what you paste into OpenProcessing (or the p5 editor) runs as it is.',
   loaderCopy: 'Copy the line',
   p5Version: 'p5 for live examples',
 
@@ -116,7 +117,18 @@ export default {
     title: '{name} · oav-p5 reference · open-audiovisual',
     eyebrow: 'oav-p5 reference',
     all: 'All names',
-    more: 'The full entry',
+    uses: 'Examples that use {name}',
+  },
+  // the page of one package's exports (/docs/reference/openav-<package>/, tools/reference/package-page.mjs)
+  pkg: {
+    title: '{name} · package reference · open-audiovisual',
+    eyebrow: 'Package reference',
+    description: '{name}: {n} public names with parameters, examples and source lines: {list}.',
+    descriptionShort: '{name}, a package of open-audiovisual: its public names with parameters, examples and source lines: {list}.',
+    sep: ', ',
+    lede: 'Every public name of {name} ({n}), read from the code on each build: what it does, its parameters, an example to copy and the line it is defined on.',
+    handbook: '{name} in the handbook',
+    others: 'The other packages',
     uses: 'Examples that use {name}',
   },
   untilWritten: 'waiting for a description',

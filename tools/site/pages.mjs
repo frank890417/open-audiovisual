@@ -29,7 +29,7 @@ import { lastmodOf } from './git.mjs';
 import { catalog, PROFILE_DIR, detailPath, detailUrl } from '../controllers/page.mjs';
 import { registerEntries } from '../devices/sources.mjs';
 import { DOC_PAGES, chapterPath } from '../docs/anchors.mjs';
-import { namePages, NAME_BASE } from '../reference/slug.mjs';
+import { namePages, packagePages, NAME_BASE } from '../reference/slug.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -70,7 +70,10 @@ const GALLERY_SRC = [PROFILE_DIR, 'tools/controllers/page.mjs', 'tools/controlle
 
 const DERIVED = {
   names() {
-    return namePages().map((n) => ({ id: NAME_BASE + n.slug, path: NAME_BASE + n.slug + '/', langs: ['en', 'zh'], src: ['p5/reference', 'p5/oav-p5.js', 'tools/reference/name-page.mjs', 'tools/reference/page.mjs', 'assets/reference'], group: 'reference' }));
+    const shared = ['tools/reference/page.mjs', 'assets/reference'];
+    return [...namePages().map((n) => ({ id: NAME_BASE + n.slug, path: NAME_BASE + n.slug + '/', langs: ['en', 'zh'], src: ['p5/reference', 'p5/oav-p5.js', 'tools/reference/name-page.mjs', ...shared], group: 'reference' })),
+      // the exports of one package, on one page (tools/reference/package-page.mjs)
+      ...packagePages().map((p) => ({ id: NAME_BASE + p.slug, path: NAME_BASE + p.slug + '/', langs: ['en', 'zh'], src: [`packages/${p.dir}`, 'tools/reference/package-page.mjs', ...shared], group: 'reference' }))];
   },
   chapters() {
     return DOC_PAGES.map((ch) => ({ id: 'docs/' + ch.id, path: chapterPath(ch.id), langs: ['en', 'zh'], src: [ch.en, ch.zh, 'tools/docs'], group: 'docs' }));

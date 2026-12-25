@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/mcp｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/mcp 的 8 個公開名稱，附參數、範例與原始碼位置：list_controllers、list_examples、read_doc、read_profile、run_checks、scaffold_profile、scaffold_world…">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-mcp/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-mcp/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-mcp/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-mcp/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/mcp｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/mcp 的 8 個公開名稱，附參數、範例與原始碼位置：list_controllers、list_examples、read_doc、read_profile、run_checks、scaffold_profile、scaffold_world…">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-mcp/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/mcp｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/mcp 的 8 個公開名稱，附參數、範例與原始碼位置：list_controllers、list_examples、read_doc、read_profile、run_checks、scaffold_profile、scaffold_world…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css">
+<script type="module" src="../../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-mcp">
+<script defer src="../../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-mcp/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-mcp/","name":"@openav/mcp｜套件參考｜open-audiovisual","description":"@openav/mcp 的 8 個公開名稱，附參數、範例與原始碼位置：list_controllers、list_examples、read_doc、read_profile、run_checks、scaffold_profile、scaffold_world…","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/mcp","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["給代理的 MCP 工具"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-mcp/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-mcp/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/mcp","item":"https://openaudiovisual.com/zh/docs/reference/openav-mcp/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-mcp/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-mcp/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/mcp</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-mcp"><a href="#cat-mcp"><span class="t">給代理的 MCP 工具</span></a>
+          <ol class="toc-secs">
+            <li><a href="#list_controllers"><code>list_controllers</code></a></li>
+            <li><a href="#list_examples"><code>list_examples</code></a></li>
+            <li><a href="#read_doc"><code>read_doc</code></a></li>
+            <li><a href="#read_profile"><code>read_profile</code></a></li>
+            <li><a href="#run_checks"><code>run_checks</code></a></li>
+            <li><a href="#scaffold_profile"><code>scaffold_profile</code></a></li>
+            <li><a href="#scaffold_world"><code>scaffold_world</code></a></li>
+            <li><a href="#validate_profile"><code>validate_profile</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/mcp</h1>
+      <p class="docs-lede">@openav/mcp 的每一個公開名稱（8 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-mcp">手冊裡的 @openav/mcp →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-mcp" aria-labelledby="cat-mcp">
+<h2 id="cat-mcp">給代理的 MCP 工具<a class="anchor" href="#cat-mcp" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="list_controllers" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="list_controllers"><code>list_controllers</code><a class="anchor" href="#list_controllers" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="AI 代理能透過 MCP 呼叫的工具。">工具</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>list_controllers</code></pre>
+<p class="ref-summary">列出框架內建的每一份 MIDI 控制器設定檔：id、名稱、廠牌、種類、控制元件的組成、還有幾個沒驗證、以及它的頁面網址。</p>
+<div class="ref-body"><p>不需要輸入：送 <code>"arguments": {}</code>。它讀的是 <code>packages/midi/profiles/</code> 裡的設定檔，跟控制器頁面和 <code>&lt;oav-controller&gt;</code> 用的是同一批。用它找 <a href="#read_profile"><code>read_profile</code></a> 要的 <code>id</code>，或在用 <a href="#scaffold_profile"><code>scaffold_profile</code></a> 寫新設定檔之前，先確認這台控制器是不是已經有了。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ count, controllers }</code>，格式是 JSON 文字。每個控制器是 <code>{ id, short, name, maker, kind, controls, unverified, url }</code>：<code>id</code> 像 <code>arturia-minilab3</code>，<code>short</code> 是訊號的命名空間（<code>midi/&lt;short&gt;/…</code>），<code>kind</code> 是 <code>'device'</code> 或 <code>'generic'</code>，<code>controls</code> 是組成，像 <code>{ knob: 8, pad: 8, keys: 25 }</code>（鍵盤每個鍵算一個），<code>unverified</code> 是其中還帶著 <code>"verified": false</code> 的控制元件數，<code>url</code> 像 <code>https://openaudiovisual.com/controllers/&lt;id&gt;/</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 5,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"list_controllers"</span>,
+    <span class="ts">"arguments"</span>: {}
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 回應列出每一份內建的設定檔，從 arturia-minilab3（8 個旋鈕、4 支推桿、8 個打擊墊、25 個琴鍵 …）開始，每個都附上頁面網址。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#read_profile"><code>read_profile</code></a> <span>完整讀出一份控制器設定檔，另外附上好讀的 MIDI 對照表：每個控制元件的類型、確切的訊息、訊號名稱，以及這個號碼有沒有驗證過。</span></li><li><a href="#validate_profile"><code>validate_profile</code></a> <span>用框架自己的 <code>validateProfile()</code> 檢查一份控制器設定檔，並跟內建的設定檔比對：id 相同、簡稱相同，或連接埠規則會搶到同一台裝置。</span></li><li><a href="#scaffold_profile"><code>scaffold_profile</code></a> <span>依廠牌、型號和控制元件的數量，替一台新控制器產生一份有效的設定檔骨架。每個號碼都是標成未驗證的預留值，不會寫入磁碟。</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L82">packages/mcp/server.js 第 82 行</a></p></article>
+<article class="ref" data-name="list_examples" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="list_examples"><code>list_examples</code><a class="anchor" href="#list_examples" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="AI 代理能透過 MCP 呼叫的工具。">工具</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>list_examples</code></pre>
+<p class="ref-summary">列出這份檔案庫裡的範例作品：每個範例的資料夾、頁面標題，以及它的 <code>main.js</code> 第一行註解。</p>
+<div class="ref-body"><p>代理進到陌生的檔案庫時的第一個呼叫：已經有哪些作品，這樣它才能替 <a href="#scaffold_world"><code>scaffold_world</code></a> 挑一個範本。它不需要任何輸入：送 <code>"arguments": {}</code>。</p></div>
+<div class="callout callout-tip"><p class="callout-title">要先做什麼才有值</p><p>伺服器要在跑：<code>node packages/mcp/server.js</code>，Claude Code 會依儲存庫的 <code>.mcp.json</code> 啟動它（伺服器名稱 <code>openav</code>）。其他用戶端要在自己的 MCP 設定裡寫同樣的 <code>command</code> 和 <code>args</code>。MCP 用戶端在第一次呼叫之前會先送一次 <code>initialize</code>。透過 stdio 時每則訊息是一行 JSON：這一頁的請求內容為了好讀而分成好幾行，用戶端會替你把它們寫成一行。</p></div><div class="ref-sec"><h4>回傳</h4><p><code>Object[]</code> <code>[{ dir, title, summary }]</code>，<code>examples/</code> 底下每個資料夾一項，格式是 JSON 文字。<code>dir</code> 像 <code>examples/01-hello-particles</code>，<code>title</code> 是它的 <code>index.html</code> 的 <code>&lt;title&gt;</code>，<code>summary</code> 是它的 <code>main.js</code> 第一行以 <code>//</code> 開頭的內容（去掉斜線）。缺檔就給空字串。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 1,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"list_examples"</span>,
+    <span class="ts">"arguments"</span>: {}
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 把這個送給伺服器（透過 stdio）：回應裡有一個文字項目，是範例清單的 JSON，附上資料夾、標題和一行摘要。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#scaffold_world"><code>scaffold_world</code></a> <span>複製一個範本範例的檔案，建立一個新的、有編號的範例，之後代理再去編輯 <code>main.js</code> 裡的世界。這個工具會寫入磁碟。</span></li><li><a href="#read_doc"><code>read_doc</code></a> <span>回傳一份框架文件的文字：代理的簡介、手冊的某一章，或 README，用名稱選。</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L60">packages/mcp/server.js 第 60 行</a></p></article>
+<article class="ref" data-name="read_doc" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="read_doc"><code>read_doc</code><a class="anchor" href="#read_doc" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="AI 代理能透過 MCP 呼叫的工具。">工具</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>read_doc</code></pre>
+<p class="ref-summary">回傳一份框架文件的文字：代理的簡介、手冊的某一章，或 README，用名稱選。</p>
+<div class="ref-body"><p>輸入：<code>doc</code>（必填），下面其中之一：<code>architecture</code>、<code>writing-a-world</code>、<code>signals</code>、<code>show-control</code>、<code>score</code>、<code>dmx</code>、<code>output</code>、<code>tile</code>、<code>align</code>、<code>devices</code>、<code>roadmap</code>、<code>agents</code>、<code>readme</code>、<code>introduction</code>、<code>getting-started</code>、<code>concepts</code>、<code>inputs</code>、<code>mapping</code>、<code>controllers</code>、<code>remote</code>、<code>packages</code>、<code>agents-guide</code>、<code>troubleshooting</code>、<code>lab-integration</code>。工具自己的說明叫代理先讀 <code>agents</code>（慣例和兩條不能破的規則），再讀 <code>writing-a-world</code>。</p><p>大部分名稱就是 <code>docs/&lt;name&gt;.md</code>。有兩個不是，而且很容易搞混：<code>agents</code> 是儲存庫根目錄的 <code>AGENTS.md</code>（簡介），<code>agents-guide</code> 是 <code>docs/agents.md</code>（手冊的章節），<code>readme</code> 則是 <code>README.md</code>。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>String</code> 檔案原樣的 Markdown，放在一個文字項目裡，不是 JSON。整份檔案都會回來，可能有好幾十 KB。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>不在清單裡的名稱、或根本沒給 <code>doc</code>，會得到一個 Node 的原始錯誤訊息（<code>The "path" argument must be of type string. Received undefined</code>），而不是合法名稱的清單。照著輸入 schema 的用戶端不會送出這種值：schema 裡的名稱是 <code>enum</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 2,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"read_doc"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"doc"</span>: <span class="ts">"agents"</span>
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 要 AGENTS.md：回應就是它的 Markdown 文字，開頭是「# AGENTS.md — for AI coding agents working in this repo」。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#list_examples"><code>list_examples</code></a> <span>列出這份檔案庫裡的範例作品：每個範例的資料夾、頁面標題，以及它的 <code>main.js</code> 第一行註解。</span></li><li><a href="#scaffold_world"><code>scaffold_world</code></a> <span>複製一個範本範例的檔案，建立一個新的、有編號的範例，之後代理再去編輯 <code>main.js</code> 裡的世界。這個工具會寫入磁碟。</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L65">packages/mcp/server.js 第 65 行</a></p></article>
+<article class="ref" data-name="read_profile" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="read_profile"><code>read_profile</code><a class="anchor" href="#read_profile" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="AI 代理能透過 MCP 呼叫的工具。">工具</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>read_profile</code></pre>
+<p class="ref-summary">完整讀出一份控制器設定檔，另外附上好讀的 MIDI 對照表：每個控制元件的類型、確切的訊息、訊號名稱，以及這個號碼有沒有驗證過。</p>
+<div class="ref-body"><p>輸入：<code>id</code>（必填），設定檔的 id 或它的 <code>short</code>，例如 <code>arturia-minilab3</code> 或 <code>minilab3</code>。控制元件寫著 <code>verified: false</code> 的地方，它的號碼是還沒有任何來源證實的預留值或猜測。不認得的 id 會得到一個列出它所有已知 id 的錯誤。<a href="#list_controllers"><code>list_controllers</code></a> 可以看有哪些。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ id, url, unverified, profile, mapping }</code>，格式是 JSON 文字。<code>profile</code> 是原樣的 JSON。<code>mapping</code> 每個控制元件一列：<code>{ control, type, message, signal, verified }</code>，<code>message</code> 讀起來像 <code>CC 74, ch 1</code>、<code>note 36, ch 10</code> 或 <code>notes 48–72 (25 keys), ch 1</code>，<code>signal</code> 是 <code>midi/&lt;short&gt;/&lt;id&gt;</code>（鍵盤是 <code>midi/&lt;short&gt;/&lt;id&gt;/on · /off · n&lt;note&gt;</code>），有的列還會帶 <code>led</code> 和 <code>note</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 6,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"read_profile"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"id"</span>: <span class="ts">"minilab3"</span>
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 用簡稱要 MiniLab 3：回應裡有完整的設定檔，還有一份對照表，其中第一個旋鈕寫成「CC …, ch 1」、訊號是 midi/minilab3/knob1。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#list_controllers"><code>list_controllers</code></a> <span>列出框架內建的每一份 MIDI 控制器設定檔：id、名稱、廠牌、種類、控制元件的組成、還有幾個沒驗證、以及它的頁面網址。</span></li><li><a href="#validate_profile"><code>validate_profile</code></a> <span>用框架自己的 <code>validateProfile()</code> 檢查一份控制器設定檔，並跟內建的設定檔比對：id 相同、簡稱相同，或連接埠規則會搶到同一台裝置。</span></li><li><a href="#scaffold_profile"><code>scaffold_profile</code></a> <span>依廠牌、型號和控制元件的數量，替一台新控制器產生一份有效的設定檔骨架。每個號碼都是標成未驗證的預留值，不會寫入磁碟。</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L87">packages/mcp/server.js 第 87 行</a></p></article>
+<article class="ref" data-name="run_checks" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="run_checks"><code>run_checks</code><a class="anchor" href="#run_checks" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="AI 代理能透過 MCP 呼叫的工具。">工具</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>run_checks</code></pre>
+<p class="ref-summary">跑整個框架的測試（對 <code>tests/</code> 裡的每個檔案執行 <code>node --test</code>），也就是 CI 用的那道關卡，並回報有沒有通過。</p>
+<div class="ref-body"><p>不需要輸入：送 <code>"arguments": {}</code>。代理每改一次就呼叫它，確認儲存庫還是綠的。它對伺服器所在的那份檔案庫的每個 <code>tests/*.test.js</code> 執行 <code>node --test</code>，等它跑完，60 秒就放棄。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>Object</code> 跑完順利的時候：<code>{ pass, fail, ok }</code>（數字取自報告，<code>fail</code> 是 0 時 <code>ok</code> 才是 true），格式是 JSON 文字。其他情況是 <code>{ ok: false, output }</code>，<code>output</code> 裡是報告中寫著 <code>not ok</code> 或給出總數的那幾行。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>寫這一條的時候，在寫它所用的那份檔案庫裡，整套測試大約要跑 50 秒，印出大約 3.6 MB 的報告，而工具最多只讀它的 1 MiB。超過之後，子行程會被停掉，工具回答 <code>{ ok: false, output }</code>，裡面只有那第一個百萬位元組裡找到的失敗行，就算每個測試都通過也一樣。在這個狀況改變之前，不要把 <code>ok: false</code> 加上空的 <code>output</code> 當成有測試失敗：請在終端機裡直接跑 <code>node --test tests/*.test.js</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 4,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"run_checks"</span>,
+    <span class="ts">"arguments"</span>: {}
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 跑整套測試：順利跑完時回應是 <code>{ pass, fail, ok }</code>，不然是附上失敗行的 <code>{ ok: false, output }</code>。要等大約一分鐘。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#scaffold_world"><code>scaffold_world</code></a> <span>複製一個範本範例的檔案，建立一個新的、有編號的範例，之後代理再去編輯 <code>main.js</code> 裡的世界。這個工具會寫入磁碟。</span></li><li><a href="#validate_profile"><code>validate_profile</code></a> <span>用框架自己的 <code>validateProfile()</code> 檢查一份控制器設定檔，並跟內建的設定檔比對：id 相同、簡稱相同，或連接埠規則會搶到同一台裝置。</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L122">packages/mcp/server.js 第 122 行</a></p></article>
+<article class="ref" data-name="scaffold_profile" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="scaffold_profile"><code>scaffold_profile</code><a class="anchor" href="#scaffold_profile" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="AI 代理能透過 MCP 呼叫的工具。">工具</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>scaffold_profile</code></pre>
+<p class="ref-summary">依廠牌、型號和控制元件的數量，替一台新控制器產生一份有效的設定檔骨架。每個號碼都是標成未驗證的預留值，不會寫入磁碟。</p>
+<div class="ref-body"><p>輸入全部必填：<code>maker</code>（例如 <code>Arturia</code>）、<code>model</code>（例如 <code>MiniLab 3</code>）和 <code>controls</code>，一串描述面板的 <code>{ type, count, from? }</code>，例如 <code>[{"type":"knob","count":8},{"type":"pad","count":8},{"type":"keys","count":25,"from":48}]</code>。<code>type</code> 是 <code>knob</code>、<code>encoder</code>、<code>fader</code>、<code>pad</code>、<code>button</code>、<code>keys</code>、<code>wheel</code>、<code>strip</code> 之一，<code>count</code> 是 1 到 128 的整數，<code>from</code> 是 <code>keys</code> 區段最低的音符（預設 48）。</p><p>骨架會通過 <code>validateProfile()</code>，而且刻意很誠實：每個控制元件都是 <code>"verified": false</code>，來源清單裡只有一條 <code>TODO</code>，號碼都是預留值。旋鈕、推桿、觸控條從 20 開始依序拿 CC 號碼，打擊墊從 36 開始拿音符（會跳過 <code>keys</code> 的範圍），按鈕拿瞬間式的 CC，編碼器拿相對式的 CC，第一個滾輪是彈音，之後的滾輪改用 CC。id 由廠牌和型號組成（<code>acme-pad-pro-16</code>），<code>short</code> 是去掉連字號的型號，<code>match.ports</code> 是由型號各個字組成的規則。</p><p>輸入不對會得到說明原因的錯誤：沒有廠牌或型號、<code>controls</code> 是空的或不是清單、不認得的 <code>type</code>、<code>count</code> 不在 1..128、<code>keys</code> 超出音符 0..127，或控制元件多到 CC 號碼（約 108 個）或打擊墊音符不夠用。之後代理要從廠商的 MIDI 對照表查證每個號碼，跑 <a href="#validate_profile"><code>validate_profile</code></a>，再把檔案存進 <code>packages/midi/profiles/</code>。<code>next_steps</code> 列出的就是這些。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ profile, problems, unverified, next_steps }</code>，格式是 JSON 文字，id 或簡稱跟內建設定檔撞名的話還會有 <code>warnings</code>。<code>profile</code> 是骨架，<code>problems</code> 是 <code>validateProfile()</code> 對它的意見（是空的），<code>unverified</code> 是有多少控制元件是預留值（全部），<code>next_steps</code> 是把它變成正式設定檔要做的事。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 8,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"scaffold_profile"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"maker"</span>: <span class="ts">"Acme"</span>,
+      <span class="ts">"model"</span>: <span class="ts">"Pad Pro 16"</span>,
+      <span class="ts">"controls"</span>: [
+        { <span class="ts">"type"</span>: <span class="ts">"knob"</span>, <span class="ts">"count"</span>: 8 },
+        { <span class="ts">"type"</span>: <span class="ts">"pad"</span>, <span class="ts">"count"</span>: 16 },
+        { <span class="ts">"type"</span>: <span class="ts">"keys"</span>, <span class="ts">"count"</span>: 25, <span class="ts">"from"</span>: 48 }
+      ]
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 替虛構的「Acme Pad Pro 16」要一份骨架：回應裡 id 是 acme-pad-pro-16、有 25 個控制元件項目（鍵盤是一項、含 25 個鍵，所以 <code>unverified</code> 是 49）、沒有問題，並附上接下來的步驟。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#validate_profile"><code>validate_profile</code></a> <span>用框架自己的 <code>validateProfile()</code> 檢查一份控制器設定檔，並跟內建的設定檔比對：id 相同、簡稱相同，或連接埠規則會搶到同一台裝置。</span></li><li><a href="#read_profile"><code>read_profile</code></a> <span>完整讀出一份控制器設定檔，另外附上好讀的 MIDI 對照表：每個控制元件的類型、確切的訊息、訊號名稱，以及這個號碼有沒有驗證過。</span></li><li><a href="#list_controllers"><code>list_controllers</code></a> <span>列出框架內建的每一份 MIDI 控制器設定檔：id、名稱、廠牌、種類、控制元件的組成、還有幾個沒驗證、以及它的頁面網址。</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L97">packages/mcp/server.js 第 97 行</a></p></article>
+<article class="ref" data-name="scaffold_world" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="scaffold_world"><code>scaffold_world</code><a class="anchor" href="#scaffold_world" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="AI 代理能透過 MCP 呼叫的工具。">工具</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>scaffold_world</code></pre>
+<p class="ref-summary">複製一個範本範例的檔案，建立一個新的、有編號的範例，之後代理再去編輯 <code>main.js</code> 裡的世界。這個工具會寫入磁碟。</p>
+<div class="ref-body"><p>輸入：<code>slug</code>（必填），由小寫字母、數字和連字號組成的 kebab-case 名稱，例如 <code>jellyfish-bloom</code>，以及 <code>donor</code>（選填，預設 <code>01-hello-particles</code>），要複製的 <code>examples/</code> 裡的資料夾名稱。好用的範本有：<code>01-hello-particles</code>（最小的畫布）、<code>02-chord-garden</code>（由和弦驅動）、<code>03-pose-field</code>（鏡頭）、<code>05-prebiotic-flake</code>（p5 加聲音）。新資料夾是 <code>examples/&lt;編號&gt;-&lt;slug&gt;</code>，編號是 <code>examples/</code> 裡現有最大的編號加 1，兩位數（<code>28</code>）。</p><p>它複製範本資料夾裡的每個檔案（現有的範本都沒有子資料夾，遇到子資料夾複製會出錯而中斷），所以新範例一開始就是能跑的副本。<code>slug</code> 含有其他字元、<code>donor</code> 不存在、或資料夾已經存在，都會是錯誤（<code>slug must be kebab-case</code>、<code>unknown donor: …</code>、<code>already exists: …</code>）。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ created, next_steps }</code>，格式是 JSON 文字：<code>created</code> 是新資料夾（<code>examples/28-jellyfish-bloom</code>），<code>next_steps</code> 是三行：編輯 <code>main.js</code> 裡的世界、編輯 <code>index.html</code> 的 <code>&lt;title&gt;</code> 和提示文字、然後用 <code>node serve.js</code> 打開。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>每次都要送 <code>slug</code>。輸入 schema 把它標成必填，但工具本身沒有檢查它在不在：沒給的話，資料夾會以 <code>examples/&lt;編號&gt;-undefined</code> 的名字建立。</li><li><code>donor</code> 會直接當成資料夾名稱使用，沒有再檢查，所以請給 <code>examples/</code> 裡的單純名稱。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 3,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"scaffold_world"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"slug"</span>: <span class="ts">"jellyfish-bloom"</span>,
+      <span class="ts">"donor"</span>: <span class="ts">"02-chord-garden"</span>
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 用和弦花園建立 examples/&lt;下一個編號&gt;-jellyfish-bloom，回應會說明建在哪裡，以及接下來要編輯什麼。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#list_examples"><code>list_examples</code></a> <span>列出這份檔案庫裡的範例作品：每個範例的資料夾、頁面標題，以及它的 <code>main.js</code> 第一行註解。</span></li><li><a href="#read_doc"><code>read_doc</code></a> <span>回傳一份框架文件的文字：代理的簡介、手冊的某一章，或 README，用名稱選。</span></li><li><a href="#run_checks"><code>run_checks</code></a> <span>跑整個框架的測試（對 <code>tests/</code> 裡的每個檔案執行 <code>node --test</code>），也就是 CI 用的那道關卡，並回報有沒有通過。</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L70">packages/mcp/server.js 第 70 行</a></p></article>
+<article class="ref" data-name="validate_profile" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="validate_profile"><code>validate_profile</code><a class="anchor" href="#validate_profile" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="AI 代理能透過 MCP 呼叫的工具。">工具</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>validate_profile</code></pre>
+<p class="ref-summary">用框架自己的 <code>validateProfile()</code> 檢查一份控制器設定檔，並跟內建的設定檔比對：id 相同、簡稱相同，或連接埠規則會搶到同一台裝置。</p>
+<div class="ref-body"><p>輸入：<code>profile</code>（必填），可以是物件，也可以是 JSON 字串。不是合法 JSON 的字串不會引發錯誤：答案是 <code>{ ok: false, problems: ['not valid JSON: …'], conflicts: [] }</code>。檢查的範圍有：id 和簡稱（小寫，而且 <code>short</code> 不能是保留的通用名稱）、名稱和種類（<code>device</code> 或 <code>generic</code>）、每份 device 設定檔都要有來源、連接埠的正規表示式、面板尺寸、每個控制元件（已知的類型和訊息、<code>cc</code> 或 <code>note</code> 在 0..127、兩個控制元件不能用同一則訊息、編碼器的相對模式），以及每個控制元件都有顯示在面板上。</p><p>衝突是驗證器自己看不到的事：<code>id</code> 和 <code>short</code> 已經被內建的設定檔用掉了（<code>short</code> 會變成訊號命名空間 <code>midi/&lt;short&gt;/…</code>），<code>port</code> 則是 <code>match.ports</code> 裡的某條正規表示式跟內建的一模一樣、或對得上它的名稱，這樣接上其中一台時，框架分不出兩台裝置。新裝置的設定檔在 <code>ok</code> 是 true 的時候就算通過。複製一份內建設定檔去驗證，會三種衝突全都得到。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ ok, problems, conflicts }</code>，格式是 JSON 文字。<code>problems</code> 是 <code>validateProfile()</code> 給的一串句子（<code>controls[0] (a): cc must be 0..127</code>）。<code>conflicts</code> 是 <code>{ with, kind, detail }</code> 的清單：<code>with</code> 是內建的那份設定檔，<code>kind</code> 是 <code>'id'</code>、<code>'short'</code> 或 <code>'port'</code>。兩個都是空的，<code>ok</code> 才是 true。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 7,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"validate_profile"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"profile"</span>: {
+        <span class="ts">"id"</span>: <span class="ts">"Bad Id"</span>,
+        <span class="ts">"kind"</span>: <span class="ts">"device"</span>,
+        <span class="ts">"controls"</span>: [
+          {
+            <span class="ts">"id"</span>: <span class="ts">"a"</span>,
+            <span class="ts">"type"</span>: <span class="ts">"knob"</span>,
+            <span class="ts">"msg"</span>: <span class="ts">"cc"</span>,
+            <span class="ts">"cc"</span>: 200
+          }
+        ]
+      }
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 送一份有好幾個錯誤的設定檔：回應是 <code>ok: false</code> 和一串問題，其中有不是小寫的 id，以及「cc must be 0..127」。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#scaffold_profile"><code>scaffold_profile</code></a> <span>依廠牌、型號和控制元件的數量，替一台新控制器產生一份有效的設定檔骨架。每個號碼都是標成未驗證的預留值，不會寫入磁碟。</span></li><li><a href="#read_profile"><code>read_profile</code></a> <span>完整讀出一份控制器設定檔，另外附上好讀的 MIDI 對照表：每個控制元件的類型、確切的訊息、訊號名稱，以及這個號碼有沒有驗證過。</span></li><li><a href="#list_controllers"><code>list_controllers</code></a> <span>列出框架內建的每一份 MIDI 控制器設定檔：id、名稱、廠牌、種類、控制元件的組成、還有幾個沒驗證、以及它的頁面網址。</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L92">packages/mcp/server.js 第 92 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/mcp 的範例</h2>
+      
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/surface｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/surface 的 26 個公開名稱，附參數、範例與原始碼位置：autoArrange()、autoSurface()、canFullscreen()、COLOR_NAMES、DEFAULT_SIZE、feedbackFor()…">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-surface/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-surface/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-surface/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-surface/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/surface｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/surface 的 26 個公開名稱，附參數、範例與原始碼位置：autoArrange()、autoSurface()、canFullscreen()、COLOR_NAMES、DEFAULT_SIZE、feedbackFor()…">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-surface/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/surface｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/surface 的 26 個公開名稱，附參數、範例與原始碼位置：autoArrange()、autoSurface()、canFullscreen()、COLOR_NAMES、DEFAULT_SIZE、feedbackFor()…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css">
+<script type="module" src="../../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-surface">
+<script defer src="../../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-surface/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-surface/","name":"@openav/surface｜套件參考｜open-audiovisual","description":"@openav/surface 的 26 個公開名稱，附參數、範例與原始碼位置：autoArrange()、autoSurface()、canFullscreen()、COLOR_NAMES、DEFAULT_SIZE、feedbackFor()…","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/surface","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["手機、中繼與控制面板"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-surface/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-surface/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/surface","item":"https://openaudiovisual.com/zh/docs/reference/openav-surface/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-surface/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-surface/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/surface</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-remote"><a href="#cat-remote"><span class="t">手機、中繼與控制面板</span></a>
+          <ol class="toc-secs">
+            <li><a href="#autoArrange"><code>autoArrange()</code></a></li>
+            <li><a href="#autoSurface"><code>autoSurface()</code></a></li>
+            <li><a href="#canFullscreen"><code>canFullscreen()</code></a></li>
+            <li><a href="#COLOR_NAMES"><code>COLOR_NAMES</code></a></li>
+            <li><a href="#DEFAULT_SIZE"><code>DEFAULT_SIZE</code></a></li>
+            <li><a href="#feedbackFor"><code>feedbackFor()</code></a></li>
+            <li><a href="#gridOrientation"><code>gridOrientation()</code></a></li>
+            <li><a href="#haptic"><code>haptic()</code></a></li>
+            <li><a href="#injectTheme"><code>injectTheme()</code></a></li>
+            <li><a href="#keepAwake"><code>keepAwake()</code></a></li>
+            <li><a href="#lockViewport"><code>lockViewport()</code></a></li>
+            <li><a href="#surface-normalizeLayout"><code>normalizeLayout()</code></a></li>
+            <li><a href="#orientationOf"><code>orientationOf()</code></a></li>
+            <li><a href="#planKeyboard"><code>planKeyboard()</code></a></li>
+            <li><a href="#resolvePage"><code>resolvePage()</code></a></li>
+            <li><a href="#routesFromLayout"><code>routesFromLayout()</code></a></li>
+            <li><a href="#signalNames"><code>signalNames()</code></a></li>
+            <li><a href="#signalSink"><code>signalSink()</code></a></li>
+            <li><a href="#stretchRows"><code>stretchRows()</code></a></li>
+            <li><a href="#Surface"><code>Surface</code></a></li>
+            <li><a href="#THEME_VARS"><code>THEME_VARS</code></a></li>
+            <li><a href="#toggleFullscreen"><code>toggleFullscreen()</code></a></li>
+            <li><a href="#surface-validateLayout"><code>validateLayout()</code></a></li>
+            <li><a href="#WIDGET_CLASSES"><code>WIDGET_CLASSES</code></a></li>
+            <li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a></li>
+            <li><a href="#widgetTypeFor"><code>widgetTypeFor()</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/surface</h1>
+      <p class="docs-lede">@openav/surface 的每一個公開名稱（26 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-surface">手冊裡的 @openav/surface →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-remote" aria-labelledby="cat-remote">
+<h2 id="cat-remote">手機、中繼與控制面板<a class="anchor" href="#cat-remote" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="autoArrange" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="autoArrange"><code>autoArrange()</code><a class="anchor" href="#autoArrange" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>autoArrange(items, cols, fixed = [])</code></pre>
+<p class="ref-summary">把元件依序排進格線，一列一列找第一個放得下的位置，絕不重疊，<code>fixed</code> 的位置會保留，並擋住它們的格子。回傳各元件的位置和用掉的列數。</p>
+<div class="ref-body"><p>每個項目都從左到右、再從上到下找第一個空位放進去：就是人在排控制器時的做法。格線需要多長就往下長多長，所以 <code>rows</code> 是結果，不是上限。<a href="#resolvePage"><code>resolvePage()</code></a> 用它來排沒有位置的元件，也用在自動重排。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>{ id, w, h }[]</code></td><td>要擺的東西，依序排。每一項都要有數字的 <code>w</code> 和 <code>h</code>（單位是格，至少 1）。<code>w</code> 比格線寬的話會被截成 <code>cols</code>。 </td></tr><tr><td><code>cols</code></td><td><code>Number</code></td><td>格線有幾欄。 </td></tr><tr><td><code>fixed</code></td><td><code>{ id, x, y, w, h }[]</code></td><td>已經決定的位置。它們會排在結果的最前面，其他項目繞著它們擺。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>[]</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>{ placements, rows }</code> <code>placements</code> 是 <code>{ id, x, y, w, h }</code> 的清單（固定的排前面），<code>rows</code> 是它們佔了幾列。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>沒有 <code>w</code>（或 <code>w</code> 不是數字）的項目永遠找不到位置，函式也就永遠不會結束。每個項目都要給 <code>w</code> 和 <code>h</code>。<a href="#DEFAULT_SIZE"><code>DEFAULT_SIZE</code></a> 有每種元件類型的預設大小。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { autoArrange } <span class="tk">from</span> <span class="ts">'@openav/surface/layout'</span>;
+
+<span class="tk">const</span> { placements, rows } = autoArrange([
+  { id: <span class="ts">'a'</span>, w: 4, h: 2 }, { id: <span class="ts">'b'</span>, w: 4, h: 2 }, { id: <span class="ts">'c'</span>, w: 8, h: 1 }, { id: <span class="ts">'d'</span>, w: 2, h: 2 },
+], 8);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = placements
+  .map((p) =&gt; p.id + <span class="ts">': x '</span> + p.x + <span class="ts">', y '</span> + p.y + <span class="ts">', '</span> + p.w + <span class="ts">'×'</span> + p.h).join(<span class="ts">'&lt;br&gt;'</span>) + <span class="ts">'&lt;br&gt;rows: '</span> + rows;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> a 和 b 共用第一列，c 佔滿一整列，d 排在下面：rows 是 5。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { autoArrange } <span class="tk">from</span> <span class="ts">'@openav/surface/layout'</span>;
+
+<span class="tc">// a button that must stay at the top left; the new knob goes around it</span>
+<span class="tk">const</span> { placements } = autoArrange(
+  [{ id: <span class="ts">'knob'</span>, w: 2, h: 1 }],
+  4,
+  [{ id: <span class="ts">'go'</span>, x: 0, y: 0, w: 2, h: 1 }],
+);
+document.getElementById(<span class="ts">'app'</span>).textContent = placements.map((p) =&gt; p.id + <span class="ts">' at '</span> + p.x + <span class="ts">','</span> + p.y).join(<span class="ts">'   '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「go at 0,0   knob at 2,0」：固定的位置排在最前面，旋鈕拿第一組空的格子。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#resolvePage"><code>resolvePage()</code></a> <span>算出某一頁在某個方向下每個元件要放哪裡：格線，以及每個元件的格子，還有是哪一條規則排出來的。</span></li><li><a href="#stretchRows"><code>stretchRows()</code></a> <span>把停在半途的最後一列拉到格線邊緣：四欄裡放五支推桿會剩下一支孤零零的，這個函式把它拉成四欄寬。</span></li><li><a href="#DEFAULT_SIZE"><code>DEFAULT_SIZE</code></a> <span>每種元件類型在格線上的預設大小，格式是 <code>{ w, h }</code>（以格為單位）：版面只有在在意的時候才需要寫 <code>x</code>、<code>y</code>、<code>w</code>、<code>h</code>。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { autoArrange } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/layout</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L95">packages/surface/layout.js 第 95 行</a></p></article>
+<article class="ref" data-name="autoSurface" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="autoSurface"><code>autoSurface()</code><a class="anchor" href="#autoSurface" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>autoSurface(params = [], { perPage = 8, style = <span class="ts">'auto'</span>, pairs = [], meters = [], smooth = 0.04, title = <span class="ts">''</span> } = {})</code></pre>
+<p class="ref-summary">把世界的參數變成控制面板：一份版面、驅動參數的路由，以及把數值回送用的綁定。</p>
+<div class="ref-body"><p>一個宣告了「可以拿什麼來演奏」的世界，就這樣免費得到手機面板：<code>const { layout, routes, bindings } = autoSurface(world.params)</code>，再 <code>routes.forEach((r) =&gt; mapper.addRoute(r))</code> 和 <code>new Surface(el, { layout, sink })</code>。每個參數變成 <a href="#widgetTypeFor"><code>widgetTypeFor()</code></a> 挑的元件。每個 <code>group</code> 各有一頁（沒有 group 的參數放在 <code>main</code>），太長的群組接著放到 <code>main2</code>、<code>main3</code> …，<code>pairs</code> 裡的一對會變成一塊有兩條路由（<code>…/x</code> 和 <code>…/y</code>）的 XY 板。</p><p>元件的 id 就是參數鍵（<code>A–Z a–z 0–9 _ -</code> 以外的字元會變成 <code>_</code>），顏色依序輪流用 cyan、amber、magenta、lime、violet、coral，radio 的 <code>options</code> 來自參數，沒有就用數字。脈衝參數沒有 binding，因為沒有值可以顯示。路由已經把正規化的訊號換算成參數的 <code>min</code> 和 <code>max</code>。自己帶版面的世界，改用 <a href="#routesFromLayout"><code>routesFromLayout()</code></a>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>params</code></td><td><code>Object[]</code></td><td>參數宣告：<code>{ key, label?, min, max, def, step?, pulse?, group?, options?, surface? }</code>。參數上的 <code>surface: { type, color, label }</code> 可以蓋過自動的選擇。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>[]</code></span></td></tr><tr><td><code>perPage</code></td><td><code>Number</code></td><td>一頁放得下多少，以權重計算：推桿或音量表算 1，XY 板算 4，其他都算 2。預設的 8 就是八支推桿、四個旋鈕或兩塊 XY 板。要捲動的頁面就是失敗的頁面，所以滿了就開下一頁。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>8</code></span></td></tr><tr><td><code>style</code></td><td><code>'auto' | 'fader' | 'knob'</code></td><td>連續參數用推桿還是旋鈕。<code>'auto'</code> 六個以內用推桿，超過就用旋鈕。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>'auto'</code></span></td></tr><tr><td><code>pairs</code></td><td><code>string[][]</code></td><td>要用同一塊 XY 板驅動的參數鍵配對：<code>[['cx', 'cy']]</code>。第一個鍵是 x，第二個是 y。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>[]</code></span></td></tr><tr><td><code>meters</code></td><td><code>string[]</code></td><td>另外要顯示成唯讀音量表的參數鍵，放在一頁叫 Meters 的頁面。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>[]</code></span></td></tr><tr><td><code>smooth</code></td><td><code>Number</code></td><td>連續路由的平滑秒數，用來遮住 30 Hz 網路造成的階梯感（拉鍊雜訊）。脈衝、開關和單選不會被平滑。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.04</code></span></td></tr><tr><td><code>title</code></td><td><code>String</code></td><td>版面的標題。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>''</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>{ layout, routes, bindings }</code> <code>layout</code> 是給 <a href="#Surface"><code>Surface</code></a> 用的版面 JSON。<code>routes</code> 是映射器路由的清單 <code>{ source, target, inMin, inMax, curve, smooth, outMin, outMax }</code>，從 <code>surface/&lt;page&gt;/&lt;id&gt;</code> 到各個參數。<code>bindings</code> 是給 <a href="#feedbackFor"><code>feedbackFor()</code></a> 用的 <code>{ param, name, page, widget, min, max, readonly? }</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { autoSurface } <span class="tk">from</span> <span class="ts">'@openav/surface/auto'</span>;
+
+<span class="tk">const</span> params = [
+  { key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 200 },
+  { key: <span class="ts">'size'</span>, min: 1, max: 10, def: 4 },
+  { key: <span class="ts">'mode'</span>, min: 0, max: 3, step: 1, def: 1 },
+  { key: <span class="ts">'burst'</span>, pulse: <span class="tk">true</span> },
+];
+<span class="tk">const</span> { layout, routes } = autoSurface(params, { title: <span class="ts">'Bloom'</span> });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  layout.pages.map((p) =&gt; p.id + <span class="ts">': '</span> + p.widgets.map((w) =&gt; w.id + <span class="ts">' '</span> + w.type).join(<span class="ts">', '</span>)).join(<span class="ts">'&lt;br&gt;'</span>),
+  routes.map((r) =&gt; r.source + <span class="ts">' → '</span> + r.target + (r.smooth ? <span class="ts">' (smooth '</span> + r.smooth + <span class="ts">')'</span> : <span class="ts">''</span>)).join(<span class="ts">'&lt;br&gt;'</span>),
+].join(<span class="ts">'&lt;br&gt;&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出一頁 main，有 hue 和 size 的推桿、mode 的單選、burst 的按鈕，然後是四條路由，除了單選和按鈕之外都平滑 0.04 秒。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { autoSurface } <span class="tk">from</span> <span class="ts">'@openav/surface/auto'</span>;
+
+<span class="tk">const</span> params = [
+  { key: <span class="ts">'cx'</span>, min: 0, max: 1, def: 0.5 }, { key: <span class="ts">'cy'</span>, min: 0, max: 1, def: 0.5 },
+  { key: <span class="ts">'density'</span>, min: 0, max: 100, def: 20 },
+  { key: <span class="ts">'glow'</span>, min: 0, max: 1, def: 0.3, group: <span class="ts">'look'</span> },
+];
+<span class="tk">const</span> { layout, bindings } = autoSurface(params, { pairs: [[<span class="ts">'cx'</span>, <span class="ts">'cy'</span>]], meters: [<span class="ts">'density'</span>] });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  layout.pages.map((p) =&gt; p.id + <span class="ts">' ('</span> + p.title + <span class="ts">'): '</span> + p.widgets.map((w) =&gt; w.id + <span class="ts">' '</span> + w.type).join(<span class="ts">', '</span>)).join(<span class="ts">'&lt;br&gt;'</span>),
+  <span class="ts">'bindings: '</span> + bindings.map((b) =&gt; b.param + (b.readonly ? <span class="ts">' (read-only)'</span> : <span class="ts">''</span>)).join(<span class="ts">', '</span>),
+].join(<span class="ts">'&lt;br&gt;&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> cx 和 cy 共用一塊 XY 板，density 是推桿、同時也是自己那一頁上的唯讀音量表，group 是 look 的 glow 另外有一頁。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { autoSurface } <span class="tk">from</span> <span class="ts">'@openav/surface/auto'</span>;
+
+<span class="tc">// twenty params do not fit on one page: more than six continuous ones become knobs, four to a page</span>
+<span class="tk">const</span> params = Array.<span class="tk">from</span>({ length: 20 }, (_, i) =&gt; ({ key: <span class="ts">'p'</span> + i, min: 0, max: 1, def: 0 }));
+<span class="tk">const</span> { layout } = autoSurface(params);
+document.getElementById(<span class="ts">'app'</span>).textContent = layout.pages
+  .map((p) =&gt; p.id + <span class="ts">': '</span> + p.widgets.length + <span class="ts">' '</span> + p.widgets[0].type + <span class="ts">'s'</span>).join(<span class="ts">'   '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「main1: 4 knobs   main2: 4 knobs …」一直到 main5：頁面上限把旋鈕算成 2，所以預設的 8 放得下四個。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#widgetTypeFor"><code>widgetTypeFor()</code></a> <span>替一個參數宣告挑元件類型：脈衝是按鈕，其他是開關、單選、推桿或旋鈕。</span></li><li><a href="#feedbackFor"><code>feedbackFor()</code></a> <span>把算好的參數狀態，換成手機上的元件現在該顯示的正規化數值：<code>[{ name, value }]</code>。</span></li><li><a href="#routesFromLayout"><code>routesFromLayout()</code></a> <span>替手寫的版面產生映射器路由：每個用 <code>target</code> 指定參數的元件，都會得到一條從它的訊號到那個參數的路由。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li><li><a href="../openav-remote/#mountRemoteHost"><code>mountRemoteHost()</code></a> <span>手機遙控在演出這一邊：以演出端（runner）身分加入中繼，歸檔手機訊號，依世界的參數建立控制面板，並把數值回送。回傳 host。</span></li><li><a href="#DEFAULT_SIZE"><code>DEFAULT_SIZE</code></a> <span>每種元件類型在格線上的預設大小，格式是 <code>{ w, h }</code>（以格為單位）：版面只有在在意的時候才需要寫 <code>x</code>、<code>y</code>、<code>w</code>、<code>h</code>。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { autoSurface } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/auto</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/auto.js#L54">packages/surface/auto.js 第 54 行</a></p></article>
+<article class="ref" data-name="canFullscreen" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="canFullscreen"><code>canFullscreen()</code><a class="anchor" href="#canFullscreen" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>canFullscreen()</code></pre>
+<p class="ref-summary">頁面可以要求全螢幕的時候是 true：瀏覽器有 <code>requestFullscreen</code>（或 WebKit 版的）。程式碼把 iPhone 的 Safari 當成沒有。</p>
+<div class="ref-body"><p>用來決定要不要顯示全螢幕按鈕：<code>if (canFullscreen()) button.hidden = false</code>。它只檢查那個函式存不存在。要求會不會成功由瀏覽器決定，瀏覽器要求它必須來自一次點擊（<a href="#toggleFullscreen"><code>toggleFullscreen()</code></a>）。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>Boolean</code> <code>true</code> 或 <code>false</code>。沒有 <code>document</code> 的話是 <code>false</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { canFullscreen } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).textContent = <span class="ts">'this browser can ask for fullscreen: '</span> + canFullscreen();</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 在桌面的 Chrome、Firefox、Safari 和 Android 的 Chrome 上印出「true」。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">待確認</p><p>沒有在 iPhone 或 iPad 上檢查過：iPhone 的 Safari 沒有全螢幕函式，這是程式碼自己的註解說的，不是在這裡量到的。</p></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#toggleFullscreen"><code>toggleFullscreen()</code></a> <span>頁面不在全螢幕就進入，已經在就離開。要在點擊裡呼叫，不然瀏覽器會拒絕。</span></li><li><a href="../openav-remote/#mountRemote"><code>mountRemote()</code></a> <span>一次呼叫就是整個手機 app：狀態列加上 感測、琴鍵、控制台、MIDI 這幾個分頁，以控制端身分跟中繼溝通。<code>/packages/remote/</code> 做的就是這件事。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { canFullscreen } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/platform.js#L73">packages/surface/platform.js 第 73 行</a></p></article>
+<article class="ref" data-name="COLOR_NAMES" data-kind="constant" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="COLOR_NAMES"><code>COLOR_NAMES</code><a class="anchor" href="#COLOR_NAMES" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>COLOR_NAMES = array, 7 items</code></pre>
+<p class="ref-summary">元件的 <code>color</code> 可以用的七個顏色名稱：cyan、amber、magenta、lime、violet、coral、white。</p>
+<div class="ref-body"><p><code>{ id: 'hue', type: 'knob', color: 'amber' }</code> 會讓元件的填色、數值讀數和按下時的描邊都變成琥珀色。沒有顏色的元件用 <a href="#THEME_VARS"><code>THEME_VARS</code></a> 的 <code>--oav-accent</code>。<a href="#autoSurface"><code>autoSurface()</code></a> 會輪流發前六個（white 留給你用）。不在清單裡的名稱沒有自己的顏色，會退回強調色。<a href="#surface-validateLayout"><code>validateLayout()</code></a> 不檢查它。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>string[]</code></dd></div></dl><p>七個字串：<code>['cyan', 'amber', 'magenta', 'lime', 'violet', 'coral', 'white']</code>。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { COLOR_NAMES } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).textContent = COLOR_NAMES.join(<span class="ts">', '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 cyan、amber、magenta、lime、violet、coral、white。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#THEME_VARS"><code>THEME_VARS</code></a> <span>每個控制元件的外觀，收成 <code>:root</code> 上的 15 個 CSS 自訂屬性（<code>--oav-bg</code>、<code>--oav-accent</code> …）：覆寫它們就能替整個面板換皮膚。</span></li><li><a href="#autoSurface"><code>autoSurface()</code></a> <span>把世界的參數變成控制面板：一份版面、驅動參數的路由，以及把數值回送用的綁定。</span></li><li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> <span>版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { COLOR_NAMES } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/theme.js#L30">packages/surface/theme.js 第 30 行</a></p></article>
+<article class="ref" data-name="DEFAULT_SIZE" data-kind="constant" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="DEFAULT_SIZE"><code>DEFAULT_SIZE</code><a class="anchor" href="#DEFAULT_SIZE" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>DEFAULT_SIZE = object, 14 keys</code></pre>
+<p class="ref-summary">每種元件類型在格線上的預設大小，格式是 <code>{ w, h }</code>（以格為單位）：版面只有在在意的時候才需要寫 <code>x</code>、<code>y</code>、<code>w</code>、<code>h</code>。</p>
+<div class="ref-body"><p>沒寫 <code>w</code> 或 <code>h</code> 的元件，會用它的類型的大小，並限制在格線的欄數以內。<a href="#autoArrange"><code>autoArrange()</code></a> 和 <a href="#resolvePage"><code>resolvePage()</code></a> 會用到它，<a href="#autoSurface"><code>autoSurface()</code></a> 計算一頁放得下幾個元件的時候也是。不認得的類型當作 2×2。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p>十四個鍵，每種類型一個：fader 1×4、knob 2×2、encoder 2×2、button 2×1、toggle 2×1、xy 4×4、bank 4×4、radio 4×1、pads 4×4、keyboard 8×4、number 2×1、text 4×1、label 2×1、meter 1×4（寬 × 高）。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { DEFAULT_SIZE } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> { w, h } = DEFAULT_SIZE.knob;
+document.getElementById(<span class="ts">'app'</span>).textContent = <span class="ts">'a knob is '</span> + w + <span class="ts">' cells wide and '</span> + h + <span class="ts">' tall; a fader is '</span> +
+  DEFAULT_SIZE.fader.w + <span class="ts">' by '</span> + DEFAULT_SIZE.fader.h;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「a knob is 2 cells wide and 2 tall; a fader is 1 by 4」。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> <span>版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</span></li><li><a href="#autoArrange"><code>autoArrange()</code></a> <span>把元件依序排進格線，一列一列找第一個放得下的位置，絕不重疊，<code>fixed</code> 的位置會保留，並擋住它們的格子。回傳各元件的位置和用掉的列數。</span></li><li><a href="#resolvePage"><code>resolvePage()</code></a> <span>算出某一頁在某個方向下每個元件要放哪裡：格線，以及每個元件的格子，還有是哪一條規則排出來的。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { DEFAULT_SIZE } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/layout</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L31">packages/surface/layout.js 第 31 行</a></p></article>
+<article class="ref" data-name="feedbackFor" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="feedbackFor"><code>feedbackFor()</code><a class="anchor" href="#feedbackFor" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>feedbackFor(state, bindings)</code></pre>
+<p class="ref-summary">把算好的參數狀態，換成手機上的元件現在該顯示的正規化數值：<code>[{ name, value }]</code>。</p>
+<div class="ref-body"><p>它是純函式、成本很低，所以演出端大約每秒呼叫十次，並用 <code>relay.feedback(name, value)</code> 把每一項送給手機，<a href="../openav-remote/#mountRemoteHost"><code>mountRemoteHost()</code></a> 的 <code>host.frame()</code> 做的就是這件事。在手機上，<a href="#Surface"><code>Surface</code></a> 的 <code>feedback()</code> 會移動元件，所以推桿會跟著時間軸和其他控制器動。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>Object</code></td><td>算好的參數值，例如 <code>params.resolve(…)</code> 的結果：<code>{ hue: 90, size: 5.5 }</code>。 </td></tr><tr><td><code>bindings</code></td><td><code>Object[]</code></td><td><a href="#autoSurface"><code>autoSurface()</code></a> 回傳的 <code>bindings</code>。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>{ name, value }[]</code> <code>state</code> 裡有數字的每個 binding 各一項：<code>name</code> 是元件的訊號，<code>value</code> 是縮放到 0..1 並限制在範圍內的參數值。缺少、不是數字、或 <code>min</code> 等於 <code>max</code> 的參數會跳過。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { autoSurface, feedbackFor } <span class="tk">from</span> <span class="ts">'@openav/surface/auto'</span>;
+
+<span class="tk">const</span> params = [{ key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 200 }, { key: <span class="ts">'size'</span>, min: 1, max: 10, def: 4 }];
+<span class="tk">const</span> { bindings } = autoSurface(params);
+<span class="tk">const</span> echo = feedbackFor({ hue: 90, size: 5.5 }, bindings);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = echo.map((f) =&gt; f.name + <span class="ts">' = '</span> + f.value).join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 surface/main/hue = 0.25（0 到 360 裡的 90）和 surface/main/size = 0.5（1 到 10 裡的 5.5）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#autoSurface"><code>autoSurface()</code></a> <span>把世界的參數變成控制面板：一份版面、驅動參數的路由，以及把數值回送用的綁定。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li><li><a href="../openav-remote/#mountRemoteHost"><code>mountRemoteHost()</code></a> <span>手機遙控在演出這一邊：以演出端（runner）身分加入中繼，歸檔手機訊號，依世界的參數建立控制面板，並把數值回送。回傳 host。</span></li><li><a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> <span>房間中繼的瀏覽器端：把訊號送給同一個房間裡的其他頁面，也接收它們的訊號，身分可以是手機（controller）、演出本身（runner）或後台監看（monitor）。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { feedbackFor } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/auto</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/auto.js#L141">packages/surface/auto.js 第 141 行</a></p></article>
+<article class="ref" data-name="gridOrientation" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="gridOrientation"><code>gridOrientation()</code><a class="anchor" href="#gridOrientation" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>gridOrientation(g)</code></pre>
+<p class="ref-summary">判斷格線 <code>{ cols, rows }</code> 是 <code>'landscape'</code>（欄數不少於列數）還是 <code>'portrait'</code>。</p>
+<div class="ref-body"><p><a href="#resolvePage"><code>resolvePage()</code></a> 會拿它跟螢幕的方向比：8 乘 4 的基本格線在橫向螢幕上直接用，在直向螢幕上就重排。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>g</code></td><td><code>{ cols, rows }</code></td><td>格線。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>'landscape' | 'portrait'</code> <code>g.cols &gt;= g.rows</code> 是 <code>'landscape'</code>，否則是 <code>'portrait'</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { gridOrientation } <span class="tk">from</span> <span class="ts">'@openav/surface/layout'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [{ cols: 8, rows: 4 }, { cols: 4, rows: 8 }, { cols: 4, rows: 4 }]
+  .map((g) =&gt; g.cols + <span class="ts">' x '</span> + g.rows + <span class="ts">': '</span> + gridOrientation(g)).join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 8 x 4 是 landscape、4 x 8 是 portrait、4 x 4 是 landscape。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#orientationOf"><code>orientationOf()</code></a> <span>從寬和高判斷一個框是 <code>'landscape'</code>（橫向）還是 <code>'portrait'</code>（直向），正方形算橫向。</span></li><li><a href="#resolvePage"><code>resolvePage()</code></a> <span>算出某一頁在某個方向下每個元件要放哪裡：格線，以及每個元件的格子，還有是哪一條規則排出來的。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { gridOrientation } from '@openav/surface/layout';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L41">packages/surface/layout.js 第 41 行</a></p></article>
+<article class="ref" data-name="haptic" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="haptic"><code>haptic()</code><a class="anchor" href="#haptic" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>haptic(ms, enabled = <span class="tk">true</span>)</code></pre>
+<p class="ref-summary">瀏覽器做得到的地方（Android 的 Chrome）讓手機震動 <code>ms</code> 毫秒，其他地方什麼都不會發生，<code>enabled</code> 為 false 就關掉。</p>
+<div class="ref-body"><p>它在 <code>navigator.vibrate(ms)</code> 存在的時候呼叫它，並吞掉任何錯誤。沒有它的瀏覽器，例如 iPhone 上的 Safari，就單純什麼都不做，而 Chrome 要等使用者碰過頁面之後才會震動。<a href="#Surface"><code>Surface</code></a> 會在按鈕、開關和單選時呼叫它，它的 <code>haptics: false</code> 選項可以把這個關掉。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>ms</code></td><td><code>Number</code></td><td>震動多久，單位毫秒。面板裡按一下按鈕用的是 10 到 14。 </td></tr><tr><td><code>enabled</code></td><td><code>Boolean</code></td><td>傳 <code>false</code> 就什麼都不做：頁面可以提供一個「觸覺回饋」開關，把它的值交給這裡。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>true</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { haptic } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+document.querySelector(<span class="ts">'button'</span>).addEventListener(<span class="ts">'pointerdown'</span>, () =&gt; haptic(20));   <span class="tc">// a short buzz on every press</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 在 Android 手機上，按一下按鈕就震 20 毫秒，其他地方什麼都不會發生。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { haptic } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> log = [];
+navigator.vibrate = (ms) =&gt; { log.push(<span class="ts">'vibrate '</span> + ms + <span class="ts">' ms'</span>); <span class="tk">return</span> <span class="tk">true</span>; };   <span class="tc">// a stand-in, so there is something to see</span>
+
+haptic(20);
+haptic(12, <span class="tk">false</span>);    <span class="tc">// switched off: nothing is called</span>
+haptic(30, <span class="tk">true</span>);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = log.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「vibrate 20 ms」和「vibrate 30 ms」：enabled 為 false 的那一次沒有震動。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">待確認</p><p>這一條沒有在真正的 Android 手機上感受過。範例用了一個代替 <code>navigator.vibrate</code> 的替身，來示範什麼時候會被呼叫。</p></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li><li><a href="#keepAwake"><code>keepAwake()</code></a> <span>請瀏覽器讓螢幕保持亮著（螢幕喚醒鎖），分頁回來時再要求一次。回傳 <code>{ release() }</code>。</span></li><li><a href="#lockViewport"><code>lockViewport()</code></a> <span>讓頁面像儀器面板，而不是網頁：不能捲動、不能雙指縮放、不會有橡皮筋回彈。回傳一個函式，可以復原其中大部分。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { haptic } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/platform.js#L81">packages/surface/platform.js 第 81 行</a></p></article>
+<article class="ref" data-name="injectTheme" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="injectTheme"><code>injectTheme()</code><a class="anchor" href="#injectTheme" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>injectTheme()</code></pre>
+<p class="ref-summary">把面板的樣式表寫進頁面，只寫一次：<code>:root</code> 上的 15 個主題變數，以及每個元件的樣式規則。重複呼叫也沒問題。</p>
+<div class="ref-body"><p><a href="#Surface"><code>Surface</code></a> 和 <code>mountRemote()</code> 會替你呼叫它，所以只有自己建立 <a href="#WIDGET_CLASSES">元件</a> 的時候，或想在自己的元素上用這些變數（<code>var(--oav-accent)</code>）的時候才需要它。它會在 head 裡加一個 <code>&lt;style id="openav-surface-css"&gt;</code>，這個已經存在、或根本沒有 <code>document</code> 的話，就什麼都不做。要改外觀，在那之後設變數：<code>document.documentElement.style.setProperty('--oav-accent', '#ff5fb3')</code>。</p></div>
+<div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { injectTheme } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> read = () =&gt; getComputedStyle(document.documentElement).getPropertyValue(<span class="ts">'--oav-accent'</span>).trim() || <span class="ts">'(not set)'</span>;
+<span class="tk">const</span> before = read();
+injectTheme();
+injectTheme();   <span class="tc">// the second call does nothing</span>
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'accent before: '</span> + before,
+  <span class="ts">'accent after: '</span> + read(),
+  <span class="ts">'style tags: '</span> + document.querySelectorAll(<span class="ts">'#openav-surface-css'</span>).length,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出之前是「(not set)」、之後是 #7ea6ff，而且就算呼叫了兩次，style 標籤也只有一個。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Surface, injectTheme } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+injectTheme();
+document.documentElement.style.setProperty(<span class="ts">'--oav-accent'</span>, <span class="ts">'#ff5fb3'</span>);   <span class="tc">// re-skin: pink instead of blue</span>
+
+<span class="tk">const</span> box = document.getElementById(<span class="ts">'app'</span>);
+box.style.cssText = <span class="ts">'position:relative;width:260px;height:160px'</span>;
+<span class="tk">new</span> Surface(box, {
+  layout: { pages: [{ id: <span class="ts">'main'</span>, grid: { cols: 3, rows: 2 }, widgets: [
+    { id: <span class="ts">'a'</span>, type: <span class="ts">'fader'</span>, x: 0, y: 0, w: 1, h: 2, def: 0.7 }, { id: <span class="ts">'b'</span>, type: <span class="ts">'knob'</span>, x: 1, y: 0, w: 2, h: 2, def: 0.4 },
+  ] }] },
+  sink() {},
+});</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一支推桿和一個旋鈕畫成粉紅色：它們沒有自己的顏色，所以用了被覆寫過的強調色。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#THEME_VARS"><code>THEME_VARS</code></a> <span>每個控制元件的外觀，收成 <code>:root</code> 上的 15 個 CSS 自訂屬性（<code>--oav-bg</code>、<code>--oav-accent</code> …）：覆寫它們就能替整個面板換皮膚。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li><li><a href="#WIDGET_CLASSES"><code>WIDGET_CLASSES</code></a> <span><code>Surface</code> 依版面建立的元件類別，每種類型一個：<code>WIDGET_CLASSES.fader</code>、<code>.knob</code>、<code>.xy</code> 等等（進階）。</span></li><li><a href="../openav-remote/#mountRemote"><code>mountRemote()</code></a> <span>一次呼叫就是整個手機 app：狀態列加上 感測、琴鍵、控制台、MIDI 這幾個分頁，以控制端身分跟中繼溝通。<code>/packages/remote/</code> 做的就是這件事。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { injectTheme } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/theme.js#L164">packages/surface/theme.js 第 164 行</a></p></article>
+<article class="ref" data-name="keepAwake" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="keepAwake"><code>keepAwake()</code><a class="anchor" href="#keepAwake" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>keepAwake()</code></pre>
+<p class="ref-summary">請瀏覽器讓螢幕保持亮著（螢幕喚醒鎖），分頁回來時再要求一次。回傳 <code>{ release() }</code>。</p>
+<div class="ref-body"><p>當控制器用的手機，一分鐘內就會暗掉、鎖定，除非有東西讓螢幕保持亮著。如果頁面看得到，<code>keepAwake()</code> 馬上要求 <code>navigator.wakeLock.request('screen')</code>。頁面一被藏起來，作業系統就會放掉這把鎖，所以每次頁面再變成可見，它都會再要求一次。它是盡力而為、而且不出聲：瀏覽器沒有喚醒鎖、或回答不行的話，就只是螢幕可能還是會暗掉，它絕不會丟出錯誤。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>頁面要看得到，而且在 <code>https</code> 或 <code>localhost</code> 底下（喚醒鎖只存在於安全的頁面）。<code>mountRemote()</code> 會替你呼叫它。</p></div><div class="ref-sec"><h4>回傳</h4><p><code>{ release }</code> <code>release()</code> 停止再要求，並放掉喚醒鎖。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { keepAwake } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> awake = keepAwake();            <span class="tc">// the screen stays on while this page is visible</span>
+
+<span class="tc">// when the show is over:</span>
+<span class="tc">// awake.release();</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 在手機或筆電上，頁面開著而且看得到的時候，螢幕不會再暗掉。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { keepAwake } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> log = [];
+<span class="tc">// a stand-in for the browser's wake lock, so there is something to see on any machine</span>
+Object.defineProperty(navigator, <span class="ts">'wakeLock'</span>, { configurable: <span class="tk">true</span>, value: {
+  request: <span class="tk">async</span> (type) =&gt; { log.push(<span class="ts">'request '</span> + type); <span class="tk">return</span> { release() { log.push(<span class="ts">'lock released'</span>); } }; },
+} });
+
+<span class="tk">const</span> awake = keepAwake();
+<span class="tk">await</span> <span class="tk">new</span> Promise((r) =&gt; setTimeout(r, 50));
+awake.release();
+log.push(<span class="ts">'release() called'</span>);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = log.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「request screen」，然後是「lock released」和「release() called」：頁面看得到時要求一次，release() 把鎖放掉。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">待確認</p><p>沒有在真正的 iPhone 或 iPad 上試過：Safari 可能會拒絕不在點擊裡發出的喚醒鎖要求，這時螢幕還是會暗掉。第二個範例只示範呼叫的順序，用了一個代替 <code>navigator.wakeLock</code> 的替身。</p></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#lockViewport"><code>lockViewport()</code></a> <span>讓頁面像儀器面板，而不是網頁：不能捲動、不能雙指縮放、不會有橡皮筋回彈。回傳一個函式，可以復原其中大部分。</span></li><li><a href="../openav-remote/#mountRemote"><code>mountRemote()</code></a> <span>一次呼叫就是整個手機 app：狀態列加上 感測、琴鍵、控制台、MIDI 這幾個分頁，以控制端身分跟中繼溝通。<code>/packages/remote/</code> 做的就是這件事。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { keepAwake } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/platform.js#L47">packages/surface/platform.js 第 47 行</a></p></article>
+<article class="ref" data-name="lockViewport" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="lockViewport"><code>lockViewport()</code><a class="anchor" href="#lockViewport" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>lockViewport()</code></pre>
+<p class="ref-summary">讓頁面像儀器面板，而不是網頁：不能捲動、不能雙指縮放、不會有橡皮筋回彈。回傳一個函式，可以復原其中大部分。</p>
+<div class="ref-body"><p>它把 <code>&lt;meta name="viewport"&gt;</code> 設成 <code>width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover</code>（沒有這個標籤就先做一個），並加一段樣式，讓 <code>html</code> 和 <code>body</code> 沒有邊界、高度填滿、<code>overflow: hidden</code>、<code>overscroll-behavior: none</code>、<code>touch-action: none</code>。iOS 會忽略 <code>user-scalable=no</code>，所以它也取消 <code>gesturestart</code> 和 <code>gesturechange</code>（雙指縮放），以及每個 <code>touchmove</code> 的預設行為，只有從 <code>input</code> 或 <code>textarea</code> 開始的例外，所以文字框還是能用。</p><p>這是給整個頁面就是控制面板的情況用的，例如 <code>mountRemote()</code> 就會呼叫它。要捲動的頁面不要呼叫它。沒有 <code>document</code>（在 Node 裡）的話，它回傳一個什麼都不做的函式。</p></div>
+<div class="ref-sec"><h4>回傳</h4><p><code>Function</code> 呼叫它會移除樣式表和監聽。viewport 的 <code>&lt;meta&gt;</code> 維持設好的樣子，不會還原。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { lockViewport } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> unlock = lockViewport();
+<span class="tk">const</span> meta = document.querySelector(<span class="ts">'meta[name=viewport]'</span>);
+<span class="tk">const</span> locked = getComputedStyle(document.body).overflow;
+unlock();
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'viewport: '</span> + meta.content,
+  <span class="ts">'body overflow while locked: '</span> + locked,
+  <span class="ts">'body overflow after unlock: '</span> + getComputedStyle(document.body).overflow,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 viewport 字串、鎖定時的「hidden」、unlock() 之後的「visible」：樣式表消失了，meta 標籤還在。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#keepAwake"><code>keepAwake()</code></a> <span>請瀏覽器讓螢幕保持亮著（螢幕喚醒鎖），分頁回來時再要求一次。回傳 <code>{ release() }</code>。</span></li><li><a href="../openav-remote/#mountRemote"><code>mountRemote()</code></a> <span>一次呼叫就是整個手機 app：狀態列加上 感測、琴鍵、控制台、MIDI 這幾個分頁，以控制端身分跟中繼溝通。<code>/packages/remote/</code> 做的就是這件事。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { lockViewport } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/platform.js#L9">packages/surface/platform.js 第 9 行</a></p></article>
+<article class="ref" data-name="normalizeLayout" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="surface-normalizeLayout"><code>normalizeLayout()</code><a class="anchor" href="#surface-normalizeLayout" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>normalizeLayout(raw)</code></pre>
+<p class="ref-summary">回傳一份補上預設值的版面複本：id、標題、格線和版本。原本的輸入不會被改動。</p>
+<div class="ref-body"><p>沒有 <code>id</code> 的頁面會變成 <code>page1</code>、<code>page2</code> …，沒有 <code>title</code> 就用它的 id（或 <code>Page 1</code>），沒有 <code>grid</code> 就是 <code>{ cols: 8, rows: 6 }</code>。沒有 <code>id</code> 的元件會變成「類型加在清單中的位置」，像 <code>fader1</code>。在同一頁已經用過的 id 會一直加上 <code>_</code> 直到不重複。其他欄位原樣保留。<a href="#Surface"><code>Surface</code></a> 會把拿到的版面正規化，<a href="#signalNames"><code>signalNames()</code></a> 和遙控的演出端也一樣。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>raw</code></td><td><code>Object</code></td><td>版面 JSON。<code>undefined</code> 或沒有 pages 的物件，會得到沒有任何頁面的版面。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ version: 1, title, pages }</code>，每個頁面和元件的欄位都補齊了。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>預設格線是 6 列。<a href="#autoSurface"><code>autoSurface()</code></a> 自己寫的格線是 8 乘 4，所以這個預設值只對沒寫格線的版面有意義。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { normalizeLayout } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> layout = normalizeLayout({ pages: [{ widgets: [{ type: <span class="ts">'fader'</span> }, { type: <span class="ts">'fader'</span>, id: <span class="ts">'fader1'</span> }, { type: <span class="ts">'knob'</span> }] }] });
+<span class="tk">const</span> page = layout.pages[0];
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'page: '</span> + page.id + <span class="ts">' "'</span> + page.title + <span class="ts">'", grid '</span> + page.grid.cols + <span class="ts">'x'</span> + page.grid.rows,
+  <span class="ts">'widgets: '</span> + page.widgets.map((w) =&gt; w.id).join(<span class="ts">', '</span>),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「page: page1 "Page 1", grid 8x6」和元件 id：fader1、fader1_（第二個 fader1 已經被用了）、knob3。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#surface-validateLayout"><code>validateLayout()</code></a> <span>檢查一份版面，回傳一串看得懂的問題清單，清單是空的就表示沒問題。</span></li><li><a href="#signalNames"><code>signalNames()</code></a> <span>列出一份版面能發布的每一個訊號名稱，讓映射畫面、文件或測試不用碰面板就能列出它們。</span></li><li><a href="#resolvePage"><code>resolvePage()</code></a> <span>算出某一頁在某個方向下每個元件要放哪裡：格線，以及每個元件的格子，還有是哪一條規則排出來的。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { normalizeLayout } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/layout</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L70">packages/surface/layout.js 第 70 行</a></p></article>
+<article class="ref" data-name="orientationOf" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="orientationOf"><code>orientationOf()</code><a class="anchor" href="#orientationOf" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>orientationOf(w, h)</code></pre>
+<p class="ref-summary">從寬和高判斷一個框是 <code>'landscape'</code>（橫向）還是 <code>'portrait'</code>（直向），正方形算橫向。</p>
+<div class="ref-body"><p><a href="#Surface"><code>Surface</code></a> 傳給它的是容器的大小，不是螢幕的大小，所以放在半寬窗格裡的面板可以是直向，而手機本身是橫向。要判斷格線的形狀，用 <a href="#gridOrientation"><code>gridOrientation()</code></a>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>w</code></td><td><code>Number</code></td><td>寬，什麼單位都可以。 </td></tr><tr><td><code>h</code></td><td><code>Number</code></td><td>高，單位跟寬一樣。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>'landscape' | 'portrait'</code> <code>w &gt;= h</code> 是 <code>'landscape'</code>，否則是 <code>'portrait'</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { orientationOf } <span class="tk">from</span> <span class="ts">'@openav/surface/layout'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [[844, 390], [390, 844], [500, 500]]
+  .map(([w, h]) =&gt; w + <span class="ts">' x '</span> + h + <span class="ts">': '</span> + orientationOf(w, h)).join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 844 x 390 是 landscape、390 x 844 是 portrait，正方形是 landscape。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#gridOrientation"><code>gridOrientation()</code></a> <span>判斷格線 <code>{ cols, rows }</code> 是 <code>'landscape'</code>（欄數不少於列數）還是 <code>'portrait'</code>。</span></li><li><a href="#resolvePage"><code>resolvePage()</code></a> <span>算出某一頁在某個方向下每個元件要放哪裡：格線，以及每個元件的格子，還有是哪一條規則排出來的。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { orientationOf } from '@openav/surface/layout';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L40">packages/surface/layout.js 第 40 行</a></p></article>
+<article class="ref" data-name="planKeyboard" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="planKeyboard"><code>planKeyboard()</code><a class="anchor" href="#planKeyboard" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>planKeyboard({ width, height, base = 48, minKeyPx = 38, maxWhites = 22, stackBelow = 2.2, forceRows = 0 })</code></pre>
+<p class="ref-summary">決定一個框裡放得下多少琴鍵、排成幾列：框很寬就一排，框很高就上下兩排，讓琴鍵維持好彈的大小。</p>
+<div class="ref-body"><p>一台鋼琴有兩公尺半寬，直拿的手機只有六公分，把琴鍵縮小只會變成玩具。所以改成讓鍵盤隨著框的形狀變形。很寬的框得到一排，放得下幾個八度就放幾個（白鍵不窄於 <code>minKeyPx</code>）。很高的框得到兩排，上排接著下排停下來的地方往高音延伸，拇指搆得到。每一排都結束在 E 或 B，下一排從下一個白鍵開始，所以接縫處不會留下孤單的黑鍵。音符最高到 127。<a href="#Surface"><code>Surface</code></a> 的 <code>keyboard</code> 元件在框的大小改變時，每次都會呼叫它。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>width</code></td><td><code>Number</code></td><td>框的寬，單位像素。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>height</code></td><td><code>Number</code></td><td>框的高，單位像素。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>base</code></td><td><code>Number</code></td><td>最低音那個鍵的 MIDI 音符號碼。48 是 C3（C4 是 60）。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>48</code></span></td></tr><tr><td><code>minKeyPx</code></td><td><code>Number</code></td><td>白鍵最窄可以多寬，單位像素。至少會保留 3 個白鍵。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>38</code></span></td></tr><tr><td><code>maxWhites</code></td><td><code>Number</code></td><td>一排最多幾個白鍵。上下兩排的話，每排最多 14 個。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>22</code></span></td></tr><tr><td><code>stackBelow</code></td><td><code>Number</code></td><td>寬 ÷ 高低於這個值就改成上下兩排。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>2.2</code></span></td></tr><tr><td><code>forceRows</code></td><td><code>1 | 2</code></td><td><code>1</code> 或 <code>2</code> 自己決定，<code>0</code> 由框的形狀決定。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>{ stacked, whites, keyPx, rows }</code> <code>stacked</code> 為 true 就是兩排，<code>whites</code> 是每排的白鍵數，<code>keyPx</code> 是白鍵的寬度。<code>rows</code> 是 <code>{ base, semitones, whites }</code> 的清單，<strong>上面那一排在最前面</strong>（音比較高），就像兩層鍵盤的讀法：<code>base</code> 是第一個鍵的 MIDI 音符號碼，<code>semitones</code> 是那一排涵蓋幾個半音。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { planKeyboard } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> show = (label, plan) =&gt; label + <span class="ts">': '</span> + (plan.stacked ? <span class="ts">'two rows'</span> : <span class="ts">'one row'</span>) + <span class="ts">', '</span> + plan.whites + <span class="ts">' white keys of '</span> +
+  Math.round(plan.keyPx) + <span class="ts">' px, '</span> + plan.rows.map((r) =&gt; <span class="ts">'notes '</span> + r.base + <span class="ts">'–'</span> + (r.base + r.semitones - 1)).join(<span class="ts">' / '</span>);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  show(<span class="ts">'phone on its side (844 x 330)'</span>, planKeyboard({ width: 844, height: 330 })),
+  show(<span class="ts">'phone upright (390 x 640)'</span>, planKeyboard({ width: 390, height: 640 })),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 寬的框印出一排 21 個白鍵（音符 48 到 83），高的框印出兩排各 10 個（上排 65 到 81、下排 48 到 64）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li><li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> <span>版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { planKeyboard } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/kbplan.js#L41">packages/surface/kbplan.js 第 41 行</a></p></article>
+<article class="ref" data-name="resolvePage" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="resolvePage"><code>resolvePage()</code><a class="anchor" href="#resolvePage" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>resolvePage(page, orientation)</code></pre>
+<p class="ref-summary">算出某一頁在某個方向下每個元件要放哪裡：格線，以及每個元件的格子，還有是哪一條規則排出來的。</p>
+<div class="ref-body"><p>手機會被轉來轉去，所以版面一定要撐得住。規則依序是：1. 頁面針對這個方向有 <code>portrait</code> 或 <code>landscape</code> 的項目，就用它的 <code>grid</code> 和 <code>place</code>（<code>{ 元件 id: { x, y, w, h } }</code>）。它沒提到的元件保留自己的位置，或被打包進空的格子（<code>source</code> 是 <code>'explicit'</code>）。2. 否則，基本格線的形狀對（欄數多於列數是橫向）、而且每個元件都有 <code>x</code> 和 <code>y</code>，就用基本格線（<code>'base'</code>）。3. 否則重排：同樣的元件依閱讀順序，重新打包進一半的欄數（直向，至少 2 欄）或兩倍的欄數（橫向，最多 16 欄），最後孤零零的一列由 <a href="#stretchRows"><code>stretchRows()</code></a> 拉到邊緣（<code>'reflow'</code>）。</p><p>列數是個數，不是像素，所以結果永遠填滿螢幕，不會捲動。沒有 <code>w</code> 和 <code>h</code> 的元件，會用 <a href="#DEFAULT_SIZE"><code>DEFAULT_SIZE</code></a> 裡它的類型的大小。每次方向改變，<a href="#Surface"><code>Surface</code></a> 都會對每一頁呼叫它。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>page</code></td><td><code>Object</code></td><td>版面中的一頁：<code>{ grid, widgets, portrait?, landscape? }</code>。 </td></tr><tr><td><code>orientation</code></td><td><code>'portrait' | 'landscape'</code></td><td>螢幕怎麼拿。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>{ grid, placements, source }</code> <code>grid</code> 是 <code>{ cols, rows }</code>，<code>placements</code> 是 <code>{ id, x, y, w, h }</code> 的清單，<code>source</code> 是 <code>'explicit'</code>、<code>'base'</code> 或 <code>'reflow'</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { resolvePage } <span class="tk">from</span> <span class="ts">'@openav/surface/layout'</span>;
+
+<span class="tc">// eight faders in a row: right for a landscape screen, too wide for a portrait one</span>
+<span class="tk">const</span> page = {
+  grid: { cols: 8, rows: 4 },
+  widgets: Array.<span class="tk">from</span>({ length: 8 }, (_, i) =&gt; ({ id: <span class="ts">'f'</span> + i, type: <span class="ts">'fader'</span>, x: i, y: 0, w: 1, h: 4 })),
+};
+<span class="tk">const</span> out = [<span class="ts">'landscape'</span>, <span class="ts">'portrait'</span>].map((o) =&gt; {
+  <span class="tk">const</span> r = resolvePage(page, o);
+  <span class="tk">return</span> o + <span class="ts">': '</span> + r.source + <span class="ts">', '</span> + r.grid.cols + <span class="ts">' columns x '</span> + r.grid.rows + <span class="ts">' rows'</span>;
+});
+document.getElementById(<span class="ts">'app'</span>).innerHTML = out.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「landscape: base, 8 columns x 4 rows」和「portrait: reflow, 4 columns x 8 rows」：轉成直的之後，八支推桿變成兩列、每列四支。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { resolvePage } <span class="tk">from</span> <span class="ts">'@openav/surface/layout'</span>;
+
+<span class="tc">// a page that says where things go when the phone is upright</span>
+<span class="tk">const</span> page = {
+  grid: { cols: 8, rows: 4 },
+  widgets: [
+    { id: <span class="ts">'a'</span>, type: <span class="ts">'fader'</span>, x: 0, y: 0, w: 1, h: 4 },
+    { id: <span class="ts">'b'</span>, type: <span class="ts">'knob'</span>, x: 1, y: 0 },
+    { id: <span class="ts">'c'</span>, type: <span class="ts">'button'</span> },
+  ],
+  portrait: { grid: { cols: 4, rows: 6 }, place: { a: { x: 3, y: 0, w: 1, h: 6 } } },
+};
+<span class="tk">const</span> r = resolvePage(page, <span class="ts">'portrait'</span>);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [r.source, ...r.placements.map((p) =&gt; p.id + <span class="ts">': '</span> + p.x + <span class="ts">','</span> + p.y + <span class="ts">' '</span> + p.w + <span class="ts">'×'</span> + p.h)].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「explicit」：a 照 portrait 項目寫的位置放，旋鈕和按鈕（沒有位置）填進空的格子。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#autoArrange"><code>autoArrange()</code></a> <span>把元件依序排進格線，一列一列找第一個放得下的位置，絕不重疊，<code>fixed</code> 的位置會保留，並擋住它們的格子。回傳各元件的位置和用掉的列數。</span></li><li><a href="#stretchRows"><code>stretchRows()</code></a> <span>把停在半途的最後一列拉到格線邊緣：四欄裡放五支推桿會剩下一支孤零零的，這個函式把它拉成四欄寬。</span></li><li><a href="#orientationOf"><code>orientationOf()</code></a> <span>從寬和高判斷一個框是 <code>'landscape'</code>（橫向）還是 <code>'portrait'</code>（直向），正方形算橫向。</span></li><li><a href="#gridOrientation"><code>gridOrientation()</code></a> <span>判斷格線 <code>{ cols, rows }</code> 是 <code>'landscape'</code>（欄數不少於列數）還是 <code>'portrait'</code>。</span></li><li><a href="#surface-normalizeLayout"><code>normalizeLayout()</code></a> <span>回傳一份補上預設值的版面複本：id、標題、格線和版本。原本的輸入不會被改動。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { resolvePage } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/layout</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L121">packages/surface/layout.js 第 121 行</a></p></article>
+<article class="ref" data-name="routesFromLayout" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="routesFromLayout"><code>routesFromLayout()</code><a class="anchor" href="#routesFromLayout" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>routesFromLayout(layout, params = [], { smooth = 0.04 } = {})</code></pre>
+<p class="ref-summary">替手寫的版面產生映射器路由：每個用 <code>target</code> 指定參數的元件，都會得到一條從它的訊號到那個參數的路由。</p>
+<div class="ref-body"><p>給元件一個 <code>target</code>，光靠版面檔案就能演奏一個世界。<code>target</code> 是參數鍵，訊號不只一個的元件可以給陣列：<code>xy</code> 把 x 送給第一個、y 送給第二個，<code>bank</code> 把第 <em>i</em> 個頻道送給第 <em>i</em> 個。其他元件都用第一個（或唯一的）target。路由已經把 0..1 的訊號換算成參數的 <code>min</code> 和 <code>max</code>。<a href="../openav-remote/#mountRemoteHost"><code>mountRemoteHost()</code></a> 遇到來自 <code>world.surface</code> 或 <code>surface</code> 選項的版面，就是用它。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>layout</code></td><td><code>Object</code></td><td>版面 JSON，裡面的元件可以有 <code>target</code>。 </td></tr><tr><td><code>params</code></td><td><code>Object[]</code></td><td>參數宣告。<code>target</code> 不在裡面的話，會不吭一聲地跳過。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>[]</code></span></td></tr><tr><td><code>smooth</code></td><td><code>Number</code></td><td>連續路由的平滑秒數。元件自己的 <code>smooth</code> 優先。脈衝參數，以及 button、toggle、radio 元件不會被平滑。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.04</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object[]</code> 格式跟 <a href="#autoSurface"><code>autoSurface()</code></a> 做出來的一樣的路由：<code>{ source, target, inMin, inMax, curve, smooth, outMin, outMax }</code>，<code>curve</code> 取自元件（沒有就是 <code>linear</code>）。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { routesFromLayout } <span class="tk">from</span> <span class="ts">'@openav/surface/auto'</span>;
+
+<span class="tk">const</span> params = [
+  { key: <span class="ts">'size'</span>, min: 1, max: 10 }, { key: <span class="ts">'cx'</span>, min: 0, max: 1 }, { key: <span class="ts">'cy'</span>, min: 0, max: 1 }, { key: <span class="ts">'burst'</span>, pulse: <span class="tk">true</span> },
+];
+<span class="tk">const</span> layout = { pages: [{ id: <span class="ts">'p'</span>, widgets: [
+  { id: <span class="ts">'size'</span>, type: <span class="ts">'fader'</span>, target: <span class="ts">'size'</span> },
+  { id: <span class="ts">'pos'</span>, type: <span class="ts">'xy'</span>, target: [<span class="ts">'cx'</span>, <span class="ts">'cy'</span>] },
+  { id: <span class="ts">'go'</span>, type: <span class="ts">'button'</span>, target: <span class="ts">'burst'</span> },
+  { id: <span class="ts">'note'</span>, type: <span class="ts">'label'</span> },
+] }] };
+document.getElementById(<span class="ts">'app'</span>).innerHTML = routesFromLayout(layout, params)
+  .map((r) =&gt; r.source + <span class="ts">' → '</span> + r.target).join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 surface/p/size → size、surface/p/pos/x → cx、surface/p/pos/y → cy、surface/p/go → burst：label 沒有 target，所以沒有路由。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#autoSurface"><code>autoSurface()</code></a> <span>把世界的參數變成控制面板：一份版面、驅動參數的路由，以及把數值回送用的綁定。</span></li><li><a href="#signalNames"><code>signalNames()</code></a> <span>列出一份版面能發布的每一個訊號名稱，讓映射畫面、文件或測試不用碰面板就能列出它們。</span></li><li><a href="../openav-remote/#mountRemoteHost"><code>mountRemoteHost()</code></a> <span>手機遙控在演出這一邊：以演出端（runner）身分加入中繼，歸檔手機訊號，依世界的參數建立控制面板，並把數值回送。回傳 host。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { routesFromLayout } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/auto</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/auto.js#L156">packages/surface/auto.js 第 156 行</a></p></article>
+<article class="ref" data-name="signalNames" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="signalNames"><code>signalNames()</code><a class="anchor" href="#signalNames" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>signalNames(layout)</code></pre>
+<p class="ref-summary">列出一份版面能發布的每一個訊號名稱，讓映射畫面、文件或測試不用碰面板就能列出它們。</p>
+<div class="ref-body"><p>它依照 <a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> 裡的表：XY 板給 <code>/x</code>、<code>/y</code>、<code>/down</code>，bank 給 <code>/1</code> 到 <code>/count</code>，pads 給 <code>/hit</code> 和 <code>/0</code> 到 <code>/&lt;列數 × 欄數 − 1&gt;</code>，encoder 給它自己的名稱和 <code>/delta</code>，keyboard 給 <code>midi/note/on</code>、<code>midi/note/off</code>、<code>midi/cc/64</code> 和 <code>midi/virtual</code>，label 和 meter 什麼都不給。有範圍的元件另外送的 <code>…/raw</code> 名稱不在清單裡。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>layout</code></td><td><code>Object</code></td><td>版面 JSON（會先正規化）。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>string[]</code> 不重複的名稱，像 <code>surface/main/hue</code>、<code>surface/main/pad/x</code>、<code>midi/note/on</code>，依頁面和元件的順序。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { signalNames } <span class="tk">from</span> <span class="ts">'@openav/surface/layout'</span>;
+
+<span class="tk">const</span> names = signalNames({ pages: [{ id: <span class="ts">'main'</span>, widgets: [
+  { id: <span class="ts">'hue'</span>, type: <span class="ts">'knob'</span> },
+  { id: <span class="ts">'pos'</span>, type: <span class="ts">'xy'</span> },
+  { id: <span class="ts">'mix'</span>, type: <span class="ts">'bank'</span>, count: 2 },
+  { id: <span class="ts">'title'</span>, type: <span class="ts">'label'</span> },
+] }] });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = names.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 surface/main/hue，然後是 pos/x、pos/y、pos/down，再來是 mix/1 和 mix/2：label 什麼都不給。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> <span>版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</span></li><li><a href="#surface-normalizeLayout"><code>normalizeLayout()</code></a> <span>回傳一份補上預設值的版面複本：id、標題、格線和版本。原本的輸入不會被改動。</span></li><li><a href="#routesFromLayout"><code>routesFromLayout()</code></a> <span>替手寫的版面產生映射器路由：每個用 <code>target</code> 指定參數的元件，都會得到一條從它的訊號到那個參數的路由。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { signalNames } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/layout</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L177">packages/surface/layout.js 第 177 行</a></p></article>
+<article class="ref" data-name="signalSink" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="signalSink"><code>signalSink()</code><a class="anchor" href="#signalSink" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>signalSink(signals)</code></pre>
+<p class="ref-summary">做一個給 <code>Surface</code> 用的 <code>sink</code>，直接寫進 <code>Signals</code>：給跟演出在同一頁上的面板用，不需要手機，也不需要中繼。</p>
+<div class="ref-body"><p>還沒見過的名稱會先宣告：<code>info.pulse</code> 有設的話是 <code>{ kind: 'pulse' }</code>，不然是 <code>{ min: 0, max: 1 }</code>。然後脈衝用 <code>signals.pulse()</code> 觸發，其他都是 <code>signals.set()</code>。所以映射器裡的路由 <code>{ source: 'surface/main/hue', target: 'hue' }</code>，不論手指在這個頁面上還是在手機上，都能運作。</p><p>它不做任何縮放：有範圍的元件送出的 <code>…/raw</code> 訊號，會跟其他名稱一樣歸檔，宣告的範圍是 0..1，所以請忽略它們，或自己另外宣告。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>signals</code></td><td><code>Signals</code></td><td>要寫進去的註冊表（來自 <code>@openav/core</code>）。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Function</code> 一個 <code>(name, value, info) =&gt; {}</code>，傳給 <code>Surface</code> 的 <code>sink</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { signalSink } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+<span class="tk">import</span> { Signals } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> sink = signalSink(signals);
+
+sink(<span class="ts">'surface/main/level'</span>, 0.4, {});               <span class="tc">// a continuous value</span>
+sink(<span class="ts">'surface/main/go'</span>, 1, { pulse: <span class="tk">true</span> });       <span class="tc">// an event</span>
+
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'level = '</span> + signals.<span class="tk">get</span>(<span class="ts">'surface/main/level'</span>) + <span class="ts">', kind '</span> + signals.meta.<span class="tk">get</span>(<span class="ts">'surface/main/level'</span>).kind,
+  <span class="ts">'go = '</span> + signals.<span class="tk">get</span>(<span class="ts">'surface/main/go'</span>) + <span class="ts">', kind '</span> + signals.meta.<span class="tk">get</span>(<span class="ts">'surface/main/go'</span>).kind,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「level = 0.4, kind continuous」和「go = 1, kind pulse」：sink 第一次看到每個名稱時就替它宣告了。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li><li><a href="../openav-relay/#bindSignals"><code>bindSignals()</code></a> <span>把演出端的 <code>RelayClient</code> 接到 <code>Signals</code>：手機送來的每個訊號都歸進去，並多一份 <code>phone/any/…</code> 的複本。回傳一個復原函式。</span></li><li><a href="../openav-relay/#fileSignal"><code>fileSignal()</code></a> <span>把一個收到的訊號歸進 <code>Signals</code>：第一次聽到名稱就先宣告，補上力度，再設值或觸發脈衝。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { signalSink } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/index.js#L34">packages/surface/index.js 第 34 行</a></p></article>
+<article class="ref" data-name="stretchRows" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="stretchRows"><code>stretchRows()</code><a class="anchor" href="#stretchRows" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>stretchRows(placements, cols)</code></pre>
+<p class="ref-summary">把停在半途的最後一列拉到格線邊緣：四欄裡放五支推桿會剩下一支孤零零的，這個函式把它拉成四欄寬。</p>
+<div class="ref-body"><p>只有安全的時候才會拉長一列：它的元件高度都一樣、從左邊緣開始一個接一個沒有空隙、右邊也沒有別的東西。多出來的欄數從左到右一欄一欄分下去，所以四欄裡只有三個元件的短列，第一個元件會拿到兩欄。不符合條件的列就不動，也絕不會重疊。<a href="#resolvePage"><code>resolvePage()</code></a> 在重排的最後會呼叫它。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>placements</code></td><td><code>{ id, x, y, w, h }[]</code></td><td>位置清單，例如來自 <a href="#autoArrange"><code>autoArrange()</code></a>。不會被改動，回傳的是複本。 </td></tr><tr><td><code>cols</code></td><td><code>Number</code></td><td>格線有幾欄。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object[]</code> 位置清單，短的列已經加寬。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>進階用法。通常不用自己呼叫。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { autoArrange, stretchRows } <span class="tk">from</span> <span class="ts">'@openav/surface/layout'</span>;
+
+<span class="tk">const</span> five = autoArrange(Array.<span class="tk">from</span>({ length: 5 }, (_, i) =&gt; ({ id: <span class="ts">'f'</span> + i, w: 1, h: 4 })), 4).placements;
+<span class="tk">const</span> stretched = stretchRows(five, 4);
+<span class="tk">const</span> show = (list) =&gt; list.map((p) =&gt; p.id + <span class="ts">' w'</span> + p.w).join(<span class="ts">', '</span>);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = <span class="ts">'before: '</span> + show(five) + <span class="ts">'&lt;br&gt;after: '</span> + show(stretched);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 f0 到 f3 的寬度前後都是 1，而 f4 的寬度從 1 變成 4。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#autoArrange"><code>autoArrange()</code></a> <span>把元件依序排進格線，一列一列找第一個放得下的位置，絕不重疊，<code>fixed</code> 的位置會保留，並擋住它們的格子。回傳各元件的位置和用掉的列數。</span></li><li><a href="#resolvePage"><code>resolvePage()</code></a> <span>算出某一頁在某個方向下每個元件要放哪裡：格線，以及每個元件的格子，還有是哪一條規則排出來的。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { stretchRows } from '@openav/surface/layout';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L159">packages/surface/layout.js 第 159 行</a></p></article>
+<article class="ref" data-name="Surface" data-kind="class" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="Surface"><code>Surface</code><a class="anchor" href="#Surface" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Surface(container, { layout, sink, haptics = <span class="tk">true</span>, tabs = <span class="tk">true</span>, orientation = <span class="tk">null</span>, onPage = <span class="tk">null</span> } = {})</code></pre>
+<p class="ref-summary">像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</p>
+<div class="ref-body"><p>呼叫 <code>new Surface(container, { layout, sink })</code>，面板就出現了：推桿、旋鈕、XY 板、打擊墊、琴鍵，版面裡寫什麼就有什麼，每個都顯示即時的數字。元件刻意做得很笨：手指進去，有名字的正規化訊號從 <code>sink</code> 出來，面板完全不知道作品是什麼。在演出頁面上搭配 <a href="#signalSink"><code>signalSink()</code></a> 用，或在手機上搭配送去中繼的 sink 用：同一份版面兩邊都行。世界的參數也能用 <a href="#autoSurface"><code>autoSurface()</code></a> 自己長出整份版面。</p><p>格線一定填滿容器，不會有任何捲動。容器轉向的時候，頁面會由 <a href="#resolvePage"><code>resolvePage()</code></a> 依新的方向重新排：版面裡有 <code>portrait</code> 或 <code>landscape</code> 的版本就用它，沒有就用基本格線，再不行就把同樣的元件重新擺進一半或兩倍的欄數。碰到元件時，它會用自己的顏色描邊，在推桿或旋鈕上連點兩下就回到預設值。</p><p>從演出端到元件是另一條路：<code>feedback(name, value)</code> 讓推桿跟著時間軸動，或把音量表填起來。手指碰著的元件，在被碰著的時候和放開後大約半秒內，會忽略 feedback，不跟手搶（按鈕則只有按住的時候）。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>要有瀏覽器頁面（它會建立 DOM），而且容器要有大小。面板會用 <a href="#injectTheme"><code>injectTheme()</code></a> 把它的外觀注入一次。不用另外啟動：第一次觸碰就能用。在手機頁面上，用 <a href="#lockViewport"><code>lockViewport()</code></a> 讓頁面不會在手指底下捲動或縮放。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>container</code></td><td><code>HTMLElement</code></td><td>面板要放的地方。面板是 <code>position: absolute</code>，會填滿它，所以容器要有定位（<code>position: relative</code>）和大小，不然面板就沒有大小。 </td></tr><tr><td><code>layout</code></td><td><code>Object</code></td><td>版面 JSON（見 <a href="#surface-validateLayout"><code>validateLayout()</code></a>）：頁面、格線、元件。版面有問題會丟出錯誤，列出每一個問題。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>sink</code></td><td><code>Function</code></td><td><code>(name, value, info) =&gt; {}</code>，每一次觸碰產生訊號都會呼叫。<code>name</code> 像 <code>surface/main/hue</code>，<code>value</code> 是正規化的 0..1（事件是 <code>info.pulse</code>，文字框則是字串）。元件的範圍不是 0..1 的時候，<code>info.raw</code> 帶著沒縮放的值，接著還會再呼叫一次，名稱是 <code>…/raw</code>。<a href="#signalSink"><code>signalSink()</code></a> 會寫進 <code>Signals</code>，手機上則傳一個呼叫 <code>relay.set</code> 的函式。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>haptics</code></td><td><code>Boolean</code></td><td>在按下按鈕、切換開關、選了單選項目、雙擊重設的時候讓手機震一下，瀏覽器做得到的話（Android Chrome）。<code>false</code> 就關掉。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>true</code></span></td></tr><tr><td><code>tabs</code></td><td><code>Boolean</code></td><td>版面有一頁以上的時候，顯示分頁列。<code>false</code> 就隱藏，改用 <code>setPage()</code> 切換。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>true</code></span></td></tr><tr><td><code>orientation</code></td><td><code>'portrait' | 'landscape'</code></td><td>強制指定方向。不給的話，它跟著容器的形狀走（寬大於高是橫向），容器改變它也會跟著改。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>onPage</code></td><td><code>Function</code></td><td><code>(pageId) =&gt; {}</code>，換頁的時候呼叫，一開始也會用第一頁呼叫一次。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/index.js#L76"><code>setLayout(raw)</code></a></td><td><span class="ref-tag">method</span></td><td><code>setLayout(raw)</code>：依版面重建面板。<a href="#surface-validateLayout"><code>validateLayout()</code></a> 找得到問題的話，會丟出以 <code>invalid surface layout:</code> 開頭、列出每個問題的 <code>Error</code>。新版面有相同 id 的頁面時，會停留在目前那一頁。回傳面板本身。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/index.js#L150"><code>setPage(id)</code></a></td><td><span class="ref-tag">method</span></td><td><code>setPage(id)</code>：顯示這個 id 的頁面，並呼叫 <code>onPage</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/index.js#L160"><code>feedback(name, value)</code></a></td><td><span class="ref-tag">method</span></td><td><code>feedback(name, value)</code>：演出端對元件。<code>name</code> 是完整的訊號名稱，像 <code>surface/main/level</code>，<code>value</code> 是正規化的 0..1。沒有任何元件在聽的名稱會被忽略。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/index.js#L162"><code>widget(page, id)</code></a></td><td><span class="ref-tag">method</span></td><td><code>widget(page, id)</code>：某個頁面 id 與元件 id 對應的元件物件，找不到是 <code>undefined</code>。它的元素是 <code>.el</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/index.js#L164"><code>disposeWidgets()</code></a></td><td><span class="ref-tag">method</span></td><td><code>disposeWidgets()</code>：移除所有元件和它們的監聽，但保留面板。<code>setLayout()</code> 會先呼叫它。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/index.js#L168"><code>dispose()</code></a></td><td><span class="ref-tag">method</span></td><td><code>dispose()</code>：不再監看容器的大小，移除元件，並把面板從頁面上拿掉。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>公開的欄位有 <code>layout</code>（正規化之後的版面）、<code>root</code>（面板的元素）、<code>orientation</code>、<code>pageId</code>、<code>widgets</code>（<code>"page/id"</code> 對應元件的 <code>Map</code>）、<code>sink</code>、<code>haptics</code>。</li><li>建構函式在檢查版面之前就把面板加進容器了，所以版面在那裡丟出錯誤的話，會留下一個空的面板。版面來自檔案或使用者的話，請先跑 <a href="#surface-validateLayout"><code>validateLayout()</code></a>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Surface } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> box = document.getElementById(<span class="ts">'app'</span>);
+box.style.cssText = <span class="ts">'position:relative;width:360px;height:220px'</span>;   <span class="tc">// the panel fills its container</span>
+
+<span class="tk">const</span> out = document.createElement(<span class="ts">'pre'</span>);
+box.after(out);
+<span class="tk">new</span> Surface(box, {
+  layout: { pages: [{ id: <span class="ts">'main'</span>, grid: { cols: 4, rows: 2 }, widgets: [
+    { id: <span class="ts">'size'</span>, type: <span class="ts">'fader'</span>, label: <span class="ts">'Size'</span>, x: 0, y: 0, w: 1, h: 2, min: 1, max: 10, def: 4 },
+    { id: <span class="ts">'pad'</span>, type: <span class="ts">'xy'</span>, x: 1, y: 0, w: 2, h: 2 },
+    { id: <span class="ts">'go'</span>, type: <span class="ts">'button'</span>, label: <span class="ts">'Go'</span>, x: 3, y: 0, w: 1, h: 2 },
+  ] }] },
+  sink: (name, value, info) =&gt; {
+    out.textContent = name + <span class="ts">' = '</span> + value + (info.raw !== <span class="tk">undefined</span> ? <span class="ts">'  (raw '</span> + info.raw + <span class="ts">')'</span> : <span class="ts">''</span>);
+  },
+});</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個深色面板，有一支推桿、一塊 XY 板和一顆按鈕。碰其中一個，下面那行就顯示它送出的訊號，例如 surface/main/size = 0.75 (raw 7.75)。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Surface } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> box = document.getElementById(<span class="ts">'app'</span>);
+box.style.cssText = <span class="ts">'position:relative;width:360px;height:220px'</span>;
+
+<span class="tk">const</span> surface = <span class="tk">new</span> Surface(box, {
+  layout: { pages: [{ id: <span class="ts">'main'</span>, grid: { cols: 4, rows: 2 }, widgets: [
+    { id: <span class="ts">'level'</span>, type: <span class="ts">'meter'</span>, label: <span class="ts">'Level'</span>, x: 0, y: 0, w: 1, h: 2 },
+    { id: <span class="ts">'echo'</span>, type: <span class="ts">'fader'</span>, label: <span class="ts">'Echo'</span>, x: 1, y: 0, w: 1, h: 2 },
+  ] }] },
+  sink() {},
+});
+
+<span class="tk">function</span> frame(ms) {
+  <span class="tk">const</span> v = 0.5 + 0.5 * Math.sin(ms / 500);
+  surface.feedback(<span class="ts">'surface/main/level'</span>, v);       <span class="tc">// the meter fills</span>
+  surface.feedback(<span class="ts">'surface/main/echo'</span>, 1 - v);    <span class="tc">// the fader follows</span>
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 音量表隨著正弦波起落，推桿朝相反方向動：這是演出端用 feedback() 把數值送回手機。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Surface } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> box = document.getElementById(<span class="ts">'app'</span>);
+box.style.cssText = <span class="ts">'position:relative;width:360px;height:220px'</span>;
+<span class="tk">const</span> surface = <span class="tk">new</span> Surface(box, {
+  layout: { pages: [{ id: <span class="ts">'a'</span>, widgets: [{ id: <span class="ts">'x'</span>, type: <span class="ts">'fader'</span> }] }] },
+  sink() {},
+});
+
+<span class="tk">try</span> {
+  surface.setLayout({ pages: [{ id: <span class="ts">'a'</span>, widgets: [{ id: <span class="ts">'x'</span>, type: <span class="ts">'dial'</span> }, { id: <span class="ts">'x'</span>, type: <span class="ts">'knob'</span> }] }] });
+} <span class="tk">catch</span> (e) {
+  document.getElementById(<span class="ts">'app'</span>).after(Object.assign(document.createElement(<span class="ts">'pre'</span>), { textContent: e.message }));
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 有問題的版面會丟出錯誤，並列出每個問題（不認得的類型「dial」、重複的 id「x」），原本的面板維持不變。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#signalSink"><code>signalSink()</code></a> <span>做一個給 <code>Surface</code> 用的 <code>sink</code>，直接寫進 <code>Signals</code>：給跟演出在同一頁上的面板用，不需要手機，也不需要中繼。</span></li><li><a href="#surface-validateLayout"><code>validateLayout()</code></a> <span>檢查一份版面，回傳一串看得懂的問題清單，清單是空的就表示沒問題。</span></li><li><a href="#autoSurface"><code>autoSurface()</code></a> <span>把世界的參數變成控制面板：一份版面、驅動參數的路由，以及把數值回送用的綁定。</span></li><li><a href="#resolvePage"><code>resolvePage()</code></a> <span>算出某一頁在某個方向下每個元件要放哪裡：格線，以及每個元件的格子，還有是哪一條規則排出來的。</span></li><li><a href="#injectTheme"><code>injectTheme()</code></a> <span>把面板的樣式表寫進頁面，只寫一次：<code>:root</code> 上的 15 個主題變數，以及每個元件的樣式規則。重複呼叫也沒問題。</span></li><li><a href="#lockViewport"><code>lockViewport()</code></a> <span>讓頁面像儀器面板，而不是網頁：不能捲動、不能雙指縮放、不會有橡皮筋回彈。回傳一個函式，可以復原其中大部分。</span></li><li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> <span>版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</span></li><li><a href="../openav-remote/#mountRemote"><code>mountRemote()</code></a> <span>一次呼叫就是整個手機 app：狀態列加上 感測、琴鍵、控制台、MIDI 這幾個分頁，以控制端身分跟中繼溝通。<code>/packages/remote/</code> 做的就是這件事。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Surface } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/index.js#L41">packages/surface/index.js 第 41 行</a></p></article>
+<article class="ref" data-name="THEME_VARS" data-kind="constant" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="THEME_VARS"><code>THEME_VARS</code><a class="anchor" href="#THEME_VARS" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>THEME_VARS = object, 15 keys</code></pre>
+<p class="ref-summary">每個控制元件的外觀，收成 <code>:root</code> 上的 15 個 CSS 自訂屬性（<code>--oav-bg</code>、<code>--oav-accent</code> …）：覆寫它們就能替整個面板換皮膚。</p>
+<div class="ref-body"><p>設計是一組規則，不是裝飾，因為控制器是在黑暗中、很快、只用眼角餘光看的：近黑底上的深色卡片、畫面上唯一飽和的東西是數值、每個觸碰目標至少 44 像素（<code>--oav-touch-min</code>）、正在調的數字一定看得到、被按住的元件用自己的顏色描邊。所有東西都是 CSS 變數，所以作品只要覆寫其中幾個就能換皮膚，不必改元件的程式碼。</p><p><a href="#injectTheme"><code>injectTheme()</code></a> 會把這些值寫進頁面一次。要覆寫的話，在那之後，對 <code>document.documentElement</code> 設，或在你自己的樣式表裡用排在後面的 <code>:root</code> 規則。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p>屬性名稱對應它的預設值：<code>--oav-bg</code> #0a0c11、<code>--oav-surface</code> #141922、<code>--oav-surface-2</code> #1b2230、<code>--oav-line</code> #283044、<code>--oav-text</code> #e8ecf5、<code>--oav-dim</code> #8691a8、<code>--oav-accent</code> #7ea6ff、<code>--oav-ok</code> #3ddc84、<code>--oav-warn</code> #f5a524、<code>--oav-bad</code> #e5484d、<code>--oav-radius</code> 14px、<code>--oav-gap</code> 8px、<code>--oav-touch-min</code> 44px、<code>--oav-font</code>（系統字型）和 <code>--oav-mono</code>（等寬字型）。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { THEME_VARS } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [<span class="ts">'--oav-bg'</span>, <span class="ts">'--oav-accent'</span>, <span class="ts">'--oav-radius'</span>, <span class="ts">'--oav-touch-min'</span>]
+  .map((k) =&gt; k + <span class="ts">': '</span> + THEME_VARS[k]).join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出背景 #0a0c11、強調色 #7ea6ff、圓角 14px 和最小觸碰尺寸 44px。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#injectTheme"><code>injectTheme()</code></a> <span>把面板的樣式表寫進頁面，只寫一次：<code>:root</code> 上的 15 個主題變數，以及每個元件的樣式規則。重複呼叫也沒問題。</span></li><li><a href="#COLOR_NAMES"><code>COLOR_NAMES</code></a> <span>元件的 <code>color</code> 可以用的七個顏色名稱：cyan、amber、magenta、lime、violet、coral、white。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { THEME_VARS } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/theme.js#L14">packages/surface/theme.js 第 14 行</a></p></article>
+<article class="ref" data-name="toggleFullscreen" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="toggleFullscreen"><code>toggleFullscreen()</code><a class="anchor" href="#toggleFullscreen" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>toggleFullscreen()</code></pre>
+<p class="ref-summary">頁面不在全螢幕就進入，已經在就離開。要在點擊裡呼叫，不然瀏覽器會拒絕。</p>
+<div class="ref-body"><p>它要求整個頁面（<code>document.documentElement</code>）進入全螢幕，並把瀏覽器的導覽列藏起來，瀏覽器沒有全螢幕功能（見 <a href="#canFullscreen"><code>canFullscreen()</code></a>）的話就安靜地什麼都不做。手機 app 把它放在狀態列的 ⛶ 按鈕上。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>需要使用者手勢：在 <code>click</code> 或 <code>pointerdown</code> 的處理函式裡呼叫。在頁面載入時呼叫，瀏覽器會拒絕。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toggleFullscreen, canFullscreen } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> button = document.createElement(<span class="ts">'button'</span>);
+button.textContent = <span class="ts">'⛶ fullscreen'</span>;
+button.hidden = !canFullscreen();
+button.onclick = toggleFullscreen;
+document.body.append(button);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">static</span> 一顆讓頁面進入、再離開全螢幕的按鈕，瀏覽器沒有全螢幕的地方就隱藏。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#canFullscreen"><code>canFullscreen()</code></a> <span>頁面可以要求全螢幕的時候是 true：瀏覽器有 <code>requestFullscreen</code>（或 WebKit 版的）。程式碼把 iPhone 的 Safari 當成沒有。</span></li><li><a href="../openav-remote/#mountRemote"><code>mountRemote()</code></a> <span>一次呼叫就是整個手機 app：狀態列加上 感測、琴鍵、控制台、MIDI 這幾個分頁，以控制端身分跟中繼溝通。<code>/packages/remote/</code> 做的就是這件事。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { toggleFullscreen } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/platform.js#L74">packages/surface/platform.js 第 74 行</a></p></article>
+<article class="ref" data-name="validateLayout" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="surface-validateLayout"><code>validateLayout()</code><a class="anchor" href="#surface-validateLayout" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>validateLayout(layout)</code></pre>
+<p class="ref-summary">檢查一份版面，回傳一串看得懂的問題清單，清單是空的就表示沒問題。</p>
+<div class="ref-body"><p>它會檢查：不是物件、或沒有非空的 <code>pages</code> 陣列（到這裡就停），頁面沒有 <code>id</code>、id 重複、或 id 用了 <code>A–Z a–z 0–9 _ -</code> 以外的字元，元件的 <code>type</code> 不在 <a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> 裡、沒有 <code>id</code>、在同一頁 id 重複、或 id 用了那些以外的字元（id 會變成訊號名稱的一部分），還有 <code>min</code> 等於 <code>max</code>。它會報告找得到的每一個問題，不只是第一個。</p><p>它不看位置、格線或 <code>target</code>：元件互相重疊、或 <code>target</code> 不是任何參數，在這裡都不算問題。<a href="#Surface"><code>Surface</code></a> 的 <code>setLayout()</code> 會跑它，清單不是空的就丟出錯誤。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>layout</code></td><td><code>Object</code></td><td>原始的版面 JSON。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>string[]</code> 每個問題一句話，附上位置（<code>pages[0].widgets[2]: unknown type "dial"</code>）。版面沒問題就是 <code>[]</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { validateLayout } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> good = validateLayout({ pages: [{ id: <span class="ts">'main'</span>, widgets: [{ id: <span class="ts">'size'</span>, type: <span class="ts">'fader'</span> }] }] });
+<span class="tk">const</span> bad = validateLayout({ pages: [{ id: <span class="ts">'main page'</span>, widgets: [
+  { id: <span class="ts">'a'</span>, type: <span class="ts">'dial'</span> }, { id: <span class="ts">'a'</span>, type: <span class="ts">'fader'</span> }, { type: <span class="ts">'knob'</span>, min: 1, max: 1 },
+] }] });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [<span class="ts">'good: '</span> + JSON.stringify(good), ...bad].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「good: []」，然後是有問題的版面的五個問題：頁面 id、不認得的類型、重複的 id、缺少的 id、以及 min 等於 max。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#surface-normalizeLayout"><code>normalizeLayout()</code></a> <span>回傳一份補上預設值的版面複本：id、標題、格線和版本。原本的輸入不會被改動。</span></li><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li><li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> <span>版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { validateLayout } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/layout</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L44">packages/surface/layout.js 第 44 行</a></p></article>
+<article class="ref" data-name="WIDGET_CLASSES" data-kind="constant" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="WIDGET_CLASSES"><code>WIDGET_CLASSES</code><a class="anchor" href="#WIDGET_CLASSES" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>WIDGET_CLASSES = object, 14 keys</code></pre>
+<p class="ref-summary"><code>Surface</code> 依版面建立的元件類別，每種類型一個：<code>WIDGET_CLASSES.fader</code>、<code>.knob</code>、<code>.xy</code> 等等（進階）。</p>
+<div class="ref-body"><p>大部分頁面用不到它：<a href="#Surface"><code>Surface</code></a> 會在這裡查每個 <code>spec.type</code>。把它匯出來，是給只想要單一元件、不要整個面板的程式用的。<code>spec</code> 是元件在版面裡的那一項（<code>{ id, type, label, min, max, … }</code>），<code>ctx</code> 是 <code>{ page, out(name, value, info), haptic(ms) }</code>，<code>out</code> 就是元件的訊號送去的地方，<code>page</code> 是用在訊號名稱裡的頁面 id。元件的元素是 <code>.el</code>，要自己把它放進頁面。</p><p>在這裡加你自己的鍵，並不會多出一種新的版面類型：<a href="#surface-validateLayout"><code>validateLayout()</code></a> 只接受 <a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> 裡的名稱。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p>一個物件，鍵跟 <a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> 一樣有 14 個，每個值是一個類別：<code>new WIDGET_CLASSES[type](spec, ctx)</code>。</p><div class="ref-sec"><h4>注意</h4><ul><li>進階用法。<code>keyboard</code> 元件包著 <code>@openav/keys</code> 的 <code>KeysPiano</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { WIDGET_CLASSES } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+<span class="tk">const</span> sent = [];
+<span class="tk">const</span> ctx = { page: <span class="ts">'solo'</span>, out: (name, value) =&gt; sent.push(name + <span class="ts">' = '</span> + value), haptic() {} };
+<span class="tk">const</span> toggle = <span class="tk">new</span> WIDGET_CLASSES.toggle({ id: <span class="ts">'mute'</span>, type: <span class="ts">'toggle'</span>, label: <span class="ts">'Mute'</span> }, ctx);
+document.getElementById(<span class="ts">'app'</span>).append(toggle.el);
+
+toggle.<span class="tk">set</span>(<span class="tk">true</span>);    <span class="tc">// what a tap does</span>
+toggle.<span class="tk">set</span>(<span class="tk">false</span>);
+document.getElementById(<span class="ts">'app'</span>).append(Object.assign(document.createElement(<span class="ts">'pre'</span>), { textContent: sent.join(<span class="ts">'\n'</span>) }));</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 頁面上有一個單獨的開關，下面是它被打開、關掉時送出的訊號：surface/solo/mute = 1，然後是 0。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Surface"><code>Surface</code></a> <span>像 TouchOSC 的控制面板：把版面裡的頁面和元件畫在容器裡，每一次觸碰都變成一個有名字的訊號送出去。</span></li><li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> <span>版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { WIDGET_CLASSES } from '@openav/surface';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/widgets.js#L510">packages/surface/widgets.js 第 510 行</a></p></article>
+<article class="ref" data-name="WIDGET_TYPES" data-kind="constant" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="WIDGET_TYPES"><code>WIDGET_TYPES</code><a class="anchor" href="#WIDGET_TYPES" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>WIDGET_TYPES = array, 14 items</code></pre>
+<p class="ref-summary">版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</p>
+<div class="ref-body"><p>每個元件都發布在 <code>surface/&lt;page&gt;/&lt;id&gt;</code> 底下，正規化成 0..1。範圍不是 0..1 的話，沒縮放的值也會以 <code>…/raw</code> 送出。各類型送出的東西：</p><div class="term" data-lang="text"><div class="term-bar"><span>text</span></div><pre><code class="language-text">fader, knob, number   &lt;id&gt;
+button                 &lt;id&gt;  1 while held, 0 on release
+toggle                 &lt;id&gt;  1 or 0
+encoder                &lt;id&gt; (phase 0..1, wraps) and &lt;id&gt;/delta (turns)
+xy                     &lt;id&gt;/x  &lt;id&gt;/y  &lt;id&gt;/down
+bank                   &lt;id&gt;/1 … &lt;id&gt;/N        (count, default 8)
+radio                  &lt;id&gt; = index / (n - 1), raw = index
+pads                   &lt;id&gt;/hit {pad,row,col,vel}  and  &lt;id&gt;/&lt;n&gt; while held
+keyboard               midi/note/on  midi/note/off  midi/cc/64
+text                   &lt;id&gt;  a string, as a pulse
+label, meter           nothing: they only receive feedback</code></pre></div><p><a href="#signalNames"><code>signalNames()</code></a> 可以替你的版面列出這些名稱。</p><p>每個元件都接受的欄位：<code>id</code>、<code>type</code>、<code>label</code>、<code>min</code>、<code>max</code>、<code>def</code>、<code>step</code>、<code>unit</code>、<code>color</code>（<a href="#COLOR_NAMES"><code>COLOR_NAMES</code></a> 其中之一），手寫版面還可以加 <code>target</code>，也就是 <a href="#routesFromLayout"><code>routesFromLayout()</code></a> 要變成路由的參數鍵。各類型另有：推桿的 <code>orient</code>（<code>v</code>、<code>h</code> 或 <code>auto</code>）、XY 板的 <code>spring: true</code>、bank 的 <code>count</code> 和 <code>labels</code>、radio 的 <code>options</code>、pads 的 <code>rows</code>、<code>cols</code> 和 <code>labels</code>。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>string[]</code></dd></div></dl><p><a href="#DEFAULT_SIZE"><code>DEFAULT_SIZE</code></a> 的鍵，順序也一樣。<a href="#surface-validateLayout"><code>validateLayout()</code></a> 會拒絕不在裡面的 <code>type</code>。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { WIDGET_TYPES, DEFAULT_SIZE } <span class="tk">from</span> <span class="ts">'@openav/surface'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).innerHTML = WIDGET_TYPES
+  .map((t) =&gt; t + <span class="ts">' '</span> + DEFAULT_SIZE[t].w + <span class="ts">'×'</span> + DEFAULT_SIZE[t].h)
+  .join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 列出 14 種類型和它們在格線上的預設大小，從 fader 1×4 到 meter 1×4。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#DEFAULT_SIZE"><code>DEFAULT_SIZE</code></a> <span>每種元件類型在格線上的預設大小，格式是 <code>{ w, h }</code>（以格為單位）：版面只有在在意的時候才需要寫 <code>x</code>、<code>y</code>、<code>w</code>、<code>h</code>。</span></li><li><a href="#WIDGET_CLASSES"><code>WIDGET_CLASSES</code></a> <span><code>Surface</code> 依版面建立的元件類別，每種類型一個：<code>WIDGET_CLASSES.fader</code>、<code>.knob</code>、<code>.xy</code> 等等（進階）。</span></li><li><a href="#surface-validateLayout"><code>validateLayout()</code></a> <span>檢查一份版面，回傳一串看得懂的問題清單，清單是空的就表示沒問題。</span></li><li><a href="#signalNames"><code>signalNames()</code></a> <span>列出一份版面能發布的每一個訊號名稱，讓映射畫面、文件或測試不用碰面板就能列出它們。</span></li><li><a href="#COLOR_NAMES"><code>COLOR_NAMES</code></a> <span>元件的 <code>color</code> 可以用的七個顏色名稱：cyan、amber、magenta、lime、violet、coral、white。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { WIDGET_TYPES } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/layout</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/layout.js#L38">packages/surface/layout.js 第 38 行</a></p></article>
+<article class="ref" data-name="widgetTypeFor" data-kind="function" data-pkg="@openav/surface" data-cat="remote"><header class="ref-head"><h3 id="widgetTypeFor"><code>widgetTypeFor()</code><a class="anchor" href="#widgetTypeFor" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/surface</span></span></header><pre class="ref-sig"><code>widgetTypeFor(p, { continuousCount = 0, style = <span class="ts">'auto'</span> } = {})</code></pre>
+<p class="ref-summary">替一個參數宣告挑元件類型：脈衝是按鈕，其他是開關、單選、推桿或旋鈕。</p>
+<div class="ref-body"><p>規則依序比對，第一個符合的就用：參數上有 <code>surface: { type }</code> 提示就照它，<code>pulse</code> 是 <code>button</code>，<code>step: 1</code> 而範圍是 1（兩個值）是 <code>toggle</code>，<code>step: 1</code> 而範圍是 2 到 6（三到七個值）是 <code>radio</code>，<code>style</code> 要求 <code>'knob'</code> 或 <code>'fader'</code> 就照辦，其他是 <code>fader</code>，<code>continuousCount</code> 超過 6 時是 <code>knob</code>。沒寫 <code>min</code> 當 0，沒寫 <code>max</code> 當 1。<a href="#autoSurface"><code>autoSurface()</code></a> 會對每個參數呼叫它。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>p</code></td><td><code>Object</code></td><td>一個參數：<code>{ key, min?, max?, step?, pulse?, surface? }</code>。 </td></tr><tr><td><code>continuousCount</code></td><td><code>Number</code></td><td>整個面板一共有幾個連續參數。超過 6 個，推桿就改成旋鈕。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr><tr><td><code>style</code></td><td><code>'auto' | 'fader' | 'knob'</code></td><td>連續參數強制用推桿或旋鈕。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>'auto'</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>String</code> <a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> 裡的其中一個名稱。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { widgetTypeFor } <span class="tk">from</span> <span class="ts">'@openav/surface/auto'</span>;
+
+<span class="tk">const</span> params = [
+  { key: <span class="ts">'hue'</span>, min: 0, max: 360 },
+  { key: <span class="ts">'mode'</span>, min: 0, max: 3, step: 1 },
+  { key: <span class="ts">'mirror'</span>, min: 0, max: 1, step: 1 },
+  { key: <span class="ts">'burst'</span>, pulse: <span class="tk">true</span> },
+];
+<span class="tk">const</span> rows = params.map((p) =&gt; p.key + <span class="ts">' → '</span> + widgetTypeFor(p));
+rows.push(<span class="ts">'hue with 9 continuous params → '</span> + widgetTypeFor(params[0], { continuousCount: 9 }));
+document.getElementById(<span class="ts">'app'</span>).innerHTML = rows.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 hue → fader、mode → radio、mirror → toggle、burst → button，以及面板有九個連續參數時，hue 變成旋鈕。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#autoSurface"><code>autoSurface()</code></a> <span>把世界的參數變成控制面板：一份版面、驅動參數的路由，以及把數值回送用的綁定。</span></li><li><a href="#WIDGET_TYPES"><code>WIDGET_TYPES</code></a> <span>版面可以用的 14 種元件類型名稱：fader、knob、encoder、button、toggle、xy、bank、radio、pads、keyboard、number、text、label、meter。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { widgetTypeFor } from '@openav/surface';</code> <span class="ref-tag">也能從 @openav/surface/auto</span> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/surface/auto.js#L32">packages/surface/auto.js 第 32 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/surface 的範例</h2>
+      <dl class="next-groups">
+        <div><dt>@openav/surface</dt><dd><a href="../../../../examples/30-tile-dot/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">30</span> 跨螢幕圓點</a></dd></div>
+      </dl>
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>

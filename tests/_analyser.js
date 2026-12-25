@@ -38,6 +38,7 @@ export function fakeContext(sound, sampleRate) {
   return ctx;
 }
 
+const HARMONIC = Array.from({ length: 9 }, (_, h) => (h ? 1 / h ** 1.2 : 0));
 /**
  * A room: the show's own piano-like notes reach the microphone late, coloured and with an echo; people knock on wood; the room hums.
  * → { mic, own, sampleRate, knocks, notes }. `own` is what the show sends to its speakers.
@@ -46,7 +47,14 @@ export function knockRoom({ seconds = 60, notesPerSecond = 2, knockCount = 0, de
   const n = seconds * sampleRate, own = new Float32Array(n), mic = new Float32Array(n), rnd = noise(seed), u = () => (rnd() + 1) / 2, notes = [], knocks = [];
   for (let t = 0.6; t < seconds - 1; t += (0.4 + 1.2 * u()) / notesPerSecond) {
     notes.push(t); const f = 440 * 2 ** ((45 + Math.floor(u() * 36) - 69) / 12), v = 0.08 + 0.22 * u(), a = Math.round(t * sampleRate);
-    for (let i = 0; i < 1.2 * sampleRate && a + i < n; i++) { const x = i / sampleRate; let y = 0; for (let h = 1; h <= 8; h++) y += Math.sin(2 * Math.PI * f * h * x) * Math.exp(-x * (2 + h * 1.5)) / h ** 1.2; own[a + i] += v * y * Math.min(1, x * 400) + (x < 0.012 ? v * 0.25 * rnd() * (1 - x / 0.012) : 0); }
+    // eight harmonics, each fading faster: Σ sin(hθ)·e^(−x(2 + 1.5h)) / h^1.2. One sin, one cos and one exp a sample; the other harmonics
+    // follow from sin(hθ) = 2cosθ·sin((h−1)θ) − sin((h−2)θ) (the 16 calls a sample were most of tests/song.test.js's time)
+    for (let i = 0; i < 1.2 * sampleRate && a + i < n; i++) {
+      const x = i / sampleRate, th = 2 * Math.PI * f * x, c2 = 2 * Math.cos(th), fall = Math.exp(-x * 1.5);
+      let y = 0, s0 = 0, s1 = Math.sin(th), e = Math.exp(-x * 2);
+      for (let h = 1; h <= 8; h++) { e *= fall; y += s1 * e * HARMONIC[h]; const s2 = c2 * s1 - s0; s0 = s1; s1 = s2; }
+      own[a + i] += v * y * Math.min(1, x * 400) + (x < 0.012 ? v * 0.25 * rnd() * (1 - x / 0.012) : 0);
+    }
   }
   const d = Math.round(delay * sampleRate), taps = [[0, 1], [0.011, 0.45], [0.029, 0.35], [0.053, 0.22], [0.09, 0.12]].map(([t, g]) => [d + Math.round(t * sampleRate), g * gain]);
   let lp = 0; for (let i = 0; i < n; i++) { let y = 0; for (const [k, g] of taps) if (i >= k) y += own[i - k] * g; lp += (y - lp) * 0.55; mic[i] = lp + 0.0008 * rnd(); }

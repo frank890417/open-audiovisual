@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/mcp · package reference · open-audiovisual</title>
+<meta name="description" content="@openav/mcp: 8 public names with parameters, examples and source lines: list_controllers, list_examples, read_doc, read_profile, run_checks, scaffold_profile…">
+<link rel="canonical" href="https://openaudiovisual.com/docs/reference/openav-mcp/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-mcp/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-mcp/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-mcp/">
+<link rel="describedby" href="../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/mcp · package reference · open-audiovisual">
+<meta property="og:description" content="@openav/mcp: 8 public names with parameters, examples and source lines: list_controllers, list_examples, read_doc, read_profile, run_checks, scaffold_profile…">
+<meta property="og:url" content="https://openaudiovisual.com/docs/reference/openav-mcp/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/mcp · package reference · open-audiovisual">
+<meta name="twitter:description" content="@openav/mcp: 8 public names with parameters, examples and source lines: list_controllers, list_examples, read_doc, read_profile, run_checks, scaffold_profile…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-mcp">
+<script defer src="../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/reference/openav-mcp/#article","url":"https://openaudiovisual.com/docs/reference/openav-mcp/","name":"@openav/mcp · package reference · open-audiovisual","description":"@openav/mcp: 8 public names with parameters, examples and source lines: list_controllers, list_examples, read_doc, read_profile, run_checks, scaffold_profile…","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/mcp","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["MCP tools for agents"],"breadcrumb":{"@id":"https://openaudiovisual.com/docs/reference/openav-mcp/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/reference/openav-mcp/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"API reference","item":"https://openaudiovisual.com/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/mcp","item":"https://openaudiovisual.com/docs/reference/openav-mcp/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../../../" aria-label="open-audiovisual home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../../../#play">Play</a>
+    <a href="../../../#how">How it works</a>
+    <a href="../../../#works">Works</a>
+    <a href="../../../controllers/">Controllers</a>
+    <a href="../../../docs/" aria-current="page">Docs</a>
+    <a href="../../../webtoe/">WebToe</a>
+    <a href="../../../#agents">For agents</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../docs/reference/" data-search data-placeholder="Search the API reference, handbook, examples…" data-loading="Loading the index…" aria-label="Search the whole site" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">Search</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <a href="../../../docs/reference/openav-mcp/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../../../zh/docs/reference/openav-mcp/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">Categories</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="Reference categories">
+      <p class="toc-title">@openav/mcp</p>
+      <p class="toc-ref"><a href="../">All names</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-mcp"><a href="#cat-mcp"><span class="t">MCP tools for agents</span></a>
+          <ol class="toc-secs">
+            <li><a href="#list_controllers"><code>list_controllers</code></a></li>
+            <li><a href="#list_examples"><code>list_examples</code></a></li>
+            <li><a href="#read_doc"><code>read_doc</code></a></li>
+            <li><a href="#read_profile"><code>read_profile</code></a></li>
+            <li><a href="#run_checks"><code>run_checks</code></a></li>
+            <li><a href="#scaffold_profile"><code>scaffold_profile</code></a></li>
+            <li><a href="#scaffold_world"><code>scaffold_world</code></a></li>
+            <li><a href="#validate_profile"><code>validate_profile</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">Package reference</a></p>
+      <h1>@openav/mcp</h1>
+      <p class="docs-lede">Every public name of @openav/mcp (8), read from the code on each build: what it does, its parameters, an example to copy and the line it is defined on.</p>
+      <p class="docs-note"><a href="../../../docs/packages/#packages-openav-mcp">@openav/mcp in the handbook →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-mcp" aria-labelledby="cat-mcp">
+<h2 id="cat-mcp">MCP tools for agents<a class="anchor" href="#cat-mcp" aria-label="Link to this entry">#</a></h2>
+<article class="ref" data-name="list_controllers" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="list_controllers"><code>list_controllers</code><a class="anchor" href="#list_controllers" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="A tool an AI agent can call over MCP.">tool</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>list_controllers</code></pre>
+<p class="ref-summary">Lists every MIDI controller profile that ships with the framework: id, name, maker, kind, control mix, how many controls are unverified, and its page URL.</p>
+<div class="ref-body"><p>No input: send <code>"arguments": {}</code>. It reads the profiles in <code>packages/midi/profiles/</code>, the same ones the controller pages and <code>&lt;oav-controller&gt;</code> use. Use it to find the <code>id</code> for <a href="#read_profile"><code>read_profile</code></a>, or to check that a controller is already covered before writing a new profile with <a href="#scaffold_profile"><code>scaffold_profile</code></a>.</p></div>
+<div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ count, controllers }</code> as JSON text. Each controller is <code>{ id, short, name, maker, kind, controls, unverified, url }</code>: <code>id</code> such as <code>arturia-minilab3</code>, <code>short</code> the signal namespace (<code>midi/&lt;short&gt;/…</code>), <code>kind</code> <code>'device'</code> or <code>'generic'</code>, <code>controls</code> the mix as <code>{ knob: 8, pad: 8, keys: 25 }</code> (a keyboard counts one per key), <code>unverified</code> how many of those controls still carry <code>"verified": false</code>, <code>url</code> like <code>https://openaudiovisual.com/controllers/&lt;id&gt;/</code>.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 5,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"list_controllers"</span>,
+    <span class="ts">"arguments"</span>: {}
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> The reply lists every shipped profile, starting with arturia-minilab3 (8 knobs, 4 faders, 8 pads, 25 keys …), each with its page URL.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#read_profile"><code>read_profile</code></a> <span>Reads one controller profile in full, plus a readable MIDI map: for each control its type, the exact message, the signal name and whether the number is verified.</span></li><li><a href="#validate_profile"><code>validate_profile</code></a> <span>Checks a controller profile with <code>validateProfile()</code> and against the shipped ones: same id, same short name, or port patterns that claim the same device.</span></li><li><a href="#scaffold_profile"><code>scaffold_profile</code></a> <span>Generates a valid skeleton profile for a new controller from maker, model and control counts. Every number is an unverified placeholder; nothing is written.</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L82">packages/mcp/server.js, line 82</a></p></article>
+<article class="ref" data-name="list_examples" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="list_examples"><code>list_examples</code><a class="anchor" href="#list_examples" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="A tool an AI agent can call over MCP.">tool</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>list_examples</code></pre>
+<p class="ref-summary">Lists the example works of this checkout: for each one its folder, its page title and the first comment line of its <code>main.js</code>.</p>
+<div class="ref-body"><p>The first call an agent makes in an unfamiliar checkout: what works already exist, so it can pick a donor for <a href="#scaffold_world"><code>scaffold_world</code></a>. It takes no input: send <code>"arguments": {}</code>.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Before it has a value</p><p>The server running: <code>node packages/mcp/server.js</code>, which Claude Code starts from the <code>.mcp.json</code> of the repository (server name <code>openav</code>). Other clients need the same <code>command</code> and <code>args</code> in their MCP settings. An MCP client sends <code>initialize</code> once before the first call. Over stdio every message is one line of JSON: the request bodies on this page are spread over several lines to be read, and a client writes them on one line for you.</p></div><div class="ref-sec"><h4>Returns</h4><p><code>Object[]</code> <code>[{ dir, title, summary }]</code>, one per folder in <code>examples/</code>, as JSON text. <code>dir</code> is like <code>examples/01-hello-particles</code>, <code>title</code> is the <code>&lt;title&gt;</code> of its <code>index.html</code>, <code>summary</code> is the first line of its <code>main.js</code> that starts with <code>//</code> (the slashes taken off). A file that is missing gives an empty string.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 1,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"list_examples"</span>,
+    <span class="ts">"arguments"</span>: {}
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> Send this to the server over stdio: the reply carries one text item, a JSON list of the examples with their folders, titles and one-line summaries.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#scaffold_world"><code>scaffold_world</code></a> <span>Creates a new numbered example by copying a donor example's files; then the agent edits the World in <code>main.js</code>. This tool writes to disk.</span></li><li><a href="#read_doc"><code>read_doc</code></a> <span>Returns the text of one framework document: the agent briefing, a handbook chapter or the README, chosen by name.</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L60">packages/mcp/server.js, line 60</a></p></article>
+<article class="ref" data-name="read_doc" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="read_doc"><code>read_doc</code><a class="anchor" href="#read_doc" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="A tool an AI agent can call over MCP.">tool</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>read_doc</code></pre>
+<p class="ref-summary">Returns the text of one framework document: the agent briefing, a handbook chapter or the README, chosen by name.</p>
+<div class="ref-body"><p>Input: <code>doc</code> (required), one of <code>architecture</code>, <code>writing-a-world</code>, <code>signals</code>, <code>show-control</code>, <code>score</code>, <code>dmx</code>, <code>output</code>, <code>tile</code>, <code>align</code>, <code>devices</code>, <code>roadmap</code>, <code>agents</code>, <code>readme</code>, <code>introduction</code>, <code>getting-started</code>, <code>concepts</code>, <code>inputs</code>, <code>mapping</code>, <code>controllers</code>, <code>remote</code>, <code>packages</code>, <code>agents-guide</code>, <code>troubleshooting</code>, <code>lab-integration</code>. The tool's own description tells an agent to start with <code>agents</code> (the conventions and the two unbreakable rules), then <code>writing-a-world</code>.</p><p>Most names are <code>docs/&lt;name&gt;.md</code>. Two are not, and they are easy to mix up: <code>agents</code> is <code>AGENTS.md</code> at the root of the repository (the briefing), <code>agents-guide</code> is <code>docs/agents.md</code> (the handbook chapter), and <code>readme</code> is <code>README.md</code>.</p></div>
+<div class="ref-sec"><h4>Returns</h4><p><code>String</code> The Markdown of the file, as it is on disk, in one text item: not JSON. The whole file comes back, which can be tens of kilobytes.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>A name that is not in the list, or no <code>doc</code> at all, is an error with a plain Node message (<code>The "path" argument must be of type string. Received undefined</code>), not a list of the valid names. A client that follows the input schema cannot send one: the schema has the names as an <code>enum</code>.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 2,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"read_doc"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"doc"</span>: <span class="ts">"agents"</span>
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> Asks for AGENTS.md: the reply is its Markdown text, which begins "# AGENTS.md — for AI coding agents working in this repo".</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#list_examples"><code>list_examples</code></a> <span>Lists the example works of this checkout: for each one its folder, its page title and the first comment line of its <code>main.js</code>.</span></li><li><a href="#scaffold_world"><code>scaffold_world</code></a> <span>Creates a new numbered example by copying a donor example's files; then the agent edits the World in <code>main.js</code>. This tool writes to disk.</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L65">packages/mcp/server.js, line 65</a></p></article>
+<article class="ref" data-name="read_profile" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="read_profile"><code>read_profile</code><a class="anchor" href="#read_profile" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="A tool an AI agent can call over MCP.">tool</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>read_profile</code></pre>
+<p class="ref-summary">Reads one controller profile in full, plus a readable MIDI map: for each control its type, the exact message, the signal name and whether the number is verified.</p>
+<div class="ref-body"><p>Input: <code>id</code> (required), a profile id or its <code>short</code>, for example <code>arturia-minilab3</code> or <code>minilab3</code>. Where a control says <code>verified: false</code>, its number is a placeholder or a guess that no source has confirmed yet. An unknown id is an error that lists every id it knows. <a href="#list_controllers"><code>list_controllers</code></a> shows what is there.</p></div>
+<div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ id, url, unverified, profile, mapping }</code> as JSON text. <code>profile</code> is the JSON as shipped. <code>mapping</code> has one row per control: <code>{ control, type, message, signal, verified }</code>, where <code>message</code> reads like <code>CC 74, ch 1</code>, <code>note 36, ch 10</code> or <code>notes 48–72 (25 keys), ch 1</code>, and <code>signal</code> is <code>midi/&lt;short&gt;/&lt;id&gt;</code> (for a keyboard <code>midi/&lt;short&gt;/&lt;id&gt;/on · /off · n&lt;note&gt;</code>); a row may also carry <code>led</code> and <code>note</code>.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 6,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"read_profile"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"id"</span>: <span class="ts">"minilab3"</span>
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> Asks for the MiniLab 3 by its short name: the reply holds its full profile and a mapping whose first knob reads "CC …, ch 1" with the signal midi/minilab3/knob1.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#list_controllers"><code>list_controllers</code></a> <span>Lists every MIDI controller profile that ships with the framework: id, name, maker, kind, control mix, how many controls are unverified, and its page URL.</span></li><li><a href="#validate_profile"><code>validate_profile</code></a> <span>Checks a controller profile with <code>validateProfile()</code> and against the shipped ones: same id, same short name, or port patterns that claim the same device.</span></li><li><a href="#scaffold_profile"><code>scaffold_profile</code></a> <span>Generates a valid skeleton profile for a new controller from maker, model and control counts. Every number is an unverified placeholder; nothing is written.</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L87">packages/mcp/server.js, line 87</a></p></article>
+<article class="ref" data-name="run_checks" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="run_checks"><code>run_checks</code><a class="anchor" href="#run_checks" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="A tool an AI agent can call over MCP.">tool</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>run_checks</code></pre>
+<p class="ref-summary">Runs the framework's whole test suite (<code>node --test</code> on every file in <code>tests/</code>), the same gate CI uses, and says whether it passed.</p>
+<div class="ref-body"><p>No input: send <code>"arguments": {}</code>. An agent calls it after every change to know whether the repository is still green. It runs <code>node --test</code> over every <code>tests/*.test.js</code> of the checkout the server lives in, waits for it to finish and gives up after 60 seconds.</p></div>
+<div class="ref-sec"><h4>Returns</h4><p><code>Object</code> When the run finishes cleanly: <code>{ pass, fail, ok }</code> (numbers from the report, and <code>ok</code> true only when <code>fail</code> is 0), as JSON text. Otherwise <code>{ ok: false, output }</code>, where <code>output</code> holds the lines of the report that say <code>not ok</code> or give the totals.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>At the time of writing, in the checkout this was written from, the whole suite takes about 50 seconds and prints about 3.6 MB of report, while the tool reads at most 1 MiB of it. Past that the child process is stopped, and the tool answers <code>{ ok: false, output }</code> with only the failing lines found in that first megabyte, even if every test passes. Until that changes, do not read <code>ok: false</code> with an empty <code>output</code> as a failing test: run <code>node --test tests/*.test.js</code> in a terminal.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 4,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"run_checks"</span>,
+    <span class="ts">"arguments"</span>: {}
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> Runs the suite: the reply is <code>{ pass, fail, ok }</code> when it ends cleanly, or <code>{ ok: false, output }</code> with the failing lines. Allow about a minute.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#scaffold_world"><code>scaffold_world</code></a> <span>Creates a new numbered example by copying a donor example's files; then the agent edits the World in <code>main.js</code>. This tool writes to disk.</span></li><li><a href="#validate_profile"><code>validate_profile</code></a> <span>Checks a controller profile with <code>validateProfile()</code> and against the shipped ones: same id, same short name, or port patterns that claim the same device.</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L122">packages/mcp/server.js, line 122</a></p></article>
+<article class="ref" data-name="scaffold_profile" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="scaffold_profile"><code>scaffold_profile</code><a class="anchor" href="#scaffold_profile" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="A tool an AI agent can call over MCP.">tool</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>scaffold_profile</code></pre>
+<p class="ref-summary">Generates a valid skeleton profile for a new controller from maker, model and control counts. Every number is an unverified placeholder; nothing is written.</p>
+<div class="ref-body"><p>Input, all required: <code>maker</code> (such as <code>Arturia</code>), <code>model</code> (such as <code>MiniLab 3</code>) and <code>controls</code>, a list of <code>{ type, count, from? }</code> that describes the faceplate, for example <code>[{"type":"knob","count":8},{"type":"pad","count":8},{"type":"keys","count":25,"from":48}]</code>. <code>type</code> is one of <code>knob</code>, <code>encoder</code>, <code>fader</code>, <code>pad</code>, <code>button</code>, <code>keys</code>, <code>wheel</code>, <code>strip</code>; <code>count</code> is a whole number from 1 to 128; <code>from</code> is the lowest note of a <code>keys</code> section (default 48).</p><p>The skeleton passes <code>validateProfile()</code> and it is deliberately honest: every control has <code>"verified": false</code>, the source list holds one <code>TODO</code> entry, and the numbers are placeholders. Knobs, faders and strips get consecutive CC numbers from 20, pads get notes from 36 (skipping a <code>keys</code> range), buttons get momentary CCs, encoders get relative CCs, the first wheel is a pitch bend and any further wheel falls back to a CC. The id comes from maker and model (<code>acme-pad-pro-16</code>), <code>short</code> is the model without hyphens, and <code>match.ports</code> is a pattern made of the model's words.</p><p>Wrong input is an error with the reason: no maker or model, <code>controls</code> empty or not a list, an unknown <code>type</code>, a <code>count</code> outside 1..128, <code>keys</code> outside notes 0..127, or more controls than there are CC numbers (about 108) or pad notes. After that the agent sources every number from the maker's MIDI chart, runs <a href="#validate_profile"><code>validate_profile</code></a>, and saves the file in <code>packages/midi/profiles/</code>; <code>next_steps</code> lists these.</p></div>
+<div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ profile, problems, unverified, next_steps }</code> as JSON text, plus <code>warnings</code> when the id or short name collides with a shipped profile. <code>profile</code> is the skeleton, <code>problems</code> is what <code>validateProfile()</code> says about it (empty), <code>unverified</code> is how many controls are placeholders (all of them), <code>next_steps</code> is what to do to turn it into a real profile.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 8,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"scaffold_profile"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"maker"</span>: <span class="ts">"Acme"</span>,
+      <span class="ts">"model"</span>: <span class="ts">"Pad Pro 16"</span>,
+      <span class="ts">"controls"</span>: [
+        { <span class="ts">"type"</span>: <span class="ts">"knob"</span>, <span class="ts">"count"</span>: 8 },
+        { <span class="ts">"type"</span>: <span class="ts">"pad"</span>, <span class="ts">"count"</span>: 16 },
+        { <span class="ts">"type"</span>: <span class="ts">"keys"</span>, <span class="ts">"count"</span>: 25, <span class="ts">"from"</span>: 48 }
+      ]
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> Asks for a skeleton for an invented "Acme Pad Pro 16": the reply has id acme-pad-pro-16, 25 control entries (the keyboard is one entry of 25 keys, so <code>unverified</code> is 49), no problems, and the next steps.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#validate_profile"><code>validate_profile</code></a> <span>Checks a controller profile with <code>validateProfile()</code> and against the shipped ones: same id, same short name, or port patterns that claim the same device.</span></li><li><a href="#read_profile"><code>read_profile</code></a> <span>Reads one controller profile in full, plus a readable MIDI map: for each control its type, the exact message, the signal name and whether the number is verified.</span></li><li><a href="#list_controllers"><code>list_controllers</code></a> <span>Lists every MIDI controller profile that ships with the framework: id, name, maker, kind, control mix, how many controls are unverified, and its page URL.</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L97">packages/mcp/server.js, line 97</a></p></article>
+<article class="ref" data-name="scaffold_world" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="scaffold_world"><code>scaffold_world</code><a class="anchor" href="#scaffold_world" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="A tool an AI agent can call over MCP.">tool</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>scaffold_world</code></pre>
+<p class="ref-summary">Creates a new numbered example by copying a donor example's files; then the agent edits the World in <code>main.js</code>. This tool writes to disk.</p>
+<div class="ref-body"><p>Input: <code>slug</code> (required), a kebab-case name made of lower-case letters, digits and hyphens, such as <code>jellyfish-bloom</code>; and <code>donor</code> (optional, default <code>01-hello-particles</code>), the name of a folder in <code>examples/</code> to copy. Good donors: <code>01-hello-particles</code> (a minimal canvas), <code>02-chord-garden</code> (driven by chords), <code>03-pose-field</code> (the camera), <code>05-prebiotic-flake</code> (p5 and sound). The new folder is <code>examples/&lt;number&gt;-&lt;slug&gt;</code>, where the number is the highest one already in <code>examples/</code> plus 1, with two digits (<code>28</code>).</p><p>It copies every file of the donor folder (the donors have no sub-folders, and a sub-folder would stop the copy with an error), so the new example starts as a working copy. A <code>slug</code> with anything else in it, or an unknown <code>donor</code>, or a folder that already exists is an error (<code>slug must be kebab-case</code>, <code>unknown donor: …</code>, <code>already exists: …</code>).</p></div>
+<div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ created, next_steps }</code> as JSON text: <code>created</code> is the new folder (<code>examples/28-jellyfish-bloom</code>), <code>next_steps</code> is three lines: edit the World in <code>main.js</code>, edit the <code>&lt;title&gt;</code> and hint in <code>index.html</code>, then open it with <code>node serve.js</code>.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>Send <code>slug</code> every time. It is marked required in the input schema, but the tool does not check that it is there: without it the folder is created with the name <code>examples/&lt;number&gt;-undefined</code>.</li><li><code>donor</code> is used as a folder name without further checks, so give it a plain name from <code>examples/</code>.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 3,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"scaffold_world"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"slug"</span>: <span class="ts">"jellyfish-bloom"</span>,
+      <span class="ts">"donor"</span>: <span class="ts">"02-chord-garden"</span>
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> Creates examples/&lt;next number&gt;-jellyfish-bloom from the chord garden; the reply says where, and what to edit next.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#list_examples"><code>list_examples</code></a> <span>Lists the example works of this checkout: for each one its folder, its page title and the first comment line of its <code>main.js</code>.</span></li><li><a href="#read_doc"><code>read_doc</code></a> <span>Returns the text of one framework document: the agent briefing, a handbook chapter or the README, chosen by name.</span></li><li><a href="#run_checks"><code>run_checks</code></a> <span>Runs the framework's whole test suite (<code>node --test</code> on every file in <code>tests/</code>), the same gate CI uses, and says whether it passed.</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L70">packages/mcp/server.js, line 70</a></p></article>
+<article class="ref" data-name="validate_profile" data-kind="tool" data-pkg="@openav/mcp" data-cat="mcp"><header class="ref-head"><h3 id="validate_profile"><code>validate_profile</code><a class="anchor" href="#validate_profile" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="tool" title="A tool an AI agent can call over MCP.">tool</span><span class="badge badge-pkg">@openav/mcp</span></span></header><pre class="ref-sig"><code>validate_profile</code></pre>
+<p class="ref-summary">Checks a controller profile with <code>validateProfile()</code> and against the shipped ones: same id, same short name, or port patterns that claim the same device.</p>
+<div class="ref-body"><p>Input: <code>profile</code> (required), the profile as an object or as a JSON string. A string that is not valid JSON does not raise an error: the answer is <code>{ ok: false, problems: ['not valid JSON: …'], conflicts: [] }</code>. The checks cover the id and short name (lower-case, and <code>short</code> must not be one of the reserved generic names), a name and a kind (<code>device</code> or <code>generic</code>), a source for every device profile, the port regular expressions, the faceplate size, every control (a known type and message, <code>cc</code> or <code>note</code> in 0..127, two controls never on the same message, an encoder's relative mode) and that every control is shown on the faceplate.</p><p>The conflicts are what the validator cannot see by itself: <code>id</code> and <code>short</code> are taken by a shipped profile (the <code>short</code> becomes the signal namespace <code>midi/&lt;short&gt;/…</code>), and <code>port</code> means a regular expression in <code>match.ports</code> is identical to a shipped one or matches its name, so the framework could not tell the two devices apart when one is plugged in. A profile for a new device passes when <code>ok</code> is true; a clone of a shipped one comes back with all three kinds.</p></div>
+<div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ ok, problems, conflicts }</code> as JSON text. <code>problems</code> is a list of sentences from <code>validateProfile()</code> (<code>controls[0] (a): cc must be 0..127</code>). <code>conflicts</code> is a list of <code>{ with, kind, detail }</code>: <code>with</code> is the shipped profile, <code>kind</code> is <code>'id'</code>, <code>'short'</code> or <code>'port'</code>. <code>ok</code> is true only when both are empty.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="json"><div class="term-bar"><span>json</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-json">{
+  <span class="ts">"jsonrpc"</span>: <span class="ts">"2.0"</span>,
+  <span class="ts">"id"</span>: 7,
+  <span class="ts">"method"</span>: <span class="ts">"tools/call"</span>,
+  <span class="ts">"params"</span>: {
+    <span class="ts">"name"</span>: <span class="ts">"validate_profile"</span>,
+    <span class="ts">"arguments"</span>: {
+      <span class="ts">"profile"</span>: {
+        <span class="ts">"id"</span>: <span class="ts">"Bad Id"</span>,
+        <span class="ts">"kind"</span>: <span class="ts">"device"</span>,
+        <span class="ts">"controls"</span>: [
+          {
+            <span class="ts">"id"</span>: <span class="ts">"a"</span>,
+            <span class="ts">"type"</span>: <span class="ts">"knob"</span>,
+            <span class="ts">"msg"</span>: <span class="ts">"cc"</span>,
+            <span class="ts">"cc"</span>: 200
+          }
+        ]
+      }
+    }
+  }
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> Sends a profile with several mistakes: the reply has <code>ok: false</code> and a list of problems, among them the id that is not lower-case and "cc must be 0..127".</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#scaffold_profile"><code>scaffold_profile</code></a> <span>Generates a valid skeleton profile for a new controller from maker, model and control counts. Every number is an unverified placeholder; nothing is written.</span></li><li><a href="#read_profile"><code>read_profile</code></a> <span>Reads one controller profile in full, plus a readable MIDI map: for each control its type, the exact message, the signal name and whether the number is verified.</span></li><li><a href="#list_controllers"><code>list_controllers</code></a> <span>Lists every MIDI controller profile that ships with the framework: id, name, maker, kind, control mix, how many controls are unverified, and its page URL.</span></li></ul></div><p class="ref-source"><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mcp/server.js#L92">packages/mcp/server.js, line 92</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">The other packages</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">Next step</p>
+      <h2 id="next-step-title">Examples that use @openav/mcp</h2>
+      
+      <p class="next-made"><a class="more" href="../../../made-with/" data-oav-event="next_step" data-oav-to="made_with">Made with →</a> <span>Works, tools and classes that run on open-audiovisual, and how to add yours.</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ Back to top</a> · <a href="../">All names</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT license. Made by <a href="https://cheyuwu.com">Che-Yu Wu 吳哲宇</a>.</p>
+      <p class="note">Examples 05 to 07 integrate artworks © Che-Yu Wu, all rights reserved.</p>
+    </div>
+    <nav aria-label="Pages">
+      <a href="../../../">Home</a>
+      <a href="../../../examples/">Examples</a>
+      <a href="../../../controllers/">Controllers</a>
+      <a href="../../../docs/">Docs</a>
+      <a href="../../../p5/">p5.js in one line</a>
+      <a href="../../../webtoe/">WebToe</a>
+      <a href="../../../made-with/">Made with</a>
+      <a href="../../../changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="For machines">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Categories","tocClose":"Close categories"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ Run","stop":"■ Stop","copy":"Copy","copied":"Copied","copyTitle":"Copies the example with the line that loads oav-p5 on top","open":"OpenProcessing ↗","frameTitle":"Live example","notRun":"Not run on this page (a module): run it in your own page, or see the examples.","needsMic":"Asks for the microphone","reset":"↺ Reset","auto":"Run the examples as they scroll into view","editHint":"Edit the code: the example reruns as you type","micOn":"🎤 Click to use the microphone"},"searchNone":"Nothing matches “{q}”. Try a shorter word, or browse the categories on the left.","searchCount":"{n} of {total}","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../p5/oav-p5.js","lang":"en"}</script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/keys｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/keys 的 4 個公開名稱，附參數、範例與原始碼位置：KeysPiano、mountKeys()、PIANO_KEYMAP、SimPlayer。">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-keys/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-keys/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-keys/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-keys/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/keys｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/keys 的 4 個公開名稱，附參數、範例與原始碼位置：KeysPiano、mountKeys()、PIANO_KEYMAP、SimPlayer。">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-keys/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/keys｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/keys 的 4 個公開名稱，附參數、範例與原始碼位置：KeysPiano、mountKeys()、PIANO_KEYMAP、SimPlayer。">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css">
+<script type="module" src="../../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-keys">
+<script defer src="../../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-keys/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-keys/","name":"@openav/keys｜套件參考｜open-audiovisual","description":"@openav/keys 的 4 個公開名稱，附參數、範例與原始碼位置：KeysPiano、mountKeys()、PIANO_KEYMAP、SimPlayer。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/keys","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["鍵盤（@openav/keys）"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-keys/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-keys/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/keys","item":"https://openaudiovisual.com/zh/docs/reference/openav-keys/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-keys/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-keys/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/keys</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-keys"><a href="#cat-keys"><span class="t">鍵盤（@openav/keys）</span></a>
+          <ol class="toc-secs">
+            <li><a href="#KeysPiano"><code>KeysPiano</code></a></li>
+            <li><a href="#mountKeys"><code>mountKeys()</code></a></li>
+            <li><a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a></li>
+            <li><a href="#SimPlayer"><code>SimPlayer</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/keys</h1>
+      <p class="docs-lede">@openav/keys 的每一個公開名稱（4 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-keys">手冊裡的 @openav/keys →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-keys" aria-labelledby="cat-keys">
+<h2 id="cat-keys">鍵盤（@openav/keys）<a class="anchor" href="#cat-keys" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="KeysPiano" data-kind="class" data-pkg="@openav/keys" data-cat="keys"><header class="ref-head"><h3 id="KeysPiano"><code>KeysPiano</code><a class="anchor" href="#KeysPiano" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/keys</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> KeysPiano(container, opts = {})</code></pre>
+<p class="ref-summary">一架螢幕上的鋼琴，可以用滑鼠、手指或電腦鍵盤彈，每彈一個音就呼叫你的函式。</p>
+<div class="ref-body"><p><code>new KeysPiano(el, { onNote })</code> 在 <code>el</code> 裡蓋出琴鍵。不管是誰彈了一個鍵（在上面點一下或觸碰、按著按鈕滑過琴鍵、電腦鍵盤，或你自己呼叫 <code>press()</code>），最後都會進到 <code>onNote(note, vel01, on)</code>：<code>on</code> 是 <code>true</code> 表示鍵按下去，<code>false</code> 表示放開，<code>vel01</code> 是 0..1（放開時是 0）。黑白鍵的排法照真正的音高走，所以鋼琴可以從任何一個音開始。已經按著的鍵再 <code>press()</code> 會被忽略。</p><p>電腦鍵盤一開始是關的，要自己設 <code>piano.captureEnabled = true</code>，並且由你把頁面的 <code>keydown</code> 和 <code>keyup</code> 事件交給 <code>handleKeyDown(e)</code> 和 <code>handleKeyUp(e)</code>（哪個字母是哪個音見 <a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a>）。<a href="#mountKeys"><code>mountKeys()</code></a> 把這些全部替你做了。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>container</code></td><td><code>HTMLElement</code></td><td>要把琴鍵蓋在裡面的元素。它會得到 <code>oav-keys</code> 這個 class，並且先被清空。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td>選項：<code>base</code>（最低的鍵，預設 48）、<code>octaves</code>（預設 2）、<code>semitones</code>（鍵的數量，預設 <code>octaves × 12 + 1</code>）、<code>velocity</code>（滑鼠和電腦鍵盤的力道，0..127，預設 100）、<code>onNote(note, vel01, on)</code>、<code>onOctave(base)</code>、<code>fill</code>（琴鍵用容器的百分比算大小，所以可以是任何寬度）、<code>keyWidth</code>（不 fill 的時候每個白鍵幾像素，預設 27）、<code>minBase</code>（24）和 <code>maxBase</code>（84），也就是八度鍵能移動 <code>base</code> 的範圍。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L74"><code>noteName(n)</code></a></td><td><span class="ref-tag">method</span></td><td>MIDI 音符號碼的音名，用升記號：<code>noteName(60)</code> 是 <code>'C4'</code>，<code>noteName(61)</code> 是 <code>'C#4'</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L119"><code>setBase(n)</code></a></td><td><span class="ref-tag">method</span></td><td>讓鋼琴改成從音符 <code>n</code> 開始，限制在 <code>minBase</code> 和 <code>maxBase</code> 之間。會先放開正在響的鍵，所以不會有音卡住。數值有改變的時候會呼叫 <code>onOctave(base)</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L126"><code>press(note, vel01)</code></a></td><td><span class="ref-tag">method</span></td><td>像有人彈了一個鍵那樣按下去：<code>press(60, 0.8)</code>。琴鍵會亮起來，並呼叫 <code>onNote(60, 0.8, true)</code>。已經按著的鍵再按沒有作用。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L132"><code>release(note)</code></a></td><td><span class="ref-tag">method</span></td><td>放開一個鍵：<code>release(60)</code> 會呼叫 <code>onNote(60, 0, false)</code>。沒按著的鍵沒有作用。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L137"><code>releaseAll()</code></a></td><td><span class="ref-tag">method</span></td><td>放開所有按著的鍵，不管是從滑鼠、觸碰還是電腦鍵盤按的。焦點離開時呼叫它，才不會有音卡住。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L142"><code>handleKeyDown(e)</code></a></td><td><span class="ref-tag">method</span></td><td>把 <code>keydown</code> 事件交給它。<code>Z</code> 和 <code>X</code> 讓鋼琴降一個八度、升一個八度，<a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a> 裡的字母會按下它的音（<code>Shift</code> 讓力道加 20），其他字母會被吃掉。事件被用掉就回傳 <code>true</code>。一直按著的鍵（<code>e.repeat</code>）不會重複觸發。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L158"><code>handleKeyUp(e)</code></a></td><td><span class="ref-tag">method</span></td><td>把 <code>keyup</code> 事件交給它：會放開那個鍵按下的音。事件被用掉就回傳 <code>true</code>。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>鋼琴用掉這個事件的時候，<code>handleKeyDown(e)</code> 會回傳 <code>true</code>，那時你要呼叫 <code>e.preventDefault()</code>。在擷取鍵盤的時候，每個字母 <code>a</code>–<code>z</code> 都算被用掉，連不發音的也是，這樣打錯的字母不會觸發快捷鍵。數字、空白鍵、方向鍵會放行。有按著 <code>Ctrl</code>、<code>Cmd</code>、<code>Alt</code> 的組合鍵永遠不算。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { KeysPiano } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> piano = <span class="tk">new</span> KeysPiano(document.getElementById(<span class="ts">'app'</span>), {
+  base: 60, octaves: 1,
+  onNote: (note, vel, on) =&gt; console.log(on ? <span class="ts">'on'</span> : <span class="ts">'off'</span>, piano.noteName(note), vel.toFixed(2)),
+});
+piano.press(64, 0.5);     <span class="tc">// on E4 0.50</span>
+piano.release(64);        <span class="tc">// off E4 0.00</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 頁面上出現一架從中央 C 開始、一個八度的鋼琴。點它的琴鍵，console 就用音名印出每個音。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { KeysPiano } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> piano = <span class="tk">new</span> KeysPiano(document.getElementById(<span class="ts">'app'</span>), {
+  fill: <span class="tk">true</span>,                                     <span class="tc">// as wide as the container</span>
+  onNote: (note, vel, on) =&gt; { <span class="tk">if</span> (on) console.log(<span class="ts">'note'</span>, note); },
+});
+piano.captureEnabled = <span class="tk">true</span>;                      <span class="tc">// the computer keyboard plays</span>
+window.addEventListener(<span class="ts">'keydown'</span>, (e) =&gt; { <span class="tk">if</span> (piano.handleKeyDown(e)) e.preventDefault(); });
+window.addEventListener(<span class="ts">'keyup'</span>, (e) =&gt; piano.handleKeyUp(e));
+window.addEventListener(<span class="ts">'blur'</span>, () =&gt; piano.releaseAll());</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 點一下頁面，然後按 A、S、D、F…從 C3 開始彈，用 Z 和 X 換八度。字母鍵不會再傳到頁面的其他地方。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#mountKeys"><code>mountKeys()</code></a> <span>一個呼叫就在頁面上放一架可以彈的鋼琴，附電腦鍵盤開關和會自己演奏的演奏者，並把每個音發布成 <code>midi/note/on</code> 和 <code>midi/note/off</code>。</span></li><li><a href="#SimPlayer"><code>SimPlayer</code></a> <span>一個不用手的演奏者：它自己在音階裡按下和放開音符，讓示範可以自己演奏。</span></li><li><a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a> <span>電腦鍵盤的哪個字母彈哪個音：<code>a</code> 是最低音，<code>w</code> 高一個半音，<code>s</code> 高兩個半音。</span></li><li><a href="../note-pressed/"><code>notePressed()</code></a> <span>你來定義這個函式。每當有一個鍵（或打擊墊）按下，oav-p5 就呼叫它。</span></li><li><a href="../note-name/"><code>noteName()</code></a> <span>把 MIDI 號碼轉成音名：<code>noteName(61)</code> 是 <code>'C#4'</code>。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { KeysPiano } from '@openav/keys';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L48">packages/keys/index.js 第 48 行</a></p></article>
+<article class="ref" data-name="mountKeys" data-kind="function" data-pkg="@openav/keys" data-cat="keys"><header class="ref-head"><h3 id="mountKeys"><code>mountKeys()</code><a class="anchor" href="#mountKeys" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/keys</span></span></header><pre class="ref-sig"><code>mountKeys(container, { signals, chord = <span class="tk">null</span>, base = 48, octaves = 2, sim = <span class="tk">true</span>, capture = <span class="tk">true</span> } = {})</code></pre>
+<p class="ref-summary">一個呼叫就在頁面上放一架可以彈的鋼琴，附電腦鍵盤開關和會自己演奏的演奏者，並把每個音發布成 <code>midi/note/on</code> 和 <code>midi/note/off</code>。</p>
+<div class="ref-body"><p><code>mountKeys()</code> 一行就把整個鍵盤部門裝好：一架可以用滑鼠、手指或電腦鍵盤彈的 <a href="#KeysPiano"><code>KeysPiano</code></a>，加上一個會自己彈的 <a href="#SimPlayer"><code>SimPlayer</code></a>。鋼琴上面有兩個勾選框，一開始都沒勾：<strong>keyboard</strong>（QWERTY 鍵能彈，<code>Z</code> 和 <code>X</code> 換八度，<code>Shift</code> 彈得比較重）和 <strong>simulate performance</strong>。</p><p>所有東西都發布成標準的 <code>midi/note/on</code> 和 <code>midi/note/off</code>，跟真的 MIDI 鍵盤用同樣的名字，所以世界、聲音引擎或和弦偵測器分不出 QWERTY 演奏和硬體的差別。每個畫面要呼叫一次 <code>keys.update(dt)</code>，不然模擬演奏者不會動。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>需要有 DOM 的頁面。要先勾「keyboard」電腦鍵盤才會彈，這是故意的：勾著的時候所有字母鍵都被鋼琴吃掉，字母的快捷鍵就不能用。<code>window</code> 上的按鍵監聽會一直在，直到 <code>dispose()</code>。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>container</code></td><td><code>HTMLElement</code></td><td>要放鋼琴的元素。裡面會有一條小小的勾選列，和它底下的鋼琴。<code>dispose()</code> 會再把它清空。 </td></tr><tr><td><code>signals</code></td><td><code>Signals</code></td><td>要發布訊號的 <a href="../openav-core/#Signals"><code>Signals</code></a> 匯流排。每個按下去的鍵是 <code>midi/note/on</code> <code>{ note, vel, ch: 0 }</code>（<code>vel</code> 是 0..1），每個放開的鍵是 <code>midi/note/off</code> <code>{ note, ch: 0 }</code>。沒給匯流排的話鋼琴照樣能彈，也會呼叫 <code>chord</code>。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>chord</code></td><td><code>ChordDetector</code></td><td>任何有 <code>noteOn(note, vel01)</code> 和 <code>noteOff(note)</code> 的東西，通常是 <code>@openav/chord</code> 的和弦偵測器，每個音都會直接餵給它。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>base</code></td><td><code>Number</code></td><td>最低那個鍵的 MIDI 音符號碼（48 是 C3）。模擬演奏者彈的是它高一個八度的地方。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>48</code></span></td></tr><tr><td><code>octaves</code></td><td><code>Number</code></td><td>鋼琴有幾個八度。鍵數是 <code>octaves × 12 + 1</code>，所以兩個八度會結束在一個 C。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>2</code></span></td></tr><tr><td><code>sim</code></td><td><code>Boolean</code></td><td>要不要顯示「simulate performance」勾選框。不管有沒有顯示，演奏者都在：用程式 <code>keys.sim.toggle(true)</code> 就能開始。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>true</code></span></td></tr><tr><td><code>capture</code></td><td><code>Boolean</code></td><td>要不要顯示「keyboard」勾選框，讓電腦鍵盤能彈這架鋼琴。給 <code>false</code> 就沒有勾選框，<code>captureBox</code> 是 <code>null</code>。你還是可以自己設 <code>keys.piano.captureEnabled = true</code>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>true</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ piano, sim, update(dt), dispose(), captureBox }</code>：<a href="#KeysPiano"><code>KeysPiano</code></a>、<a href="#SimPlayer"><code>SimPlayer</code></a>、每個畫面要呼叫的函式（參數是距離上一次過了幾秒，它帶動演奏者）、把一切拆掉的函式，以及「keyboard」勾選框（或 <code>null</code>）。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>在 p5 草圖裡用不到這個：oav-p5 的 🎹 面板就是一架這樣的鋼琴，<a href="../note-pressed/"><code>notePressed()</code></a> 聽得到它。<code>mountKeys()</code> 是給沒有 oav-p5 的頁面用的。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { mountKeys } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+<span class="tk">import</span> { Signals } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+signals.on(<span class="ts">'midi/note/on'</span>, ({ note, vel }) =&gt; console.log(<span class="ts">'on'</span>, note, vel.toFixed(2)));
+signals.on(<span class="ts">'midi/note/off'</span>, ({ note }) =&gt; console.log(<span class="ts">'off'</span>, note));
+
+<span class="tk">const</span> keys = mountKeys(document.getElementById(<span class="ts">'app'</span>), { signals, base: 48 });
+keys.piano.press(60, 0.8);     <span class="tc">// as if C4 was clicked</span>
+keys.piano.release(60);
+<span class="tc">// on 60 0.80</span>
+<span class="tc">// off 60</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 頁面上出現兩個八度的鋼琴和它的兩個勾選框。點一個鍵，console 就印出跟下面程式送出的同樣的事件。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { mountKeys } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+<span class="tk">import</span> { Signals } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> heard = [];
+signals.on(<span class="ts">'midi/note/on'</span>, ({ note }) =&gt; heard.push(note));
+
+<span class="tk">const</span> keys = mountKeys(document.getElementById(<span class="ts">'app'</span>), { signals, octaves: 3, capture: <span class="tk">false</span> });
+keys.sim.toggle(<span class="tk">true</span>);                          <span class="tc">// the performer plays by itself</span>
+<span class="tk">const</span> t0 = performance.now();
+<span class="tk">let</span> last = t0;
+(<span class="tk">function</span> frame(now) {
+  keys.update((now - last) / 1000); last = now;   <span class="tc">// seconds since the last frame</span>
+  <span class="tk">if</span> (now - t0 &lt; 3000) <span class="tk">return</span> requestAnimationFrame(frame);
+  console.log(heard.length &gt; 0, keys.captureBox);  <span class="tc">// true null</span>
+  keys.dispose();                                   <span class="tc">// the piano is taken down</span>
+})(t0);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一架三個八度的鋼琴自己彈三秒，琴鍵一個個亮起來，然後被拆掉。<code>capture: false</code> 讓「keyboard」勾選框不出現。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#KeysPiano"><code>KeysPiano</code></a> <span>一架螢幕上的鋼琴，可以用滑鼠、手指或電腦鍵盤彈，每彈一個音就呼叫你的函式。</span></li><li><a href="#SimPlayer"><code>SimPlayer</code></a> <span>一個不用手的演奏者：它自己在音階裡按下和放開音符，讓示範可以自己演奏。</span></li><li><a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a> <span>電腦鍵盤的哪個字母彈哪個音：<code>a</code> 是最低音，<code>w</code> 高一個半音，<code>s</code> 高兩個半音。</span></li><li><a href="../openav-core/#Signals"><code>Signals</code></a> <span>所有輸入都寫進去、其他東西都從這裡讀的登錄表：一個個有名字的值，不是持續的數值（continuous），就是一次性的事件（pulse）。</span></li><li><a href="../note-pressed/"><code>notePressed()</code></a> <span>你來定義這個函式。每當有一個鍵（或打擊墊）按下，oav-p5 就呼叫它。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { mountKeys } from '@openav/keys';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L229">packages/keys/index.js 第 229 行</a></p></article>
+<article class="ref" data-name="PIANO_KEYMAP" data-kind="constant" data-pkg="@openav/keys" data-cat="keys"><header class="ref-head"><h3 id="PIANO_KEYMAP"><code>PIANO_KEYMAP</code><a class="anchor" href="#PIANO_KEYMAP" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/keys</span></span></header><pre class="ref-sig"><code>PIANO_KEYMAP = object, 17 keys</code></pre>
+<p class="ref-summary">電腦鍵盤的哪個字母彈哪個音：<code>a</code> 是最低音，<code>w</code> 高一個半音，<code>s</code> 高兩個半音。</p>
+<div class="ref-body"><p>這是音樂軟體稱為 DAW 標準的排法：<code>A S D F G H J K L ;</code> 這一排是白鍵，上面一排 <code>W E T Y U O P</code> 是黑鍵，位置就跟鋼琴上一樣。鋼琴從 C 開始（<code>base</code> 是 48、60…）的話，從左到右是 C、C♯、D、D♯、E、F、F♯、G、G♯、A、A♯、B、C、C♯、D、D♯、E。鍵是小寫字母。<a href="#KeysPiano"><code>KeysPiano.handleKeyDown(e)</code></a> 會先把鍵轉成小寫。<code>Z</code> 和 <code>X</code> 不在這張表裡：它們是換八度。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p><code>{ a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, ';': 16 }</code>：鍵對應到比鋼琴的 <code>base</code> 高幾個半音。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { PIANO_KEYMAP } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> base = 60;                                   <span class="tc">// middle C</span>
+<span class="tk">const</span> noteFor = (key) =&gt; (key <span class="tk">in</span> PIANO_KEYMAP ? base + PIANO_KEYMAP[key] : <span class="tk">null</span>);
+console.log(noteFor(<span class="ts">'a'</span>), noteFor(<span class="ts">'w'</span>), noteFor(<span class="ts">'k'</span>), noteFor(<span class="ts">'q'</span>));   <span class="tc">// 60 61 72 null</span>
+console.log(Object.keys(PIANO_KEYMAP).join(<span class="ts">''</span>));                        <span class="tc">// awsedftgyhujkolp;</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 在從中央 C 開始的鋼琴上查幾個字母的音：<code>k</code> 是高八度的 C，<code>q</code> 不發音。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#KeysPiano"><code>KeysPiano</code></a> <span>一架螢幕上的鋼琴，可以用滑鼠、手指或電腦鍵盤彈，每彈一個音就呼叫你的函式。</span></li><li><a href="#mountKeys"><code>mountKeys()</code></a> <span>一個呼叫就在頁面上放一架可以彈的鋼琴，附電腦鍵盤開關和會自己演奏的演奏者，並把每個音發布成 <code>midi/note/on</code> 和 <code>midi/note/off</code>。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { PIANO_KEYMAP } from '@openav/keys';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L18">packages/keys/index.js 第 18 行</a></p></article>
+<article class="ref" data-name="SimPlayer" data-kind="class" data-pkg="@openav/keys" data-cat="keys"><header class="ref-head"><h3 id="SimPlayer"><code>SimPlayer</code><a class="anchor" href="#SimPlayer" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/keys</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> SimPlayer({ press, release, base = 60, scale = [0, 2, 4, 7, 9], density = 1 } = {})</code></pre>
+<p class="ref-summary">一個不用手的演奏者：它自己在音階裡按下和放開音符，讓示範可以自己演奏。</p>
+<div class="ref-body"><p>它彈起來像有人隨手彈。每個動作都是隨機挑的：大多是在音階上往上或往下一步，有時跳一個音程，偶爾彈一個疊在音階上的三和弦，也有真正的休止。每個音持續 0.18 到 0.68 秒（三和弦長兩倍），下一個動作在 0.22 到 0.77 秒之後（休止 0.6 到 2 秒），這些都是 <code>density</code> 為預設的 1 時的數字，音符被限制在 36 到 96。因為它是透過你的兩個函式按下和放開，下游的東西分不出它跟真人的差別。</p><p>它一開始是關的。呼叫 <code>toggle(true)</code>，然後每個畫面用距離上一個畫面過了幾秒呼叫 <code>update(dt)</code>。關著的時候它什麼都不做。<code>toggle(false)</code> 會放開它按著的所有音，不會有音卡住。音是隨機的（用的是 <code>Math.random</code>，沒有 seed）。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>press</code></td><td><code>Function</code></td><td><code>press(note, vel01)</code>：一個音開始時呼叫，帶著 MIDI 號碼和 0.45 到 0.85 之間的力道。通常是 <a href="#KeysPiano"><code>KeysPiano</code></a> 的 <code>press</code>，這樣琴鍵會亮。 </td></tr><tr><td><code>release</code></td><td><code>Function</code></td><td><code>release(note)</code>：這個音結束時呼叫。 </td></tr><tr><td><code>base</code></td><td><code>Number</code></td><td>音階從哪個 MIDI 音符開始。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>60</code></span></td></tr><tr><td><code>scale</code></td><td><code>Number[]</code></td><td>它可以彈的音，用比 <code>base</code> 高幾個半音來表示。預設是五聲音階，怎麼彈都不會難聽。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>[0, 2, 4, 7, 9]</code></span></td></tr><tr><td><code>density</code></td><td><code>Number</code></td><td>多忙。音和音之間的間隔會除以它，所以 2 大約是兩倍密。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>1</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L181"><code>toggle(on = !this.enabled)</code></a></td><td><span class="ref-tag">method</span></td><td>開或關演奏者。不給參數就是反過來。回傳新的狀態。關掉的時候會放開它按著的所有音。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L201"><code>update(dt)</code></a></td><td><span class="ref-tag">method</span></td><td>前進 <code>dt</code> 秒：放開該結束的音，時間到了就開始下一個動作。每個畫面都呼叫。演奏者關著的時候什麼都不做。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { SimPlayer } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> played = [];
+<span class="tk">const</span> sim = <span class="tk">new</span> SimPlayer({
+  press: (note, vel) =&gt; played.push(note),
+  release: () =&gt; {},
+  base: 60, density: 2,
+});
+sim.toggle(<span class="tk">true</span>);
+<span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 600; i++) sim.update(1 / 60);   <span class="tc">// ten seconds, in frames</span>
+console.log(played.length &gt; 5, Math.min(...played) &gt;= 36, Math.max(...played) &lt;= 96);   <span class="tc">// true true true</span>
+sim.toggle(<span class="tk">false</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 不用聲音也不用畫面，讓演奏者跑十秒的模擬時間，印出它彈了不少音，而且全都在 36 到 96 之間。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { KeysPiano, SimPlayer } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> piano = <span class="tk">new</span> KeysPiano(document.getElementById(<span class="ts">'app'</span>), { base: 48, octaves: 2 });
+<span class="tk">const</span> sim = <span class="tk">new</span> SimPlayer({
+  press: (n, v) =&gt; piano.press(n, v),        <span class="tc">// through the piano: the keys light up</span>
+  release: (n) =&gt; piano.release(n),
+  base: 60, scale: [0, 2, 3, 5, 7, 8, 10],   <span class="tc">// a natural minor scale</span>
+});
+sim.toggle(<span class="tk">true</span>);
+<span class="tk">const</span> t0 = performance.now();
+<span class="tk">let</span> last = t0;
+(<span class="tk">function</span> frame(now) {
+  sim.update((now - last) / 1000); last = now;
+  <span class="tk">if</span> (now - t0 &lt; 4000) requestAnimationFrame(frame); <span class="tk">else</span> sim.toggle(<span class="tk">false</span>);
+})(t0);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一架鋼琴在小調音階裡自己彈四秒：音符按下和放開的時候，琴鍵跟著亮和暗。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#KeysPiano"><code>KeysPiano</code></a> <span>一架螢幕上的鋼琴，可以用滑鼠、手指或電腦鍵盤彈，每彈一個音就呼叫你的函式。</span></li><li><a href="#mountKeys"><code>mountKeys()</code></a> <span>一個呼叫就在頁面上放一架可以彈的鋼琴，附電腦鍵盤開關和會自己演奏的演奏者，並把每個音發布成 <code>midi/note/on</code> 和 <code>midi/note/off</code>。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { SimPlayer } from '@openav/keys';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L170">packages/keys/index.js 第 170 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/keys 的範例</h2>
+      <dl class="next-groups">
+        <div><dt>@openav/keys</dt><dd><a href="../../../../examples/01-hello-particles/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">01</span> 哈囉粒子</a><a href="../../../../examples/02-chord-garden/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">02</span> 和弦花園</a><a href="../../../../examples/03-pose-field/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">03</span> 手的樂器</a><a href="../../../../examples/27-hand-gestures/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">27</span> 手勢</a></dd></div>
+      </dl>
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>

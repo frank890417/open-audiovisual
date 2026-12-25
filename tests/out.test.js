@@ -293,7 +293,7 @@ test('serial sink on a device that is not there: state "down", no throw, values 
     { match: 'motor/*', sink: 'serial', path: '/dev/cu.does-not-exist-9999', baud: 115200, retryMs: 50 },
     { match: '*', sink: 'udp-json', port }], safe: {}, timeoutMs: 5000 }));
   const ws = await r.ws();
-  await until(() => r.bridge.health().sinks['0:serial'].state === 'down', undefined, 'down');
+  await until(() => r.bridge.health().sinks['0:serial'].error, undefined, 'the first try to open it failed');   // "down" is also the state before the first try
   send(ws, { type: 'batch', items: [{ ch: 'motor/1', v: 0.3 }, { ch: 'light/1/r', v: 1 }] });
   await until(() => r.udp.got.length, undefined, 'the other sink still works');
   const s = r.bridge.health().sinks['0:serial'];

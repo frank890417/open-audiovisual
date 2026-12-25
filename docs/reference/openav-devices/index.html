@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/devices · package reference · open-audiovisual</title>
+<meta name="description" content="@openav/devices: 3 public names with parameters, examples and source lines: device(), deviceKinds, devices().">
+<link rel="canonical" href="https://openaudiovisual.com/docs/reference/openav-devices/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-devices/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-devices/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-devices/">
+<link rel="describedby" href="../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/devices · package reference · open-audiovisual">
+<meta property="og:description" content="@openav/devices: 3 public names with parameters, examples and source lines: device(), deviceKinds, devices().">
+<meta property="og:url" content="https://openaudiovisual.com/docs/reference/openav-devices/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/devices · package reference · open-audiovisual">
+<meta name="twitter:description" content="@openav/devices: 3 public names with parameters, examples and source lines: device(), deviceKinds, devices().">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/home/home.css">
+<script type="module" src="../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-devices">
+<script defer src="../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/reference/openav-devices/#article","url":"https://openaudiovisual.com/docs/reference/openav-devices/","name":"@openav/devices · package reference · open-audiovisual","description":"@openav/devices: 3 public names with parameters, examples and source lines: device(), deviceKinds, devices().","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/devices","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["Devices (@openav/devices)"],"breadcrumb":{"@id":"https://openaudiovisual.com/docs/reference/openav-devices/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/reference/openav-devices/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"API reference","item":"https://openaudiovisual.com/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/devices","item":"https://openaudiovisual.com/docs/reference/openav-devices/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../../../" aria-label="open-audiovisual home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../../../#play">Play</a>
+    <a href="../../../#how">How it works</a>
+    <a href="../../../#works">Works</a>
+    <a href="../../../controllers/">Controllers</a>
+    <a href="../../../docs/" aria-current="page">Docs</a>
+    <a href="../../../webtoe/">WebToe</a>
+    <a href="../../../#agents">For agents</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../docs/reference/" data-search data-placeholder="Search the API reference, handbook, examples…" data-loading="Loading the index…" aria-label="Search the whole site" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">Search</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <a href="../../../docs/reference/openav-devices/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../../../zh/docs/reference/openav-devices/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">Categories</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="Reference categories">
+      <p class="toc-title">@openav/devices</p>
+      <p class="toc-ref"><a href="../">All names</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-devices"><a href="#cat-devices"><span class="t">Devices (@openav/devices)</span></a>
+          <ol class="toc-secs">
+            <li><a href="#device"><code>device()</code></a></li>
+            <li><a href="#deviceKinds"><code>deviceKinds</code></a></li>
+            <li><a href="#devices"><code>devices()</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">Package reference</a></p>
+      <h1>@openav/devices</h1>
+      <p class="docs-lede">Every public name of @openav/devices (3), read from the code on each build: what it does, its parameters, an example to copy and the line it is defined on.</p>
+      <p class="docs-note"><a href="../../../docs/packages/#packages-openav-devices">@openav/devices in the handbook →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-devices" aria-labelledby="cat-devices">
+<h2 id="cat-devices">Devices (@openav/devices)<a class="anchor" href="#cat-devices" aria-label="Link to this entry">#</a></h2>
+<article class="ref" data-name="device" data-kind="function" data-pkg="@openav/devices" data-cat="devices"><header class="ref-head"><h3 id="device"><code>device()</code><a class="anchor" href="#device" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/devices</span></span></header><pre class="ref-sig"><code><span class="tk">async</span> device(id, options = {})</code></pre>
+<p class="ref-summary">Loads one device by id, ready for OAV: a MIDI controller with its profile and routes, a fixture that patches itself, a part, a camera or audio input found by name.</p>
+<div class="ref-body"><p>It imports the one file the device lives in and nothing else: a profile JSON, a fixture JSON, the parts library or a hand-written record. The record of a profile, a fixture or a part is read off that file each time, so it always says what the file says.</p><p>A MIDI controller hands over what <code>@openav/midi</code> already does with a profile. <code>routes({ knob1: 'hue' })</code> is <a href="../openav-midi/#controllerRoutes"><code>controllerRoutes</code></a>: mapper routes from its named signals (<code>midi/&lt;short&gt;/&lt;control&gt;</code>) to your params. <code>addTo(controllers)</code> puts the profile into a <a href="../openav-midi/#MidiControllers"><code>MidiControllers</code></a>, yours or a show's, and returns its live <a href="../openav-midi/#MidiController"><code>MidiController</code></a>: the unit is recognised by its port name when the manager gets its hardware engine and at each device change. A unit already plugged in when you call <code>addTo()</code> on a manager that has its engine is matched the next time a device comes or goes, so call it before <code>attach(midi)</code>.</p><p>A DMX fixture places itself in a <a href="../openav-dmx/#Patch"><code>Patch</code></a>: <code>patch(p, { address: 1, mode: '6ch' })</code> calls <code>p.add()</code> with the fixture's profile and returns the placed fixture. The id defaults to <code>&lt;device&gt;-&lt;universe&gt;-&lt;address&gt;</code>, the universe to 1, the mode to the profile's first.</p><p>A camera or an audio interface is found among the browser's media devices by its label. <code>constraints(deviceId?)</code> is pure: the recommended settings (a camera's size and frame rate as ideal values, an audio input with echo cancellation, noise suppression and auto gain off). <code>find()</code> calls <code>enumerateDevices()</code> and returns the matching device, or null. <code>open()</code> is the only call that asks for a permission: it opens the device by its id and returns the stream, which you stop when done.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Before you call it</p><p>Nothing to load a device. For <code>open()</code>: a browser page on https or localhost, a click, and the permission; for <code>addTo()</code> hardware: Web MIDI (Chrome or Edge).</p></div><div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>String</code></td><td>The device's id, as <a href="#devices"><code>devices()</code></a> lists it (<code>arturia-minilab3</code>, <code>generic-rgbw</code>, <code>logitech-mx-brio</code>). A MIDI short name such as <code>minilab3</code> is not an id: the error suggests the ids it was near. </td></tr><tr><td><code>options</code></td><td><code>Object</code></td><td>For a DMX fixture, the defaults of <code>patch()</code>: <code>{ id, universe, address, mode, groups, name, limits }</code>. For a camera or an audio interface, <code>mediaDevices</code> replaces <code>navigator.mediaDevices</code> (tests hand in a stand-in). <span class="ref-tag">optional</span> <span class="ref-tag">default <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Promise&lt;Object&gt;</code> A handle: always <code>{ id, kind, name, record }</code>, <code>record</code> being the device's whole <code>open-audiovisual/device@1</code> record. Then by kind: midi-controller <code>profile</code>, <code>routes(bindings, options)</code>, <code>addTo(controllers)</code>; dmx-fixture <code>profile</code>, <code>patch(patch, options)</code>; part <code>part</code>; camera and audio-interface <code>constraints(deviceId?)</code>, <code>find()</code>, <code>open()</code>. Other kinds have the record alone.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>Browsers hide device labels until the page has had camera or microphone permission once, so before that <code>find()</code> returns null. <code>open()</code> then asks once, looks again, and if the browser opened another camera first, closes it and opens this one. When labels are visible and none matches, it throws with the names it found and asks for nothing.</li><li><code>@openav/pose</code> opens the default camera itself, so a found camera does not reach the pose trackers yet. It does reach <code>@openav/record</code> (<code>comp.setCamera(stream)</code>) and, through <code>analyzer.input()</code>, <code>@openav/audio</code>.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { device } <span class="tk">from</span> <span class="ts">'@openav/devices'</span>;
+
+<span class="tk">const</span> mini = <span class="tk">await</span> device(<span class="ts">'arturia-minilab3'</span>);
+<span class="tk">const</span> routes = mini.routes({ knob1: <span class="ts">'hue'</span>, pad1: { target: <span class="ts">'burst'</span>, on: <span class="ts">'hit'</span> } });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  mini.name + <span class="ts">' ('</span> + mini.kind + <span class="ts">'), '</span> + mini.profile.controls.length + <span class="ts">' controls'</span>,
+  ...routes.map((r) =&gt; r.source + <span class="ts">' → '</span> + r.target),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints Arturia MiniLab 3 (midi-controller), 24 controls, then midi/minilab3/knob1 → hue and midi/minilab3/pad1/hit → burst, with no MIDI device and no permission.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { device } <span class="tk">from</span> <span class="ts">'@openav/devices'</span>;
+<span class="tk">import</span> { Patch, DmxEngine } <span class="tk">from</span> <span class="ts">'@openav/dmx'</span>;
+
+<span class="tk">const</span> par = <span class="tk">await</span> device(<span class="ts">'generic-rgbw'</span>);
+<span class="tk">const</span> patch = <span class="tk">new</span> Patch();
+<span class="tk">const</span> placed = par.patch(patch, { id: <span class="ts">'par1'</span>, address: 1, mode: <span class="ts">'6ch'</span> });
+<span class="tk">const</span> engine = <span class="tk">new</span> DmxEngine(patch);
+engine.<span class="tk">set</span>(<span class="ts">'par1'</span>, { dimmer: 1, color: [1, 0.5, 0] });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  placed.id + <span class="ts">' at address '</span> + placed.address + <span class="ts">', '</span> + placed.footprint + <span class="ts">' channels'</span>,
+  <span class="ts">'addresses 1–6: '</span> + Array.<span class="tk">from</span>(engine.render(0).bytes(1).slice(0, 6)).join(<span class="ts">' '</span>),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints par1 at address 1, 6 channels, then 255 255 128 0 0 0: dimmer, red, green, blue, white and strobe of an orange par.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { device } <span class="tk">from</span> <span class="ts">'@openav/devices'</span>;
+
+<span class="tk">const</span> cam = <span class="tk">await</span> device(<span class="ts">'logitech-mx-brio'</span>);
+<span class="tk">const</span> rate = cam.record.data.facts.find((f) =&gt; f.key === <span class="ts">'maxFrameRate'</span>);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  cam.name + <span class="ts">': '</span> + rate.value,
+  <span class="ts">'source: '</span> + cam.record.sources[rate.source].title,
+  <span class="ts">'asks for: '</span> + JSON.stringify(cam.constraints().video),
+  <span class="ts">'verified on a unit: '</span> + cam.record.verified,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints the MX Brio's frame rates with the Logitech page they come from, the camera constraints open() would use, and verified on a unit: false. Nothing asks for the camera.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#devices"><code>devices()</code></a> <span>Lists the devices in the collection, or the ones that match a search: MIDI controllers, DMX fixtures, parts, cameras, audio interfaces and the rest.</span></li><li><a href="#deviceKinds"><code>deviceKinds</code></a> <span>The kinds a device in the collection can be, in the order devices() lists them: midi-controller, dmx-fixture, dmx-interface, led-controller, sensor, camera and the rest.</span></li><li><a href="../openav-midi/#controllerRoutes"><code>controllerRoutes()</code></a> <span>Builds mapper routes for "this control drives that param": <code>controllerRoutes(profile, { knob1: 'hue' })</code> routes the knob's signal to the param <code>hue</code>.</span></li><li><a href="../openav-midi/#MidiControllers"><code>MidiControllers</code></a> <span>Ties hardware ports to controller profiles: plug in a MiniLab 3 and the on-screen one appears and moves with your hands; unplug it and it stays playable.</span></li><li><a href="../openav-dmx/#Patch"><code>Patch</code></a> <span>Places fixtures on universes and addresses, with groups and per-fixture limits, and turns properties (dimmer, color, pan, tilt, strobe, zoom) into each light's bytes.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { device } from '@openav/devices';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/devices/index.js#L79">packages/devices/index.js, line 79</a></p></article>
+<article class="ref" data-name="deviceKinds" data-kind="constant" data-pkg="@openav/devices" data-cat="devices"><header class="ref-head"><h3 id="deviceKinds"><code>deviceKinds</code><a class="anchor" href="#deviceKinds" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="A value the package exports.">constant</span><span class="badge badge-pkg">@openav/devices</span></span></header><pre class="ref-sig"><code>deviceKinds = array, 11 items</code></pre>
+<p class="ref-summary">The kinds a device in the collection can be, in the order devices() lists them: midi-controller, dmx-fixture, dmx-interface, led-controller, sensor, camera and the rest.</p>
+<div class="ref-body"><p>Use it to build a filter or to check a value before passing it as <code>kind</code> to <a href="#devices"><code>devices()</code></a>. A kind can have no device yet (projector, display): the format has room for them before the collection does.</p></div>
+<dl class="ref-value"><div><dt>Type</dt><dd><code>String[]</code></dd></div></dl><p>A frozen array: <code>midi-controller</code>, <code>dmx-fixture</code>, <code>dmx-interface</code>, <code>led-controller</code>, <code>sensor</code>, <code>camera</code>, <code>audio-interface</code>, <code>projector</code>, <code>display</code>, <code>printer</code>, <code>part</code>.</p><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { deviceKinds, devices } <span class="tk">from</span> <span class="ts">'@openav/devices'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).innerHTML = deviceKinds
+  .map((kind) =&gt; kind + <span class="ts">': '</span> + devices({ kind }).length)
+  .join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints each kind with how many devices it has: most are MIDI controllers, projector and display have none yet.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#devices"><code>devices()</code></a> <span>Lists the devices in the collection, or the ones that match a search: MIDI controllers, DMX fixtures, parts, cameras, audio interfaces and the rest.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { deviceKinds } from '@openav/devices';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/devices/index.js#L23">packages/devices/index.js, line 23</a></p></article>
+<article class="ref" data-name="devices" data-kind="function" data-pkg="@openav/devices" data-cat="devices"><header class="ref-head"><h3 id="devices"><code>devices()</code><a class="anchor" href="#devices" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/devices</span></span></header><pre class="ref-sig"><code>devices({ kind, q, connection } = {})</code></pre>
+<p class="ref-summary">Lists the devices in the collection, or the ones that match a search: MIDI controllers, DMX fixtures, parts, cameras, audio interfaces and the rest.</p>
+<div class="ref-body"><p>The collection holds every MIDI controller profile of <code>@openav/midi</code> (the hand-written ones and the ones imported from QLC+), every fixture of <code>@openav/dmx</code>, every part of <code>@openav/hw</code>, and hand-written records for devices that have no deeper format: cameras, audio interfaces, sensors, LED and DMX interfaces, printers. None of them is copied: a profile, a fixture or a part stays in its own file, and its row is read off that file when the package is built.</p><p>Listing loads no profile: the rows come from one generated file, <code>catalog.js</code>, so a page can show and search the whole collection without fetching 56 JSON files. With no argument it returns everything, grouped by kind in the order of <a href="#deviceKinds"><code>deviceKinds</code></a>, then by name.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>String | String[]</code></td><td>Only devices of this kind (or these kinds), one of <a href="#deviceKinds"><code>deviceKinds</code></a>. Any other word throws. <span class="ref-tag">optional</span></td></tr><tr><td><code>q</code></td><td><code>String</code></td><td>Words to search for. Each word must appear in the name, an alias, the manufacturer or the id, ignoring case, spaces and punctuation, so <code>minilab3</code> and <code>MiniLab 3</code> find the same device. Results start with the names that equal the query, then the names that start with it. <span class="ref-tag">optional</span></td></tr><tr><td><code>connection</code></td><td><code>String</code></td><td>Only devices that plug in this way: <code>usb</code>, <code>din-midi</code>, <code>trs-midi</code>, <code>ethernet</code>, <code>wifi</code>, <code>bluetooth</code>, <code>hdmi</code>, <code>displayport</code>, <code>sdi</code>, <code>dmx-xlr3</code>, <code>dmx-xlr5</code>, <code>audio-xlr</code> or <code>audio-jack</code>. Only hand-written records list their connections so far: a MIDI profile, a fixture and a part say nothing about how they plug in, so this filter leaves them all out. <span class="ref-tag">optional</span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object[]</code> Frozen rows <code>{ id, kind, manufacturer, name, aliases, connections, protocols, verified, from, file }</code>. <code>from</code> is where the record is read from (<code>midi-profile</code>, <code>dmx-fixture</code>, <code>hw-part</code> or <code>device-record</code>) and <code>file</code> is that file inside <code>packages/</code>. Pass <code>id</code> to <a href="#device"><code>device()</code></a> for the whole record and a handle.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li><code>verified</code> is true only when the device was checked on a real unit. A MIDI profile counts as verified only when every one of its controls was; most of the collection is not, yet.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { devices } <span class="tk">from</span> <span class="ts">'@openav/devices'</span>;
+
+<span class="tk">const</span> all = devices();
+<span class="tk">const</span> minilab = devices({ kind: <span class="ts">'midi-controller'</span>, q: <span class="ts">'minilab'</span> });
+<span class="tk">const</span> lights = devices({ kind: <span class="ts">'dmx-fixture'</span> });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'devices in the collection: '</span> + all.length,
+  <span class="ts">'minilab: '</span> + minilab.map((d) =&gt; d.id).join(<span class="ts">', '</span>),
+  <span class="ts">'DMX fixtures: '</span> + lights.map((d) =&gt; d.name).join(<span class="ts">', '</span>),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints how many devices the collection holds, then arturia-minilab3, then the names of the seven generic DMX fixtures.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { devices } <span class="tk">from</span> <span class="ts">'@openav/devices'</span>;
+
+<span class="tk">const</span> wifi = devices({ connection: <span class="ts">'wifi'</span> });
+<span class="tk">const</span> printer = devices({ q: <span class="ts">'標籤機'</span> });
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'on Wi-Fi: '</span> + wifi.map((d) =&gt; d.name).join(<span class="ts">', '</span>),
+  <span class="ts">'a search in Chinese: '</span> + printer.map((d) =&gt; d.id + <span class="ts">' ('</span> + d.kind + <span class="ts">')'</span>).join(<span class="ts">', '</span>),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints WLED and Brother QL-810W as the devices on Wi-Fi, then brother-ql-810w (printer), found by its Chinese alias.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#device"><code>device()</code></a> <span>Loads one device by id, ready for OAV: a MIDI controller with its profile and routes, a fixture that patches itself, a part, a camera or audio input found by name.</span></li><li><a href="#deviceKinds"><code>deviceKinds</code></a> <span>The kinds a device in the collection can be, in the order devices() lists them: midi-controller, dmx-fixture, dmx-interface, led-controller, sensor, camera and the rest.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { devices } from '@openav/devices';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/devices/index.js#L42">packages/devices/index.js, line 42</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">The other packages</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">Next step</p>
+      <h2 id="next-step-title">Examples that use @openav/devices</h2>
+      
+      <p class="next-made"><a class="more" href="../../../made-with/" data-oav-event="next_step" data-oav-to="made_with">Made with →</a> <span>Works, tools and classes that run on open-audiovisual, and how to add yours.</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ Back to top</a> · <a href="../">All names</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT license. Made by <a href="https://cheyuwu.com">Che-Yu Wu 吳哲宇</a>.</p>
+      <p class="note">Examples 05 to 07 integrate artworks © Che-Yu Wu, all rights reserved.</p>
+    </div>
+    <nav aria-label="Pages">
+      <a href="../../../">Home</a>
+      <a href="../../../examples/">Examples</a>
+      <a href="../../../controllers/">Controllers</a>
+      <a href="../../../docs/">Docs</a>
+      <a href="../../../p5/">p5.js in one line</a>
+      <a href="../../../webtoe/">WebToe</a>
+      <a href="../../../made-with/">Made with</a>
+      <a href="../../../changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="For machines">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Categories","tocClose":"Close categories"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ Run","stop":"■ Stop","copy":"Copy","copied":"Copied","copyTitle":"Copies the example with the line that loads oav-p5 on top","open":"OpenProcessing ↗","frameTitle":"Live example","notRun":"Not run on this page (a module): run it in your own page, or see the examples.","needsMic":"Asks for the microphone","reset":"↺ Reset","auto":"Run the examples as they scroll into view","editHint":"Edit the code: the example reruns as you type","micOn":"🎤 Click to use the microphone"},"searchNone":"Nothing matches “{q}”. Try a shorter word, or browse the categories on the left.","searchCount":"{n} of {total}","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../p5/oav-p5.js","lang":"en"}</script>
+<script type="module" src="../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>

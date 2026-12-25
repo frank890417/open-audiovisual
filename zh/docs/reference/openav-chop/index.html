@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/chop｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/chop 的 13 個公開名稱，附參數、範例與原始碼位置：approach()、Count、DEFAULTS、envelope()、envelopeStage()、Lag、Slope、Speed、Spring、springStep()…">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-chop/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-chop/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-chop/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-chop/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/chop｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/chop 的 13 個公開名稱，附參數、範例與原始碼位置：approach()、Count、DEFAULTS、envelope()、envelopeStage()、Lag、Slope、Speed、Spring、springStep()…">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-chop/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/chop｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/chop 的 13 個公開名稱，附參數、範例與原始碼位置：approach()、Count、DEFAULTS、envelope()、envelopeStage()、Lag、Slope、Speed、Spring、springStep()…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css">
+<script type="module" src="../../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-chop">
+<script defer src="../../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-chop/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-chop/","name":"@openav/chop｜套件參考｜open-audiovisual","description":"@openav/chop 的 13 個公開名稱，附參數、範例與原始碼位置：approach()、Count、DEFAULTS、envelope()、envelopeStage()、Lag、Slope、Speed、Spring、springStep()…","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/chop","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["數值隨時間變化（CHOP）"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-chop/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-chop/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/chop","item":"https://openaudiovisual.com/zh/docs/reference/openav-chop/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-chop/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-chop/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/chop</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-chop"><a href="#cat-chop"><span class="t">數值隨時間變化（CHOP）</span></a>
+          <ol class="toc-secs">
+            <li><a href="#approach"><code>approach()</code></a></li>
+            <li><a href="#Count"><code>Count</code></a></li>
+            <li><a href="#DEFAULTS"><code>DEFAULTS</code></a></li>
+            <li><a href="#envelope"><code>envelope()</code></a></li>
+            <li><a href="#envelopeStage"><code>envelopeStage()</code></a></li>
+            <li><a href="#Lag"><code>Lag</code></a></li>
+            <li><a href="#Slope"><code>Slope</code></a></li>
+            <li><a href="#Speed"><code>Speed</code></a></li>
+            <li><a href="#Spring"><code>Spring</code></a></li>
+            <li><a href="#springStep"><code>springStep()</code></a></li>
+            <li><a href="#TD_LAG_RATIO"><code>TD_LAG_RATIO</code></a></li>
+            <li><a href="#Trail"><code>Trail</code></a></li>
+            <li><a href="#wrapCount"><code>wrapCount()</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/chop</h1>
+      <p class="docs-lede">@openav/chop 的每一個公開名稱（13 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-chop">手冊裡的 @openav/chop →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-chop" aria-labelledby="cat-chop">
+<h2 id="cat-chop">數值隨時間變化（CHOP）<a class="anchor" href="#cat-chop" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="approach" data-kind="function" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="approach"><code>approach()</code><a class="anchor" href="#approach" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code>approach(current, target, seconds, dt)</code></pre>
+<p class="ref-summary">一階低通跟隨的一步：把 <code>current</code> 往 <code>target</code> 推近，經過 <code>seconds</code> 秒走完 63% 的差距。</p>
+<div class="ref-body"><p>平滑裡最小的一塊。每個畫面呼叫一次，<code>value = approach(value, target, 0.2, dt)</code>，<code>value</code> 就會追著 <code>target</code> 跑：經過 <code>seconds</code> 走完 63%，2.3 × <code>seconds</code> 走完 90%，4.6 × <code>seconds</code> 走完 99%。不管 <code>dt</code> 多大都是精確解，所以 30 fps 和 144 fps 畫出同一條曲線。</p><p>這裡的 <code>seconds</code> 是時間常數，比 TouchDesigner 的 Lag CHOP 的「秒數」短。<a href="#Lag"><code>Lag</code></a> 收的是 TouchDesigner 那種秒數，會先除以 <a href="#TD_LAG_RATIO"><code>TD_LAG_RATIO</code></a> 再呼叫這個函式。<code>@openav/mapping</code> 的 <code>smooth</code> 也是用 <code>approach</code> 一步一步走，意思同樣是時間常數。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>不需要先做什麼。它只是算術，沒有記憶：<code>current</code> 由你自己保管，並把距離上次呼叫的秒數傳進來。想要自帶記憶的版本，用 <a href="#Lag"><code>Lag</code></a>。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>current</code></td><td><code>Number</code></td><td>數值現在的位置。 </td></tr><tr><td><code>target</code></td><td><code>Number</code></td><td>它要去的地方。 </td></tr><tr><td><code>seconds</code></td><td><code>Number</code></td><td>時間常數：經過這麼多秒，與 <code>target</code> 的差距縮小 63%（1 − 1/e）。0、負數或 NaN 會直接跳到 <code>target</code>，不管 <code>dt</code> 是多少。 </td></tr><tr><td><code>dt</code></td><td><code>Number</code></td><td>距離上一步過了幾秒。0、負數或 NaN 時 <code>current</code> 原地不動。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Number</code> 新的數值，落在 <code>current</code> 與 <code>target</code> 之間。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { approach } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">let</span> value = 0;
+<span class="tk">const</span> seen = [];
+<span class="tk">for</span> (<span class="tk">let</span> frame = 0; frame &lt; 6; frame++) {
+  value = approach(value, 1, 0.1, 1 / 60);   <span class="tc">// chase 1, time constant 0.1 s</span>
+  seen.push(value.toFixed(3));
+}
+document.getElementById(<span class="ts">'app'</span>).textContent = seen.join(<span class="ts">'  '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個數值追著 1 跑的六個畫面：每個畫面大約走完剩下差距的 15%（0.154、0.283、0.393 …）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { approach } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tc">// one second of time constant: the gap is 63% closed after 1 s, 90% after 2.3 s</span>
+<span class="tk">const</span> seconds = 1;
+<span class="tk">const</span> after = (t) =&gt; approach(0, 1, seconds, t).toFixed(3);
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">`after 1 s: ${after(1)}   after 2.3 s: ${after(2.3026)}   after 4.6 s: ${after(4.6052)}`</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 0.632、0.900、0.990：值得記住的三個數字。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Lag"><code>Lag</code></a> <span>輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</span></li><li><a href="#TD_LAG_RATIO"><code>TD_LAG_RATIO</code></a> <span><code>Math.LN10</code>，約 2.303：一個 lag 走完 90% 要幾個時間常數，也就是 TouchDesigner 的 Lag 秒數的意思。</span></li><li><a href="../lag/"><code>lag()</code></a> <span>讓數值平順地跟上 <code>value</code>，不要跳：上升花 <code>up</code> 秒，下降花 <code>down</code> 秒（TouchDesigner 的 Lag CHOP）。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { approach } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L38">packages/chop/index.js 第 38 行</a></p></article>
+<article class="ref" data-name="Count" data-kind="class" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="Count"><code>Count</code><a class="anchor" href="#Count" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Count({ threshold = 0.5 } = {})</code></pre>
+<p class="ref-summary">數輸入打開了幾次（true，或超過 <code>threshold</code> 的數字），給上限就會在 0 … 上限 − 1 之間循環。就是 Count CHOP。</p>
+<div class="ref-body"><p><code>count.step(input, limit)</code> 數的是上升的那一下，也就是輸入從關變成開的瞬間，不是開著的時間。按住按鈕十秒也只算一次。給 <code>limit</code> 4，結果會是 0 1 2 3 0 1 …，一個拍子就這樣變成「四拍裡的第幾拍」。</p><p>就算給了上限，底下的計數器還是一直累加，所以之後改上限也不會失去進度。不是數字的值算成關。</p><p>在 p5 草圖裡請用 <a href="../count/"><code>count()</code></a>：<code>count(beat, 4)</code>，或用 <code>count('kick')</code> 數鼓機的大鼓。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>不用載入任何東西。每個畫面都呼叫 <code>step</code>，連輸入關著的時候也要：它得看到「關」，才認得出下一次的「開」。它沒有 <code>dt</code>，因為計數跟時間無關。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>threshold</code></td><td><code>Number</code></td><td>數字超過這個值才算「打開」。布林值 true 是 1，false 是 0。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.5</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L227"><code>step(input, limit = 0)</code></a></td><td><span class="ref-tag">method</span></td><td><code>step(input, limit?)</code>：看一眼輸入並回傳計數。<code>limit</code> 大於 0 的話，計數會循環在 0 … <code>limit</code> − 1（小數會無條件捨去）。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L233"><code>reset(value = 0)</code></a></td><td><span class="ref-tag">method</span></td><td><code>reset(value?)</code>：把計數設成 <code>value</code>（沒給就是 0，小數會取整數）並忘掉輸入是否開著。回傳 <code>Count</code> 本身。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>公開的欄位有 <code>threshold</code>、<code>on</code>（輸入現在是不是開著）和 <code>total</code>（循環之前的計數）。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Count } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> count = <span class="tk">new</span> Count();
+<span class="tk">const</span> inputs = [0, 1, 1, 0, 1, <span class="tk">true</span>, <span class="tk">false</span>, <span class="tk">true</span>];
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  inputs.map((x) =&gt; count.step(x)).join(<span class="ts">'  '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 0  1  1  1  2  2  2  3：輸入每次從關變開就加一，一直開著不會再加。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Count } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> count = <span class="tk">new</span> Count();
+<span class="tk">const</span> beats = [];
+<span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 12; i++) beats.push(count.step(i % 2, 4));   <span class="tc">// off, on, off, on …</span>
+document.getElementById(<span class="ts">'app'</span>).textContent = beats.join(<span class="ts">'  '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 給上限 4，計數就會循環：0  1  1  2  2  3  3  0  0  1  1  2。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="../count/"><code>count()</code></a> <span>數 <code>on</code> 打開過幾次，或某個事件（像 <code>'kick'</code>）發生過幾次。給了上限就會循環：0、1、…、上限 − 1（TouchDesigner 的 Count CHOP）。</span></li><li><a href="#wrapCount"><code>wrapCount()</code></a> <span>把計數循環到 0 … 上限 − 1：<code>wrapCount(5, 4)</code> 是 1。上限是 0 或更小就維持原樣。</span></li><li><a href="#envelope"><code>envelope()</code></a> <span>給定事件發生的時間 <code>times</code>，算出起音加衰減的包絡在時間 <code>t</code> 的高度（0 到 <code>peak</code>），就是 Trigger CHOP。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Count } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L225">packages/chop/index.js 第 225 行</a></p></article>
+<article class="ref" data-name="DEFAULTS" data-kind="constant" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="DEFAULTS"><code>DEFAULTS</code><a class="anchor" href="#DEFAULTS" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code>DEFAULTS = object, 5 keys</code></pre>
+<p class="ref-summary">這個套件裡每個 CHOP 的預設設定，收在一個凍結的物件裡：lag、envelope、spring、trail 和 count。</p>
+<div class="ref-body"><p>給文件和要顯示預設值的介面用，例如輸入欄的提示文字。這些類別和 <a href="#envelope"><code>envelope()</code></a> 在自己的簽名裡已經寫了同樣的數字。改這個物件不會改變它們的行為。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p><code>{ lag: { up: 0.1, down: 0.1 }, envelope: { attack: 0.01, decay: 0.3 }, spring: { stiffness: 100, damping: 6 }, trail: { seconds: 2, rate: 60 }, count: { threshold: 0.5 } }</code>。已凍結：指定新值不會有作用。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { DEFAULTS } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+document.getElementById(<span class="ts">'app'</span>).textContent = JSON.stringify(DEFAULTS.spring);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 {"stiffness":100,"damping":6}：沒給設定時 Spring 用的值。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Lag"><code>Lag</code></a> <span>輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</span></li><li><a href="#Spring"><code>Spring</code></a> <span>像吊在彈簧上的重物一樣追著輸入：會衝過頭、彈回來、再安定下來，就是輸入當作位置的 Spring CHOP。</span></li><li><a href="#Trail"><code>Trail</code></a> <span>把輸入最近幾秒的變化記成一串數值，最舊的在前，固定每秒 60 個，就是 Trail CHOP。</span></li><li><a href="#Count"><code>Count</code></a> <span>數輸入打開了幾次（true，或超過 <code>threshold</code> 的數字），給上限就會在 0 … 上限 − 1 之間循環。就是 Count CHOP。</span></li><li><a href="#envelope"><code>envelope()</code></a> <span>給定事件發生的時間 <code>times</code>，算出起音加衰減的包絡在時間 <code>t</code> 的高度（0 到 <code>peak</code>），就是 Trigger CHOP。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { DEFAULTS } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L243">packages/chop/index.js 第 243 行</a></p></article>
+<article class="ref" data-name="envelope" data-kind="function" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="envelope"><code>envelope()</code><a class="anchor" href="#envelope" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code>envelope(times, t, attack = 0.01, decay = 0.3, peak = 1)</code></pre>
+<p class="ref-summary">給定事件發生的時間 <code>times</code>，算出起音加衰減的包絡在時間 <code>t</code> 的高度（0 到 <code>peak</code>），就是 Trigger CHOP。</p>
+<div class="ref-body"><p>把某件事發生的時間（大鼓、按鍵、cue）存成一個清單，畫的時候問它「現在多高」：<code>scale(1 + envelope(kicks, now, 0.01, 0.3))</code>。它在 <code>attack</code> 秒內直線升到 1，再用 <code>decay</code> 秒落回 0，一開始快、收尾柔。</p><p>它是 <code>times</code> 和 <code>t</code> 的純函式：問兩次、或在 30 fps 與 144 fps 問同一個時間點，答案一樣。<code>attack</code> 和 <code>decay</code> 每個畫面都可以改（例如用旋鈕調 decay）。上一個事件還沒消散時又來一個，包絡從目前的高度重新出發，不會先掉到 0，所以快速的連擊會堆成一個高原，不會閃爍。起音以 0 到峰值計算，所以從一半高度重新觸發只要一半的起音時間。</p><p>在 p5 草圖裡不用 import：<a href="../env/"><code>env()</code></a> 和 <code>trigger()</code> 會替你保管事件清單，也會讀鼓機和麥克風。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>不用載入任何東西。事件的時間由你自己記（例如大鼓來的時候 <code>kicks.push(performance.now() / 1000)</code>），<code>t</code> 要用同一個時鐘。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>times</code></td><td><code>Number[]</code></td><td>事件發生的時間，單位是秒，用哪個時鐘都行，最舊的排前面。空陣列（或沒給）回傳 0。比 <code>t</code> 晚的事件還沒發生，會被忽略。只有最後幾筆有影響，所以可以把舊的剪掉。 </td></tr><tr><td><code>t</code></td><td><code>Number</code></td><td>要讀取的時間點，跟 <code>times</code> 用同一個時鐘。 </td></tr><tr><td><code>attack</code></td><td><code>Number</code></td><td>從 0 升到峰值要幾秒。0 就一開始直接在峰值。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.01</code></span></td></tr><tr><td><code>decay</code></td><td><code>Number</code></td><td>到達峰值後落回 0 要幾秒：事件之後 <code>attack + decay</code> 秒起正好是 0。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.3</code></span></td></tr><tr><td><code>peak</code></td><td><code>Number</code></td><td>包絡的最高點。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>1</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Number</code> 0 到 <code>peak</code>：事件剛發生時是 <code>peak</code>，消散之後是 0。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { envelope } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> kicks = [1];   <span class="tc">// one kick, at 1 s</span>
+<span class="tk">const</span> times = [0.9, 1, 1.005, 1.01, 1.1, 1.2, 1.31];
+document.getElementById(<span class="ts">'app'</span>).innerHTML = times
+  .map((t) =&gt; <span class="ts">`${t} s: ${envelope(kicks, t).toFixed(2)}`</span>)
+  .join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 大鼓之前是 0.00，1.005 秒到起音一半 0.50，1.01 秒到峰值 1.00，然後是 0.49、0.13，1.31 秒回到 0.00。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { envelope } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> ctx = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+<span class="tk">const</span> kicks = [];
+<span class="tk">let</span> nextKick = 0;
+
+<span class="tk">function</span> frame(ms) {
+  <span class="tk">const</span> t = ms / 1000;
+  <span class="tk">if</span> (t &gt;= nextKick) { kicks.push(nextKick); nextKick += 0.5; }   <span class="tc">// a kick every half second</span>
+  <span class="tk">const</span> level = envelope(kicks, t, 0.01, 0.3);
+  ctx.fillStyle = <span class="ts">'#111'</span>; ctx.fillRect(0, 0, 400, 300);
+  ctx.fillStyle = <span class="ts">'#fc4'</span>;
+  ctx.beginPath(); ctx.arc(200, 150, 40 + level * 80, 0, Math.PI * 2); ctx.fill();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個圓盤，每次大鼓（每秒兩次）都脹大，0.3 秒內縮回去。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { envelope } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tc">// three hits 50 ms apart pile up; one lone hit at the same moment is much lower</span>
+<span class="tk">const</span> pile = envelope([0, 0.05, 0.1], 0.11);
+<span class="tk">const</span> lone = envelope([0], 0.11);
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">`pile-up: ${pile.toFixed(2)}   lone hit: ${lone.toFixed(2)}`</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「pile-up: 0.95   lone hit: 0.44」：每一擊都從目前高度重新出發，所以密集的擊打會把它撐在高處。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#envelopeStage"><code>envelopeStage()</code></a> <span>一個包絡在被觸發 <code>elapsed</code> 秒之後的高度：先直線升到 <code>peak</code>，再用 <code>decay</code> 秒落回 0。</span></li><li><a href="../env/"><code>env()</code></a> <span>一個 0 到 1 的脈衝：每次事件（大鼓、拍子、琴鍵、按下）之後就跳起來，然後慢慢退下去（TouchDesigner 的 Trigger CHOP）。</span></li><li><a href="#Lag"><code>Lag</code></a> <span>輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</span></li><li><a href="#Count"><code>Count</code></a> <span>數輸入打開了幾次（true，或超過 <code>threshold</code> 的數字），給上限就會在 0 … 上限 − 1 之間循環。就是 Count CHOP。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { envelope } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L86">packages/chop/index.js 第 86 行</a></p></article>
+<article class="ref" data-name="envelopeStage" data-kind="function" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="envelopeStage"><code>envelopeStage()</code><a class="anchor" href="#envelopeStage" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code>envelopeStage(elapsed, attack, decay, <span class="tk">from</span> = 0, peak = 1)</code></pre>
+<p class="ref-summary">一個包絡在被觸發 <code>elapsed</code> 秒之後的高度：先直線升到 <code>peak</code>，再用 <code>decay</code> 秒落回 0。</p>
+<div class="ref-body"><p><a href="#envelope"><code>envelope()</code></a> 的基本零件，它把好幾個這樣的片段串起來處理一串事件。單獨使用時，它回答的是：「<code>elapsed</code> 秒前發生的一次大鼓，現在有多高？」用 <code>envelope()</code> 的預設值（attack 0.01、decay 0.3），5 毫秒時是 0.5，10 毫秒是 1，100 毫秒是 0.49，310 毫秒起是 0。</p><p>下降一開始很快、收尾很柔：大鼓的律動配這個形狀看起來最對。它剛好在 <code>decay</code> 秒落到 0，不是無限接近。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>elapsed</code></td><td><code>Number</code></td><td>觸發之後過了幾秒。小於 0（或 NaN）時回傳 <code>from</code>。 </td></tr><tr><td><code>attack</code></td><td><code>Number</code></td><td>從 0 升到 <code>peak</code> 要幾秒。0 或更小就一開始直接在峰值。 </td></tr><tr><td><code>decay</code></td><td><code>Number</code></td><td>從 <code>peak</code> 落到 0 要幾秒，走 (1 − u)² 的曲線（u 從 0 跑到 1）。0 或更小就在起音結束後立刻變 0。 </td></tr><tr><td><code>from</code></td><td><code>Number</code></td><td>觸發當下的高度。起音仍然以 0 到峰值計算，所以從一半高度開始只要一半的起音時間。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr><tr><td><code>peak</code></td><td><code>Number</code></td><td>包絡的最高點。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>1</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Number</code> 高度，從 0 到 <code>peak</code>。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>進階用法。大部分草圖不會直接呼叫它：請用 <a href="#envelope"><code>envelope()</code></a>，p5 裡用 <code>env()</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { envelopeStage } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> row = [0, 0.005, 0.01, 0.1, 0.16, 0.31].map(
+  (t) =&gt; <span class="ts">`${t} s: ${envelopeStage(t, 0.01, 0.3).toFixed(2)}`</span>
+);
+document.getElementById(<span class="ts">'app'</span>).textContent = row.join(<span class="ts">'   '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出觸發後六個時間點的高度：0.00、0.50、1.00、0.49、0.25、0.00。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#envelope"><code>envelope()</code></a> <span>給定事件發生的時間 <code>times</code>，算出起音加衰減的包絡在時間 <code>t</code> 的高度（0 到 <code>peak</code>），就是 Trigger CHOP。</span></li><li><a href="../env/"><code>env()</code></a> <span>一個 0 到 1 的脈衝：每次事件（大鼓、拍子、琴鍵、按下）之後就跳起來，然後慢慢退下去（TouchDesigner 的 Trigger CHOP）。</span></li><li><a href="#Lag"><code>Lag</code></a> <span>輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { envelopeStage } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L70">packages/chop/index.js 第 70 行</a></p></article>
+<article class="ref" data-name="Lag" data-kind="class" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="Lag"><code>Lag</code><a class="anchor" href="#Lag" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Lag({ up = 0.1, down = up, value = <span class="tk">null</span> } = {})</code></pre>
+<p class="ref-summary">輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</p>
+<div class="ref-body"><p>每一個要平滑的數值做一個 <code>Lag</code>，每個畫面呼叫一次 <code>step(input, dt)</code>。<code>new Lag({ up: 0.03, down: 0.4 })</code> 就是音量表：幾乎立刻張開，慢慢收回。<code>up</code> 和 <code>down</code> 用 TouchDesigner 的秒數：<code>up: 1</code> 的話，從 0 跳到 1 之後一秒是 0.9，30、60 或 144 fps 都一樣。</p><p>每一步都是「輸入在這 <code>dt</code> 秒內維持新值」的精確解，所以影格率不會改變曲線。布林值算成 0 或 1（<code>lag.step(mouseIsPressed, dt)</code> 是柔和的開關）。不是數字的值（像 <code>NaN</code>）原樣傳回，記憶不受影響。</p><p>在 p5 草圖裡不用 import 它：<a href="../lag/"><code>lag()</code></a> 會替每一個呼叫保管一個 <code>Lag</code>。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>不用載入或啟動任何東西。把距離上一個畫面的秒數當作 <code>dt</code> 傳進來（瀏覽器裡：兩次 <code>performance.now() / 1000</code> 的差）。第一次 <code>step</code> 只是把輸入記下來，所以第一個畫面輸出等於輸入。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>up</code></td><td><code>Number</code></td><td>追上升高的輸入要幾秒（輸入比輸出高的時候）。用 TouchDesigner 的秒數：大約是走完 90% 跳躍的時間。0 表示立刻跟上。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.1</code></span></td></tr><tr><td><code>down</code></td><td><code>Number</code></td><td>追上降低的輸入要幾秒（輸入比輸出低的時候）。不給就跟 <code>up</code> 一樣。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>up</code></span></td></tr><tr><td><code>value</code></td><td><code>Number</code></td><td>起始值。不給的話，第一個輸入原樣當作輸出，所以不會從 0 慢慢滑進來。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L55"><code>step(input, dt, up = this.up, down = this.down)</code></a></td><td><span class="ref-tag">method</span></td><td><code>step(input, dt, up?, down?)</code>：朝 <code>input</code> 前進 <code>dt</code> 秒，回傳新的輸出。<code>up</code>、<code>down</code> 只在這次呼叫蓋過建構時的值，所以可以用旋鈕每個畫面改它們。輸入不是數字就原樣傳回。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L62"><code>reset(value = null)</code></a></td><td><span class="ref-tag">method</span></td><td><code>reset(value?)</code>：忘掉記憶。不給參數的話，下一個輸入會再次原樣當作輸出。給數字就從那個值重新開始。回傳 <code>Lag</code> 本身，可以接著呼叫。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>公開的欄位有 <code>up</code>、<code>down</code> 和 <code>value</code>（最後一次的輸出，第一次 <code>step</code> 之前是 <code>null</code>）。<code>up</code>、<code>down</code> 隨時可以改。</li><li>底層的時間常數是 <code>seconds / TD_LAG_RATIO</code>（見 <a href="#TD_LAG_RATIO"><code>TD_LAG_RATIO</code></a>），不是 <code>seconds</code>。想要單純 63% 那一種，直接呼叫 <a href="#approach"><code>approach()</code></a>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Lag } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> lag = <span class="tk">new</span> Lag({ up: 0.03, down: 0.4 });   <span class="tc">// opens fast, closes slowly</span>
+<span class="tk">const</span> seen = [];
+<span class="tk">for</span> (<span class="tk">let</span> frame = 0; frame &lt; 12; frame++) {
+  <span class="tk">const</span> input = frame &gt;= 2 &amp;&amp; frame &lt; 6 ? 1 : 0;   <span class="tc">// on for four frames</span>
+  seen.push(lag.step(input, 1 / 60).toFixed(2));
+}
+document.getElementById(<span class="ts">'app'</span>).textContent = seen.join(<span class="ts">'  '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 輸入打開時，輸出兩個畫面內就衝上去，輸入關掉之後才慢慢掉下來（0.00 0.00 0.72 0.92 0.98 0.99 0.90 0.82 …）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Lag } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> ctx = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+ctx.fillStyle = <span class="ts">'#111'</span>; ctx.fillRect(0, 0, 400, 300);
+ctx.lineWidth = 2;
+<span class="tk">const</span> input = (t) =&gt; (t &lt; 0.25 || t &gt; 1.25 ? 0 : 1);   <span class="tc">// a pulse, 1 s long</span>
+
+<span class="tk">for</span> (<span class="tk">const</span> [fps, color] <span class="tk">of</span> [[30, <span class="ts">'#555'</span>], [30, <span class="ts">'#fa4'</span>], [144, <span class="ts">'#4af'</span>]]) {
+  <span class="tk">const</span> lag = <span class="tk">new</span> Lag({ up: 0.1, down: 0.4 });
+  ctx.strokeStyle = color; ctx.beginPath();
+  <span class="tk">for</span> (<span class="tk">let</span> k = 0; k &lt;= fps * 2; k++) {
+    <span class="tk">const</span> t = k / fps;
+    <span class="tk">const</span> y = color === <span class="ts">'#555'</span> ? input(t) : lag.step(input(t), k ? 1 / fps : 0);
+    ctx.lineTo(20 + t * 180, 260 - y * 220);
+  }
+  ctx.stroke();
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個一秒長的脈衝（灰）分別用 30 fps（橘）和 144 fps（藍）走過 Lag：大約 0.1 秒升上去、0.4 秒左右落下來，兩條曲線疊在一起。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Lag } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> lag = <span class="tk">new</span> Lag();                       <span class="tc">// up and down are both 0.1</span>
+lag.step(0.5, 0);                            <span class="tc">// the first input is taken as it is</span>
+<span class="tk">const</span> nan = lag.step(NaN, 1 / 60);           <span class="tc">// not a number: passed through, memory kept</span>
+<span class="tk">const</span> kept = lag.value;                      <span class="tc">// still 0.5</span>
+<span class="tk">const</span> toward = lag.step(<span class="tk">true</span>, 1 / 60);       <span class="tc">// a boolean counts as 1, so it moves up from 0.5</span>
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">`NaN in: ${nan}, memory still ${kept}, true in: ${toward.toFixed(2)}`</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「NaN in: NaN, memory still 0.5, true in: 0.66」：不是數字就不動記憶，布林值算成 0 或 1。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#approach"><code>approach()</code></a> <span>一階低通跟隨的一步：把 <code>current</code> 往 <code>target</code> 推近，經過 <code>seconds</code> 秒走完 63% 的差距。</span></li><li><a href="#TD_LAG_RATIO"><code>TD_LAG_RATIO</code></a> <span><code>Math.LN10</code>，約 2.303：一個 lag 走完 90% 要幾個時間常數，也就是 TouchDesigner 的 Lag 秒數的意思。</span></li><li><a href="../lag/"><code>lag()</code></a> <span>讓數值平順地跟上 <code>value</code>，不要跳：上升花 <code>up</code> 秒，下降花 <code>down</code> 秒（TouchDesigner 的 Lag CHOP）。</span></li><li><a href="#Spring"><code>Spring</code></a> <span>像吊在彈簧上的重物一樣追著輸入：會衝過頭、彈回來、再安定下來，就是輸入當作位置的 Spring CHOP。</span></li><li><a href="#envelope"><code>envelope()</code></a> <span>給定事件發生的時間 <code>times</code>，算出起音加衰減的包絡在時間 <code>t</code> 的高度（0 到 <code>peak</code>），就是 Trigger CHOP。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Lag } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L49">packages/chop/index.js 第 49 行</a></p></article>
+<article class="ref" data-name="Slope" data-kind="class" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="Slope"><code>Slope</code><a class="anchor" href="#Slope" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Slope()</code></pre>
+<p class="ref-summary">輸入變化得多快，單位是每秒多少，第一步是 0。就是 Slope CHOP。</p>
+<div class="ref-body"><p><code>slope.step(value, dt)</code> 回傳 <code>(value − 上一個值) / dt</code>。每秒升 3 的數值，在任何影格率下都回傳 3，沒動的數值是 0，往下掉的是負數。用來表達「旋鈕剛剛轉得多用力」：<code>scale(1 + abs(slope.step(knob, dt)))</code>。</p><p>它不做任何平滑：輸入跳一下，就是一步裡的一根大尖峰。想讓它淡出，把結果交給 <a href="#Lag"><code>Lag</code></a>。<code>dt</code> 是 0 或更小，什麼都不改，回傳上一次的斜率。值不是數字時也回傳上一次的斜率。</p><p>在 p5 草圖裡請用 <a href="../slope/"><code>slope()</code></a>。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>不用載入任何東西。第一次 <code>step</code> 只是把值記下來並回傳 0，因為沒有更早的值可以比。</p></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L211"><code>step(input, dt)</code></a></td><td><span class="ref-tag">method</span></td><td><code>step(input, dt)</code>：回傳自上一步以來每秒的變化量。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L218"><code>reset()</code></a></td><td><span class="ref-tag">method</span></td><td><code>reset()</code>：忘掉上一個值。下一步又會回傳 0。回傳 <code>Slope</code> 本身。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>最近一次的斜率是公開欄位 <code>value</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Slope } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> slope = <span class="tk">new</span> Slope();
+<span class="tk">const</span> seen = [];
+<span class="tk">for</span> (<span class="tk">const</span> [value, dt] <span class="tk">of</span> [[0, 1 / 60], [0.05, 1 / 60], [0.1, 1 / 60], [0.1, 1 / 60]]) {
+  seen.push(slope.step(value, dt).toFixed(1));
+}
+document.getElementById(<span class="ts">'app'</span>).textContent = seen.join(<span class="ts">'  '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 0.0  3.0  3.0  0.0：第一步沒有東西，上升時每秒 3 單位，停下來就是 0。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="../slope/"><code>slope()</code></a> <span><code>value</code> 每秒變化多快：上升時是正的，下降時是負的，靜止時是 0（TouchDesigner 的 Slope CHOP）。</span></li><li><a href="#Speed"><code>Speed</code></a> <span>每秒把 <code>rate</code> 加進一個累計值：每秒多少單位的速率變成位置，就是 Speed CHOP。</span></li><li><a href="#Lag"><code>Lag</code></a> <span>輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Slope } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L209">packages/chop/index.js 第 209 行</a></p></article>
+<article class="ref" data-name="Speed" data-kind="class" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="Speed"><code>Speed</code><a class="anchor" href="#Speed" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Speed({ value = 0 } = {})</code></pre>
+<p class="ref-summary">每秒把 <code>rate</code> 加進一個累計值：每秒多少單位的速率變成位置，就是 Speed CHOP。</p>
+<div class="ref-body"><p><code>speed.step(rate, dt)</code> 把 <code>rate * dt</code> 加到累計值裡並回傳。<code>rate</code> 是 1 的話，累計值每秒增加 1。<code>rotate(speed.step(TWO_PI, dt))</code> 就是每秒轉一圈。餵給它會變動的速率（旋鈕、<code>micLevel</code>），動作會平順地變快變慢，不會像把 <code>frameCount</code> 乘上速率那樣一跳一跳。</p><p>它是速率的積分，所以不論影格率都一樣。布林值的速率在 true 的時候算每秒 1。速率不是數字、或 <code>dt</code> 是 0 或更小，就什麼都不加。</p><p>在 p5 草圖裡請用 <a href="../speed/"><code>speed()</code></a>，它會替每個呼叫保管一個。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>不用載入任何東西。把距離上一個畫面的秒數當作 <code>dt</code> 傳進來。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Number</code></td><td>累計值的起點。不是有限數字的話就從 0 開始。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L102"><code>step(rate, dt)</code></a></td><td><span class="ref-tag">method</span></td><td><code>step(rate, dt)</code>：把 <code>rate * dt</code> 加到累計值並回傳累計值。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L107"><code>reset(value = 0)</code></a></td><td><span class="ref-tag">method</span></td><td><code>reset(value?)</code>：把累計值設回 <code>value</code>（沒給就是 0）。回傳 <code>Speed</code> 本身。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>累計值就是公開欄位 <code>value</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Speed } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> speed = <span class="tk">new</span> Speed();
+<span class="tk">const</span> seen = [];
+<span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 4; i++) seen.push(speed.step(2, 0.5).toFixed(1));   <span class="tc">// 2 units a second</span>
+document.getElementById(<span class="ts">'app'</span>).textContent = seen.join(<span class="ts">'  '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 1.0  2.0  3.0  4.0：每秒 2 單位，每一步半秒。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Speed } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> ctx = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+<span class="tk">const</span> spin = <span class="tk">new</span> Speed();
+<span class="tk">let</span> last = performance.now();
+
+<span class="tk">function</span> frame(now) {
+  <span class="tk">const</span> dt = (now - last) / 1000; last = now;
+  <span class="tk">const</span> angle = spin.step(Math.PI * 2, dt);        <span class="tc">// one turn a second</span>
+  ctx.fillStyle = <span class="ts">'#111'</span>; ctx.fillRect(0, 0, 400, 300);
+  ctx.strokeStyle = <span class="ts">'#fc4'</span>; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(200, 150);
+  ctx.lineTo(200 + Math.cos(angle) * 90, 150 + Math.sin(angle) * 90); ctx.stroke();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一根每秒轉一圈的指針，不論影格率。把速率換成會變動的數字（音量、旋鈕），它就會平順地加速減速。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="../speed/"><code>speed()</code></a> <span>每秒把 <code>rate</code> 加進一個累計值，所以 <code>rotate(speed(TWO_PI))</code> 每秒轉一圈，而且速率隨時可以變，累計值不會跳（TouchDesigner 的 Speed CHOP）。</span></li><li><a href="#Slope"><code>Slope</code></a> <span>輸入變化得多快，單位是每秒多少，第一步是 0。就是 Slope CHOP。</span></li><li><a href="#Lag"><code>Lag</code></a> <span>輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Speed } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L100">packages/chop/index.js 第 100 行</a></p></article>
+<article class="ref" data-name="Spring" data-kind="class" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="Spring"><code>Spring</code><a class="anchor" href="#Spring" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Spring({ stiffness = 100, damping = 6, value = <span class="tk">null</span> } = {})</code></pre>
+<p class="ref-summary">像吊在彈簧上的重物一樣追著輸入：會衝過頭、彈回來、再安定下來，就是輸入當作位置的 Spring CHOP。</p>
+<div class="ref-body"><p>每個數值做一個 <code>Spring</code>，每個畫面呼叫一次 <code>step(target, dt)</code>，畫它回傳的值。用預設值（stiffness 100、damping 6）的話，輸入從 0 跳到 1，輸出在約三分之一秒時衝到 1.37，大約 1.4 秒之後就落在 1 的 1% 以內。把 damping 調到 20，它就會滑到目標上，不衝過頭。</p><p>每一步都是 <a href="#springStep"><code>springStep()</code></a> 的精確解，所以 30 fps 和 144 fps 動得一樣，一個很長的畫面也不會讓它發散。輸入是它被拉向的位置，布林值算成 0 或 1，不是數字的值原樣傳回，什麼都不改。</p><p>在 p5 草圖裡請用 <a href="../spring/"><code>spring()</code></a>。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>不用載入任何東西。把距離上一個畫面的秒數當作 <code>dt</code> 傳進來。第一次 <code>step</code> 只是把輸入記下來（彈簧就靜止在那裡開始）。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>stiffness</code></td><td><code>Number</code></td><td>彈簧拉得多用力，也就是擺動多快。沒有阻尼的時候，每秒大約擺 <code>√stiffness / 2π</code> 次（100 大約是 1.6 次）。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>100</code></span></td></tr><tr><td><code>damping</code></td><td><code>Number</code></td><td>多快安定下來。stiffness 100 配 damping 6 會彈幾下。<code>2 * √stiffness</code>（100 的話是 20）以上就完全不彈。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>6</code></span></td></tr><tr><td><code>value</code></td><td><code>Number</code></td><td>起始位置。不給的話，第一個輸入原樣當作位置，所以不會從 0 擺進來。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L154"><code>step(target, dt, stiffness = this.stiffness, damping = this.damping)</code></a></td><td><span class="ref-tag">method</span></td><td><code>step(target, dt, stiffness?, damping?)</code>：讓彈簧朝 <code>target</code> 前進 <code>dt</code> 秒，回傳新的位置。<code>stiffness</code>、<code>damping</code> 只在這次呼叫蓋過建構時的值。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L161"><code>reset(value = null)</code></a></td><td><span class="ref-tag">method</span></td><td><code>reset(value?)</code>：讓彈簧停下來。不給參數的話，下一個輸入會原樣當作位置。給數字就靜止在那裡。回傳 <code>Spring</code> 本身。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>公開的欄位有 <code>stiffness</code>、<code>damping</code>、<code>value</code>（位置，第一次 <code>step</code> 之前是 <code>null</code>）和 <code>velocity</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Spring } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> spring = <span class="tk">new</span> Spring();             <span class="tc">// stiffness 100, damping 6</span>
+spring.step(0, 0);                        <span class="tc">// rest at 0</span>
+<span class="tk">const</span> seen = [];
+<span class="tk">for</span> (<span class="tk">let</span> frame = 0; frame &lt; 24; frame += 3) {
+  <span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 3; i++) spring.step(1, 1 / 60);   <span class="tc">// the input jumps to 1</span>
+  seen.push(spring.value.toFixed(2));
+}
+document.getElementById(<span class="ts">'app'</span>).textContent = seen.join(<span class="ts">'  '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 輸入跳到 1 之後每隔三個畫面看一次：數值衝過 1（約 1.37）、彈回來、再安定。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Spring } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> ctx = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+ctx.fillStyle = <span class="ts">'#111'</span>; ctx.fillRect(0, 0, 400, 300);
+ctx.lineWidth = 2;
+<span class="tk">const</span> target = (t) =&gt; (t &lt; 0.2 ? 0 : 1);   <span class="tc">// the input jumps at 0.2 s</span>
+
+<span class="tk">for</span> (<span class="tk">const</span> [damping, color] <span class="tk">of</span> [[<span class="tk">null</span>, <span class="ts">'#555'</span>], [6, <span class="ts">'#fa4'</span>], [20, <span class="ts">'#4af'</span>]]) {
+  <span class="tk">const</span> s = <span class="tk">new</span> Spring({ stiffness: 100, damping: damping ?? 6 });
+  ctx.strokeStyle = color; ctx.beginPath();
+  <span class="tk">for</span> (<span class="tk">let</span> k = 0; k &lt;= 180; k++) {
+    <span class="tk">const</span> t = k / 60;
+    <span class="tk">const</span> y = damping === <span class="tk">null</span> ? target(t) : s.step(target(t), k ? 1 / 60 : 0);
+    ctx.lineTo(20 + t * 120, 250 - y * 150);
+  }
+  ctx.stroke();
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 兩個彈簧追同一個跳躍（灰）：damping 6（橘）衝過頭再晃幾下，damping 20（藍）直接滑到目標。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#springStep"><code>springStep()</code></a> <span>質量為 1 的阻尼彈簧朝 <code>target</code> 被拉的一個精確步驟，回傳 <code>[位置, 速度]</code>。</span></li><li><a href="../spring/"><code>spring()</code></a> <span>像彈簧上的重物那樣跟上 <code>value</code>：會衝過頭、彈幾下、然後穩住（TouchDesigner 的 Spring CHOP）。</span></li><li><a href="#Lag"><code>Lag</code></a> <span>輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</span></li><li><a href="#approach"><code>approach()</code></a> <span>一階低通跟隨的一步：把 <code>current</code> 往 <code>target</code> 推近，經過 <code>seconds</code> 秒走完 63% 的差距。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Spring } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L149">packages/chop/index.js 第 149 行</a></p></article>
+<article class="ref" data-name="springStep" data-kind="function" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="springStep"><code>springStep()</code><a class="anchor" href="#springStep" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code>springStep(x, v, target, stiffness, damping, dt)</code></pre>
+<p class="ref-summary">質量為 1 的阻尼彈簧朝 <code>target</code> 被拉的一個精確步驟，回傳 <code>[位置, 速度]</code>。</p>
+<div class="ref-body"><p>對 <code>dt</code> 這段時間內 <code>target</code> 不動的情況，精確解 x'' = −stiffness·(x − target) − damping·x'。欠阻尼（會彈）、臨界阻尼、過阻尼（慢慢爬）三種情況都處理，而且 <code>dt</code> 再大也不會發散，所以草圖卡了一整秒，彈簧也只是落在目標上。</p><p><code>damping = 2 * Math.sqrt(stiffness)</code> 是剛好不再彈的臨界點：<code>stiffness</code> 是 100 的話，就是 damping 20。沒有彈簧（<code>stiffness</code> 為 0）的時候只剩阻尼作用，速度慢慢消失。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>Number</code></td><td>現在的位置。 </td></tr><tr><td><code>v</code></td><td><code>Number</code></td><td>現在的速度，單位是每秒多少單位。 </td></tr><tr><td><code>target</code></td><td><code>Number</code></td><td>彈簧另一端固定的位置。 </td></tr><tr><td><code>stiffness</code></td><td><code>Number</code></td><td>拉得多用力。負數當作 0。 </td></tr><tr><td><code>damping</code></td><td><code>Number</code></td><td>摩擦力多大。負數當作 0。 </td></tr><tr><td><code>dt</code></td><td><code>Number</code></td><td>要前進幾秒。0 或更小（或 NaN）原樣回傳 <code>[x, v]</code>。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>[Number, Number]</code> 新的位置與速度。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>進階用法。<a href="#Spring"><code>Spring</code></a> 類別會替你保管位置與速度，並呼叫這個函式。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { springStep } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">let</span> x = 0, v = 0;
+<span class="tk">const</span> seen = [];
+<span class="tk">for</span> (<span class="tk">let</span> frame = 0; frame &lt; 8; frame++) {
+  [x, v] = springStep(x, v, 1, 100, 6, 1 / 60);   <span class="tc">// pulled toward 1</span>
+  seen.push(x.toFixed(2));
+}
+document.getElementById(<span class="ts">'app'</span>).textContent = seen.join(<span class="ts">'  '</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 從 0 放開、朝 1 拉的彈簧的八個畫面：愈來愈快（0.01、0.05、0.11 …）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { springStep } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> [x, v] = springStep(0, 0, 1, 100, 6, 10);   <span class="tc">// a ten-second step in one go</span>
+document.getElementById(<span class="ts">'app'</span>).textContent = <span class="ts">`after 10 s: position ${x.toFixed(3)}, velocity ${v.toFixed(3)}`</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一次走十秒也只是落在目標上（位置 1.000、速度 0.000），不會發散。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Spring"><code>Spring</code></a> <span>像吊在彈簧上的重物一樣追著輸入：會衝過頭、彈回來、再安定下來，就是輸入當作位置的 Spring CHOP。</span></li><li><a href="../spring/"><code>spring()</code></a> <span>像彈簧上的重物那樣跟上 <code>value</code>：會衝過頭、彈幾下、然後穩住（TouchDesigner 的 Spring CHOP）。</span></li><li><a href="#approach"><code>approach()</code></a> <span>一階低通跟隨的一步：把 <code>current</code> 往 <code>target</code> 推近，經過 <code>seconds</code> 秒走完 63% 的差距。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { springStep } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L116">packages/chop/index.js 第 116 行</a></p></article>
+<article class="ref" data-name="TD_LAG_RATIO" data-kind="constant" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="TD_LAG_RATIO"><code>TD_LAG_RATIO</code><a class="anchor" href="#TD_LAG_RATIO" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code>TD_LAG_RATIO = 2.302585092994046</code></pre>
+<p class="ref-summary"><code>Math.LN10</code>，約 2.303：一個 lag 走完 90% 要幾個時間常數，也就是 TouchDesigner 的 Lag 秒數的意思。</p>
+<div class="ref-body"><p>TouchDesigner 的 Lag CHOP 把秒數定義成大約是輸出追上 90% 變化所花的時間。一階低通要走 ln 10 個時間常數才到 90%，所以 <code>seconds / TD_LAG_RATIO</code> 就是該交給 <a href="#approach"><code>approach()</code></a> 的時間常數。<a href="#Lag"><code>Lag</code></a> 做的正是這件事，所以 p5 草圖裡的 <code>lag(x, 0.1)</code> 動起來就像把 Lag CHOP 設成 0.1。</p><p>只有在兩種秒數混著用的時候才會用到它：時間常數 <code>tau</code> 等於 <code>tdSeconds / TD_LAG_RATIO</code>，<code>tdSeconds</code> 等於 <code>tau * TD_LAG_RATIO</code>。<a href="#envelope"><code>envelope()</code></a> 的 attack 和 decay 是單純的長度，不用換算。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Number</code></dd></div></dl><p>就是 <code>Math.LN10</code>，2.302585092994046。固定的數字，不會變。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { approach, TD_LAG_RATIO } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> tdSeconds = 0.5;                       <span class="tc">// as you would type it into a TouchDesigner Lag CHOP</span>
+<span class="tk">const</span> tau = tdSeconds / TD_LAG_RATIO;        <span class="tc">// the time constant approach() wants</span>
+<span class="tk">const</span> reached = approach(0, 1, tau, tdSeconds);
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">`tau = ${tau.toFixed(3)} s, after ${tdSeconds} s the value is ${reached.toFixed(2)}`</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「tau = 0.217 s, after 0.5 s the value is 0.90」：Lag CHOP 的 0.5 秒就是走完 90%。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#approach"><code>approach()</code></a> <span>一階低通跟隨的一步：把 <code>current</code> 往 <code>target</code> 推近，經過 <code>seconds</code> 秒走完 63% 的差距。</span></li><li><a href="#Lag"><code>Lag</code></a> <span>輸入比輸出高的時候用一種速度跟上去，比輸出低的時候用另一種速度，就是 TouchDesigner 的 Lag CHOP。</span></li><li><a href="../lag/"><code>lag()</code></a> <span>讓數值平順地跟上 <code>value</code>，不要跳：上升花 <code>up</code> 秒，下降花 <code>down</code> 秒（TouchDesigner 的 Lag CHOP）。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { TD_LAG_RATIO } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L29">packages/chop/index.js 第 29 行</a></p></article>
+<article class="ref" data-name="Trail" data-kind="class" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="Trail"><code>Trail</code><a class="anchor" href="#Trail" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Trail({ seconds = 2, rate = 60 } = {})</code></pre>
+<p class="ref-summary">把輸入最近幾秒的變化記成一串數值，最舊的在前，固定每秒 60 個，就是 Trail CHOP。</p>
+<div class="ref-body"><p><code>trail.step(value, dt)</code> 回傳一個陣列：<code>seconds * rate</code> 個過去的值，最後接上這一步的輸入，所以長度是 <code>seconds * rate + 1</code>（預設是 121）。把它橫跨畫布畫成一條線，就是這個數值的示波器。</p><p>長度從第一步就固定，用第一個值填滿，所以草圖從第一個畫面就能畫出整條線。步與步之間會內插，所以 30 fps 和 144 fps 得到同一條線。如果有一段空檔比整個視窗還長（例如分頁被藏起來），就用新的值填滿重新開始。</p><p>在 p5 草圖裡請用 <a href="../trail/"><code>trail()</code></a> 和 <a href="../draw-trail/"><code>drawTrail()</code></a>。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>不用載入任何東西。把距離上一個畫面的秒數當作 <code>dt</code> 傳進來。不是數字的值不會改動歷史，只是回傳目前的清單。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>seconds</code></td><td><code>Number</code></td><td>要保留幾秒的歷史。0 或更小的話改用 2。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>2</code></span></td></tr><tr><td><code>rate</code></td><td><code>Number</code></td><td>清單裡每秒幾個值。0 或更小的話改用 60。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>60</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L175"><code>size</code></a></td><td><span class="ref-tag">getter</span></td><td>保留幾個過去的值：<code>seconds * rate</code> 四捨五入後，限制在 2 到 36000 之間。<code>step()</code> 回傳的清單比它多一個。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L183"><code>ordered()</code></a></td><td><span class="ref-tag">method</span></td><td><code>ordered()</code>：儲存的過去的值，最舊的在前，不含最新的輸入（第一次 <code>step</code> 之前是空陣列）。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L184"><code>step(value, dt, seconds = this.seconds)</code></a></td><td><span class="ref-tag">method</span></td><td><code>step(value, dt, seconds?)</code>：收下這個畫面的 <code>value</code> 並回傳清單。給不同的 <code>seconds</code> 會調整視窗大小，並保留最新的值。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L204"><code>values()</code></a></td><td><span class="ref-tag">method</span></td><td><code>values()</code>：再取一次清單，最舊的在前、最新的輸入在最後。第一次 <code>step</code> 之前是空陣列。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L205"><code>reset()</code></a></td><td><span class="ref-tag">method</span></td><td><code>reset()</code>：清掉歷史。下一次 <code>step</code> 會再用它的值填滿清單。回傳 <code>Trail</code> 本身。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Trail } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> trail = <span class="tk">new</span> Trail({ seconds: 0.1 });   <span class="tc">// 6 values a tenth of a second</span>
+<span class="tk">let</span> list;
+<span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 10; i++) list = trail.step(i, 1 / 60);
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">`${list.length} values: ${list.join(' ')}`</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出「7 values: 4 5 6 7 8 9 9」：輸入最近的六步，最後再接一次最新的輸入。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Trail } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> ctx = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+<span class="tk">const</span> trail = <span class="tk">new</span> Trail({ seconds: 3 });
+<span class="tk">let</span> last = performance.now();
+
+<span class="tk">function</span> frame(now) {
+  <span class="tk">const</span> dt = (now - last) / 1000; last = now;
+  <span class="tk">const</span> list = trail.step(0.5 + 0.5 * Math.sin(now / 400), dt);   <span class="tc">// a slow sine, 0..1</span>
+  ctx.fillStyle = <span class="ts">'#111'</span>; ctx.fillRect(0, 0, 400, 300);
+  ctx.strokeStyle = <span class="ts">'#4af'</span>; ctx.beginPath();
+  list.forEach((v, i) =&gt; ctx.lineTo((i / (list.length - 1)) * 400, 260 - v * 220));
+  ctx.stroke();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個正弦波的示波器，從畫布上捲過去：最新的值在右邊緣，後面是三秒的歷史（過滿三秒之前，左邊是平的）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="../trail/"><code>trail()</code></a> <span><code>value</code> 最近幾秒的歷史，做成一個陣列，每秒 60 個值，最舊的在前、最新的在最後（TouchDesigner 的 Trail CHOP）。</span></li><li><a href="../draw-trail/"><code>drawTrail()</code></a> <span>在畫布上畫一條穿過 <code>values</code> 的線，所以它會在作品裡、也會被錄進影片：最舊的在 <code>x</code>，<code>lo</code> 在方框底，<code>hi</code> 在方框頂。</span></li><li><a href="../scope/"><code>scope()</code></a> <span>把 <code>value</code> 顯示在網頁角落的小示波器上，並原樣還給你，所以可以包住任何運算式來觀察它。</span></li><li><a href="#Slope"><code>Slope</code></a> <span>輸入變化得多快，單位是每秒多少，第一步是 0。就是 Slope CHOP。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Trail } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L169">packages/chop/index.js 第 169 行</a></p></article>
+<article class="ref" data-name="wrapCount" data-kind="function" data-pkg="@openav/chop" data-cat="chop"><header class="ref-head"><h3 id="wrapCount"><code>wrapCount()</code><a class="anchor" href="#wrapCount" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/chop</span></span></header><pre class="ref-sig"><code>wrapCount(total, limit)</code></pre>
+<p class="ref-summary">把計數循環到 0 … 上限 − 1：<code>wrapCount(5, 4)</code> 是 1。上限是 0 或更小就維持原樣。</p>
+<div class="ref-body"><p><a href="#Count"><code>Count</code></a> 使用的取餘數，並且對負數也安全：<code>wrapCount(-1, 4)</code> 是 3，而 <code>-1 % 4</code> 是 -1。拿來處理任何要循環的東西也很方便，例如步序編號：<code>wrapCount(frameCount, 16)</code>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>total</code></td><td><code>Number</code></td><td>目前累計的次數。 </td></tr><tr><td><code>limit</code></td><td><code>Number</code></td><td>要循環幾個值。小數會無條件捨去。0、負數或沒給，就原樣回傳 <code>total</code>。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Number</code> 循環到 0 … <code>limit</code> − 1 的 <code>total</code>（就算 <code>total</code> 是負的，結果也不會是負的）。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { wrapCount } <span class="tk">from</span> <span class="ts">'@openav/chop'</span>;
+
+<span class="tk">const</span> row = [0, 3, 4, 5, 9, -1].map((n) =&gt; wrapCount(n, 4));
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">`0 3 4 5 9 -1 in a loop of 4: ${row.join(' ')}   no limit: ${wrapCount(5, 0)}`</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出 0 3 0 1 1 3。沒有上限的話則是 5。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Count"><code>Count</code></a> <span>數輸入打開了幾次（true，或超過 <code>threshold</code> 的數字），給上限就會在 0 … 上限 − 1 之間循環。就是 Count CHOP。</span></li><li><a href="../count/"><code>count()</code></a> <span>數 <code>on</code> 打開過幾次，或某個事件（像 <code>'kick'</code>）發生過幾次。給了上限就會循環：0、1、…、上限 − 1（TouchDesigner 的 Count CHOP）。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { wrapCount } from '@openav/chop';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/chop/index.js#L237">packages/chop/index.js 第 237 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/chop 的範例</h2>
+      
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>

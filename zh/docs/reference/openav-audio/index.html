@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/audio｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/audio 的 10 個公開名稱，附參數、範例與原始碼位置：analyzeSong()、analyzeSongAsync()、AudioAnalyzer、checkSongMap()、HeardClock、KnockDetector、loadSong()…">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-audio/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-audio/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-audio/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-audio/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/audio｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/audio 的 10 個公開名稱，附參數、範例與原始碼位置：analyzeSong()、analyzeSongAsync()、AudioAnalyzer、checkSongMap()、HeardClock、KnockDetector、loadSong()…">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-audio/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/audio｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/audio 的 10 個公開名稱，附參數、範例與原始碼位置：analyzeSong()、analyzeSongAsync()、AudioAnalyzer、checkSongMap()、HeardClock、KnockDetector、loadSong()…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css">
+<script type="module" src="../../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-audio">
+<script defer src="../../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-audio/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-audio/","name":"@openav/audio｜套件參考｜open-audiovisual","description":"@openav/audio 的 10 個公開名稱，附參數、範例與原始碼位置：analyzeSong()、analyzeSongAsync()、AudioAnalyzer、checkSongMap()、HeardClock、KnockDetector、loadSong()…","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/audio","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["麥克風與音訊分析"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-audio/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-audio/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/audio","item":"https://openaudiovisual.com/zh/docs/reference/openav-audio/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-audio/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-audio/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/audio</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-mic"><a href="#cat-mic"><span class="t">麥克風與音訊分析</span></a>
+          <ol class="toc-secs">
+            <li><a href="#analyzeSong"><code>analyzeSong()</code></a></li>
+            <li><a href="#analyzeSongAsync"><code>analyzeSongAsync()</code></a></li>
+            <li><a href="#AudioAnalyzer"><code>AudioAnalyzer</code></a></li>
+            <li><a href="#checkSongMap"><code>checkSongMap()</code></a></li>
+            <li><a href="#HeardClock"><code>HeardClock</code></a></li>
+            <li><a href="#KnockDetector"><code>KnockDetector</code></a></li>
+            <li><a href="#loadSong"><code>loadSong()</code></a></li>
+            <li><a href="#Song"><code>Song</code></a></li>
+            <li><a href="#SONG_MAP_FORMAT"><code>SONG_MAP_FORMAT</code></a></li>
+            <li><a href="#Together"><code>Together</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/audio</h1>
+      <p class="docs-lede">@openav/audio 的每一個公開名稱（10 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-audio">手冊裡的 @openav/audio →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-mic" aria-labelledby="cat-mic">
+<h2 id="cat-mic">麥克風與音訊分析<a class="anchor" href="#cat-mic" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="analyzeSong" data-kind="function" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="analyzeSong"><code>analyzeSong()</code><a class="anchor" href="#analyzeSong" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code>analyzeSong(audio, options = {})</code></pre>
+<p class="ref-summary">一次讀完整段聲音：速度、拍子、三個頻段的打點和音量曲線，都是純資料。</p>
+<div class="ref-body"><p>結果是 <code>{ format, version, duration, bpm, confidence, beats, onsets, rate, curves }</code>。<code>beats</code> 是秒數。<code>onsets</code> 是 <code>{ t, strength, band }</code>，<code>band</code> 是 low（20–150 Hz）、mid（150–2000 Hz）或 high（2–12 kHz）。<code>curves</code> 裡有 <code>level</code>、<code>low</code>、<code>mid</code>、<code>high</code>，0..1，每秒 <code>rate</code> 個值。它不用任何瀏覽器 API，所以在 node 和 Worker 裡都能跑。沒有聲音的話 <code>bpm</code> 是 <code>null</code>，也沒有拍子。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>audio</code></td><td><code>AudioBuffer|Object</code></td><td>一個 <code>AudioBuffer</code>，或 <code>{ channels: [Float32Array], sampleRate }</code>。 </td></tr><tr><td><code>options</code></td><td><code>Object</code></td><td><code>{ bpm, first, minBpm, maxBpm, sensitivity }</code>，和 <a href="#loadSong"><code>loadSong()</code></a> 一樣。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> 歌的地圖，可以直接 <code>JSON.stringify</code>。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>它假設整首歌一個速度、不找小節線，速度高於 160 或低於 75 左右時可能算成一半或兩倍。知道的話就給 <code>bpm</code>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { analyzeSong } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> sound = <span class="tk">new</span> Float32Array(44100 * 6);
+<span class="tk">for</span> (<span class="tk">let</span> b = 0; b &lt; 12; b++) <span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 4000; i++) sound[b * 22050 + i] = Math.sin(i * 0.06) * Math.exp(-i / 900);
+
+<span class="tk">const</span> map = analyzeSong({ channels: [sound], sampleRate: 44100 });
+console.log(map.bpm, map.beats.length);           <span class="tc">// about 120, one beat per hit</span>
+console.log(map.onsets[1]);                       <span class="tc">// { t, strength, band }</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 十二下算出來的打點，每下隔半秒：log 說大約 120 bpm。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">待確認</p><p>準確度是用拍子已知的合成音樂量的，還沒用真的錄音量過。</p></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#analyzeSongAsync"><code>analyzeSongAsync()</code></a> <span>和 <code>analyzeSong()</code> 一樣的讀法，切成小段做，頁面可以繼續畫。</span></li><li><a href="#loadSong"><code>loadSong()</code></a> <span>抓一個音檔，讀出它的速度、拍子和打點，給你一個可以帶著時間軸走的 <code>Song</code>。</span></li><li><a href="#checkSongMap"><code>checkSongMap()</code></a> <span>檢查一個物件是不是歌曲地圖，不是的話說出哪裡不對。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { analyzeSong } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/analyze.js#L150">packages/audio/analyze.js 第 150 行</a></p></article>
+<article class="ref" data-name="analyzeSongAsync" data-kind="function" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="analyzeSongAsync"><code>analyzeSongAsync()</code><a class="anchor" href="#analyzeSongAsync" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code><span class="tk">async</span> analyzeSongAsync(audio, { onProgress = <span class="tk">null</span>, slice = 8, signal = <span class="tk">null</span>, ...options } = {})</code></pre>
+<p class="ref-summary">和 <code>analyzeSong()</code> 一樣的讀法，切成小段做，頁面可以繼續畫。</p>
+<div class="ref-body"><p>其他選項和 <a href="#analyzeSong"><code>analyzeSong()</code></a> 相同，得到的地圖也完全一樣。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>audio</code></td><td><code>AudioBuffer|Object</code></td><td>和 <a href="#analyzeSong"><code>analyzeSong()</code></a> 一樣。 </td></tr><tr><td><code>onProgress</code></td><td><code>Function</code></td><td>會被呼叫，帶 0..1。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>slice</code></td><td><code>Number</code></td><td>做幾毫秒就讓頁面動一下。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>8</code></span></td></tr><tr><td><code>signal</code></td><td><code>AbortSignal</code></td><td>用來中止，promise 會以它的原因 reject。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>options</code></td><td><code>Object</code></td><td><a href="#analyzeSong"><code>analyzeSong()</code></a> 的選項，和其他選項寫在一起。 <span class="ref-tag">可省略</span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Promise&lt;Object&gt;</code> 歌的地圖。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { analyzeSongAsync } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> sound = <span class="tk">new</span> Float32Array(44100 * 30).map((_, i) =&gt; (i % 22050 &lt; 3000 ? Math.sin(i * 0.06) * 0.5 : 0));
+<span class="tk">const</span> map = <span class="tk">await</span> analyzeSongAsync({ channels: [sound], sampleRate: 44100 }, {
+  onProgress: (p) =&gt; { document.title = Math.round(p * 100) + <span class="ts">' %'</span>; },
+});
+console.log(map.duration);                        <span class="tc">// 30</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 讀半分鐘聲音的時候，頁面標題的百分比一直往上數。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#analyzeSong"><code>analyzeSong()</code></a> <span>一次讀完整段聲音：速度、拍子、三個頻段的打點和音量曲線，都是純資料。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { analyzeSongAsync } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/analyze.js#L157">packages/audio/analyze.js 第 157 行</a></p></article>
+<article class="ref" data-name="AudioAnalyzer" data-kind="class" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="AudioAnalyzer"><code>AudioAnalyzer</code><a class="anchor" href="#AudioAnalyzer" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> AudioAnalyzer({ signals = <span class="tk">null</span>, fftSize = 2048, smooth = 0.7, hits = <span class="ts">'floor'</span>, knock = <span class="tk">false</span> } = {})</code></pre>
+<p class="ref-summary">聽麥克風、audio 元素或任何 Web Audio 節點，把它變成音量、三個頻段、起音，以及大鼓、小鼓、鈸的打點。</p>
+<div class="ref-body"><p><code>AudioAnalyzer</code> 包著一個 Web Audio 的 <code>AnalyserNode</code>。你給它一個聲音來源（<code>enableMic()</code>、<code>enableElement(el)</code>，或把自己的節點接到 <code>input()</code>），每個畫面呼叫一次 <code>update()</code>，它就回傳一個只有數字的物件，如果你給了 <code>signals</code> 匯流排，也會同時發布成 <code>audio/*</code> 訊號。這就是 p5 草圖的麥克風底下的分析：<a href="../mic-level/"><code>micLevel</code></a> 是它的 <code>rms</code> 換成分貝，<a href="../bass/"><code>bass</code></a>、<code>mid</code>、<code>treble</code> 是它的 <code>low</code>、<code>mid</code>、<code>high</code>，<a href="../beat/"><code>beat</code></a> 和 <a href="../kick-detected/"><code>kickDetected()</code></a> 來自它的 <code>onset</code> 和 <code>kick</code>。</p><p>來源開起來之前，<code>update()</code> 回傳 <code>null</code>。開起來之後，它回傳 <code>{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }</code>。<code>rms</code> 是平滑後的音量，<code>peak</code> 是這一刻最大的取樣，兩個都是滿刻度的 0..1（瀏覽器有浮點取樣的話就用浮點，所以安靜的房間也量得到，不會被四捨五入到 8 位元的一格）。人聲的 <code>rms</code> 很小，要乘上倍數，或用範圍視窗對應。<code>low</code>、<code>mid</code>、<code>high</code> 是頻譜在 20–250 Hz、250–2000 Hz、2000–8000 Hz 的平均強度，0..1，取自分析器的位元組頻譜，所以不是分貝，微弱的頻段會貼近 0。<code>centroid</code> 是頻譜的重心，從 0 Hz 到取樣率的一半，0..1（亮度）。<code>onset</code> 只在音量跳過它自己適應的底線的那一次 <code>update()</code> 是 true，兩個起音之間至少隔 100 毫秒。</p><p><code>kick</code>、<code>snare</code>、<code>hat</code> 是 <code>{ hit, level, env }</code>，做法是在頻譜的某一段找突然的上升，沒有用機器學習：大鼓 20–120 Hz、小鼓 150–800 Hz、鈸 6000–14000 Hz。<code>hit</code> 在找到一下的那次 <code>update()</code> 是 true（互相至少隔 90、90、60 毫秒），<code>level</code> 是那一段現在的強度，<code>env</code> 是 0..1：打到的時候跳到 <code>min(1, level × 2)</code>，之後大約 130 毫秒掉到 37%、320 毫秒掉到十分之一。它照實際經過的時間往下掉，所以每秒 30 個畫面和 144 個畫面亮的時間一樣長。</p><p>有 <code>signals</code> 匯流排的話，會發布這些：<code>audio/rms</code>、<code>audio/peak</code>、<code>audio/band/low</code>、<code>audio/band/mid</code>、<code>audio/band/high</code>、<code>audio/centroid</code>、<code>audio/kick/env</code>、<code>audio/snare/env</code>、<code>audio/hat/env</code>（連續值，0..1），以及脈衝 <code>audio/onset</code> <code>{ rms }</code>、<code>audio/kick</code> <code>{ level }</code>、<code>audio/snare</code> <code>{ level }</code>、<code>audio/hat</code> <code>{ level }</code>。脈衝只在找到東西的時候才觸發。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>瀏覽器要使用者做過一個動作之後才讓聲音開始。<code>enableMic()</code> 會去要麥克風，而分析器的 <code>AudioContext</code> 在頁面被點一下或按過鍵之前都是暫停的：第一次 <code>update()</code> 會要一次，然後等下一次點擊或按鍵，所以那之後數字會自己開始動。在那之前全部都是 0。麥克風要求網頁在 <code>https</code> 或 <code>localhost</code> 底下。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>signals</code></td><td><code>Signals</code></td><td>要發布訊號的 <a href="../openav-core/#Signals"><code>Signals</code></a> 匯流排。有給的話，建構分析器時就會定義 <code>audio/*</code> 訊號，每次 <code>update()</code> 都會更新它們。沒給的話，<code>update()</code> 只回傳數字。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>fftSize</code></td><td><code>Number</code></td><td>分析器 FFT 的大小，32 到 32768 之間的 2 的次方。頻譜的格數是它的一半。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>2048</code></span></td></tr><tr><td><code>smooth</code></td><td><code>Number</code></td><td>每次更新要留下多少上一次的 <code>rms</code>，0..1。越高越平滑也越慢：<code>rms = rms × smooth + 現在的值 × (1 − smooth)</code>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.7</code></span></td></tr><tr><td><code>hits</code></td><td><code>String</code></td><td>怎麼找大鼓、小鼓、鈸。<code>'floor'</code>：這個頻段比它最近的平均更大聲。<code>'rise'</code>：這個頻段在 70 毫秒內往上爬了 5 dB，底下有不停的低音時也找得到大鼓。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>'floor'</code></span></td></tr><tr><td><code>knock</code></td><td><code>Boolean</code></td><td>另外找房間裡不是節目自己發出的敲擊：<code>update()</code> 會多回傳 <code>knock</code>（<code>{ strength, bands }</code> 或 <code>null</code>），並觸發 <code>audio/knock</code>。用 <code>own()</code> 或 <code>expect()</code> 說哪些聲音是你的。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>false</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/index.js#L75"><code>enableMic()</code></a></td><td><span class="ref-tag">method</span></td><td>向瀏覽器要麥克風（回音消除、噪音抑制、自動增益都關掉）並接起來。回傳一個 promise，成功時 resolve 成 <code>true</code>。權限被拒或沒有麥克風的時候會 reject，錯誤是瀏覽器給的（<code>NotAllowedError</code>、<code>NotFoundError</code>…）。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/index.js#L84"><code>enableElement(el)</code></a></td><td><span class="ref-tag">method</span></td><td>分析一個 <code>&lt;audio&gt;</code> 或 <code>&lt;video&gt;</code> 元素：<code>enableElement(el)</code> 回傳 <code>true</code>。元素照常從喇叭播出來。Web Audio 對同一個元素只收一次，所以對同一個元素第二次呼叫 <code>enableElement()</code>，瀏覽器會丟出錯誤。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/index.js#L93"><code>input()</code></a></td><td><span class="ref-tag">method</span></td><td>回傳 <code>AnalyserNode</code>（必要時先建好 context），讓你接自己的聲音：<code>node.connect(audio.input())</code>。<code>audio.ctx</code> 裡的任何節點都行。Tone.js 的話接它的原生節點。這樣接不會把聲音送到喇叭。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/index.js#L109"><code>own(node)</code></a></td><td><span class="ref-tag">method</span></td><td>把節目聲音經過的 <code>AudioNode</code> 交給它，哪個 <code>AudioContext</code> 的都行。<code>knock: true</code> 時，它播的聲音不會再被當成敲擊。回傳一個用來取消的函式。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/index.js#L117"><code>expect({ at = performance.now(), dur = 0 } = {})</code></a></td><td><span class="ref-tag">method</span></td><td>給沒有節點可以看的聲音：<code>expect({ at, dur })</code> 表示你會在頁面時間 <code>at</code>（毫秒，預設現在）發聲 <code>dur</code> 秒。到它結束後 0.45 秒為止，每一下都算你的。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/index.js#L149"><code>update()</code></a></td><td><span class="ref-tag">method</span></td><td>每個畫面呼叫一次。讀分析器、算出數字，有匯流排的話就發布訊號，並回傳 <code>{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }</code> 這個物件，還沒開任何來源的話回傳 <code>null</code>。它也會把暫停的 context 叫醒。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>它自己建一個 <code>AudioContext</code>，所以 p5.sound 或 Tone.js 可以在旁邊照常跑。要分析在別的 context 裡的聲音，就把 <code>audio.ctx</code> 的節點接到 <code>input()</code>，或用 <code>enableElement()</code>。</li><li><code>enableMic()</code> 會關掉回音消除、噪音抑制和自動增益，因為它們會改變你想量的音量。筆電如果一邊播放一邊聽，喇叭的聲音會漏進麥克風。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module" data-needs="mic">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { AudioAnalyzer } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> audio = <span class="tk">new</span> AudioAnalyzer();
+<span class="tk">await</span> audio.enableMic();                      <span class="tc">// the browser asks for the microphone</span>
+<span class="tk">const</span> g = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+
+(<span class="tk">function</span> frame() {
+  <span class="tk">const</span> f = audio.update();                   <span class="tc">// { rms, peak, low, mid, high, ... }</span>
+  g.fillStyle = <span class="ts">'#111'</span>; g.fillRect(0, 0, 400, 300);
+  g.fillStyle = <span class="ts">'#ffd166'</span>;
+  g.fillRect(20, 130, Math.min(1, f.rms * 6) * 360, 40);   <span class="tc">// a voice is a small rms: scale it</span>
+  requestAnimationFrame(frame);
+})();</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 允許麥克風、在頁面上點一下，然後說話：一條橫條跟著音量變長。 <span class="ref-tag">會要求麥克風</span></figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { AudioAnalyzer } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> audio = <span class="tk">new</span> AudioAnalyzer();             <span class="tc">// no signals bus: update() just returns the numbers</span>
+<span class="tk">const</span> input = audio.input();                    <span class="tc">// makes the AudioContext (audio.ctx) and the AnalyserNode</span>
+<span class="tk">const</span> osc = <span class="tk">new</span> OscillatorNode(audio.ctx, { frequency: 100 });
+osc.connect(input);                             <span class="tc">// any node of audio.ctx can feed the analyser</span>
+osc.start();
+
+<span class="tk">let</span> frames = 0;
+(<span class="tk">function</span> frame() {
+  <span class="tk">const</span> f = audio.update();                     <span class="tc">// also resumes the context once the page has had a click</span>
+  <span class="tk">if</span> (++frames &lt; 40) <span class="tk">return</span> requestAnimationFrame(frame);
+  console.log(audio.ctx.state, f.low &gt; f.high);  <span class="tc">// running true: a 100 Hz tone sits in the low band</span>
+  console.log(f.rms &gt; 0.1, f.centroid &lt; 0.1);    <span class="tc">// true true</span>
+})();</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 不需要麥克風：一個 100 Hz 的音從 <code>input()</code> 送進分析器。40 個畫面之後，log 會告訴你低頻段比高頻段大。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { AudioAnalyzer } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+<span class="tk">import</span> { Signals } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> audio = <span class="tk">new</span> AudioAnalyzer({ signals });         <span class="tc">// defines the audio/* signals at once</span>
+console.log(signals.list().length);                    <span class="tc">// 13</span>
+signals.on(<span class="ts">'audio/onset'</span>, ({ rms }) =&gt; console.log(<span class="ts">'onset'</span>, rms.toFixed(2)));
+signals.on(<span class="ts">'audio/kick'</span>, ({ level }) =&gt; console.log(<span class="ts">'kick'</span>, level.toFixed(2)));
+console.log(signals.<span class="tk">get</span>(<span class="ts">'audio/rms'</span>));                 <span class="tc">// 0, nothing heard yet</span>
+console.log(audio.update());                           <span class="tc">// null until a source is enabled</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 有匯流排的話，分析器一開始就定義好十三個 <code>audio/*</code> 訊號。用 <code>signals.on</code> 聽脈衝。來源開起來、找到打點的時候，處理函式就會被呼叫。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">待確認</p><p>這個專案的各處對說話的 <code>rms</code> 典型值說法不一：手冊（docs/inputs.md）說說話常在 0.05 到 0.2 附近，oav-p5 裡的註解說是 0.01 到 0.05。它要看麥克風和房間，這裡沒有實際量過，所以不給典型數字。</p></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="../mic-level/"><code>micLevel</code></a> <span>麥克風聽到的聲音有多大聲，從 0（安靜的房間）到 1（大喊）。</span></li><li><a href="../bass/"><code>bass</code></a> <span>麥克風聽到的聲音裡，低音（<code>bass</code>）、中音（<code>mid</code>）、高音（<code>treble</code>）各佔多少，各自從 0 到 1。</span></li><li><a href="../beat/"><code>beat</code></a> <span>麥克風（或鼓機）每聽到一個拍子，就在那一個畫面是 true。</span></li><li><a href="../kick-detected/"><code>kickDetected()</code></a> <span>你來定義這幾個函式。麥克風（或鼓機）聽到大鼓、小鼓或鈸的時候，oav-p5 會呼叫 <code>kickDetected(level)</code>、<code>snareDetected(level)</code>、<code>hatDetected(level)</code>。</span></li><li><a href="../mic-sensitivity/"><code>micSensitivity()</code></a> <span>調整麥克風的靈敏度：<code>micSensitivity(2)</code> 是兩倍靈敏，<code>micSensitivity()</code> 會告訴你現在是多少。</span></li><li><a href="../openav-core/#Signals"><code>Signals</code></a> <span>所有輸入都寫進去、其他東西都從這裡讀的登錄表：一個個有名字的值，不是持續的數值（continuous），就是一次性的事件（pulse）。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { AudioAnalyzer } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/index.js#L37">packages/audio/index.js 第 37 行</a></p></article>
+<article class="ref" data-name="checkSongMap" data-kind="function" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="checkSongMap"><code>checkSongMap()</code><a class="anchor" href="#checkSongMap" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code>checkSongMap(m)</code></pre>
+<p class="ref-summary">檢查一個物件是不是歌曲地圖，不是的話說出哪裡不對。</p>
+<div class="ref-body"><p><a href="#Song"><code>Song</code></a> 會替你呼叫。手動改過地圖時可以拿來檢查：拍子和打點都要由小到大。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>m</code></td><td><code>Object</code></td><td>你從檔案讀出來的東西。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> 同一份地圖。不是的話丟出 <code>TypeError</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { checkSongMap } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">try</span> { checkSongMap({ format: <span class="ts">'something else'</span> }); }
+<span class="tk">catch</span> (e) { console.log(e.message); }             <span class="tc">// [audio] song map: "format" must be "openav-song-map"</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 檔案不對的時候，log 會說出原因。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#SONG_MAP_FORMAT"><code>SONG_MAP_FORMAT</code></a> <span>歌曲地圖的 <code>format</code> 欄位：<code>'openav-song-map'</code>。</span></li><li><a href="#analyzeSong"><code>analyzeSong()</code></a> <span>一次讀完整段聲音：速度、拍子、三個頻段的打點和音量曲線，都是純資料。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { checkSongMap } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/analyze.js#L171">packages/audio/analyze.js 第 171 行</a></p></article>
+<article class="ref" data-name="HeardClock" data-kind="class" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="HeardClock"><code>HeardClock</code><a class="anchor" href="#HeardClock" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> HeardClock(ctx, { now = () =&gt; performance.now() } = {})</code></pre>
+<p class="ref-summary">說出 <code>AudioContext</code> 現在正被聽到的是第幾秒，已經扣掉輸出的延遲。</p>
+<div class="ref-body"><p><code>ctx.currentTime</code> 是正在計算的那一秒，你聽到的會晚一點才離開喇叭，藍牙更晚。畫圖用 <code>heard</code>，排聲音用 <code>ctx.currentTime</code>，判斷按鍵準不準用 <code>heardAt(event.timeStamp)</code>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>ctx</code></td><td><code>AudioContext</code></td><td>你的聲音在哪個 context 播。 </td></tr><tr><td><code>now</code></td><td><code>Function</code></td><td>頁面時鐘（毫秒），測試用。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>() =&gt; performance.now()</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/heard.js#L36"><code>live</code></a></td><td><span class="ref-tag">getter</span></td><td>時鐘有沒有在走：第一次點擊之前，或沒有輸出裝置時是 false。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/heard.js#L42"><code>heard</code></a></td><td><span class="ref-tag">getter</span></td><td>現在聽到的 context 秒數。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/heard.js#L44"><code>heardAt(ms)</code></a></td><td><span class="ref-tag">method</span></td><td>某個頁面時間（毫秒）當下聽到的 context 秒數。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/heard.js#L51"><code>pageTime(t)</code></a></td><td><span class="ref-tag">method</span></td><td>在某個 context 秒數開始的聲音，會在頁面時間的第幾毫秒被聽到。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/heard.js#L53"><code>latency</code></a></td><td><span class="ref-tag">getter</span></td><td>從算出來到聽到，中間隔幾秒。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>它只知道瀏覽器知道的事。投影機和音響系統有自己的延遲，要現場量，再用 <a href="#Song"><code>Song</code></a> 的 <code>lead</code> 補。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { HeardClock } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> ctx = <span class="tk">new</span> AudioContext(), clock = <span class="tk">new</span> HeardClock(ctx);
+addEventListener(<span class="ts">'pointerdown'</span>, () =&gt; ctx.resume());
+(<span class="tk">function</span> frame() {
+  document.body.textContent = clock.live ? Math.round(clock.latency * 1000) + <span class="ts">' ms'</span> : <span class="ts">'click the page'</span>;
+  requestAnimationFrame(frame);
+})();</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 點一下頁面：它會顯示你的聲音輸出慢了幾毫秒。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Song"><code>Song</code></a> <span>一首歌：讓時間軸走在觀眾聽到的那一秒上，並把拍子和打點發布成訊號。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { HeardClock } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/heard.js#L14">packages/audio/heard.js 第 14 行</a></p></article>
+<article class="ref" data-name="KnockDetector" data-kind="class" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="KnockDetector"><code>KnockDetector</code><a class="anchor" href="#KnockDetector" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> KnockDetector({ rest = 0.12 } = {})</code></pre>
+<p class="ref-summary">從各頻段的音量，一格一格分辨房間裡的敲擊和節目自己的聲音。</p>
+<div class="ref-body"><p><a href="#AudioAnalyzer"><code>AudioAnalyzer</code></a> 開 <code>knock: true</code> 時會替你跑一個。聲音來自別的地方時才直接用。音量是 150 Hz 到 9 kHz 的 14 個頻段，單位 dB。敲擊很寬：至少 3 個頻段要在 70 毫秒內爬 5 dB，而且比你自己的聲音在那裡能解釋的更大聲。你的聲音在房間裡的延遲和大小，會邊播邊學。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>rest</code></td><td><code>Number</code></td><td>敲完之後，同一下還可能在響的秒數。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.12</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/knock.js#L36"><code>expect(t, dur = 0)</code></a></td><td><span class="ref-tag">method</span></td><td>我們會在第 <code>t</code> 秒發聲 <code>dur</code> 秒，沒有東西可以比對。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/knock.js#L38"><code>own(t, bands)</code></a></td><td><span class="ref-tag">method</span></td><td>我們自己的聲音在 <code>t</code> 的各頻段音量，每格給一次。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/knock.js#L46"><code>delay</code></a></td><td><span class="ref-tag">getter</span></td><td>我們的聲音繞回麥克風要幾秒，還沒學會時是 <code>null</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/knock.js#L57"><code>step(t, mic)</code></a></td><td><span class="ref-tag">method</span></td><td>麥克風的一格。回傳 <code>null</code>，有人敲的話回傳 <code>{ strength, bands }</code>。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { KnockDetector } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> k = <span class="tk">new</span> KnockDetector(), quiet = <span class="tk">new</span> Float32Array(14).fill(-90), loud = <span class="tk">new</span> Float32Array(14).fill(-40);
+console.log(k.step(0, quiet));                    <span class="tc">// null</span>
+console.log(k.step(0.02, loud));                  <span class="tc">// { strength, bands: 14 }: every band jumped</span>
+k.expect(1);
+k.step(0.99, quiet);
+console.log(k.step(1.01, loud));                  <span class="tc">// null: that one was ours</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 同樣的一跳，第一次是敲擊，先說過要發聲的那次就是我們的。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#AudioAnalyzer"><code>AudioAnalyzer</code></a> <span>聽麥克風、audio 元素或任何 Web Audio 節點，把它變成音量、三個頻段、起音，以及大鼓、小鼓、鈸的打點。</span></li><li><a href="#Together"><code>Together</code></a> <span>把敲擊變成有幾個不同的人在一起敲，0..1。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { KnockDetector } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/knock.js#L28">packages/audio/knock.js 第 28 行</a></p></article>
+<article class="ref" data-name="loadSong" data-kind="function" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="loadSong"><code>loadSong()</code><a class="anchor" href="#loadSong" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code><span class="tk">async</span> loadSong(src, { map = <span class="tk">null</span>, ctx = <span class="tk">null</span>, onProgress = <span class="tk">null</span>, bpm, first, minBpm, maxBpm, sensitivity, ...rest } = {})</code></pre>
+<p class="ref-summary">抓一個音檔，讀出它的速度、拍子和打點，給你一個可以帶著時間軸走的 <code>Song</code>。</p>
+<div class="ref-body"><p>其他參數都會交給 <a href="#Song"><code>Song</code></a>：<code>signals</code>、<code>at</code>、<code>lead</code>、<code>volume</code>。在演出裡不用自己呼叫，<code>modules: { song: "music.mp3" }</code> 會做。讀的時候每幾毫秒就把頁面還回去，所以載入中的畫面還會動。檔案不存在或瀏覽器解不開，會 reject 並說出是哪個檔案。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String|Blob|ArrayBuffer|AudioBuffer</code></td><td>音檔的網址、檔案欄位選到的 <code>File</code>，或你已經解碼、自己算出來的聲音。 </td></tr><tr><td><code>map</code></td><td><code>Object|String</code></td><td>存好的歌曲地圖，或它的網址。有給就不再分析。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>ctx</code></td><td><code>AudioContext</code></td><td>要在哪個 context 播。沒給就建一個新的。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>onProgress</code></td><td><code>Function</code></td><td>讀歌的時候會一直被呼叫，帶 0..1。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>bpm</code></td><td><code>Number</code></td><td>你知道的速度。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>first</code></td><td><code>Number</code></td><td>你知道的某一拍在第幾秒。和 <code>bpm</code> 一起給，就是一條規則的格線。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>minBpm</code></td><td><code>Number</code></td><td>考慮的最慢速度（60）。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>maxBpm</code></td><td><code>Number</code></td><td>考慮的最快速度（200）。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>sensitivity</code></td><td><code>Number</code></td><td>大於 1 會找到更輕的打點，小於 1 只留強的（1）。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>rest</code></td><td><code>Object</code></td><td><a href="#Song"><code>Song</code></a> 的任何選項，和其他選項寫在一起。 <span class="ref-tag">可省略</span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Promise&lt;Song&gt;</code> 準備好可以播的歌。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { loadSong } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> ctx = <span class="tk">new</span> AudioContext();
+<span class="tk">const</span> beep = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate), d = beep.getChannelData(0);
+<span class="tk">for</span> (<span class="tk">let</span> b = 0; b &lt; 8; b++) <span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 4000; i++) d[b * ctx.sampleRate / 2 + i] = Math.sin(i * 0.06) * Math.exp(-i / 900);
+
+<span class="tk">const</span> song = <span class="tk">await</span> loadSong(beep, { ctx });       <span class="tc">// or loadSong('music.mp3')</span>
+console.log(song.map.bpm);                        <span class="tc">// close to 120</span>
+console.log(song.duration);                       <span class="tc">// 4</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 讀一段算出來的聲音，每半秒一下：log 說大約 120 bpm。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Song"><code>Song</code></a> <span>一首歌：讓時間軸走在觀眾聽到的那一秒上，並把拍子和打點發布成訊號。</span></li><li><a href="#analyzeSong"><code>analyzeSong()</code></a> <span>一次讀完整段聲音：速度、拍子、三個頻段的打點和音量曲線，都是純資料。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { loadSong } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L144">packages/audio/song.js 第 144 行</a></p></article>
+<article class="ref" data-name="Song" data-kind="class" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="Song"><code>Song</code><a class="anchor" href="#Song" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Song({ map, buffer = <span class="tk">null</span>, ctx = <span class="tk">null</span>, signals = <span class="tk">null</span>, at = 0, lead = 0, volume = 1, decay = 0.12, silent = <span class="tk">false</span>, output = <span class="tk">null</span>, now } = {})</code></pre>
+<p class="ref-summary">一首歌：讓時間軸走在觀眾聽到的那一秒上，並把拍子和打點發布成訊號。</p>
+<div class="ref-body"><p>每一格先 <code>timeline.advance(song.drive(timeline, dt))</code>，再 <code>song.update(timeline.t)</code>。<code>drive()</code> 會讓歌跟著時間軸開始、停止、跳位置，並回傳從上一格到現在聽到了幾秒。<code>createShow({ modules: { song } })</code> 兩件都會做。</p><p>瀏覽器還沒准許出聲，或沒有輸出裝置時，<code>drive()</code> 會原樣回傳你給的 <code>dt</code>：演出無聲地繼續，之後歌會在正確的那一秒加入。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>第一次出聲之前要有一次點擊或按鍵，在裡面呼叫 <code>enable()</code>。演出會替你做。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>map</code></td><td><code>Object</code></td><td>從歌裡讀出來的東西，來自 <a href="#analyzeSong"><code>analyzeSong()</code></a> 或檔案。 <span class="ref-tag">可省略</span></td></tr><tr><td><code>buffer</code></td><td><code>AudioBuffer</code></td><td>聲音本身。沒給的話不出聲，訊號照樣跑。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>ctx</code></td><td><code>AudioContext</code></td><td>聲音在哪個 context 播。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>signals</code></td><td><code>Signals</code></td><td>收 <code>song/*</code> 的匯流排。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>at</code></td><td><code>Number</code></td><td>歌從演出的第幾秒開始。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr><tr><td><code>lead</code></td><td><code>Number</code></td><td>畫面比聲音早幾秒，給會慢的投影機用。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr><tr><td><code>volume</code></td><td><code>Number</code></td><td>音量，1 是原本的大小。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>1</code></span></td></tr><tr><td><code>decay</code></td><td><code>Number</code></td><td><code>/env</code> 訊號掉到 37% 要幾秒。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.12</code></span></td></tr><tr><td><code>silent</code></td><td><code>Boolean</code></td><td>永遠不出聲，也不帶時間軸。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>false</code></span></td></tr><tr><td><code>output</code></td><td><code>AudioNode</code></td><td>聲音不送到喇叭，改送到這個節點。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>now</code></td><td><code>Function</code></td><td>頁面時鐘（毫秒），測試用。 <span class="ref-tag">可省略</span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L55"><code>use({ map, buffer = null })</code></a></td><td><span class="ref-tag">method</span></td><td>在同一個位置換一首歌：<code>song.use(await loadSong(file, { ctx }))</code>。<code>timeline.total</code> 要自己改。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L63"><code>playing</code></a></td><td><span class="ref-tag">getter</span></td><td>是不是正在出聲。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L64"><code>volume</code></a></td><td><span class="ref-tag">getter</span></td><td>音量，可讀可寫，改的時候會花百分之幾秒過去。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L67"><code>heard</code></a></td><td><span class="ref-tag">getter</span></td><td>現在聽到的是歌的第幾秒。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L72"><code>enable()</code></a></td><td><span class="ref-tag">method</span></td><td>讓聲音可以開始。在點擊或按鍵裡呼叫。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L75"><code>play(pos = this._pos, rate = 1)</code></a></td><td><span class="ref-tag">method</span></td><td>從歌的某一秒開始播。用 <code>drive()</code> 時由時間軸決定。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L86"><code>pause()</code></a></td><td><span class="ref-tag">method</span></td><td>停在現在的位置。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L99"><code>drive(timeline, dt)</code></a></td><td><span class="ref-tag">method</span></td><td>一格：讓歌待在時間軸的位置，回傳時間軸該前進的 <code>dt</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L115"><code>update(T)</code></a></td><td><span class="ref-tag">method</span></td><td>發布演出某一秒的訊號，並回傳 <code>{ t, beat, phase, beatEnv, level, low, mid, high, hits }</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L137"><code>dispose()</code></a></td><td><span class="ref-tag">method</span></td><td>停下來並放掉聲音。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li><code>timeline.rate</code> 不是 1 的時候，歌會變快或變慢，音高也會跟著變。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Song, analyzeSong } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> sound = <span class="tk">new</span> Float32Array(44100 * 4);
+<span class="tk">for</span> (<span class="tk">let</span> b = 0; b &lt; 8; b++) <span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 4000; i++) sound[b * 22050 + i] = Math.sin(i * 0.06) * Math.exp(-i / 900);
+
+<span class="tk">const</span> song = <span class="tk">new</span> Song({ map: analyzeSong({ channels: [sound], sampleRate: 44100 }) });   <span class="tc">// no buffer: silent</span>
+console.log(song.update(1.0).beatEnv &gt; 0.8);      <span class="tc">// true: second 1 is on a beat</span>
+console.log(song.update(1.25).phase);             <span class="tc">// close to 0.5, halfway to the next</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 不給聲音的話，一首歌就是它的地圖，可以問任何一秒：第 1 秒在拍子上，1.25 秒在往下一拍的一半。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#loadSong"><code>loadSong()</code></a> <span>抓一個音檔，讀出它的速度、拍子和打點，給你一個可以帶著時間軸走的 <code>Song</code>。</span></li><li><a href="#analyzeSong"><code>analyzeSong()</code></a> <span>一次讀完整段聲音：速度、拍子、三個頻段的打點和音量曲線，都是純資料。</span></li><li><a href="#HeardClock"><code>HeardClock</code></a> <span>說出 <code>AudioContext</code> 現在正被聽到的是第幾秒，已經扣掉輸出的延遲。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Song } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/song.js#L23">packages/audio/song.js 第 23 行</a></p></article>
+<article class="ref" data-name="SONG_MAP_FORMAT" data-kind="constant" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="SONG_MAP_FORMAT"><code>SONG_MAP_FORMAT</code><a class="anchor" href="#SONG_MAP_FORMAT" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code>SONG_MAP_FORMAT = <span class="ts">"openav-song-map"</span></code></pre>
+<p class="ref-summary">歌曲地圖的 <code>format</code> 欄位：<code>'openav-song-map'</code>。</p>
+<div class="ref-body"><p>每份地圖都會寫上，檔案自己就說得出自己是什麼。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>String</code></dd></div></dl><p>常數。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { SONG_MAP_FORMAT } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+console.log(SONG_MAP_FORMAT);                     <span class="tc">// openav-song-map</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> log 印出這個名字。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#checkSongMap"><code>checkSongMap()</code></a> <span>檢查一個物件是不是歌曲地圖，不是的話說出哪裡不對。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { SONG_MAP_FORMAT } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/analyze.js#L20">packages/audio/analyze.js 第 20 行</a></p></article>
+<article class="ref" data-name="Together" data-kind="class" data-pkg="@openav/audio" data-cat="mic"><header class="ref-head"><h3 id="Together"><code>Together</code><a class="anchor" href="#Together" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/audio</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Together({ window = 2, full = 4, tight = 0.08, pitch = 0, signals = <span class="tk">null</span> } = {})</code></pre>
+<p class="ref-summary">把敲擊變成有幾個不同的人在一起敲，0..1。</p>
+<div class="ref-body"><p>每一下敲擊呼叫 <code>hit()</code>，每格呼叫一次 <code>update(t)</code>。一個人敲得再快都是 0，<code>full</code> 個人是 1。沒有 <code>who</code>、也沒有可用音高的敲擊，全部算成同一個來源。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>window</code></td><td><code>Number</code></td><td>一下敲擊算幾秒。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>2</code></span></td></tr><tr><td><code>full</code></td><td><code>Number</code></td><td>幾個不同的人算 1。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>4</code></span></td></tr><tr><td><code>tight</code></td><td><code>Number</code></td><td>差幾秒聽起來還像同一下，給 <code>sync</code> 用。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0.08</code></span></td></tr><tr><td><code>pitch</code></td><td><code>Number</code></td><td>大於 0 時：沒有 <code>who</code> 的敲擊，歸到相差這麼多半音以內的那個音高。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr><tr><td><code>signals</code></td><td><code>Signals</code></td><td>收 <code>crowd/together</code>、<code>crowd/count</code>、<code>crowd/sync</code>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/knock.js#L107"><code>hit({ t, who = null, pitch = null })</code></a></td><td><span class="ref-tag">method</span></td><td>有人敲了：<code>hit({ t, who, pitch })</code>，<code>t</code> 是秒。回傳它被算成哪個來源。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/knock.js#L119"><code>update(t)</code></a></td><td><span class="ref-tag">method</span></td><td>回傳第 <code>t</code> 秒的 <code>{ together, count, sync }</code>，並發布出去。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>一支麥克風分不出是誰敲的。<code>who</code> 要來自知道的東西：手機、感測器、另一路輸入。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Together } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;
+
+<span class="tk">const</span> crowd = <span class="tk">new</span> Together({ full: 3 });
+<span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 10; i++) crowd.hit({ t: i * 0.1, who: <span class="ts">'ann'</span> });
+console.log(crowd.update(1).together);            <span class="tc">// 0: one person, ten knocks</span>
+crowd.hit({ t: 1.0, who: <span class="ts">'ben'</span> }); crowd.hit({ t: 1.02, who: <span class="ts">'cho'</span> }); crowd.hit({ t: 1.01, who: <span class="ts">'ann'</span> });
+console.log(crowd.update(1.05));                  <span class="tc">// together 1, count 3, sync close to 1</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個人敲十下是 0，三個人同時敲是 1。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#KnockDetector"><code>KnockDetector</code></a> <span>從各頻段的音量，一格一格分辨房間裡的敲擊和節目自己的聲音。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Together } from '@openav/audio';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/audio/knock.js#L92">packages/audio/knock.js 第 92 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/audio 的範例</h2>
+      <dl class="next-groups">
+        <div><dt>@openav/audio</dt><dd><a href="../../../../examples/06-cylinder-earth/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">06</span> Cylinder Earth</a><a href="../../../../examples/32-song-on-time/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">32</span> 跟歌準時</a><a href="../../../../examples/28-dmx-lights/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">28</span> DMX 燈光</a></dd></div>
+      </dl>
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>

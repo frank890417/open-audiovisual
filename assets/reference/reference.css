@@ -133,7 +133,7 @@ html.refpage { --ref-search-h: 74px; scroll-padding-top: calc(var(--bar-h) + var
 /* a long address or identifier in a sentence must wrap, not widen the page (SAMPLES_URL's summary did, on a 360 px phone) */
 .ref p, .ref li, .ref td, .ref dd, .ref figcaption { overflow-wrap: anywhere; }
 
-/* ───────────── an oav-p5 name on its own page (/docs/reference/<name>/) and its short card on the index ───────────── */
+/* ───────────── an oav-p5 name on its own page (/docs/reference/<name>/) ───────────── */
 .ref-name-page .ref-one { margin-top: 14px; padding-top: 0; }
 .ref-name-page .ref-one::before { display: none; }
 .ref-own { border-top: 0; padding-top: 18px; }
@@ -141,10 +141,22 @@ html.refpage { --ref-search-h: 74px; scroll-padding-top: calc(var(--bar-h) + var
 .chapter .ref-head h1 code { font: inherit; background: none; padding: 0; color: var(--fg); }
 .chapter .ref-head h1 .anchor { font-size: .5em; vertical-align: .3em; }
 .ref-own .ref-loader { margin: 26px 0 12px; }
-.ref-brief { padding-bottom: 22px; }
-.chapter .ref-head h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
-.chapter .ref-head h3 a:hover { text-decoration-color: var(--sig); }
-.chapter .ref-more { margin: 0 !important; font: 500 13px/1.5 var(--mono); }
-.chapter .ref-more a { color: var(--fg); text-decoration-color: var(--sig); }
+/* ───────────── a name on the index: one line, linked to its entry ───────────── */
+.ref-row { display: grid; grid-template-columns: minmax(180px, 17em) 5.6em minmax(0, 1fr); gap: 4px 18px; align-items: baseline; margin: 0; padding: 11px 0; scroll-margin-top: 0; }
+.chapter .ref-row h3 { margin: 0; font: 600 14.5px/1.45 var(--mono); letter-spacing: 0; overflow-wrap: anywhere; }
+.chapter .ref-row h3 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+.chapter .ref-row h3 a:hover { text-decoration-color: var(--sig); }
+.ref-kind { font: 400 12px/1.5 var(--mono); color: var(--fg-3); }
+.chapter .ref-row .ref-summary { margin: 0; font-size: 15px; line-height: 1.5; color: var(--fg-2) !important; }
+.ref-row:hover { background: var(--ink-2); }
+.ref-pkg-head a { color: var(--fg-2); }
+@media (max-width: 760px) {
+  .ref-row { grid-template-columns: minmax(0, 1fr) auto; padding: 13px 0; }
+  .ref-row .ref-summary { grid-column: 1 / -1; }
+}
+/* the page of one package (/docs/reference/openav-<package>/) */
+.ref-package-page .ref-cat { margin-top: 44px; }
+.ref-packages p { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .toc-names .toc-ch > a { padding: 4px 0; }
+.toc-names .toc-secs code { font-size: 12.5px; }
 .toc-names code { font-size: 13px; background: none; padding: 0; color: inherit; }

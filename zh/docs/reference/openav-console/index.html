@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/console｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/console 的 5 個公開名稱，附參數、範例與原始碼位置：DEFAULT_KEYS、KEY_ACTIONS、keyLabel()、mountConsole()、resolveKeys()。">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-console/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-console/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-console/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-console/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/console｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/console 的 5 個公開名稱，附參數、範例與原始碼位置：DEFAULT_KEYS、KEY_ACTIONS、keyLabel()、mountConsole()、resolveKeys()。">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-console/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/console｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/console 的 5 個公開名稱，附參數、範例與原始碼位置：DEFAULT_KEYS、KEY_ACTIONS、keyLabel()、mountConsole()、resolveKeys()。">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css">
+<script type="module" src="../../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-console">
+<script defer src="../../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-console/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-console/","name":"@openav/console｜套件參考｜open-audiovisual","description":"@openav/console 的 5 個公開名稱，附參數、範例與原始碼位置：DEFAULT_KEYS、KEY_ACTIONS、keyLabel()、mountConsole()、resolveKeys()。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/console","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["控台與後台監看"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-console/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-console/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/console","item":"https://openaudiovisual.com/zh/docs/reference/openav-console/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-console/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-console/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/console</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-backstage"><a href="#cat-backstage"><span class="t">控台與後台監看</span></a>
+          <ol class="toc-secs">
+            <li><a href="#DEFAULT_KEYS"><code>DEFAULT_KEYS</code></a></li>
+            <li><a href="#KEY_ACTIONS"><code>KEY_ACTIONS</code></a></li>
+            <li><a href="#keyLabel"><code>keyLabel()</code></a></li>
+            <li><a href="#mountConsole"><code>mountConsole()</code></a></li>
+            <li><a href="#resolveKeys"><code>resolveKeys()</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/console</h1>
+      <p class="docs-lede">@openav/console 的每一個公開名稱（5 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-console">手冊裡的 @openav/console →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-backstage" aria-labelledby="cat-backstage">
+<h2 id="cat-backstage">控台與後台監看<a class="anchor" href="#cat-backstage" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="DEFAULT_KEYS" data-kind="constant" data-pkg="@openav/console" data-cat="backstage"><header class="ref-head"><h3 id="DEFAULT_KEYS"><code>DEFAULT_KEYS</code><a class="anchor" href="#DEFAULT_KEYS" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/console</span></span></header><pre class="ref-sig"><code>DEFAULT_KEYS = object, 9 keys</code></pre>
+<p class="ref-summary">演出沒有挪動的時候，控台用的鍵盤快速鍵：一個凍結的物件，從動作名稱對到按鍵，<code>{ play: 'Space', next: 'ArrowRight', … }</code>。</p>
+<div class="ref-body"><p>每個動作做什麼：</p><div class="term" data-lang="text"><div class="term-bar"><span>text</span></div><pre><code class="language-text">play        Space        play and pause (at a hold: release it)
+next        ArrowRight   next scene (at a hold: release it)
+prev        ArrowLeft    previous scene
+reset       R            back to the start
+perf        T            performance mode
+fullscreen  F            fullscreen
+midi        M            the on-screen MIDI controller panel
+cancel      Escape       stop the mapping wizard, or leave keyboard-piano capture
+curves      C            open and close the Curves panel</code></pre></div><p>它們只是預設值。把電腦鍵盤當鋼琴彈的演出會想把字母鍵要回來，所以 <a href="#mountConsole"><code>mountConsole(el, app, { keys })</code></a> 和 <code>createShow({ console: { keys } })</code> 會把你自己的對照表疊在這一份上面：見 <a href="#resolveKeys"><code>resolveKeys()</code></a>。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p><code>{ play: 'Space', next: 'ArrowRight', prev: 'ArrowLeft', reset: 'R', perf: 'T', fullscreen: 'F', midi: 'M', cancel: 'Escape', curves: 'C' }</code>。它是凍結的，不能改。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { DEFAULT_KEYS } <span class="tk">from</span> <span class="ts">'@openav/console'</span>;
+
+console.log(DEFAULT_KEYS.play, DEFAULT_KEYS.reset, DEFAULT_KEYS.curves);
+console.log(Object.isFrozen(DEFAULT_KEYS));</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>Space R C</code>，接著是 <code>true</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#KEY_ACTIONS"><code>KEY_ACTIONS</code></a> <span>控台的按鍵可以做的動作名稱，依序是：<code>play</code>、<code>next</code>、<code>prev</code>、<code>reset</code>、<code>perf</code>、<code>fullscreen</code>、<code>midi</code>、<code>cancel</code>、<code>curves</code>。</span></li><li><a href="#resolveKeys"><code>resolveKeys()</code></a> <span>把演出的 <code>keys</code> 對照表疊在預設快速鍵上面，並把每個鍵解析好：這就是控台實際在用的對照表，從動作名稱對到一串解析過的鍵。</span></li><li><a href="#keyLabel"><code>keyLabel()</code></a> <span>提示上要替某個動作印什麼：它第一個鍵的標籤（<code>Space</code>、<code>R</code>、<code>→</code>、<code>Esc</code>），動作被關掉的話是空字串。</span></li><li><a href="#mountConsole"><code>mountConsole()</code></a> <span>把導演控台掛進一個元素：播放控制與 scrubber、圖層總覽、輸入、映射、參數推桿、訊號音量表，以及全螢幕的演出模式。</span></li><li><a href="../openav-show/#createShow"><code>createShow()</code></a> <span>一個呼叫就替世界組好整場演出：訊號、參數、舞台、時間軸、映射、你開啟的模組、控台、後台資料和影格迴圈。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { DEFAULT_KEYS } from '@openav/console';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/console/src/keys.js#L27">packages/console/src/keys.js 第 27 行</a></p></article>
+<article class="ref" data-name="KEY_ACTIONS" data-kind="constant" data-pkg="@openav/console" data-cat="backstage"><header class="ref-head"><h3 id="KEY_ACTIONS"><code>KEY_ACTIONS</code><a class="anchor" href="#KEY_ACTIONS" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/console</span></span></header><pre class="ref-sig"><code>KEY_ACTIONS = array, 9 items</code></pre>
+<p class="ref-summary">控台的按鍵可以做的動作名稱，依序是：<code>play</code>、<code>next</code>、<code>prev</code>、<code>reset</code>、<code>perf</code>、<code>fullscreen</code>、<code>midi</code>、<code>cancel</code>、<code>curves</code>。</p>
+<div class="ref-body"><p><code>keys</code> 對照表只能用這些名字：其他名字會讓 <a href="#resolveKeys"><code>resolveKeys()</code></a> 丟出錯誤。順序只在一個地方有影響：兩個動作被設成同一個鍵的時候，在這裡排前面的那個拿到它。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Array</code></dd></div></dl><p><code>['play', 'next', 'prev', 'reset', 'perf', 'fullscreen', 'midi', 'cancel', 'curves']</code>：也就是 <a href="#DEFAULT_KEYS"><code>DEFAULT_KEYS</code></a> 的鍵。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { KEY_ACTIONS } <span class="tk">from</span> <span class="ts">'@openav/console'</span>;
+
+console.log(KEY_ACTIONS.join(<span class="ts">' '</span>));</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>play next prev reset perf fullscreen midi cancel curves</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#DEFAULT_KEYS"><code>DEFAULT_KEYS</code></a> <span>演出沒有挪動的時候，控台用的鍵盤快速鍵：一個凍結的物件，從動作名稱對到按鍵，<code>{ play: 'Space', next: 'ArrowRight', … }</code>。</span></li><li><a href="#resolveKeys"><code>resolveKeys()</code></a> <span>把演出的 <code>keys</code> 對照表疊在預設快速鍵上面，並把每個鍵解析好：這就是控台實際在用的對照表，從動作名稱對到一串解析過的鍵。</span></li><li><a href="#keyLabel"><code>keyLabel()</code></a> <span>提示上要替某個動作印什麼：它第一個鍵的標籤（<code>Space</code>、<code>R</code>、<code>→</code>、<code>Esc</code>），動作被關掉的話是空字串。</span></li><li><a href="#mountConsole"><code>mountConsole()</code></a> <span>把導演控台掛進一個元素：播放控制與 scrubber、圖層總覽、輸入、映射、參數推桿、訊號音量表，以及全螢幕的演出模式。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { KEY_ACTIONS } from '@openav/console';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/console/src/keys.js#L30">packages/console/src/keys.js 第 30 行</a></p></article>
+<article class="ref" data-name="keyLabel" data-kind="function" data-pkg="@openav/console" data-cat="backstage"><header class="ref-head"><h3 id="keyLabel"><code>keyLabel()</code><a class="anchor" href="#keyLabel" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/console</span></span></header><pre class="ref-sig"><code>keyLabel(bindings, action)</code></pre>
+<p class="ref-summary">提示上要替某個動作印什麼：它第一個鍵的標籤（<code>Space</code>、<code>R</code>、<code>→</code>、<code>Esc</code>），動作被關掉的話是空字串。</p>
+<div class="ref-body"><p>挪動了快速鍵的演出，不該還在說「按 R」。提示請從目前生效的按鍵組出來：演出把 reset 挪到 F6 之後，<code>keyLabel(show.console.keys, 'reset')</code> 會回答 <code>F6</code>。控台自己的按鈕和演出模式也是這樣做的。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>bindings</code></td><td><code>Object</code></td><td><a href="#resolveKeys"><code>resolveKeys()</code></a> 的回傳值，或已掛上的控台的 <code>desk.keys</code>。 </td></tr><tr><td><code>action</code></td><td><code>String</code></td><td><a href="#KEY_ACTIONS"><code>KEY_ACTIONS</code></a> 裡的一個動作名稱。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>String</code> 這個動作第一個鍵的標籤，照你寫的樣子，其中 <code>ArrowRight</code>、<code>ArrowLeft</code>、<code>ArrowUp</code>、<code>ArrowDown</code> 和 <code>Escape</code> 會顯示成 <code>→</code>、<code>←</code>、<code>↑</code>、<code>↓</code> 和 <code>Esc</code>。動作沒有鍵，或名稱不認得，就是 <code>''</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { resolveKeys, keyLabel } <span class="tk">from</span> <span class="ts">'@openav/console'</span>;
+
+<span class="tk">const</span> keys = resolveKeys({ reset: <span class="ts">'F6'</span>, midi: <span class="tk">false</span> });
+console.log(keyLabel(keys, <span class="ts">'next'</span>), keyLabel(keys, <span class="ts">'cancel'</span>), keyLabel(keys, <span class="ts">'reset'</span>));
+console.log(JSON.stringify(keyLabel(keys, <span class="ts">'midi'</span>)));     <span class="tc">// switched off</span>
+console.log(<span class="ts">'Press '</span> + keyLabel(keys, <span class="ts">'play'</span>) + <span class="ts">' to start'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>→ Esc F6</code>，被關掉的動作印出 <code>""</code>，最後是 <code>Press Space to start</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#resolveKeys"><code>resolveKeys()</code></a> <span>把演出的 <code>keys</code> 對照表疊在預設快速鍵上面，並把每個鍵解析好：這就是控台實際在用的對照表，從動作名稱對到一串解析過的鍵。</span></li><li><a href="#DEFAULT_KEYS"><code>DEFAULT_KEYS</code></a> <span>演出沒有挪動的時候，控台用的鍵盤快速鍵：一個凍結的物件，從動作名稱對到按鍵，<code>{ play: 'Space', next: 'ArrowRight', … }</code>。</span></li><li><a href="#KEY_ACTIONS"><code>KEY_ACTIONS</code></a> <span>控台的按鍵可以做的動作名稱，依序是：<code>play</code>、<code>next</code>、<code>prev</code>、<code>reset</code>、<code>perf</code>、<code>fullscreen</code>、<code>midi</code>、<code>cancel</code>、<code>curves</code>。</span></li><li><a href="#mountConsole"><code>mountConsole()</code></a> <span>把導演控台掛進一個元素：播放控制與 scrubber、圖層總覽、輸入、映射、參數推桿、訊號音量表，以及全螢幕的演出模式。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { keyLabel } from '@openav/console';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/console/src/keys.js#L89">packages/console/src/keys.js 第 89 行</a></p></article>
+<article class="ref" data-name="mountConsole" data-kind="function" data-pkg="@openav/console" data-cat="backstage"><header class="ref-head"><h3 id="mountConsole"><code>mountConsole()</code><a class="anchor" href="#mountConsole" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/console</span></span></header><pre class="ref-sig"><code>mountConsole(root, app, opts)</code></pre>
+<p class="ref-summary">把導演控台掛進一個元素：播放控制與 scrubber、圖層總覽、輸入、映射、參數推桿、訊號音量表，以及全螢幕的演出模式。</p>
+<div class="ref-body"><p>控台讀的是迴圈實際在跑的那些物件，自己什麼都不擁有。由上到下依序是：播放控制（播放、上一個與下一個場景、重設、時鐘）和一條 scrubber（每個場景一個區塊，場景有 cue 的話每個 cue 一個刻度、有 hold 的話尾端是虛線）。有總譜的話，Director 面板。<strong>Layers</strong> 總覽（L1 輸入、L2 映射、L3 世界、L4 輸出）。<strong>L1 · Input</strong>（MIDI 裝置、🎤 mic、🖐 hands、🕺 body、leap）。<strong>L2 · Mapping</strong>（路由清單，附靜音框與 ✕，還有 <strong>🎛 map knobs in order</strong>、⬇ export、⬆ import、clear）。<strong>L3 · Params</strong>（每個參數一支推桿，附清除覆寫的 ✕ 和 <em>learn</em> 標籤，黃色標籤代表被覆寫）。有聲音引擎的話是 <strong>L4 · sound</strong>。最後是 <strong>Signals</strong> 音量表和 MIDI 紀錄。每個面板的標題都可以收合它的區塊。</p><p>鍵盤，作用在整個視窗：<kbd>Space</kbd> 播放與暫停（在 hold 上則是放行）、<kbd>→</kbd> 和 <kbd>←</kbd> 下一個與上一個場景（在 hold 上，→ 是放行）、<kbd>R</kbd> 回到起點、<kbd>T</kbd> 演出模式（給表演者看的全螢幕提詞器：場景標題、備註與 acts、時鐘、下一個場景、HOLD 橫幅）、<kbd>F</kbd> 全螢幕、<kbd>M</kbd> 螢幕上的 MIDI 控制器面板（演出有的話）、<kbd>C</kbd> 打開與收起 Curves 面板、<kbd>Esc</kbd> 停止映射精靈，或離開鍵盤鋼琴的捕捉。在輸入欄位裡打字、按住不放的鍵，以及任何帶 ⌘、Ctrl 或 Alt 的組合都會被忽略。螢幕鋼琴捕捉鍵盤的時候，<strong>字母鍵</strong>（R、T、F、M、C）屬於鋼琴，Space、方向鍵和 Esc 則永遠有效。這些是預設值（<a href="#DEFAULT_KEYS"><code>DEFAULT_KEYS</code></a>）：<code>opts.keys</code> 可以把每個動作挪到別的鍵。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>每個畫面在 <code>stage.frame()</code> 之後呼叫 <code>desk.render(state)</code>（演出的迴圈會做）：控台只在你叫它的時候才重畫。<code>state</code> 是解析後的參數，也就是 <code>params.resolve(timeline.state())</code>。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>root</code></td><td><code>HTMLElement</code></td><td>要在裡面建出控台的元素。它會得到 <code>oav-console</code> 這個 class，控台的樣式也會一次加進 <code>&lt;head&gt;</code>。 </td></tr><tr><td><code>app</code></td><td><code>Object</code></td><td>控台要讀取的物件：<code>{ timeline, params, mapper, signals, stage }</code> 一定要有，<code>midi</code>、<code>controllers</code>、<code>keys</code>、<code>sound</code>、<code>audio</code>、<code>hands</code>、<code>pose</code>、<code>leap</code>、<code>chord</code>、<code>remote</code>、<code>drums</code>、<code>loop</code>、<code>osc</code>、<code>score</code>、<code>director</code> 是選填的。缺少的部分，它的區塊就會隱藏。<a href="../openav-show/#createShow"><code>createShow()</code></a> 傳的是 <code>show.app</code>。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><code>{ layers: false }</code> 和 <code>{ signals: false }</code> 會省略 Layers 和 Signals 面板。<code>{ learnOrder: ['hue', 'size'] }</code> 設定 <strong>🎛 map knobs in order</strong> 精靈的順序（預設是依宣告順序的參數，略過 hidden 的和 <code>wizard: false</code> 的）。<code>{ keys: { reset: 'F6', perf: 'F7' } }</code> 可以挪動鍵盤快速鍵（見 <a href="#resolveKeys"><code>resolveKeys()</code></a>），<code>{ keys: false }</code> 把它們全部關掉。<code>{ curves: false }</code> 會省略 Curves 面板，<code>{ curves: { open: true } }</code> 讓它一開始就是打開的。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ render(state), perf, director, curves, wizard, keys, dispose() }</code>：<code>render</code> 重畫控台，<code>perf</code> 是演出模式（<code>toggle()</code>、<code>active</code>、<code>render()</code>），<code>director</code> 是 Director 面板（或 <code>null</code>），<code>curves</code> 是 Curves 面板（<code>toggle()</code>、<code>open</code>、<code>info()</code>，給了 <code>{ curves: false }</code> 就是 <code>null</code>），<code>wizard</code> 是旋鈕映射精靈，<code>keys</code> 是目前生效的快速鍵（也就是 <a href="#resolveKeys"><code>resolveKeys()</code></a> 的回傳值），<code>dispose()</code> 會移除鍵盤處理並清空這個元素。</p></div><div class="ref-sec"><h4>注意</h4><ul><li><strong>Curves</strong> 面板把每個參數在整場演出裡的自動化曲線畫出來，連同段落、播放頭和覆寫。它一開始是收起來的，打開之前不花任何成本。沒有任何參數有自動化曲線的演出，就沒有這個面板。</li><li>鍵盤處理是掛在 <code>window</code> 上的，所以同一頁有兩個控台的話，兩個都會回應按鍵。<code>dispose()</code> 會移除它。演出模式的提詞器是加在 <code>document.body</code> 底下，不是 <code>root</code>。</li><li>碰一下推桿（或被映射的控制），那個參數就離開時間軸的掌控，直到你按下它的 ✕：有人抓住控制項的時候，樂譜讓路。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params, Loop } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+<span class="tk">import</span> { Timeline } <span class="tk">from</span> <span class="ts">'@openav/timeline'</span>;
+<span class="tk">import</span> { Stage } <span class="tk">from</span> <span class="ts">'@openav/stage'</span>;
+<span class="tk">import</span> { mountConsole } <span class="tk">from</span> <span class="ts">'@openav/console'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'hue'</span>, label: <span class="ts">'Hue'</span>, min: 0, max: 360, def: 200 }, { key: <span class="ts">'size'</span>, min: 0, max: 1, def: 0.3 }]);
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params });
+<span class="tk">const</span> timeline = <span class="tk">new</span> Timeline({ params, total: 60, automation: { hue: [[0, 200], [60, 320]] },
+  scenes: [{ id: <span class="ts">'dawn'</span>, t: 0, title: <span class="ts">'Dawn'</span> }, { id: <span class="ts">'noon'</span>, t: 30, title: <span class="ts">'Noon'</span> }] });
+<span class="tk">const</span> stage = <span class="tk">new</span> Stage({ container: document.createElement(<span class="ts">'div'</span>), params, signals });
+
+<span class="tk">const</span> desk = mountConsole(document.getElementById(<span class="ts">'app'</span>), { timeline, params, mapper, signals, stage });
+timeline.play();
+<span class="tk">new</span> Loop((dt) =&gt; {
+  timeline.advance(dt);
+  desk.render(params.resolve(timeline.state()));      <span class="tc">// once per frame</span>
+}).start();</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 控台出現在頁面上：一個時鐘在走的播放控制、一條有兩個場景區塊（Dawn、Noon）的 scrubber、圖層總覽，以及 Hue 和 Size 各一支推桿。Hue 推桿會跟著時間軸走，直到你去拖它。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+<span class="tk">import</span> { Timeline } <span class="tk">from</span> <span class="ts">'@openav/timeline'</span>;
+<span class="tk">import</span> { Stage } <span class="tk">from</span> <span class="ts">'@openav/stage'</span>;
+<span class="tk">import</span> { mountConsole } <span class="tk">from</span> <span class="ts">'@openav/console'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 200 }]);
+<span class="tk">const</span> timeline = <span class="tk">new</span> Timeline({ params, total: 30 });
+<span class="tk">const</span> app = { timeline, params, signals, mapper: <span class="tk">new</span> Mapper({ signals, params }), stage: <span class="tk">new</span> Stage({ container: document.createElement(<span class="ts">'div'</span>), params, signals }) };
+
+<span class="tk">const</span> desk = mountConsole(document.getElementById(<span class="ts">'app'</span>), app, { layers: <span class="tk">false</span>, signals: <span class="tk">false</span> });
+desk.render(params.resolve(timeline.state()));
+console.log(desk.perf.active, desk.perf.toggle(), desk.perf.active);    <span class="tc">// false true true: the T key, in code</span>
+desk.perf.toggle();                                                     <span class="tc">// back to the desk</span>
+desk.dispose();                                                         <span class="tc">// removes the key handler and empties the element</span>
+console.log(document.getElementById(<span class="ts">'app'</span>).children.length);            <span class="tc">// 0</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一個沒有 Layers 和 Signals 面板的控台：用程式打開演出模式，主控台印出 <code>false true true</code>，<code>dispose()</code> 把元素清空之後印出 <code>0</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="../openav-show/#createShow"><code>createShow()</code></a> <span>一個呼叫就替世界組好整場演出：訊號、參數、舞台、時間軸、映射、你開啟的模組、控台、後台資料和影格迴圈。</span></li><li><a href="../openav-timeline/#Timeline"><code>Timeline</code></a> <span>用關鍵影格回答「時間 t 的時候，每個參數是多少？」，並在外面包一層播放控制：播放、跳轉、場景、hold、循環、cue 和錄製。</span></li><li><a href="../openav-mapping/#Mapper"><code>Mapper</code></a> <span>把訊號接到參數：它手上有一份路由清單（輸入窗、曲線、平滑），每當訊號到來，就寫入對應的參數。</span></li><li><a href="../openav-mapping/#LearnWizard"><code>LearnWizard</code></a> <span>依序綁定一整串參數：先替第一個備好 learn，你轉一個旋鈕，它就綁上去，再備好下一個。skip、back、stop 可以操控它。</span></li><li><a href="../openav-score/#Director"><code>Director</code></a> <span>執行總譜的段落模組：每個模組進場一次、每個畫面更新、退場一次，觸發 cue，而且某個模組當掉時只關掉它，不會讓演出停下來。</span></li><li><a href="../openav-core/#Params"><code>Params</code></a> <span>世界所聽的那些值：一份宣告好的參數清單，每個參數每個畫面都解析成一個數字，除非有手、旋鈕或路由把它蓋掉。</span></li><li><a href="../openav-monitor/#MonitorFeed"><code>MonitorFeed</code></a> <span>把正在進行的演出的快照透過 WebSocket 串流到後台中繼站，每秒最多 <code>hz</code> 次，沒有中繼站的時候安靜地持續嘗試。</span></li><li><a href="#DEFAULT_KEYS"><code>DEFAULT_KEYS</code></a> <span>演出沒有挪動的時候，控台用的鍵盤快速鍵：一個凍結的物件，從動作名稱對到按鍵，<code>{ play: 'Space', next: 'ArrowRight', … }</code>。</span></li><li><a href="#resolveKeys"><code>resolveKeys()</code></a> <span>把演出的 <code>keys</code> 對照表疊在預設快速鍵上面，並把每個鍵解析好：這就是控台實際在用的對照表，從動作名稱對到一串解析過的鍵。</span></li><li><a href="#keyLabel"><code>keyLabel()</code></a> <span>提示上要替某個動作印什麼：它第一個鍵的標籤（<code>Space</code>、<code>R</code>、<code>→</code>、<code>Esc</code>），動作被關掉的話是空字串。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { mountConsole } from '@openav/console';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/console/index.js#L45">packages/console/index.js 第 45 行</a></p></article>
+<article class="ref" data-name="resolveKeys" data-kind="function" data-pkg="@openav/console" data-cat="backstage"><header class="ref-head"><h3 id="resolveKeys"><code>resolveKeys()</code><a class="anchor" href="#resolveKeys" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/console</span></span></header><pre class="ref-sig"><code>resolveKeys(keys)</code></pre>
+<p class="ref-summary">把演出的 <code>keys</code> 對照表疊在預設快速鍵上面，並把每個鍵解析好：這就是控台實際在用的對照表，從動作名稱對到一串解析過的鍵。</p>
+<div class="ref-body"><p>鍵寫成字串，可以比對打出來的字元，也可以比對實體按鍵。<code>'r'</code> 或 <code>'R'</code> 是字元（有沒有按 Shift 都算，除非寫法裡有 <code>Shift+</code>）。<code>'KeyR'</code> 是實體的 R 鍵，不管鍵盤配置在那個位置打出什麼字。<code>'Space'</code>、<code>'F6'</code>、<code>'Backquote'</code>、<code>'ArrowUp'</code>、<code>'Enter'</code> 是 <code>KeyboardEvent.code</code> 或按鍵名稱，大小寫不拘。修飾鍵寫在前面：<code>'Shift+T'</code>、<code>'Ctrl+R'</code>、<code>'Alt+…'</code>、<code>'Meta+…'</code>（也可以寫 <code>Control</code>、<code>Option</code>、<code>Cmd</code>、<code>Command</code>）。寫法裡沒有 Ctrl、Alt、Meta 的時候，這三個鍵不能被按著，所以 ⌘R 和 Ctrl+F 仍然歸瀏覽器。</p><p>動作名稱不在 <code>KEY_ACTIONS</code> 裡、<code>keys</code> 不是物件、鍵的寫法解析不了（清單裡有空字串、不認得的修飾鍵），它都會丟出 <code>Error</code>。<a href="#mountConsole"><code>mountConsole()</code></a> 和 <a href="../openav-show/#createShow"><code>createShow()</code></a> 一開始就會呼叫它，所以打錯字會在任何東西掛上去之前就把演出擋下來。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>keys</code></td><td><code>Object | false | null</code></td><td><code>{ 動作: '鍵' }</code>、<code>{ 動作: ['鍵', '鍵'] }</code> 或 <code>{ 動作: false }</code>，疊在 <a href="#DEFAULT_KEYS"><code>DEFAULT_KEYS</code></a> 上面。<code>false</code>、<code>null</code> 或 <code>''</code> 會關掉那個動作。什麼都不給（<code>undefined</code> 或 <code>null</code>）就是預設值。整個參數給 <code>false</code> 則關掉所有快速鍵。 <span class="ref-tag">可省略</span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> 一個凍結的物件，<a href="#KEY_ACTIONS"><code>KEY_ACTIONS</code></a> 的每個動作各有一項：一個凍結的陣列，內容是 <code>{ spec, key, shift, ctrl, alt, meta, typing, label }</code>，被關掉的動作是空陣列。<code>label</code> 是提示上要印的字（<code>ArrowRight</code> 印 <code>→</code>，<code>Escape</code> 印 <code>Esc</code>）。<code>typing</code> 為 true 表示螢幕鋼琴捕捉鍵盤的時候，這個鍵會被鋼琴拿走。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>螢幕鋼琴捕捉鍵盤的時候，不帶 Ctrl、Alt、Meta 的字母鍵（a 到 z，以及 <code>;</code>）不管你把哪個動作放上去都不作用，<code>Shift+T</code> 也一樣。<code>F6</code>、<code>Backquote</code> 這類鍵則照常有效。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { resolveKeys, keyLabel } <span class="tk">from</span> <span class="ts">'@openav/console'</span>;
+
+<span class="tc">// the piano owns the letters: move reset and perf off them, switch the MIDI panel key off</span>
+<span class="tk">const</span> keys = resolveKeys({ reset: <span class="ts">'F6'</span>, perf: [<span class="ts">'F7'</span>, <span class="ts">'Shift+T'</span>], midi: <span class="tk">false</span> });
+console.log(keyLabel(keys, <span class="ts">'play'</span>), keyLabel(keys, <span class="ts">'reset'</span>), keyLabel(keys, <span class="ts">'perf'</span>));
+console.log(keys.perf.map((k) =&gt; k.label).join(<span class="ts">' or '</span>), keys.midi.length);
+
+<span class="tk">try</span> { resolveKeys({ rewind: <span class="ts">'B'</span> }); } <span class="tk">catch</span> (e) { console.log(e.message); }</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>Space F6 F7</code>，接著是 <code>F7 or Shift+T 0</code>，最後是用了不是動作的名字時的錯誤：<code>unknown key action "rewind" (play, next, prev, reset, perf, fullscreen, midi, cancel, curves)</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#DEFAULT_KEYS"><code>DEFAULT_KEYS</code></a> <span>演出沒有挪動的時候，控台用的鍵盤快速鍵：一個凍結的物件，從動作名稱對到按鍵，<code>{ play: 'Space', next: 'ArrowRight', … }</code>。</span></li><li><a href="#KEY_ACTIONS"><code>KEY_ACTIONS</code></a> <span>控台的按鍵可以做的動作名稱，依序是：<code>play</code>、<code>next</code>、<code>prev</code>、<code>reset</code>、<code>perf</code>、<code>fullscreen</code>、<code>midi</code>、<code>cancel</code>、<code>curves</code>。</span></li><li><a href="#keyLabel"><code>keyLabel()</code></a> <span>提示上要替某個動作印什麼：它第一個鍵的標籤（<code>Space</code>、<code>R</code>、<code>→</code>、<code>Esc</code>），動作被關掉的話是空字串。</span></li><li><a href="#mountConsole"><code>mountConsole()</code></a> <span>把導演控台掛進一個元素：播放控制與 scrubber、圖層總覽、輸入、映射、參數推桿、訊號音量表，以及全螢幕的演出模式。</span></li><li><a href="../openav-show/#createShow"><code>createShow()</code></a> <span>一個呼叫就替世界組好整場演出：訊號、參數、舞台、時間軸、映射、你開啟的模組、控台、後台資料和影格迴圈。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { resolveKeys } from '@openav/console';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/console/src/keys.js#L63">packages/console/src/keys.js 第 63 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/console 的範例</h2>
+      
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>

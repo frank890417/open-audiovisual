@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/mapping｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/mapping 的 9 個公開名稱，附參數、範例與原始碼位置：LearnWizard、loadMapUrl()、MAP_FORMAT、MAP_MAX_BYTES、MAP_VERSION、Mapper、parseMap()、parseMapUrl()…">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-mapping/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-mapping/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-mapping/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-mapping/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/mapping｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/mapping 的 9 個公開名稱，附參數、範例與原始碼位置：LearnWizard、loadMapUrl()、MAP_FORMAT、MAP_MAX_BYTES、MAP_VERSION、Mapper、parseMap()、parseMapUrl()…">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-mapping/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/mapping｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/mapping 的 9 個公開名稱，附參數、範例與原始碼位置：LearnWizard、loadMapUrl()、MAP_FORMAT、MAP_MAX_BYTES、MAP_VERSION、Mapper、parseMap()、parseMapUrl()…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css">
+<script type="module" src="../../../../assets/search/search.js"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-mapping">
+<script defer src="../../../../assets/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-mapping/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-mapping/","name":"@openav/mapping｜套件參考｜open-audiovisual","description":"@openav/mapping 的 9 個公開名稱，附參數、範例與原始碼位置：LearnWizard、loadMapUrl()、MAP_FORMAT、MAP_MAX_BYTES、MAP_VERSION、Mapper、parseMap()、parseMapUrl()…","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/mapping","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["映射（@openav/mapping）"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-mapping/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-mapping/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/mapping","item":"https://openaudiovisual.com/zh/docs/reference/openav-mapping/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=109991e4">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=2dde44f2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-mapping/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-mapping/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/mapping</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-mapping"><a href="#cat-mapping"><span class="t">映射（@openav/mapping）</span></a>
+          <ol class="toc-secs">
+            <li><a href="#LearnWizard"><code>LearnWizard</code></a></li>
+            <li><a href="#loadMapUrl"><code>loadMapUrl()</code></a></li>
+            <li><a href="#MAP_FORMAT"><code>MAP_FORMAT</code></a></li>
+            <li><a href="#MAP_MAX_BYTES"><code>MAP_MAX_BYTES</code></a></li>
+            <li><a href="#MAP_VERSION"><code>MAP_VERSION</code></a></li>
+            <li><a href="#Mapper"><code>Mapper</code></a></li>
+            <li><a href="#parseMap"><code>parseMap()</code></a></li>
+            <li><a href="#parseMapUrl"><code>parseMapUrl()</code></a></li>
+            <li><a href="#serializeMap"><code>serializeMap()</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/mapping</h1>
+      <p class="docs-lede">@openav/mapping 的每一個公開名稱（9 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-mapping">手冊裡的 @openav/mapping →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-mapping" aria-labelledby="cat-mapping">
+<h2 id="cat-mapping">映射（@openav/mapping）<a class="anchor" href="#cat-mapping" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="LearnWizard" data-kind="class" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="LearnWizard"><code>LearnWizard</code><a class="anchor" href="#LearnWizard" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> LearnWizard({ mapper, keys, onChange = <span class="tk">null</span> })</code></pre>
+<p class="ref-summary">依序綁定一整串參數：先替第一個備好 learn，你轉一個旋鈕，它就綁上去，再備好下一個。skip、back、stop 可以操控它。</p>
+<div class="ref-body"><p>用 learn 標籤一個一個綁十二個參數，就是點十二次，還要猜十二次下一個該碰哪裡。精靈替你走完整份清單：<code>start()</code> 替 <code>keys[0]</code> 備好 learn，<code>wizard.current</code> 告訴你它在等哪個參數（「Turn a knob for: hue (1/12)」），你動一個控制項，它就綁上去，然後備好下一個。全部結束後，learn 會解除。主控台的 <strong>🎛 map knobs in order</strong> 按鈕就是這個類別。</p><p>它是建在映射上面的純邏輯，沒有自己的畫面。learn 只會新增路由，所以跑兩次精靈，是替參數多加一個控制項，不會弄丟第一個。它在跑的時候擁有 learn 模式：請每個畫面呼叫 <code>sync()</code>，這樣有人點了別的 learn 標籤，也不會讓它空等。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>mapper</code></td><td><code>Mapper</code></td><td>要透過它綁定的 <a href="#Mapper"><code>Mapper</code></a>。 </td></tr><tr><td><code>keys</code></td><td><code>Array&lt;String&gt; | Function</code></td><td>要綁定的參數 key，依序排列。也可以是回傳它們的函式（在 <code>start()</code> 執行時呼叫）。 </td></tr><tr><td><code>onChange</code></td><td><code>Function | null</code></td><td>只要橫幅會顯示的內容改變（目前的參數、位置、有沒有結束），就以這個精靈本身呼叫。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/wizard.js#L34"><code>total</code></a></td><td><span class="ref-tag">getter</span></td><td>這一輪總共有幾個參數。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/wizard.js#L36"><code>current</code></a></td><td><span class="ref-tag">getter</span></td><td>正在等待綁定的參數 key，精靈沒在跑的時候是 <code>null</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/wizard.js#L38"><code>start()</code></a></td><td><span class="ref-tag">method</span></td><td>讀取 keys、備好第一個然後開始。清單是空的就回傳 <code>false</code>，什麼也不做。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/wizard.js#L52"><code>skip()</code></a></td><td><span class="ref-tag">method</span></td><td>不綁目前的參數，改等下一個。略過最後一個就結束這一輪。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/wizard.js#L54"><code>back()</code></a></td><td><span class="ref-tag">method</span></td><td>回到上一個參數。它原有的路由保留，再轉旋鈕就多加一條。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/wizard.js#L59"><code>stop()</code></a></td><td><span class="ref-tag">method</span></td><td>現在就結束這一輪並解除 learn。<code>done</code> 維持 <code>false</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/wizard.js#L62"><code>sync()</code></a></td><td><span class="ref-tag">method</span></td><td>每個畫面呼叫：如果精靈在跑的時候 learn 模式被關掉或指到別處，它會重新替目前的參數備好。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>可以讀的欄位：<code>active</code>、<code>done</code>（這一輪走到了最後）、<code>index</code>、<code>total</code>、<code>order</code>，以及 <code>added</code>（<code>[{ key, source }]</code>，這一輪綁了什麼）。</li><li>精靈在跑的時候會包住映射的 <code>onLearn</code>，結束時再還給你，所以你自己的 <code>onLearn</code> 照樣會被呼叫。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper, LearnWizard } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">for</span> (<span class="tk">const</span> name <span class="tk">of</span> [<span class="ts">'knob/1'</span>, <span class="ts">'knob/2'</span>]) signals.define(name, { min: 0, max: 1 });
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 0 }, { key: <span class="ts">'size'</span>, min: 0, max: 1, def: 0.2 }]);
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params });
+<span class="tk">const</span> wizard = <span class="tk">new</span> LearnWizard({ mapper, keys: () =&gt; params.schema.map((p) =&gt; p.key) });
+
+wizard.start();
+console.log(<span class="ts">'waiting for'</span>, wizard.current);                       <span class="tc">// hue</span>
+<span class="tk">const</span> turn = (name) =&gt; { signals.<span class="tk">set</span>(name, 0); signals.<span class="tk">set</span>(name, 0.9); };   <span class="tc">// a knob that moves a lot</span>
+turn(<span class="ts">'knob/1'</span>); console.log(<span class="ts">'waiting for'</span>, wizard.current);       <span class="tc">// size</span>
+turn(<span class="ts">'knob/2'</span>); console.log(wizard.done, wizard.added);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>waiting for hue</code>、<code>waiting for size</code>，然後是 <code>true</code> 和兩個綁定 <code>[ { key: 'hue', source: 'knob/1' }, { key: 'size', source: 'knob/2' } ]</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#Mapper"><code>Mapper</code></a> <span>把訊號接到參數：它手上有一份路由清單（輸入窗、曲線、平滑），每當訊號到來，就寫入對應的參數。</span></li><li><a href="../openav-core/#Params"><code>Params</code></a> <span>世界所聽的那些值：一份宣告好的參數清單，每個參數每個畫面都解析成一個數字，除非有手、旋鈕或路由把它蓋掉。</span></li><li><a href="../openav-console/#mountConsole"><code>mountConsole()</code></a> <span>把導演控台掛進一個元素：播放控制與 scrubber、圖層總覽、輸入、映射、參數推桿、訊號音量表，以及全螢幕的演出模式。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { LearnWizard } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/wizard.js#L16">packages/mapping/wizard.js 第 16 行</a></p></article>
+<article class="ref" data-name="loadMapUrl" data-kind="function" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="loadMapUrl"><code>loadMapUrl()</code><a class="anchor" href="#loadMapUrl" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code><span class="tk">async</span> loadMapUrl(mapper, value, { base = (<span class="tk">typeof</span> location !== <span class="ts">'undefined'</span> ? location.href : <span class="tk">undefined</span>), fetchImpl = (<span class="tk">typeof</span> fetch !== <span class="ts">'undefined'</span> ? fetch : <span class="tk">null</span>), timeoutMs = 8000 } = {})</code></pre>
+<p class="ref-summary">從一個網址抓映射檔（<code>?map=</code> 呼叫的就是它）並放到映射上，絕不丟出例外，也不會卡住演出。</p>
+<div class="ref-body"><p>用 <code>credentials: 'omit'</code> 去抓這個網址，再把文字交給 <code>importMap()</code>。任何失敗（網址被拒絕、沒有 <code>fetch</code>、伺服器回 404、離線、擋住跨來源讀取的網站、逾時、檔案不是映射檔）都會寫進報告和 <code>mapper.report</code>，主控台會顯示出來，路由維持原樣。它是非同步的，所以 <code>createShow()</code> 不會等它，演出照常開始。</p><p>別的網站上的映射檔必須用 CORS 提供（<code>Access-Control-Allow-Origin: *</code>），raw GitHub 檔案和 gist 都可以。做演出的時候很少直接呼叫它：開頁面時加上 <code>?map=&lt;url&gt;</code>，或在 <code>createShow()</code> 傳 <code>map: 'maps/a.json'</code> 就行了。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>mapper</code></td><td><code>Mapper</code></td><td>要匯入的 <a href="#Mapper"><code>Mapper</code></a>。 </td></tr><tr><td><code>value</code></td><td><code>String</code></td><td>映射檔的網址，會先經過 <a href="#parseMapUrl"><code>parseMapUrl()</code></a> 檢查。 </td></tr><tr><td><code>base</code></td><td><code>String</code></td><td>相對網址據以解析的頁面網址。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>location.href</code></span></td></tr><tr><td><code>fetchImpl</code></td><td><code>Function</code></td><td>真正發出請求的函式。換掉它，就能在沒有網路的情況下測試。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>fetch</code></span></td></tr><tr><td><code>timeoutMs</code></td><td><code>Number</code></td><td>超過這麼多毫秒就放棄。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>8000</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Promise&lt;Object&gt;</code> 報告：<code>mapper.importMap()</code> 的回傳值（<code>source: 'url'</code>、<code>address</code>、<code>added</code>、<code>skipped</code> ……），或 <code>{ ok: false, source: 'url', address, error }</code>。同一份報告也存在 <code>mapper.report</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper, loadMapUrl } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+signals.define(<span class="ts">'audio/rms'</span>);
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'bloom'</span>, min: 0, max: 100, def: 0 }]);
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params, profile: <span class="ts">'garden'</span> });
+
+<span class="tk">const</span> file = { format: <span class="ts">'openav.map'</span>, version: 1, world: <span class="ts">'garden'</span>, routes: [{ signal: <span class="ts">'audio/rms'</span>, param: <span class="ts">'bloom'</span> }] };
+<span class="tk">const</span> fetchImpl = <span class="tk">async</span> () =&gt; ({ ok: <span class="tk">true</span>, status: 200, text: <span class="tk">async</span> () =&gt; JSON.stringify(file) });   <span class="tc">// no network needed</span>
+<span class="tk">const</span> report = <span class="tk">await</span> loadMapUrl(mapper, <span class="ts">'maps/stage-left.json'</span>, { base: <span class="ts">'https://openaudiovisual.com/x/'</span>, fetchImpl });
+console.log(report.ok, report.address, report.added);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 用一個代替網路的函式，主控台印出 <code>true https://openaudiovisual.com/x/maps/stage-left.json 1</code>：路由進來了。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper, loadMapUrl } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals: <span class="tk">new</span> Signals(), params: <span class="tk">new</span> Params([]) });
+<span class="tk">const</span> report = <span class="tk">await</span> loadMapUrl(mapper, <span class="ts">'http://example.com/map.json'</span>, { base: <span class="ts">'https://openaudiovisual.com/'</span> });
+console.log(report.ok, report.error);        <span class="tc">// false 'a map from another site must be served over https'</span>
+console.log(mapper.report === report);       <span class="tc">// true: the console would show it too</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 被拒絕的網址是一份報告，不是例外：主控台印出 <code>false a map from another site must be served over https</code>，然後是 <code>true</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#parseMapUrl"><code>parseMapUrl()</code></a> <span>判斷一個 <code>?map=</code> 的網址能不能去抓：同源的，或絕對的 https 網址，其他一律不行。</span></li><li><a href="#parseMap"><code>parseMap()</code></a> <span>讀取並整理一份映射檔（JSON 文字或已解析的值），不會動到任何映射，也絕不丟出例外。</span></li><li><a href="#Mapper"><code>Mapper</code></a> <span>把訊號接到參數：它手上有一份路由清單（輸入窗、曲線、平滑），每當訊號到來，就寫入對應的參數。</span></li><li><a href="../openav-show/#createShow"><code>createShow()</code></a> <span>一個呼叫就替世界組好整場演出：訊號、參數、舞台、時間軸、映射、你開啟的模組、控台、後台資料和影格迴圈。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { loadMapUrl } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L147">packages/mapping/index.js 第 147 行</a></p></article>
+<article class="ref" data-name="MAP_FORMAT" data-kind="constant" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="MAP_FORMAT"><code>MAP_FORMAT</code><a class="anchor" href="#MAP_FORMAT" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code>MAP_FORMAT = <span class="ts">"openav.map"</span></code></pre>
+<p class="ref-summary">文字 <code>"openav.map"</code>：每個映射檔裡 <code>format</code> 的值。格式不同的檔案會被拒絕。</p>
+<div class="ref-body"><p>映射檔是 JSON，裡面有 <code>"format": "openav.map"</code>、<code>version</code>、<code>world</code> 名稱和一份 <code>routes</code> 清單。<a href="#parseMap"><code>parseMap()</code></a> 會拒絕 <code>format</code> 不是這個字串的東西，所以不會誤把別的工具的 JSON 匯進來。唯一的例外是單純的陣列（<code>mapper.toJSON()</code> 回傳的那種），會被當成版本 0 來讀。</p></div>
+<div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#MAP_VERSION"><code>MAP_VERSION</code></a> <span>這個版本能讀也能寫的映射檔最新版本：1。版本更高的檔案會被拒絕並給出訊息。</span></li><li><a href="#MAP_MAX_BYTES"><code>MAP_MAX_BYTES</code></a> <span><code>parseMap()</code> 願意讀的映射文字長度上限：262144，也就是 256 KB。更長的文字不會解析，直接拒絕。</span></li><li><a href="#parseMap"><code>parseMap()</code></a> <span>讀取並整理一份映射檔（JSON 文字或已解析的值），不會動到任何映射，也絕不丟出例外。</span></li><li><a href="#serializeMap"><code>serializeMap()</code></a> <span>把一份路由清單做成可攜的映射檔物件：<code>{ format, version, world, exported, routes }</code>。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { MAP_FORMAT } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L59">packages/mapping/index.js 第 59 行</a></p></article>
+<article class="ref" data-name="MAP_MAX_BYTES" data-kind="constant" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="MAP_MAX_BYTES"><code>MAP_MAX_BYTES</code><a class="anchor" href="#MAP_MAX_BYTES" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code>MAP_MAX_BYTES = 262144</code></pre>
+<p class="ref-summary"><code>parseMap()</code> 願意讀的映射文字長度上限：262144，也就是 256 KB。更長的文字不會解析，直接拒絕。</p>
+<div class="ref-body"><p>這個上限是拿文字的長度（字元數）來比，在任何解析之前就比，所以很大的檔案不會讓頁面卡住。路由超過 500 條的映射檔也會被拒絕，不管大小。</p></div>
+<div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#parseMap"><code>parseMap()</code></a> <span>讀取並整理一份映射檔（JSON 文字或已解析的值），不會動到任何映射，也絕不丟出例外。</span></li><li><a href="#MAP_FORMAT"><code>MAP_FORMAT</code></a> <span>文字 <code>"openav.map"</code>：每個映射檔裡 <code>format</code> 的值。格式不同的檔案會被拒絕。</span></li><li><a href="#MAP_VERSION"><code>MAP_VERSION</code></a> <span>這個版本能讀也能寫的映射檔最新版本：1。版本更高的檔案會被拒絕並給出訊息。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { MAP_MAX_BYTES } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L61">packages/mapping/index.js 第 61 行</a></p></article>
+<article class="ref" data-name="MAP_VERSION" data-kind="constant" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="MAP_VERSION"><code>MAP_VERSION</code><a class="anchor" href="#MAP_VERSION" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code>MAP_VERSION = 1</code></pre>
+<p class="ref-summary">這個版本能讀也能寫的映射檔最新版本：1。版本更高的檔案會被拒絕並給出訊息。</p>
+<div class="ref-body"><p><a href="#serializeMap"><code>serializeMap()</code></a> 寫入這個數字，<a href="#parseMap"><code>parseMap()</code></a> 接受從 1 到它之間的任何版本。更新的檔案會得到這句訊息：<code>this build of OAV reads up to version 1. Update OAV or re-export it.</code> 沒有合法 <code>version</code> 的檔案也會被拒絕。只有單純的路由陣列會被當成版本 0。</p></div>
+<div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#MAP_FORMAT"><code>MAP_FORMAT</code></a> <span>文字 <code>"openav.map"</code>：每個映射檔裡 <code>format</code> 的值。格式不同的檔案會被拒絕。</span></li><li><a href="#MAP_MAX_BYTES"><code>MAP_MAX_BYTES</code></a> <span><code>parseMap()</code> 願意讀的映射文字長度上限：262144，也就是 256 KB。更長的文字不會解析，直接拒絕。</span></li><li><a href="#parseMap"><code>parseMap()</code></a> <span>讀取並整理一份映射檔（JSON 文字或已解析的值），不會動到任何映射，也絕不丟出例外。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { MAP_VERSION } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L60">packages/mapping/index.js 第 60 行</a></p></article>
+<article class="ref" data-name="Mapper" data-kind="class" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="Mapper"><code>Mapper</code><a class="anchor" href="#Mapper" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="用 new 建立。">類別</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> Mapper({ signals, params, profile = <span class="ts">'default'</span>, onChange = <span class="tk">null</span>, onLearn = <span class="tk">null</span>, base = <span class="tk">null</span>, writes = <span class="ts">'hold'</span> })</code></pre>
+<p class="ref-summary">把訊號接到參數：它手上有一份路由清單（輸入窗、曲線、平滑），每當訊號到來，就寫入對應的參數。</p>
+<div class="ref-body"><p>映射是唯一把訊號接到參數的元件，它知道的一切就是一份<strong>路由</strong>清單，每條路由是個普通物件。<code>mapper.addRoute({ source: 'midi/cc/74', target: 'bloom' })</code> 讓參數 <code>bloom</code> 跟著訊號 <code>midi/cc/74</code> 走。一個訊號可以驅動好幾個參數，一個參數也可以聽好幾個訊號（最後寫入的算數），learn 只會新增路由，不會取代。在演出裡，<a href="../openav-show/#createShow"><code>createShow()</code></a> 會建好一個，載入存起來的路由（或加入你在 <code>routes</code> 宣告的），用 <code>show.mapper</code> 回傳。</p><p>一條路由只需要 <code>source</code> 和 <code>target</code>，其餘由 <code>addRoute()</code> 補上，並回傳存下來的路由：</p><div class="term" data-lang="text"><div class="term-bar"><span>text</span></div><pre><code class="language-text">source, target      the signal name and the param key (required)
+inMin, inMax        0, 1   the part of the signal that counts; outside it is clamped
+outMin, outMax      the param's min and max AT THE MOMENT THE ROUTE IS ADDED (0 and 1 if the param does not exist yet); for a trim route: minus and plus half the param's range
+curve               'linear' | 'exp' (x squared) | 'log' (square root) | 'smooth' (smoothstep); an unknown name is linear
+invert              false   flip the value (1 - x) before the curve
+smooth              0       glide time in seconds; 0 = instant
+mode                absent = 'override'; 'trim' adds to the timeline; 'pickup' takes over only once the knob meets the value
+release             absent or 0 = never; seconds of stillness after which the route lets go
+enabled             absent = on; false mutes the route
+id                  assigned; used by removeRoute()</code></pre></div><p>訊號到來的時候，每一條啟用中、<code>source</code> 相符的路由會依序做五件事：取<strong>輸入窗</strong>（<code>(value - inMin) / (inMax - inMin)</code>，限制在 0..1）、需要的話<strong>反轉</strong>、套用<strong>曲線</strong>、<strong>縮放</strong>到 <code>outMin</code>..<code>outMax</code>、然後<strong>寫入</strong>。<code>smooth: 0</code> 時參數立刻被覆寫。<code>smooth &gt; 0</code> 時，結果變成一個目標值，由 <code>update(dt)</code> 慢慢滑過去：經過 <code>smooth</code> 秒，參數走完大約 63% 的距離。如果目標是脈衝參數，路由改成觸發它：脈衝訊號每來一次就觸發，連續訊號則是往上越過 0.5 的那一刻觸發。</p><p>有三個選填的路由欄位，決定旋鈕碰上時間軸的時候誰說了算。<code>mode: 'trim'</code>：路由的輸出是一個<em>偏移量</em>，加在時間軸的值上面，所以時間軸在底下照樣往前走，旋鈕只是微調，同一個參數上的兩條 trim 路由會相加。<code>mode: 'pickup'</code>：跟預設一樣，但旋鈕要先<em>碰到</em>參數現在的值（離得不到路由輸出範圍的 2%，或兩次讀數之間越過了它），路由才開始寫入，所以參數不會跳。<code>release: 4</code>，任何模式都能用：訊號靜止 4 秒之後路由就放手，時間軸把參數接回去（<code>smooth: 0</code> 是當場放手，否則用大約三倍 <code>smooth</code> 的時間淡回去，trim 是把偏移淡到 0），之後要訊號真的動了才會再接管。<code>mode</code> 和 <code>release</code> 對脈衝參數不起作用。</p><p><strong>Learn</strong> 是通用版的 MIDI-learn：呼叫 <code>mapper.learn('bloom')</code>，然後動一個東西。第一個移動超過其宣告範圍 5% 的訊號（旋鈕、手、手機傾斜），或第一個觸發的脈衝（按鍵、打擊墊），就會成為一條使用預設值的新路由的來源。再呼叫一次 <code>learn('bloom')</code> 就取消。因為任何脈衝都會立刻被綁定，learn 之前請先把鼓機停掉。</p></div>
+<div class="callout callout-tip"><p class="callout-title">呼叫之前</p><p>先建好訊號和參數，再建映射。平滑的路由（<code>smooth &gt; 0</code>）只會在 <code>update(dt)</code> 裡寫入參數，trim 路由在那裡跟著時間軸走，<code>release</code> 也是在那裡計時，所以每個畫面都要呼叫 <code>mapper.update(dt)</code>（<code>createShow()</code> 會做）。<code>trim</code> 和 <code>pickup</code> 需要 <code>base</code> 才知道時間軸的值。</p></div><div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>signals</code></td><td><code>Signals</code></td><td>要監聽的 <a href="../openav-core/#Signals"><code>Signals</code></a> 登錄表。映射一建立就訂閱所有訊號，所以路由一加進去就生效。 </td></tr><tr><td><code>params</code></td><td><code>Params</code></td><td>要寫入的 <a href="../openav-core/#Params"><code>Params</code></a>。路由會把目標參數寫成覆寫值。 </td></tr><tr><td><code>profile</code></td><td><code>String</code></td><td>這個映射在 <code>localStorage</code> 儲存路由時用的名字（<code>openav.map.&lt;profile&gt;</code>），也是匯出的映射檔裡的 <code>world</code> 名稱。<code>createShow()</code> 用的是世界的名字。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>'default'</code></span></td></tr><tr><td><code>onChange</code></td><td><code>Function | null</code></td><td>路由改變或匯入報告改變的時候呼叫，不帶參數（讓介面重畫用）。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>onLearn</code></td><td><code>Function | null</code></td><td>learn 模式綁定了一個訊號的時候，以 <code>onLearn(route, signalName)</code> 呼叫。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>base</code></td><td><code>Function | null</code></td><td>一個回傳時間軸「此刻」的值 <code>{ key: value }</code> 的函式，通常是 <code>() =&gt; timeline.state()</code>。<code>trim</code> 路由疊在它上面，<code>pickup</code> 路由跟它比較，滑行也從它起跳。沒給的話，就拿參數的 <code>def</code> 當成時間軸的值。它是個普通屬性，之後再設定 <code>mapper.base</code> 也可以。<code>createShow()</code> 會替你傳。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>writes</code></td><td><code>String</code></td><td>一隻手和一條路由碰到同一個參數時誰說了算（<a href="https://openaudiovisual.com/zh/docs/mapping/#mapping-who-holds-a-value" rel="noopener">誰握著一個值</a>）。<code>'hold'</code>：✕、滑桿或 <code>params.override()</code> 之後，這個參數上的每條路由都放手，要等來源改變（超過輸入窗的 0.1%）才再接管，重送同一個讀數不算，別人的任何寫入都會讓滑行停下，寫同一個數字也一樣。<code>'legacy'</code>：0.10.0 的做法，下一個讀數就把參數拿回去，會警告一次，已不建議使用。其他值會丟出錯誤。存在 <code>mapper.writes</code>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>'hold'</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>成員</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th></th><th>說明</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L199"><code>addRoute(r)</code></a></td><td><span class="ref-tag">method</span></td><td>加入一條路由並回傳，預設值補齊、<code>id</code> 也指定好了。<code>outMin</code> 和 <code>outMax</code> 預設是參數「此刻」的範圍。<code>trim</code> 路由的預設則是那個範圍的正負一半（旋鈕在中間等於不動）。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L214"><code>removeRoute(id)</code></a></td><td><span class="ref-tag">method</span></td><td>移除這個 <code>id</code> 的路由。還握著參數的 trim 路由，會馬上把它的偏移收掉。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L221"><code>routesFor(target)</code></a></td><td><span class="ref-tag">method</span></td><td>寫入這個參數的所有路由。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L224"><code>learn(target)</code></a></td><td><span class="ref-tag">method</span></td><td>切換某個參數的 learn 模式：下一個移動的訊號（或下一個脈衝）會成為指向它的新路由。<code>mapper.learnTarget</code> 是目前備好的 key，沒有就是 <code>null</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L421"><code>update(dt)</code></a></td><td><span class="ref-tag">method</span></td><td>每個畫面呼叫一次，傳入經過的秒數：讓平滑的路由往它們的目標靠近一點，讓 trim 路由跟著時間軸走，並讓過了 <code>release</code> 時間的路由放手。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L459"><code>toJSON()</code></a></td><td><span class="ref-tag">method</span></td><td>把路由變成單純的陣列（不含名字以 <code>_</code> 開頭的內部欄位），可以直接 <code>JSON.stringify</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L460"><code>fromJSON(arr)</code></a></td><td><span class="ref-tag">method</span></td><td>用這個陣列（<code>toJSON()</code> 回傳的格式）取代所有路由。不會補預設值，要匯入檔案請用 <code>importMap()</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L468"><code>exportMap({ world = this.profile, now } = {})</code></a></td><td><span class="ref-tag">method</span></td><td>目前路由的可攜映射檔：<code>{ format, version, world, exported, routes }</code>。<code>world</code> 預設是 profile 的名字。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L476"><code>importMap(input, { mode = 'replace', source = 'file', address = '', name = '' } = {})</code></a></td><td><span class="ref-tag">method</span></td><td>把映射檔放到這個映射上：可以是 JSON 文字或已經解析好的值，<code>mode</code> 是 <code>'replace'</code>（預設）或 <code>'add'</code>。參數不存在、或這場演出產生不出來的訊號，對應的路由會被略過並列出來。讀不了的檔案不會改動任何東西。回傳報告（也存在 <code>mapper.report</code>），並立刻儲存。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L507"><code>clear()</code></a></td><td><span class="ref-tag">method</span></td><td>移除所有路由，而且忘掉它們：存起來的 profile 也會清空。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L510"><code>setReport(rep)</code></a></td><td><span class="ref-tag">method</span></td><td>記住最近一次匯入的結果並通知介面（<code>onChange</code>）。失敗會出現在這裡，不會變成例外。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L512"><code>save()</code></a></td><td><span class="ref-tag">method</span></td><td>把路由存到 <code>localStorage</code> 的 <code>openav.map.&lt;profile&gt;</code>。每次存取都有包起來，儲存被封鎖時就默默不存。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L513"><code>load()</code></a></td><td><span class="ref-tag">method</span></td><td>載入存起來的路由，找到東西就回傳 <code>true</code>。</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L524"><code>dispose()</code></a></td><td><span class="ref-tag">method</span></td><td>停止監聽訊號。</td></tr></tbody></table></div></div><div class="ref-sec"><h4>注意</h4><ul><li>路由把參數寫成<strong>覆寫值</strong>，沒有 <code>release</code> 的話覆寫是黏住的：映射的訊號一動，時間軸就不再驅動那個參數，直到你呼叫 <code>params.clearOverride(key)</code>（控台上的 ✕）。trim 路由也是覆寫：它寫進去的是時間軸的值加上偏移。</li><li>平滑的路由只在滑行的時候寫入，滑到了就停筆。所以 <code>clearOverride</code> 之後，或你拖動滑桿之後，參數就留在你手上：映射會發現它寫的覆寫被別人改過（它留著自己上一筆寫入的 <a href="../openav-core/#Params"><code>params.holder()</code></a> 紀錄，所以手寫了同一個數字也認得出來），這個參數上的每條路由都放手，直到訊號<em>改變</em>。再送一次同一個讀數（relay 每秒替手機的控制項做一次）不算改變。手握著參數的時候才加進來的路由，從第二個讀數起才接管。靜音的路由（<code>enabled = false</code>）什麼都不寫，參數維持原本的值。靜音的 trim 會把偏移還回去。</li><li>在 <code>createShow()</code> 裡，路由加進去的時間比聲音引擎登記 <code>sound/*</code> 參數還早，所以接到 <code>sound/cutoff</code> 的路由要明確寫上 <code>outMin: 100, outMax: 8000</code>。</li><li>更多內容與存檔規則：<a href="https://openaudiovisual.com/zh/docs/mapping/" rel="noopener">映射</a>。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'bloom'</span>, min: 0, max: 100, def: 10 }]);
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params });
+
+mapper.addRoute({ source: <span class="ts">'midi/cc/74'</span>, target: <span class="ts">'bloom'</span>, curve: <span class="ts">'exp'</span> });
+signals.<span class="tk">set</span>(<span class="ts">'midi/cc/74'</span>, 0.5);
+console.log(params.resolve().bloom);   <span class="tc">// 25: 0.5 through the exp curve is 0.25 of the range 0..100</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>25</code>：旋鈕在一半，<code>exp</code> 曲線把它平方成 0.25，也就是 0..100 的四分之一。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 0 }]);
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params });
+
+mapper.addRoute({ source: <span class="ts">'audio/rms'</span>, target: <span class="ts">'hue'</span>, inMax: 0.3, smooth: 0.5 });
+signals.<span class="tk">set</span>(<span class="ts">'audio/rms'</span>, 0.3);                       <span class="tc">// a voice at 0.3 is the whole range</span>
+console.log(params.resolve().hue);                   <span class="tc">// 0: nothing moved yet</span>
+mapper.update(0.5);                                  <span class="tc">// half a second = one time constant</span>
+console.log(params.resolve().hue.toFixed(1));        <span class="tc">// 227.6: about 63% of 360</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 平滑的路由只會在 <code>update(dt)</code> 裡動：主控台先印出 <code>0</code>，半秒之後印出 <code>227.6</code>（走了 360 的 63%）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'bloom'</span>, min: 0, max: 100, def: 10 }]);
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params, onLearn: (route, name) =&gt; console.log(<span class="ts">'bound'</span>, name) });
+
+signals.define(<span class="ts">'knob/a'</span>);
+signals.<span class="tk">set</span>(<span class="ts">'knob/a'</span>, 0.5);
+mapper.learn(<span class="ts">'bloom'</span>);                  <span class="tc">// arm learn for the param</span>
+signals.<span class="tk">set</span>(<span class="ts">'knob/a'</span>, 0.51);            <span class="tc">// moved 1%: not enough</span>
+signals.<span class="tk">set</span>(<span class="ts">'knob/a'</span>, 0.8);             <span class="tc">// moved 30%: bound</span>
+console.log(mapper.routesFor(<span class="ts">'bloom'</span>).map((r) =&gt; r.source), mapper.learnTarget);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> learn 會等到真正的移動：主控台印出 <code>bound knob/a</code>，然後是 <code>[ 'knob/a' ] null</code>（綁定一個訊號之後，learn 會自己解除）。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">function</span> rig(profile) {
+  <span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+  signals.define(<span class="ts">'audio/rms'</span>);
+  <span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'bloom'</span>, min: 0, max: 100, def: 0 }]);
+  <span class="tk">return</span> { signals, params, mapper: <span class="tk">new</span> Mapper({ signals, params, profile }) };
+}
+<span class="tk">const</span> a = rig(<span class="ts">'garden'</span>);
+a.mapper.addRoute({ source: <span class="ts">'audio/rms'</span>, target: <span class="ts">'bloom'</span>, curve: <span class="ts">'log'</span>, inMax: 0.3 });
+<span class="tk">const</span> file = a.mapper.exportMap();                    <span class="tc">// the portable file</span>
+<span class="tk">const</span> report = rig(<span class="ts">'garden'</span>).mapper.importMap(file);  <span class="tc">// on another machine or in another page</span>
+console.log(file.format, file.version, report.ok, report.added, report.skipped);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一份接線可以變成檔案帶著走：主控台印出 <code>openav.map 1 true 1 []</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Timeline } <span class="tk">from</span> <span class="ts">'@openav/timeline'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 0 }]);
+<span class="tk">const</span> timeline = <span class="tk">new</span> Timeline({ params, total: 60, automation: { hue: [[0, 100], [60, 220]] } });   <span class="tc">// 2 more every second</span>
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params, base: () =&gt; timeline.state() });
+<span class="tk">const</span> hue = () =&gt; params.resolve(timeline.state()).hue;
+
+<span class="tc">// trim: the knob adds up to 30 either way to the timeline's value, and lets go after 2 s of stillness</span>
+mapper.addRoute({ source: <span class="ts">'midi/cc/74'</span>, target: <span class="ts">'hue'</span>, mode: <span class="ts">'trim'</span>, outMin: -30, outMax: 30, release: 2 });
+timeline.play();
+signals.<span class="tk">set</span>(<span class="ts">'midi/cc/74'</span>, 1);                                   <span class="tc">// the knob fully right: +30</span>
+<span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 2; i++) { timeline.advance(0.5); mapper.update(0.5); }
+console.log(timeline.t, hue());                                 <span class="tc">// the timeline says 102, the knob adds 30</span>
+<span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 4; i++) { timeline.advance(0.5); mapper.update(0.5); }
+console.log(timeline.t, hue(), Object.keys(params.overrides).length);</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 旋鈕是疊在曲線上面，不是取代它：主控台印出 <code>1 132</code>（時間軸的 102 加上 30），接著是 <code>3 106 0</code>：旋鈕靜止了 2 秒，路由放手，參數又回到時間軸手上，沒有留下任何覆寫。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="../openav-core/#Signals"><code>Signals</code></a> <span>所有輸入都寫進去、其他東西都從這裡讀的登錄表：一個個有名字的值，不是持續的數值（continuous），就是一次性的事件（pulse）。</span></li><li><a href="../openav-core/#Params"><code>Params</code></a> <span>世界所聽的那些值：一份宣告好的參數清單，每個參數每個畫面都解析成一個數字，除非有手、旋鈕或路由把它蓋掉。</span></li><li><a href="../openav-timeline/#Timeline"><code>Timeline</code></a> <span>用關鍵影格回答「時間 t 的時候，每個參數是多少？」，並在外面包一層播放控制：播放、跳轉、場景、hold、循環、cue 和錄製。</span></li><li><a href="#LearnWizard"><code>LearnWizard</code></a> <span>依序綁定一整串參數：先替第一個備好 learn，你轉一個旋鈕，它就綁上去，再備好下一個。skip、back、stop 可以操控它。</span></li><li><a href="#parseMap"><code>parseMap()</code></a> <span>讀取並整理一份映射檔（JSON 文字或已解析的值），不會動到任何映射，也絕不丟出例外。</span></li><li><a href="#serializeMap"><code>serializeMap()</code></a> <span>把一份路由清單做成可攜的映射檔物件：<code>{ format, version, world, exported, routes }</code>。</span></li><li><a href="#loadMapUrl"><code>loadMapUrl()</code></a> <span>從一個網址抓映射檔（<code>?map=</code> 呼叫的就是它）並放到映射上，絕不丟出例外，也不會卡住演出。</span></li><li><a href="../openav-show/#createShow"><code>createShow()</code></a> <span>一個呼叫就替世界組好整場演出：訊號、參數、舞台、時間軸、映射、你開啟的模組、控台、後台資料和影格迴圈。</span></li><li><a href="../openav-chop/#approach"><code>approach()</code></a> <span>一階低通跟隨的一步：把 <code>current</code> 往 <code>target</code> 推近，經過 <code>seconds</code> 秒走完 63% 的差距。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { Mapper } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L167">packages/mapping/index.js 第 167 行</a></p></article>
+<article class="ref" data-name="parseMap" data-kind="function" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="parseMap"><code>parseMap()</code><a class="anchor" href="#parseMap" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code>parseMap(input)</code></pre>
+<p class="ref-summary">讀取並整理一份映射檔（JSON 文字或已解析的值），不會動到任何映射，也絕不丟出例外。</p>
+<div class="ref-body"><p>用它在匯入之前檢查檔案，或看看檔案裡有什麼。下列情形它會用白話的 <code>error</code> 拒絕：文字不是 JSON、文字比 <a href="#MAP_MAX_BYTES"><code>MAP_MAX_BYTES</code></a> 長、物件的 <code>format</code> 不是 <a href="#MAP_FORMAT"><code>MAP_FORMAT</code></a>、<code>version</code> 缺少或比較新、沒有 <code>routes</code> 清單，以及超過 500 條路由。</p><p>接受的內容都會被整理過：沒有字串 <code>signal</code> 和 <code>param</code> 的路由會被丟掉（並算進 <code>dropped</code>），不認得的欄位會消失，數字必須有限，不認得的 <code>curve</code> 變成 <code>'linear'</code>，<code>smooth</code> 限制在 0 到 60 秒，只有 <code>invert: true</code> 才會反轉。路由除非寫了 <code>enabled: false</code>，否則是開著的。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>input</code></td><td><code>String | Object | Array</code></td><td>映射檔的 JSON 文字、已經解析好的映射物件，或單純的路由陣列（版本 0）。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ ok: true, version, world, routes, dropped }</code> 或 <code>{ ok: false, error }</code>。每條路由是 <code>{ signal, param, curve, inMin, inMax, outMin?, outMax?, smooth, invert, enabled }</code>。<code>dropped</code> 是不算路由而被丟掉的項目數。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { parseMap } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> good = parseMap(<span class="ts">'{"format":"openav.map","version":1,"routes":[{"signal":"audio/rms","param":"bloom","curve":"wobble"},{"signal":7}]}'</span>);
+console.log(good.ok, good.routes[0].curve, good.dropped);   <span class="tc">// true linear 1</span>
+console.log(parseMap(<span class="ts">'not json'</span>));                          <span class="tc">// { ok: false, error: 'not valid JSON' }</span>
+console.log(parseMap(<span class="ts">'{"format":"other","version":1}'</span>));   <span class="tc">// refused: not an OAV map</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出 <code>true linear 1</code>（不認得的曲線變成 linear，壞掉的路由被丟掉），然後是兩個被拒絕的情形與原因。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#serializeMap"><code>serializeMap()</code></a> <span>把一份路由清單做成可攜的映射檔物件：<code>{ format, version, world, exported, routes }</code>。</span></li><li><a href="#Mapper"><code>Mapper</code></a> <span>把訊號接到參數：它手上有一份路由清單（輸入窗、曲線、平滑），每當訊號到來，就寫入對應的參數。</span></li><li><a href="#MAP_FORMAT"><code>MAP_FORMAT</code></a> <span>文字 <code>"openav.map"</code>：每個映射檔裡 <code>format</code> 的值。格式不同的檔案會被拒絕。</span></li><li><a href="#MAP_VERSION"><code>MAP_VERSION</code></a> <span>這個版本能讀也能寫的映射檔最新版本：1。版本更高的檔案會被拒絕並給出訊息。</span></li><li><a href="#MAP_MAX_BYTES"><code>MAP_MAX_BYTES</code></a> <span><code>parseMap()</code> 願意讀的映射文字長度上限：262144，也就是 256 KB。更長的文字不會解析，直接拒絕。</span></li><li><a href="#loadMapUrl"><code>loadMapUrl()</code></a> <span>從一個網址抓映射檔（<code>?map=</code> 呼叫的就是它）並放到映射上，絕不丟出例外，也不會卡住演出。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { parseMap } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L92">packages/mapping/index.js 第 92 行</a></p></article>
+<article class="ref" data-name="parseMapUrl" data-kind="function" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="parseMapUrl"><code>parseMapUrl()</code><a class="anchor" href="#parseMapUrl" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code>parseMapUrl(value, base)</code></pre>
+<p class="ref-summary">判斷一個 <code>?map=</code> 的網址能不能去抓：同源的，或絕對的 https 網址，其他一律不行。</p>
+<div class="ref-body"><p>網址列上指定的映射檔是別人的資料，所以規則很嚴。接受：跟 <code>base</code> 同源的網址（任何通訊協定，所以從 <code>http://localhost</code> 提供的頁面用 <code>http://localhost</code> 也行），或絕對的 <code>https:</code> 網址。拒絕：空網址、超過 2048 個字元、不是網址、帶有帳號或密碼、指向別的主機的 <code>http:</code>，以及 <code>data:</code>、<code>javascript:</code>、<code>file:</code>、<code>blob:</code> 和其他所有通訊協定。<a href="#loadMapUrl"><code>loadMapUrl()</code></a> 在抓任何東西之前都會先跑這個檢查。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>String</code></td><td>輸入的網址：絕對網址，或相對於 <code>base</code> 的網址。 </td></tr><tr><td><code>base</code></td><td><code>String</code></td><td>相對網址據以解析、「同源」據以判斷的頁面網址。通常是 <code>location.href</code>。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ ok: true, url }</code>（解析後的網址），或 <code>{ ok: false, error }</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { parseMapUrl } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> base = <span class="ts">'https://openaudiovisual.com/examples/01-hello-particles/'</span>;
+console.log(parseMapUrl(<span class="ts">'maps/stage-left.json'</span>, base));            <span class="tc">// ok: same origin, resolved</span>
+console.log(parseMapUrl(<span class="ts">'https://example.com/my-map.json'</span>, base));  <span class="tc">// ok: https</span>
+console.log(parseMapUrl(<span class="ts">'http://example.com/my-map.json'</span>, base));   <span class="tc">// refused: http to another site</span>
+console.log(parseMapUrl(<span class="ts">'javascript:alert(1)'</span>, base));              <span class="tc">// refused: not http or https</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台印出兩個接受的結果（第一個是完整解析後的網址 <code>https://openaudiovisual.com/examples/01-hello-particles/maps/stage-left.json</code>）和兩個被拒絕的情形與原因。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#loadMapUrl"><code>loadMapUrl()</code></a> <span>從一個網址抓映射檔（<code>?map=</code> 呼叫的就是它）並放到映射上，絕不丟出例外，也不會卡住演出。</span></li><li><a href="#parseMap"><code>parseMap()</code></a> <span>讀取並整理一份映射檔（JSON 文字或已解析的值），不會動到任何映射，也絕不丟出例外。</span></li><li><a href="#Mapper"><code>Mapper</code></a> <span>把訊號接到參數：它手上有一份路由清單（輸入窗、曲線、平滑），每當訊號到來，就寫入對應的參數。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { parseMapUrl } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L130">packages/mapping/index.js 第 130 行</a></p></article>
+<article class="ref" data-name="serializeMap" data-kind="function" data-pkg="@openav/mapping" data-cat="mapping"><header class="ref-head"><h3 id="serializeMap"><code>serializeMap()</code><a class="anchor" href="#serializeMap" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/mapping</span></span></header><pre class="ref-sig"><code>serializeMap(routes, { world = <span class="ts">'default'</span>, now = <span class="tk">new</span> Date() } = {})</code></pre>
+<p class="ref-summary">把一份路由清單做成可攜的映射檔物件：<code>{ format, version, world, exported, routes }</code>。</p>
+<div class="ref-body"><p>映射檔裡的路由是用<strong>訊號</strong>和<strong>參數</strong>的名字來指，不用 id，所以檔案可以在不同世界之間搬運。<code>mapper.exportMap()</code> 會替你呼叫它。自己手寫路由、或想要固定日期時，才需要直接用 <code>serializeMap()</code>。沒寫的 <code>inMin</code>/<code>inMax</code> 會變成 0 和 1，沒寫的 <code>curve</code> 是 <code>'linear'</code>，沒有 <code>outMin</code>/<code>outMax</code> 的話輸出範圍是 0..1。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>routes</code></td><td><code>Array</code></td><td>映射本身格式的路由（<code>mapper.toJSON()</code> 回傳的那種：<code>source</code>、<code>target</code>、<code>inMin</code>、<code>outMax</code> ……）。 </td></tr><tr><td><code>world</code></td><td><code>String</code></td><td>寫進檔案的世界名稱。匯入到別的世界時，輸出範圍會被丟掉。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>'default'</code></span></td></tr><tr><td><code>now</code></td><td><code>Date | String</code></td><td>寫成 <code>exported</code> 的時間（ISO 字串）。傳一個固定的日期，就能得到兩次相同的檔案。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>new Date()</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ format: 'openav.map', version: 1, world, exported, routes: [{ signal, param, curve, range: { in: [inMin, inMax], out: [outMin, outMax] }, smooth, invert }] }</code>。被靜音的路由會多一個 <code>enabled: false</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { serializeMap } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> file = serializeMap(
+  [{ source: <span class="ts">'midi/cc/74'</span>, target: <span class="ts">'bloom'</span>, curve: <span class="ts">'exp'</span>, outMax: 100 }],
+  { world: <span class="ts">'garden'</span>, now: <span class="tk">new</span> Date(<span class="ts">'2026-10-19T00:00:00Z'</span>) },
+);
+console.log(JSON.stringify(file));</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 主控台把整個檔案印成一行 JSON，開頭是 <code>{"format":"openav.map","version":1,"world":"garden","exported":"2026-10-19T00:00:00.000Z","routes":[{"signal":"midi/cc/74","param":"bloom","curve":"exp","range":{"in":[0,1],"out":[0,100]} …</code>。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#parseMap"><code>parseMap()</code></a> <span>讀取並整理一份映射檔（JSON 文字或已解析的值），不會動到任何映射，也絕不丟出例外。</span></li><li><a href="#Mapper"><code>Mapper</code></a> <span>把訊號接到參數：它手上有一份路由清單（輸入窗、曲線、平滑），每當訊號到來，就寫入對應的參數。</span></li><li><a href="#MAP_FORMAT"><code>MAP_FORMAT</code></a> <span>文字 <code>"openav.map"</code>：每個映射檔裡 <code>format</code> 的值。格式不同的檔案會被拒絕。</span></li><li><a href="#MAP_VERSION"><code>MAP_VERSION</code></a> <span>這個版本能讀也能寫的映射檔最新版本：1。版本更高的檔案會被拒絕並給出訊息。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { serializeMap } from '@openav/mapping';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/mapping/index.js#L71">packages/mapping/index.js 第 71 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/mapping 的範例</h2>
+      
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=c9e2a78a"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=a21416df"></script>
+<!--/email_off-->
+</body>
+</html>
