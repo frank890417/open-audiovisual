@@ -28,7 +28,7 @@
 node semiont/signals.mjs --out <今天的輸出資料夾>/signals.json
 ```
 
-再加流量（作者的站點量測，只取總量）。每一格的門檻在 [SIGNALS.md](SIGNALS.md)。缺一格就寫缺，不頂替。
+流量（GA4，淨與表面兩欄、型號頁漏斗）也在同一份 JSON 的 `traffic`。Search Console 另外由作者的站點量測取總量。**報成長只用淨的那一欄**（[SIGNALS.md](SIGNALS.md)〈淨流量〉）。每一格的門檻在 [SIGNALS.md](SIGNALS.md)。缺一格就寫缺，不頂替。
 
 ## 2 對照：今天是哪一種日子
 
@@ -94,7 +94,7 @@ node semiont/signals.mjs --out <今天的輸出資料夾>/signals.json
 - 身體：版本、測試檔、sitemap、verified、roadmap 未勾 N（跟上一篇比的變化）
 - main：CI、線上探針
 - 外面：星、fork、traffic、jsDelivr、外部引用、作品（變化）
-- 流量：GA4 28 天、SC 點擊／曝光（變化）
+- 流量：數字另存在 repo 外；日誌只寫有沒有量到、方向、有沒有過警報門檻
 - 完整度：每種頁的平均分與過必備頁數、最常缺的三條、棘輪（跟上一篇比）
 - 缺的感官：無／X（原因）
 

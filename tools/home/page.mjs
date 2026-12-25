@@ -70,7 +70,7 @@ const LAYERS = [
 ];
 
 // ---------- code shown on the page (identical in both languages) ----------
-const CMD_RUN = `git clone https://github.com/frank890417/open-audiovisual.git
+const CMD_RUN = `git clone --depth 1 https://github.com/frank890417/open-audiovisual.git
 cd open-audiovisual
 node serve.js        # → http://localhost:8080`;
 

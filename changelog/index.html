@@ -34,14 +34,14 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/home/home.css?v=a5f77483f">
-<script type="module" src="../assets/search/search.js?v=a5f77483f"></script>
+<link rel="stylesheet" href="../assets/home/home.css?v=623d46433">
+<script type="module" src="../assets/search/search.js?v=623d46433"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="changelog">
-<script defer src="../assets/track.js?v=a5f77483f"></script>
+<script defer src="../assets/track.js?v=623d46433"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"WebPage","@id":"https://openaudiovisual.com/changelog/#webpage","url":"https://openaudiovisual.com/changelog/","name":"Changelog · open-audiovisual","description":"What changed in open-audiovisual, newest first: oav-p5, the one line for p5.js, version by version from 0.2.4 to 0.8.5, and the framework and the site by day.","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"about":{"@id":"https://openaudiovisual.com/#software"},"dateModified":"2026-12-25","breadcrumb":{"@id":"https://openaudiovisual.com/changelog/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/changelog/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://openaudiovisual.com/changelog/"}]}]}</script>
-<link rel="stylesheet" href="../assets/docs/docs.css?v=a5f77483f">
-<link rel="stylesheet" href="../assets/examples/pages.css?v=a5f77483f">
+<link rel="stylesheet" href="../assets/docs/docs.css?v=623d46433">
+<link rel="stylesheet" href="../assets/examples/pages.css?v=623d46433">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page changelog-page">
@@ -233,6 +233,7 @@ A MIDI controller, the controller on screen (🎹) and a phone all come in as th
 <li><strong><code>hits: 'rise'</code> hears kicks over a bass.</strong> On a synthesized loop with a held bass at 128 bpm and 60 fps, the default finds 9 of 41 kicks; <code>'rise'</code> finds them all, with about 10 extra. It is off unless you ask. <a href="../docs/inputs/#inputs-microphone">Microphone</a></li>
 <li><strong>A knock is not the show's own piano.</strong> <code>audio: { knock: true }</code> publishes <code>audio/knock</code> for a hit in the room that the show did not make; <code>own(node)</code> tells it what is yours. <code>Together</code> turns knocks into how many people, not how many times. <a href="../docs/inputs/#inputs-a-knock-on-the-table">A knock on the table</a></li>
 <li><strong>Every controller page starts with your sketch.</strong> Right under the faceplate there is a whole p5.js sketch for that device, with names that device really moves: copy it and run it. After you play something, a row offers the same sketch as a copy or as one file, and on a phone sends it to your computer. Everything that was on the page is still there. <a href="../controllers/arturia-minilab3/#p5-start">Arturia MiniLab 3</a></li>
+<li><strong>The one-file starter tells you what went wrong.</strong> When a file does not load, <code>show.html</code> tries once more by itself, then shows which address failed, where it used to stay blank. It is pinned to 0.14.0 now, and a copy you saved earlier keeps its own version. <a href="../docs/quick-start/#quick-start-one-file-no-clone">One file, no clone</a></li>
 <li><strong>Where it came from.</strong> Reading <a href="https://github.com/rytho-ai/audiorective" rel="noopener">audiorective</a> (MIT): the ideas of a heard clock and of reading the song first are theirs, the code is ours. What we took, what we left and why, and what comes next: <a href="https://github.com/frank890417/open-audiovisual/blob/main/docs/evolve/2026-12-25-audiorective.md" rel="noopener">the study</a> (in Chinese).</li>
 </ul>
 <h4 id="changelog-2026-12-24">2026-12-24<a class="anchor" href="#changelog-2026-12-24" aria-label="#">#</a></h4>
@@ -390,7 +391,7 @@ on the home page (sound, drums and video; smoothing like a Lag CHOP; Strudel), a
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"","tocButton":"","tocClose":""}</script>
-<script type="module" src="../assets/docs/docs.js?v=a5f77483f"></script>
+<script type="module" src="../assets/docs/docs.js?v=623d46433"></script>
 <!--/email_off-->
 </body>
 </html>
