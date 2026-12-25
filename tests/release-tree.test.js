@@ -65,7 +65,10 @@ test('a slim tag is the newest tag: the pinned addresses are red until they name
     const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
     const write = (f, s) => fs.writeFileSync(path.join(dir, f), s);
     const pkg = JSON.parse(read('package.json')), [major, minor] = pkg.version.split('.').map(Number);
-    const next = `${major}.${minor + 1}.0`;
+    const taken = new Set(git('tag', '--list', 'v*').split('\n'));
+    let bump = minor + 1;                                      // the next one that is not a tag yet
+    while (taken.has(`v${major}.${bump}.0`)) bump += 1;
+    const next = `${major}.${bump}.0`;
     write('package.json', JSON.stringify({ ...pkg, version: next }, null, 2) + '\n');
     g('commit', '-q', '-m', 'the next version', 'package.json');
     const sha = run(process.execPath, ['tools/release-tree.mjs', '--commit', 'HEAD']).match(/^commit ([0-9a-f]+)$/m)[1];

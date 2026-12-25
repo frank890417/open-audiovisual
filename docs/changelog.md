@@ -167,6 +167,10 @@ The first tagged version; it gathers 0.1 to 0.2.4 (from 2026-10-13).
 
 ### 2026-12-26
 
+- **0.15.0, and a tag a CDN will take.** A page pinned to this version gets the song, the microphone and the phone entries here and under 2026-12-25. The tag now holds the framework, `p5`, the examples and the handbook's sources without the website (about 12.5 MB): jsDelivr refuses a version over 50 MB, and 0.13.0 and 0.14.0 are over it. Those two tags are unchanged. [One file, no clone](getting-started.md#one-file-no-clone)
+- **Take a p5 example with you.** Examples 16 to 26 have **Copy this sketch** and **Download as one file**, the other examples link to their source, and controller pages link to the p5 page and the handbook. [p5.js in one line](p5.md)
+- **Controller and device pages answer what you searched for** in the title and the first paragraph. [Controllers](https://openaudiovisual.com/controllers/)
+- **The reference loads faster.** The index is one line per name (about a tenth of its old size) and each package has its own page with the full text. Old links land on the new place. [Reference](https://openaudiovisual.com/docs/reference/)
 - **A phone plays into TouchDesigner.** On the [Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/#wm-phone) press **Use a phone** and scan the code: the phone gets the same panel, and what you play on it leaves the computer as MIDI through the IAC Driver or loopMIDI. Its keys and MIDI tabs work too. The phone, a second phone and the computer can share a control: the last move counts and every panel follows. SysEx is refused, the rate is limited, and notes end when the phone leaves. Tried between two browser tabs with a stand-in MIDI port; a real phone into a running TouchDesigner is still to be tried. [Phone to TouchDesigner](remote.md#phone-to-touchdesigner)
 
 ### 2026-12-25

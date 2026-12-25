@@ -146,6 +146,10 @@
 
 ### 2026-12-26
 
+- **0.15.0，CDN 收得下的版本。** 固定在這一版的頁面，會拿到這裡與 2026-12-25 底下的歌曲、麥克風與手機那幾項。版本標籤現在只裝框架、`p5`、範例與手冊原始檔，不含網站（約 12.5 MB）：jsDelivr 不收超過 50 MB 的版本，0.13.0 和 0.14.0 都超過了。那兩個標籤維持原樣。[一個檔，不用 clone](getting-started.md#one-file-no-clone)
+- **p5 範例帶得走。** 範例 16 到 26 有**複製這張草圖**和**下載成一個檔**，其他範例連到原始碼，控制器頁連到 p5 頁與手冊。[p5.js 一行接上](p5.md)
+- **控制器與燈具頁，標題和第一段直接回答你搜尋的事。**[控制器](https://openaudiovisual.com/zh/controllers/)
+- **參考頁變快了。** 總表改成一行一個名稱（大約原本的十分之一），每個套件另有一頁放完整說明，舊連結會跳到新位置。[參考](https://openaudiovisual.com/zh/docs/reference/)
 - **手機可以控 TouchDesigner 了。** 在[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/#wm-phone)按**用手機彈**，掃一下 QR code，手機就會拿到同一塊面板，在上面彈的東西會從電腦以 MIDI 送出，經過 IAC Driver 或 loopMIDI。手機的琴鍵和 MIDI 分頁也能用。手機、第二支手機和電腦可以輪流動同一個控制項，以最後動的為準，每一塊面板都會跟上。SysEx 不收，送出的速度有上限，手機離開時音會自動放開。目前用兩個瀏覽器分頁和假的 MIDI 埠試過，真正的手機控到執行中的 TouchDesigner 還沒試過。[手機控 TouchDesigner](remote.md#phone-to-touchdesigner)
 
 ### 2026-12-25
