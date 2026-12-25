@@ -1,7 +1,7 @@
 // @openav/remote · join — the address a phone opens to join this page's room. The show's join card (host.js) and
 // /controllers/web-midi/ both print it and draw it as a QR code.
 
-import { phoneUrl } from './relay-pick.js?v=bac705389';
+import { phoneUrl } from './relay-pick.js?v=a416b2240';
 
 /**
  * This copy of the phone app, in this room. A page on localhost asks serve.js for the machine's LAN address (/__info):

@@ -8,10 +8,10 @@
 // what the phone sends leaves through the same port (packages/remote/phone-midi.js has the rules). Nothing connects until the button.
 // window.oavWebMidi is there for devtools and scripted checks, like window.openav in the examples.
 
-import { Midi, parseMessage, describe } from '../../packages/midi/index.js?v=bac705389';
-import { Surface } from '../../packages/surface/index.js?v=bac705389';
-import { isVirtualPort } from '../../packages/midi/embed.js?v=bac705389';
-import { normalizeConfig, configFromQuery, messageFor, bytesOf, tdName, tdValue, CcFilter, describeMessage, controlsOf } from './web-midi-map.js?v=bac705389';
+import { Midi, parseMessage, describe } from '../../packages/midi/index.js?v=a416b2240';
+import { Surface } from '../../packages/surface/index.js?v=a416b2240';
+import { isVirtualPort } from '../../packages/midi/embed.js?v=a416b2240';
+import { normalizeConfig, configFromQuery, messageFor, bytesOf, tdName, tdValue, CcFilter, describeMessage, controlsOf } from './web-midi-map.js?v=a416b2240';
 
 const T = JSON.parse(document.getElementById('ctl-i18n').textContent);
 const S = T.s, N = T.names;
@@ -160,8 +160,8 @@ function phoneStatus(text, bad = false) { $('wm-phone-status').textContent = tex
 
 async function openPhone() {
   const [{ RelayClient }, { pickRelay, relayUrlFor }, { joinUrl }, { PhoneMidi }, { qrSvg }] = await Promise.all([
-    import('../../packages/relay/index.js?v=bac705389'), import('../../packages/remote/relay-pick.js?v=bac705389'), import('../../packages/remote/join.js?v=bac705389'),
-    import('../../packages/remote/phone-midi.js?v=bac705389'), import('../../packages/remote/qr.js?v=bac705389'),
+    import('../../packages/relay/index.js?v=a416b2240'), import('../../packages/remote/relay-pick.js?v=a416b2240'), import('../../packages/remote/join.js?v=a416b2240'),
+    import('../../packages/remote/phone-midi.js?v=a416b2240'), import('../../packages/remote/qr.js?v=a416b2240'),
   ]);
   // a room of this page's own: in the room of a show open in the next tab, both would answer the phone
   const kept = { getItem: () => localStorage.getItem(KEY + '-room'), setItem: (_, v) => localStorage.setItem(KEY + '-room', v) };

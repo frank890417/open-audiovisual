@@ -10,9 +10,9 @@
 //
 // Nothing here touches the page when it is imported: the pure parts (pin, crop, layout, url, params) run in node.
 
-export { cornerPin, toMatrix3d } from './pin.js?v=874841dd7';
-export { cropBox } from './crop.js?v=874841dd7';
-export { OUTPUT_FORMAT, parseOutputLayout } from './layout.js?v=874841dd7';
-export { outputParams } from './params.js?v=874841dd7';
-export { outputQuery, outputUrl } from './url.js?v=874841dd7';
-export { openOutput, createOutputs } from './window.js?v=874841dd7';
+export { cornerPin, toMatrix3d } from './pin.js?v=a416b2240';
+export { cropBox } from './crop.js?v=a416b2240';
+export { OUTPUT_FORMAT, parseOutputLayout } from './layout.js?v=a416b2240';
+export { outputParams } from './params.js?v=a416b2240';
+export { outputQuery, outputUrl } from './url.js?v=a416b2240';
+export { openOutput, createOutputs } from './window.js?v=a416b2240';
