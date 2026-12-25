@@ -16,6 +16,7 @@ import { verificationSummary } from '../../packages/midi/verify.js';
 import { LOADER } from '../reference/model.mjs';
 import { byId as exampleById, L as pick } from '../examples/catalog.mjs';
 import { nextLink } from '../site/next-step.mjs';
+import { chapterTitle } from '../docs/anchors.mjs';
 import { startSketch } from './start.mjs';
 import { ISSUE_NEW, CONTRIBUTING, noMidiStrip, catalog, faceSvg, specParts, nameOf, countsText, detailPath, detailUrl, fill, noteName, TYPE_ORDER, PROFILE_DIR } from './page.mjs';
 
@@ -50,8 +51,26 @@ const typeWords = (t, d, max = 99) => TYPE_ORDER.filter((k) => d.counts.has(k)).
 const msgKinds = (t, d) => [...new Set(d.p.controls.map((c) => (c.type === 'keys' ? 'note' : c.msg)))].map((m) => t.specs.msg[m] || m);
 const channels = (d) => [...new Set(d.p.controls.map((c) => c.ch))].sort((a, b) => a - b);
 
-/** meta description: as many of the sentences as fit the budget (en ~158 chars, zh ~80). */
+/** Numbers as runs: [1,2,3,9] → "1–3, 9". */
+export function runs(t, nums) {
+  const out = [];
+  for (const n of [...new Set(nums)].sort((a, b) => a - b)) { const r = out[out.length - 1]; if (r && n === r[1] + 1) r[1] = n; else out.push([n, n]); }
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(t.detail.sep);
+}
+/** What the strings in `detail.search` may name: every number is counted from the profile, none is typed there. */
+const searchWords = (t, d, locale) => {
+  const of = (msg) => runs(t, d.p.controls.filter((c) => c.type !== 'keys' && c.msg === msg).map((c) => c[msg]));
+  return { name: fullName(d.p, locale), maker: d.p.maker, counts: list(t, typeWords(t, d)), total: d.total, cc: of('cc'), notes: of('note') };
+};
+/** The <title>: the one written for what people search (`detail.search`), or the pattern every controller has. */
+export function titleOf(t, d, locale) {
+  const D = t.detail, own = D.search[d.p.id];
+  return own ? fill(own.title, searchWords(t, d, locale)) : fill(D.title[d.p.kind === 'device' ? 'device' : 'generic'], { name: fullName(d.p, locale) });
+}
+
+/** meta description: the one written for what people search, or as many of the sentences as fit the budget (en ~158 chars, zh ~80). */
 export function descriptionOf(t, d, locale) {
+  if (t.detail.search[d.p.id]) return fill(t.detail.search[d.p.id].desc, searchWords(t, d, locale));
   const D = t.detail, p = d.p, name = fullName(p, locale), head = D.desc.head[p.kind === 'device' ? 'device' : 'generic'];
   let out = '';
   for (let take = 99; take >= 1; take = take > 3 ? 3 : take - 1) {
@@ -337,7 +356,7 @@ export function outSection(t, c, d, sec, chs) {
 export function renderDetail(t, home, locale, d, cat) {
   const D = t.detail, p = d.p, id = p.id, c = detailCtx(id, locale);
   const name = fullName(p, locale), device = p.kind === 'device';
-  const title = fill(D.title[device ? 'device' : 'generic'], { name });
+  const title = titleOf(t, d, locale);
   const description = descriptionOf(t, d, locale);
   const file = d.file, jsonRel = `${PROFILE_DIR}/${file}`;
   const ld = jsonLd(t, home, c, d, locale, { title, description, file });
@@ -366,6 +385,9 @@ export function renderDetail(t, home, locale, d, cat) {
   const srcText = fill(D.sourcesN[nSrc === 1 ? 0 : 1], { n: nSrc });
   const lede1 = device ? fill(D.ledeDevice, { name: esc(name), maker: esc(p.maker), counts }) : fill(D.ledeGeneric, { name: esc(name), counts });
   const lede2 = device ? `${fill(D.ledeData, { messages: list(t, msgKinds(t, d)), channels: chText, sources: srcText })} ${d.prov.unverified ? fill(D.unvSome, { n: d.prov.unverified }) : D.unvNone}` : '';
+  // does it need a driver: answered in the first paragraphs when the maker says so, or when the description raises the question
+  const hw = device ? hardwareOf(id) : null, classCompliant = !!(hw && hw.classCompliant === true && hw.driverQuote);
+  const ledeDriver = classCompliant ? fill(D.ledeDriver.none, { maker: esc(p.maker) }) : D.search[id] ? fill(D.ledeDriver.ask, { maker: esc(p.maker) }) : '';
   const F = D.facts;
   const checked = verificationSummary(p);
   const ports = ((p.match && p.match.ports) || []).map((r) => `<code>/${esc(r)}/i</code>`).join(' ');
@@ -429,7 +451,7 @@ ${topBar(home, c)}
     <h1 id="play-title">${esc(name)}</h1>
     <div class="hero-cols">
       <div class="lede d-lede">
-        <p>${lede1}</p>${lede2 ? `\n        <p>${lede2}</p>` : ''}
+        <p>${lede1}${ledeDriver ? ` <span class="lede-driver">${ledeDriver}</span>` : ''}</p>${lede2 ? `\n        <p>${lede2}</p>` : ''}
       </div>
       <ul class="badges">${badgeLi.join('')}</ul>
     </div>
@@ -457,7 +479,7 @@ ${topBar(home, c)}
         <h2>${fill(D.start.title, { name: esc(name) })}</h2>
         <p>${fill(D.start.text, { name: esc(name) })}</p>
         ${term(D.use.p5Sketch, 'snip-p5-start', startSketch(p), 'loader')}
-        <p><a class="more" href="#p5">${D.start.names} ↓</a></p>
+        <p><a class="more" href="#p5">${D.start.names} ↓</a> · ${nextLink(c.to('p5'), 'p5', `${home.footer.p5} →`)}</p>
       </div>
       <div class="hero-facts">
         <dl class="d-facts">
@@ -557,7 +579,7 @@ ${topBar(home, c)}
   <section class="sec next-step" id="next-step" aria-labelledby="next-step-title">
     ${sec('next-step', home.next.label, fill(D.next.title, { name: esc(name) }), fill(D.next.lede, { name: esc(name) }))}
     ${term(D.use.p5Sketch, 'snip-next-p5', p5NextSketch(d, names), 'loader')}
-    <p class="next-links">${nextLink(c.to('p5'), 'p5', `${home.footer.p5} →`)} ${nextLink(`${c.root}${nextEx.dir}`, 'example', `${esc(fill(D.next.example, { num: nextEx.num, title: pick(nextEx.title, locale) }))} →`)}</p>
+    <p class="next-links">${nextLink(c.to('p5'), 'p5', `${home.footer.p5} →`)} ${nextLink(`${c.root}${nextEx.dir}`, 'example', `${esc(fill(D.next.example, { num: nextEx.num, title: pick(nextEx.title, locale) }))} →`)} ${nextLink(c.to('docs', '#controllers'), 'docs', `${esc(fill(D.next.chapter, { title: chapterTitle('controllers', locale) }))} →`)} ${nextLink(c.to('docs'), 'docs', `${D.next.docs} →`)}</p>
   </section>
 
 </main>

@@ -43,6 +43,39 @@ test('titles and descriptions are unique, the right size, and say the name', () 
   }
 });
 
+// Pages many people see in a search result and few open (Search Console, 2026-12-25).
+const SEARCHED = ['arturia-minilab3', 'akai-lpd8', 'pmj-9-faders-controller', 'pmj-midikey', 'pmj-circus', 'odd-ball'];
+const hardware = (id) => { const f = path.join(ROOT, 'packages/midi/profiles/hardware', `${id}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; };
+
+test('the searched pages answer "does it need a driver" and count their controls, in the description and the first paragraph', () => {
+  for (const id of SEARCHED) for (const lang of ['en', 'zh']) {
+    const p = PROFILES.find((x) => x.id === id) || JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/midi/profiles/imported', `${id}.json`), 'utf8')), s = page(id, lang), at = `${id} ${lang}`;
+    const title = meta(s, /<title>([^<]*)<\/title>/), desc = meta(s, /<meta name="description" content="([^"]*)"/);
+    const n = [...desc.replace(/&amp;/g, '&')].length;
+    assert.ok(lang === 'en' ? n >= 110 && n <= 165 : n >= 50 && n <= 85, `${at}: description ${n} chars`);
+    assert.ok(title.startsWith(p.name), `${at}: the title opens with the name: ${title}`);
+    assert.match(desc, lang === 'en' ? /driver/ : /驅動/, `${at}: the description says something about the driver`);
+    const free = hardware(id)?.classCompliant === true;
+    assert.equal((lang === 'en' ? /no driver/ : /不用裝驅動/).test(desc), free, `${at}: "no driver" exactly when the maker says class compliant`);
+    assert.equal((lang === 'en' ? /no driver/ : /免驅動/).test(title), free, `${at}: the same in the title`);
+    // the counts are the profile's
+    const by = {};
+    for (const c of p.controls) by[c.type] = (by[c.type] || 0) + (c.type === 'keys' ? c.to - c.from + 1 : 1);
+    const total = Object.values(by).reduce((a, b) => a + b, 0);
+    if (id === 'odd-ball') assert.ok(desc.includes(` ${total} `), `${at}: ${total} controls`);
+    else for (const k of Object.values(by)) assert.match(desc, new RegExp(`(^|\\D)${k}\\D`), `${at}: ${k}`);
+    const first = s.slice(s.indexOf('</h1>')).match(/<p>([\s\S]*?)<\/p>/)[1];
+    assert.match(first, /<span class="lede-driver">[\s\S]*<a href="#connect">/, `${at}: the first paragraph answers it and links the proof`);
+  }
+});
+
+test('no controller page says "no driver" on its own account: only where the hardware file quotes the maker', () => {
+  for (const { id, lang, s } of pages) {
+    const hw = hardware(id), free = hw?.classCompliant === true && !!hw.driverQuote;
+    assert.equal(/<span class="lede-driver">(It needs no driver|不用裝驅動程式)/.test(s), free, `${id} ${lang}`);
+  }
+});
+
 test('canonical, hreflang trio, lang attribute and og:url point at the right urls', () => {
   for (const { id, lang, s } of pages) {
     assert.match(s, new RegExp(`<html lang="${lang === 'zh' ? 'zh-Hant-TW' : 'en'}">`));

@@ -12,11 +12,63 @@
   A whole show in one file. Save it, serve the folder (python3 -m http.server, or any static host), open it in
   Chrome or Edge. Nothing to clone, nothing to install, nothing to build.
 
-  The one address below is open-audiovisual 0.13.0. It will not change: change the number when YOU decide to.
+  The one address below is open-audiovisual 0.14.0. It will not change: change the number when YOU decide to.
   Handbook: https://openaudiovisual.com/docs/   ·   Add your work: https://openaudiovisual.com/made-with/
 -->
+<script>
+// The framework is about ninety small files from that address. If one does not arrive, the page tries once more by itself
+// (a reload: a browser may remember a failed import until then), and if that fails too it says which address it was.
+const AGAIN = 'oav-starter-tried-again';
+async function load(address) {
+  try { return await import(address); } catch (error) { return missing(address, error); }
+}
+// createShow() fetches more parts (the console, sound) as it goes: the same one retry, the same words.
+// Any other error is the show's own and is left alone.
+async function run(address, start) {
+  try {
+    const show = await start();
+    try { sessionStorage.removeItem(AGAIN); } catch { /* storage is off */ }   // everything arrived
+    return show;
+  } catch (error) {
+    if (!/dynamically imported module|module script/i.test(String(error))) throw error;
+    return missing(address, error);
+  }
+}
+function missing(address, error) {
+  console.error(error);
+  let retry = false;
+  try {
+    retry = navigator.onLine && !sessionStorage.getItem(AGAIN);
+    if (retry) sessionStorage.setItem(AGAIN, '1'); else sessionStorage.removeItem(AGAIN);
+  } catch { retry = false; }                     // without storage it could reload for ever: say it at once
+  if (retry) setTimeout(() => location.reload(), 1000); else explain(address, error);
+  return new Promise(() => {});                  // the show waits here: there is nothing to run it with
+}
+function explain(address, error) {
+  const folder = address.slice(0, address.lastIndexOf('/') + 1);
+  const failed = performance.getEntriesByType('resource')
+    .filter((r) => r.name.startsWith(folder) && (r.responseStatus >= 400 || r.responseStatus === 0)).map((r) => `${r.name}${r.responseStatus ? ` (${r.responseStatus})` : ''}`);
+  const box = document.createElement('div');
+  box.id = 'load-error'; box.setAttribute('role', 'alert');
+  box.style.cssText = 'position: fixed; inset: 0; z-index: 9999; overflow: auto; background: #0b0b0c; color: #eee; padding: 12vh max(1.25rem, calc(50% - 21rem)); font: 16px/1.6 system-ui, sans-serif; overflow-wrap: anywhere';
+  for (const [tag, text] of [
+    ['h1', 'The show did not load · 演出沒有載入'],
+    ['p', 'This address did not answer, twice. Check the network, then reload the page.'],
+    ['p', '下面這個網址試了兩次都載不到。先看網路有沒有通，再重新整理這一頁。'],
+    ...(failed.length ? failed.slice(0, 5) : [address]).map((url) => ['pre', url]),
+    ['small', String(error)],
+  ]) {
+    const el = box.appendChild(document.createElement(tag));
+    el.textContent = text;
+    if (tag === 'h1') el.style.cssText = 'font-size: 1.5rem; line-height: 1.3';
+    if (tag === 'pre') el.style.cssText = 'white-space: pre-wrap; padding: .75rem 1rem; background: #1d1d20; color: #ffb37a; border-radius: 6px';
+  }
+  document.body.append(box);
+}
+</script>
 <script type="module">
-import { createShow, createCanvas } from 'https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.13.0/packages/openav.js';
+const OAV = 'https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.14.0/packages/openav.js';
+const { createShow, createCanvas } = await load(OAV);
 
 // The World is the only part you write. Params are what the piece is performed WITH: every one gets a
 // slider, can be mapped to a knob, and can be moved by the timeline.
@@ -56,7 +108,7 @@ const world = {
   dispose() { this.off.forEach((u) => u()); this.view.dispose(); },
 };
 
-await createShow({
+await run(OAV, () => createShow({
   world,
   timeline: {
     total: 60,
@@ -69,7 +121,7 @@ await createShow({
   },
   modules: { keys: { base: 48 }, sound: true },
   hint: 'play the piano (tick "keyboard" for QWERTY) · Space plays the timeline · T performance mode',
-});
+}));
 </script>
 </body>
 </html>

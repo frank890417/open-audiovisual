@@ -123,9 +123,9 @@ openaudiovisual.com runs Google Analytics 4 on its own pages (the same property)
 | `oav_copy` | a Copy button, or ⌘C / Ctrl+C inside a code block | `kind` (loader · code · import_map · other), `page_type` |
 | `oav_outbound` | a link to another site | `kind` (github · vendor · work · course · openprocessing · other), `host`, `page_type` |
 | `oav_controller_play` | the first move on a page's on-screen controller, once per page view | `controller`, `page_type` |
-| `oav_export_download` | a QLC+, Mixxx or JSON file from a controller, fixture or device page, or a controller's p5.js sketch as one file | `format` (qlc · mixxx · json · p5), `controller` (the controller's, fixture's or device's id), `page_type` |
+| `oav_export_download` | a QLC+, Mixxx or JSON file from a controller, fixture or device page, or a controller's or an example's p5.js sketch as one file | `format` (qlc · mixxx · json · p5), `controller` (the controller's, fixture's, device's or example's id), `page_type` |
 | `oav_example_start` | the first click or key inside an example, once per page view | `example` |
-| `oav_next_step` | a link in a page's next-step block, or in the row a controller page shows after the first move | `from` (the page type), `to` (p5 · example · docs · reference · …) |
+| `oav_next_step` | a link in a page's next-step block, in an example's guide card, or in the row a controller page shows after the first move | `from` (the page type), `to` (p5 · example · docs · reference · …) |
 | `oav_search` | the first letter typed in a search box, once per page view | `page_type` |
 | `oav_lang_switch` | EN or 中文 | `page_type`, `to` (en · zh) |
 | `oav_send_to_desktop` | on a phone, the bar's button "Send this page to your computer", or the same offer for the sketch on a controller page | `method` (share · copy), `page_type` |

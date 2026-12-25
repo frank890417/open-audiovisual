@@ -69,8 +69,14 @@ curl -sI https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.9.1/package
 ```
 
 A tag is never moved or deleted: someone's show is pinned to it. A fix is a new patch version. A release that does not
-change the number (site pages, wording, oav-p5) gets no tag. Then update the address in `assets/starter/show.html`,
-`packages/openav.js` (its comment) and `docs/getting-started.md` (en and zh) in the next release.
+change the number (site pages, wording, oav-p5) gets no tag.
+
+**Right after the tag is pushed**, move the pinned address to it in `assets/starter/show.html`, `packages/openav.js` (its comment)
+and `docs/getting-started.md` (en and zh), and release that. Not before: until the tag exists the address answers 404. And first open the
+starter with the new address in a real browser: on 2026-12-26 jsDelivr answered 403 for some files of v0.14.0 while v0.13.0 loaded.
+Likely cause, not confirmed: jsDelivr limits a GitHub package to 50 MB, and the files of v0.13.0 add up to 49.1 MB, those of v0.14.0 to 54.2 MB
+(`git ls-tree -r -l <tag> | awk '{s+=$4} END {print s/1048576}'`). If so, waiting does not help: the next tag has to be smaller. And not
+later: `tests/starter.test.js` compares those files with the newest tag, so from the moment the tag exists the next release stops until they agree.
 
 ## Not in the script (need a person)
 

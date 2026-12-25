@@ -18,8 +18,8 @@
 import {
   hasCurves, curveParams, curveAxis, axisTime, curveBands, sampleCurve, levelOf, plotY, keyframeMarks, takePoints, curveCursor,
   curveSignature, overriddenKeys, clearOverrides, visibleRows, fmtValue, fmtClock,
-} from './curves.js?v=bac705389';
-import { heldText } from './params-panel.js?v=bac705389';
+} from './curves.js?v=54c6dc360';
+import { heldText } from './params-panel.js?v=54c6dc360';
 
 const HEAD_H = 18, PLOT_H = 36, ROW_H = HEAD_H + PLOT_H + 4;   // a row: label, value and ↩ above; the plot below; 4 px between
 const RULER_H = 22;

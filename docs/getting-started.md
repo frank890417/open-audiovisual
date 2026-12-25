@@ -21,10 +21,14 @@ You need Node.js (any current version; CI runs the tests on Node 22) and a
 browser. There is nothing to install: no `npm install`, no bundler.
 
 ```bash
-git clone https://github.com/frank890417/open-audiovisual.git
+git clone --depth 1 https://github.com/frank890417/open-audiovisual.git
 cd open-audiovisual
 node serve.js            # → http://localhost:8080
 ```
+
+`--depth 1` leaves the history out: 74 MB in about 5 seconds, where the whole
+repository was 174 MB and 29 seconds (measured 2026-12-25). To run every test or
+send a change back you need the history: `git fetch --unshallow`.
 
 `serve.js` is a static file server with caching turned off (stale code on stage
 is a nightmare) that also hosts the phone relay at `ws://<host>:8080/relay`.
@@ -41,6 +45,11 @@ npm scripts:
 Open `http://localhost:8080/examples/01-hello-particles/`. Every example runs
 without hardware.
 
+One red line in the browser console is expected: `ws://localhost:7457` refused the
+connection. The page is looking for the backstage monitor, which you have not
+started, and nothing is broken. `npm run monitor` in a second terminal makes it stop
+([more](troubleshooting.md#the-console-shows-a-ws7457-error)).
+
 ## One file, no clone
 
 A show of your own does not need this repository. Save [`show.html`](https://openaudiovisual.com/assets/starter/show.html)
@@ -50,11 +59,12 @@ A show of your own does not need this repository. Save [`show.html`](https://ope
 python3 -m http.server 8080      # or any static server, or any static host
 ```
 
-The file is one page with one `import`: the World you edit, and a `createShow()` call. Everything else arrives from one
-address:
+The file is one page with one address in it: the World you edit, and a `createShow()` call. Everything else arrives from that
+address. If a file does not load, the page tries once more by itself, then says which address failed: check the network and
+reload. In a page you write yourself, the line is:
 
 ```js
-import { createShow, createCanvas } from 'https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.13.0/packages/openav.js';
+import { createShow, createCanvas } from 'https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.14.0/packages/openav.js';
 ```
 
 Import what you need from that one address. A second address is a second copy of the framework in the same page.
@@ -65,12 +75,12 @@ When the work is up, [add it to Made with](https://openaudiovisual.com/made-with
 
 ## Pin a version
 
-`@v0.13.0` in the address is a version of the whole framework. That address never changes, so the show you rehearsed is
+`@v0.14.0` in the address is a version of the whole framework. That address never changes, so the show you rehearsed is
 the show you play. To move to a newer one, change the number yourself and rehearse again.
 
 | address | what you get |
 |---|---|
-| `https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.13.0/packages/openav.js` | exactly 0.13.0, for good |
+| `https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.14.0/packages/openav.js` | exactly 0.14.0, for good |
 | `https://openaudiovisual.com/packages/openav.js` | the newest, a few minutes after each release |
 | `https://openaudiovisual.com/p5/oav-p5.js` | the one line for p5.js: the newest ([its own versions](changelog.md)) |
 

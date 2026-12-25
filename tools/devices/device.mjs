@@ -17,6 +17,7 @@ import { device as loadDevice } from '../../packages/devices/index.js';
 import { fill, esc, attr, sec, term, listText, kindWord, article, protocolName, sourceItem, isVendor, reportBlock, OG_IMAGE, PKG, SCHEMA_DEVICE, SITE, BLOB } from './common.mjs';
 import { HUB_PATH } from './sources.mjs';
 import { DMX_EXAMPLE } from './fixture.mjs';
+import { answerOf } from './answers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TITLE_MAX = 90;
@@ -28,8 +29,11 @@ const PKG_DOC = { '@openav/devices': 'devices', '@openav/dmx': 'dmx', '@openav/o
 const valueText = (v) => (Array.isArray(v) ? v.join(', ') : String(v));
 export const isPart = (d) => d.row.from === 'hw-part';
 
-/** The page title, shortened to fit (as the <title> is written): the kind's pattern, then the name without its parenthesis. */
+/** The page title: the one written for what people search (answers.mjs), or the kind's pattern, shortened to fit (as the
+ *  <title> is written), then the name without its parenthesis. */
 export function titleOf(t, d) {
+  const own = answerOf(d.row.id);
+  if (own) return own.title[t.lang];
   const T = t.device.title, k = isPart(d) ? 'part' : d.row.kind, name = d.row.name, short = name.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
   for (const x of [fill(T[k] || T.other, { name }), fill(T[k] || T.other, { name: short }), fill(T.other, { name: short })]) if (esc(x).length <= TITLE_MAX) return x;
   return fill(T.other, { name: short });
@@ -38,6 +42,8 @@ export function titleOf(t, d) {
 const connWords = (t, r) => listText(t, r.connections.map((x) => t.connections[x] || x));
 
 export function descriptionOf(t, d) {
+  const own = answerOf(d.row.id);
+  if (own) return own.description[t.lang];
   const D = t.device.desc, r = d.row;
   const kind = isPart(d) ? (t.partKinds[d.data.kind] || d.data.kind) : kindWord(t, r.kind);
   let out = fill(D.head, { name: r.name, kind, conn: r.connections.length && !isPart(d) ? fill(D.conn, { list: connWords(t, r) }) : '' });
@@ -182,6 +188,14 @@ function pinsTable(t, d) {
         </tbody>
       </table>
       </div>`;
+}
+
+/** The first paragraphs under the h1 when answers.mjs has them: driver, connection, what a page gets, each with its sources. */
+function answerHtml(t, d) {
+  const own = answerOf(d.row.id);
+  if (!own) return '';
+  const cite = (i) => { const s = d.record.sources[i]; return `<a href="${attr(s.url)}" rel="noopener"${isVendor(s) ? ' data-oav-link="vendor"' : ''}>${esc(s.title)}</a>`; };
+  return own.paragraphs.map((p) => `<p class="d-answer">${esc(p[t.lang])}${p.sources.length ? ` <span class="src-note">${p.sources.map(cite).join(' · ')}</span>` : ''}</p>`).join('\n        ') + '\n        ';
 }
 
 const pairs = (t, list) => list.map((x) => esc(x[t.lang === 'zh' ? 'zh' : 'en']));
@@ -358,7 +372,7 @@ ${topBar(home, c)}
     <h1 id="about-title">${esc(name)}</h1>
     <div class="hero-cols">
       <div class="lede d-lede">
-        <p>${lede}</p>
+        ${answerHtml(t, d)}<p>${lede}</p>
         ${r.aliases.length ? `<p class="dev-al">${T.aliases}: ${esc(r.aliases.join(' · '))}</p>` : ''}
         <ul class="badges"><li class="b-gen">${part ? t.origin.library : t.origin.record}</li><li class="b-unv">${rec.verified ? t.verified.yes : t.verified.no}</li></ul>
       </div>

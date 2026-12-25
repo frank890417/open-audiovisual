@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { KINDS, validateDevice, indexRow } from '../../packages/devices/record.js';
 import { fromMidiProfile, fromFixture, fromPart } from '../../packages/devices/derive.js';
 import { PARTS } from '../../packages/hw/parts.js';
+import { answerOf, ANSWERS_FILE } from './answers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PKGS = path.join(ROOT, 'packages');
@@ -108,6 +109,6 @@ export function registerEntries(list = collection()) {
   return [
     { id: 'devices', path: HUB_PATH, langs: ['en', 'zh'], src: ['packages/devices/catalog.js', 'tools/devices/hub.mjs', 'tools/devices/en.mjs', 'tools/devices/zh.mjs', 'assets/devices/hub.js'], group: 'devices' },
     ...own.filter((d) => d.row.kind === 'dmx-fixture').map((d) => ({ id: 'fixtures/' + d.row.id, path: d.page, langs: ['en', 'zh'], src: [`packages/${d.file}`], group: 'fixtures' })),
-    ...own.filter((d) => d.row.kind !== 'dmx-fixture').map((d) => ({ id: 'devices/' + d.row.id, path: d.page, langs: ['en', 'zh'], src: [`packages/${d.file}`], group: 'device-pages' })),
+    ...own.filter((d) => d.row.kind !== 'dmx-fixture').map((d) => ({ id: 'devices/' + d.row.id, path: d.page, langs: ['en', 'zh'], src: [`packages/${d.file}`, ...(answerOf(d.row.id) ? [ANSWERS_FILE] : [])], group: 'device-pages' })),
   ];
 }

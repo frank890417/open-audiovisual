@@ -18,10 +18,12 @@
 你需要 Node.js（目前任何一個版本都可以，CI 用 Node 22 跑測試）和一個瀏覽器。不用安裝任何東西：沒有 `npm install`，也沒有打包工具。
 
 ```bash
-git clone https://github.com/frank890417/open-audiovisual.git
+git clone --depth 1 https://github.com/frank890417/open-audiovisual.git
 cd open-audiovisual
 node serve.js            # → http://localhost:8080
 ```
+
+`--depth 1` 不下載歷史紀錄：74 MB、大約 5 秒。整個 repo 是 174 MB、29 秒（2026-12-25 量的）。要跑全部的測試或送修改回來，才需要歷史：`git fetch --unshallow`。
 
 `serve.js` 是關掉快取的靜態檔案伺服器（在舞台上跑到舊的程式碼，是一場惡夢），也在 `ws://<host>:8080/relay` 開好給手機用的中繼。想換連接埠，就把埠號傳進去：`node serve.js 3000`。這些指令也都寫成了 npm script：
 
@@ -34,6 +36,8 @@ node serve.js            # → http://localhost:8080
 
 打開 `http://localhost:8080/examples/01-hello-particles/`。每個範例都不需要硬體就能跑。
 
+瀏覽器主控台會有一行紅字是預期中的：`ws://localhost:7457` 拒絕連線。那是頁面在找後台監看，而你還沒開它，沒有東西壞掉。在另一個終端機跑 `npm run monitor`，它就不會再出現（[詳細說明](troubleshooting.md#the-console-shows-a-ws7457-error)）。
+
 ## 一個檔，不用 clone
 
 做自己的演出不需要這個 repo。把 [`show.html`](https://openaudiovisual.com/assets/starter/show.html) 存下來（打開後另存網頁，
@@ -43,10 +47,10 @@ node serve.js            # → http://localhost:8080
 python3 -m http.server 8080      # or any static server, or any static host
 ```
 
-這個檔是一頁加一個 `import`：你要改的世界，和一次 `createShow()` 呼叫。其他東西都從一個網址進來：
+這個檔是一頁加一個網址：你要改的世界，和一次 `createShow()` 呼叫。其他東西都從那個網址進來。有檔案載不到時，頁面會自己再試一次，還是不行就寫出是哪個網址：先看網路，再重新整理。在你自己寫的頁面裡，那一行是：
 
 ```js
-import { createShow, createCanvas } from 'https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.13.0/packages/openav.js';
+import { createShow, createCanvas } from 'https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.14.0/packages/openav.js';
 ```
 
 需要的東西都從這一個網址匯入。用了第二個網址，同一頁裡就有兩份框架。靜態頁面帶不來的只有兩樣：手機遙控會用公開的
@@ -56,12 +60,12 @@ relay（除非你跑 `serve.js`），後台監看要從 clone 下來的 repo 跑
 
 ## 固定一個版本
 
-網址裡的 `@v0.13.0` 是整個框架的一個版本。這個網址永遠不會變，所以你排練的那一場就是你演出的那一場。要換新的，自己改
+網址裡的 `@v0.14.0` 是整個框架的一個版本。這個網址永遠不會變，所以你排練的那一場就是你演出的那一場。要換新的，自己改
 那個數字，再排練一次。
 
 | 網址 | 拿到什麼 |
 |---|---|
-| `https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.13.0/packages/openav.js` | 就是 0.13.0，永遠是 |
+| `https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.14.0/packages/openav.js` | 就是 0.14.0，永遠是 |
 | `https://openaudiovisual.com/packages/openav.js` | 最新的，每次發佈後幾分鐘內 |
 | `https://openaudiovisual.com/p5/oav-p5.js` | p5.js 的那一行：最新的（[它自己的版本](changelog.md)） |
 

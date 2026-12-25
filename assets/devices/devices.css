@@ -19,6 +19,8 @@ a.dev-name { text-decoration: none; }
 a.dev-name:hover { color: var(--sig); }
 .dev-meta, .dev-al { font: 12px/1.5 var(--mono); color: var(--fg-3); overflow-wrap: anywhere; }
 .dev-al { color: var(--fg-2); }
+.d-answer { color: var(--fg); }
+.d-answer .src-note { margin-top: 4px; font: 12px/1.5 var(--mono); color: var(--fg-3); overflow-wrap: anywhere; }
 .dev-nopage { font: 12px/1.5 var(--mono); color: var(--l3); }
 
 /* ---------------------------------------------------------------- the virtual fixture */
@@ -57,6 +59,8 @@ a.dev-name:hover { color: var(--sig); }
 .uses li { border-left: 2px solid var(--line-2); padding-left: 14px; min-width: 0; }
 .uses pre { margin: 6px 0; padding: 10px 12px; overflow-x: auto; background: var(--void); border: 1px solid var(--line); font-size: 12.5px; }
 .steps { padding-left: 1.4em; display: grid; gap: 8px; max-width: 80ch; }
+/* an error code or a path in a step is one long word: on a phone it wraps instead of widening the page */
+.page-device .steps li, .page-device .cnotes li { overflow-wrap: anywhere; min-width: 0; }
 .steps .src-note, .cnotes .src-note { display: block; font: 12px var(--mono); color: var(--fg-3); }
 .tbd li { color: var(--l3); }
 .part-facts { max-width: 760px; }

@@ -12,7 +12,7 @@ export default {
 
   meta: {
     title: 'MIDI 控制器圖鑑：CC 對照表｜open-audiovisual',
-    description: `${facts.modelPageCount} 台 MIDI 控制器，一台一頁：每顆旋鈕、鼓墊與琴鍵的確切 MIDI 訊息和出處。網頁上直接彈，也能送 MIDI 進 TouchDesigner。`,
+    description: `${facts.modelPageCount} 台 MIDI 控制器，一台一頁：每顆旋鈕、推桿、打擊墊送出的 CC 或音符編號，要不要裝驅動怎麼檢查。網頁上直接彈，也能送進 TouchDesigner。`,
     ogDescription: '每一顆旋鈕送出什麼 MIDI 訊息、數字出自哪份手冊，都查好了。網頁上直接彈，接上控制器會跟著動，一行程式碼放進你的網頁。',
     ldName: 'open-audiovisual MIDI 控制器設定檔',
     ldDescription: '機器可讀的硬體 MIDI 控制器實作表：面板配置、每個控制項的 MIDI 訊息、LED 回饋、埠名稱比對與引用出處，JSON 格式（MIT 授權）。',
@@ -254,6 +254,20 @@ export default {
       tails: ['每個控制項的 CC／音符編號、頻道與出處都查好了。', '網頁上直接彈，一行嵌入，p5.js 也能用。'],
       max: 80,
     },
+    // 很多人在搜尋結果看到、很少人點開的頁（Search Console，2026-12-25）：標題和描述直接回答他們打的字。
+    // {counts}、{total}、{cc}、{notes} 都從設定檔算出來。只有原廠寫明的才說「免驅動」（profiles/hardware/<id>.json）。
+    search: {
+      'arturia-minilab3': { title: '{name}：免驅動，MIDI 對照表與 CC 編號｜open-audiovisual', desc: '{name} 不用裝驅動。{counts}，每個 CC 和音符編號都查得到。' },
+      'akai-lpd8': { title: '{name}：免驅動，MIDI 對照表與 CC 編號｜open-audiovisual', desc: '{name} 不用裝驅動。{counts}：旋鈕送 CC {cc}，打擊墊送音符 {notes}，網頁上直接彈。' },
+      'pmj-9-faders-controller': { title: '{name}：MIDI 對照表，CC {cc}｜open-audiovisual', desc: 'PMJ 的 MIDI 控制器，{counts}送 CC {cc}，哪一支送幾號都列出來。要不要裝驅動，接上就能檢查。' },
+      'pmj-midikey': { title: '{name}：MIDI 對照表，{total} 顆按鈕的音符｜open-audiovisual', desc: 'PMJ 的 MIDI 控制器，{counts}送音符 {notes}，哪一顆送哪個音都列出來。要不要裝驅動，接上就能檢查。' },
+      'pmj-circus': { title: '{name}：MIDI 對照表，{total} 個控制項｜open-audiovisual', desc: 'PMJ 的 MIDI 控制器：{counts}，每個的 CC 或音符編號都列出來。要不要裝驅動，接上就能檢查。' },
+      'odd-ball': { title: '{name} MIDI 對照表：拍、搖、轉的音符與 CC｜open-audiovisual', desc: '{name} 送出的 MIDI：拍、搖、轉是音符 {notes}，動作是 CC {cc}，共 {total} 個控制項。要不要裝驅動，接上就能檢查。' },
+    },
+    ledeDriver: {
+      none: '不用裝驅動程式：{maker} 寫明它是 class compliant（<a href="#connect">看原文</a>）。',
+      ask: '要不要裝驅動程式？我們還沒找到 {maker} 的說明，<a href="#connect">在你的電腦上試一下</a>就知道：瀏覽器列得出它，就不缺驅動程式。',
+    },
     and: '與',
     sep: '、',
     crumbs: { label: '麵包屑', home: '首頁', controllers: '控制器圖鑑' },
@@ -352,6 +366,7 @@ export default {
       title: '在 p5.js 裡用 {name}',
       lede: '貼進 p5.js 草圖，OpenProcessing 或你自己的網頁都可以。第一行打開 🎹 面板，螢幕上就是 {name}，第二行載入 oav-p5。',
       example: '範例 {num}：{title}',
+      chapter: '手冊：{title}', docs: '手冊所有章節',
     },
     more: { eyebrow: '這台的周圍', title: '相關控制器', prev: '上一台', next: '下一台', back: '回到全部控制器', relatedLabel: '相關控制器', stepLabel: '相鄰的控制器', compare: '把 {name} 跟其他台比較：琴鍵、打擊墊、旋鈕、推桿、LED 回饋' },
     sysex: {
