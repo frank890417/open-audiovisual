@@ -3,15 +3,15 @@
 //   fab.check(threeMesh, { scale: 10 })            → report (watertight, volume, overhang, thinnest wall, grams, warnings)
 //   await fab.export(part, 'stl')                  → { bytes, mime, ext, report }
 //   await fab.save(part, 'step', { name: 'bracket' }) → through fab.saver (the lab's /api/fab) or a browser download
-import { checkMesh, weldMesh } from './checks.js?v=54c6dc360';
-import { meshOf, meshOfAsync, fromMeshLike } from './mesh.js?v=54c6dc360';
-import { exportAs, toStlBytes, fromStlBytes, toObjText, toGlbBytes, MIME } from './export.js?v=54c6dc360';
-import { loadKernel } from './kernel.js?v=54c6dc360';
+import { checkMesh, weldMesh } from './checks.js?v=874841dd7';
+import { meshOf, meshOfAsync, fromMeshLike } from './mesh.js?v=874841dd7';
+import { exportAs, toStlBytes, fromStlBytes, toObjText, toGlbBytes, MIME } from './export.js?v=874841dd7';
+import { loadKernel } from './kernel.js?v=874841dd7';
 
-export { checkMesh, weldMesh } from './checks.js?v=54c6dc360';
-export { meshOf, meshOfAsync, fromMeshLike } from './mesh.js?v=54c6dc360';
-export { exportAs, toStlBytes, fromStlBytes, toObjText, toGlbBytes, MIME } from './export.js?v=54c6dc360';
-export { loadKernel, candidateUrls, DEFAULT_URLS } from './kernel.js?v=54c6dc360';
+export { checkMesh, weldMesh } from './checks.js?v=874841dd7';
+export { meshOf, meshOfAsync, fromMeshLike } from './mesh.js?v=874841dd7';
+export { exportAs, toStlBytes, fromStlBytes, toObjText, toGlbBytes, MIME } from './export.js?v=874841dd7';
+export { loadKernel, candidateUrls, DEFAULT_URLS } from './kernel.js?v=874841dd7';
 
 export class Fab {
   // opts: { urls: { smlib, manifold }, importer(url), download(bytes, info), context() → { id, params }, scale }
