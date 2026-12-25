@@ -13,16 +13,16 @@
 //   new FlashGuard(patch)                           that guard on its own, for a path of your own
 //   mountDmxMonitor(el, { patch })                  the channels and the fixtures on the page, no light needed
 //   dmxParams(engine, { groups, effects, chases })  the engine's control points as params (MIDI, the timeline, the mic drive them)
-export { Universe, Universes } from './universe.js?v=0e2180deb';
-export { validateFixture, loadFixture } from './fixture.js?v=0e2180deb';
-export { rgbToChannels } from './color.js?v=0e2180deb';
-export { Patch } from './patch.js?v=0e2180deb';
-export { DmxEngine } from './engine.js?v=0e2180deb';
-export { encodeArtDmx, decodeArtDmx } from './protocol/artnet.js?v=0e2180deb';
-export { encodeSacn, decodeSacn, sacnAddress } from './protocol/sacn.js?v=0e2180deb';
-export { encodeEnttecDmx, decodeEnttecDmx } from './protocol/enttec.js?v=0e2180deb';
-export { FIXTURES, fixtureById } from './fixtures/index.js?v=0e2180deb';
-export { FlashGuard } from './flash-guard.js?v=0e2180deb';
-export { dmxTransport } from './transport.js?v=0e2180deb';
-export { mountDmxMonitor } from './monitor.js?v=0e2180deb';
-export { dmxParams } from './params.js?v=0e2180deb';
+export { Universe, Universes } from './universe.js?v=27f2e6a6a';
+export { validateFixture, loadFixture } from './fixture.js?v=27f2e6a6a';
+export { rgbToChannels } from './color.js?v=27f2e6a6a';
+export { Patch } from './patch.js?v=27f2e6a6a';
+export { DmxEngine } from './engine.js?v=27f2e6a6a';
+export { encodeArtDmx, decodeArtDmx } from './protocol/artnet.js?v=27f2e6a6a';
+export { encodeSacn, decodeSacn, sacnAddress } from './protocol/sacn.js?v=27f2e6a6a';
+export { encodeEnttecDmx, decodeEnttecDmx } from './protocol/enttec.js?v=27f2e6a6a';
+export { FIXTURES, fixtureById } from './fixtures/index.js?v=27f2e6a6a';
+export { FlashGuard } from './flash-guard.js?v=27f2e6a6a';
+export { dmxTransport } from './transport.js?v=27f2e6a6a';
+export { mountDmxMonitor } from './monitor.js?v=27f2e6a6a';
+export { dmxParams } from './params.js?v=27f2e6a6a';
