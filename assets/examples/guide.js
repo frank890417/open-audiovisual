@@ -66,7 +66,7 @@
       }).then(function () { say('copied'); }, function () { say('failed'); });
     });
     fileBtn.addEventListener('click', function () {
-      Promise.all([sketch(), import('../controllers/take.js?v=a5f77483f')]).then(function (x) {   // the same one-file page a controller page hands over
+      Promise.all([sketch(), import('../controllers/take.js?v=54c6dc360')]).then(function (x) {   // the same one-file page a controller page hands over
         var zh = card.dataset.ui === 'zh', id = fileBtn.getAttribute('data-oav-id');
         var html = x[1].standalonePage(x[0], { title: take.getAttribute(zh ? 'data-title-zh' : 'data-title'), page: location.href.split(/[?#]/)[0], lang: zh ? 'zh-Hant' : 'en', about: 'this example, with its guide' });
         var url = URL.createObjectURL(new Blob([html], { type: 'text/html' })), a = document.createElement('a');

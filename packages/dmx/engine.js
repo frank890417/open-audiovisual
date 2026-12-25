@@ -22,7 +22,7 @@
 // (reset, lamp) is written by control() and nothing else.
 // Blackout darkens intensity and colour and leaves position (pan, tilt), zoom and control channels where they are.
 
-import { PROPS, defaultOf, checkCap } from './patch.js?v=6f2ef9fe5';
+import { PROPS, defaultOf, checkCap } from './patch.js?v=54c6dc360';
 
 const CURVES = { linear: (x) => x, smooth: (x) => x * x * (3 - 2 * x), in: (x) => x * x, out: (x) => 1 - (1 - x) * (1 - x) };
 const WAVES = ['sine', 'saw', 'square', 'chase', 'flicker', 'rainbow'];

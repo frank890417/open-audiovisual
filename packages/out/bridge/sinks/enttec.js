@@ -12,8 +12,8 @@
 // is not supported.
 import fs from 'node:fs';
 import { execFile } from 'node:child_process';
-import { encodeEnttecDmx } from '../../../dmx/protocol/enttec.js?v=6f2ef9fe5';
-import { DmxFrames, flashGuardOf } from './dmx-frames.js?v=6f2ef9fe5';
+import { encodeEnttecDmx } from '../../../dmx/protocol/enttec.js?v=54c6dc360';
+import { DmxFrames, flashGuardOf } from './dmx-frames.js?v=54c6dc360';
 
 export const RETRY_MS = 2000;
 

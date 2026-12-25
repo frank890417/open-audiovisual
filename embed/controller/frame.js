@@ -16,8 +16,8 @@
 // ?out=<port name>; the frame then has a port menu and Release all, and posts { type: 'sent', detail: { bytes, message, port, td } }
 // for every message that left (td: the MIDI In CHOP channel name, ch1ctrl70 / ch10n36). `out` is short for `midi-out`.
 
-import '../../packages/midi/element.js?v=6f2ef9fe5';
-import { parseEmbedOptions, toParent, fromParent, EMBED_ATTRS, EMBED_EVENTS } from '../../packages/midi/embed.js?v=6f2ef9fe5';
+import '../../packages/midi/element.js?v=54c6dc360';
+import { parseEmbedOptions, toParent, fromParent, EMBED_ATTRS, EMBED_EVENTS } from '../../packages/midi/embed.js?v=54c6dc360';
 
 const q = new URLSearchParams(location.search);
 const o = parseEmbedOptions(q);
