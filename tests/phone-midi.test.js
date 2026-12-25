@@ -18,7 +18,7 @@ import { DEFAULTS, messageFor, bytesOf } from '../assets/controllers/web-midi-ma
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const control = (name, value) => { const m = messageFor(name, value, DEFAULTS); return m && bytesOf(m); };
 const make = (o = {}) => { const clock = { t: 0 }; return { clock, p: new PhoneMidi({ control, now: () => clock.t, ...o }) }; };
-const A = { from: 'aaaaa' }, B = { from: 'bbbbb' };
+const A = { from: 'aaaaa' }, B = { from: 'bbbbb' }, again = (m) => ({ ...m, again: true });
 const raw = (p, data, msg = A, device = 'surface') => p.receive('midi/virtual', { data, device }, msg);
 
 test('panel: a fader, a knob and the XY pad become the CCs the computer page would send', () => {
@@ -31,11 +31,47 @@ test('panel: a fader, a knob and the XY pad become the CCs the computer page wou
 });
 
 test('the once-a-second repeat moves nothing, and two phones do not pull one fader back and forth', () => {
-  const { p } = make();
+  const moves = [], { p } = make({ onMove: (n, v) => moves.push(v) });
   assert.equal(p.receive('surface/main/f1', 0.5, A).length, 1);
   assert.equal(p.receive('surface/main/f1', 0.2, B).length, 1);
-  for (let i = 0; i < 5; i++) { assert.deepEqual(p.receive('surface/main/f1', 0.5, A), []); assert.deepEqual(p.receive('surface/main/f1', 0.2, B), []); }
-  assert.deepEqual(p.receive('surface/main/f1', 0.6, A), [[0xb0, 20, 76]]);
+  for (let i = 0; i < 5; i++) { assert.deepEqual(p.receive('surface/main/f1', 0.5, again(A)), []); assert.deepEqual(p.receive('surface/main/f1', 0.2, again(B)), []); }
+  assert.deepEqual(p.receive('surface/main/f1', 0.5, A), [[0xb0, 20, 64]], 'pushed back to where it was: a move, not a repeat');
+  assert.deepEqual(moves, [0.5, 0.2, 0.5], 'the page is told of moves only');
+  // a phone page from before the marks: the value is all there is to go by
+  assert.equal(p.receive('surface/main/f2', 0.5, {}).length, 1); assert.deepEqual(p.receive('surface/main/f2', 0.5, {}), []);
+});
+
+test('a repeat ends a pad whose release got lost, and starts nothing', () => {
+  const { p } = make();
+  p.receive('surface/main/pads/hit', { pad: 0, vel: 0.8 }, A);
+  assert.deepEqual(p.receive('surface/main/pads/0', 0.8, again(A)), []);
+  assert.deepEqual(p.receive('surface/main/pads/0', 0, again(A)), [[0x80, 36, 0]]);
+  assert.deepEqual(p.receive('surface/main/pads/0', 0, again(A)), []);
+});
+
+test('under the rate: a value still waiting gives way to the computer\'s newer one, and Release all does not lose it', () => {
+  const { p, clock } = make({ rate: 1 });
+  assert.equal(p.receive('surface/main/f1', 0.1, A).length, 1);
+  p.receive('surface/main/f1', 0.9, A); p.receive('surface/main/f2', 0.7, A);
+  p.overtake([0xb0, 20, 38]);
+  assert.deepEqual(p.release(), []);
+  clock.t += 5000;
+  assert.deepEqual(p.flush(), [[0xb0, 21, 89]]);
+});
+
+test('relay: the repeat is marked, a move is not, and a value the show has overruled can be sent again', () => {
+  const c = new RelayClient({ role: 'controller', id: 'ab12', url: 'ws://x' }), out = []; c._ws = { readyState: 1, send: (s) => out.push(JSON.parse(s)) };
+  const take = () => out.splice(0).map((m) => [!!m.again, m.items.map((i) => [i.name, i.value])]);
+  c.set('a', 1); c._flush(false); c.set('b', 0.5); c._flush(true);
+  assert.deepEqual(take(), [[false, [['a', 1]]], [false, [['b', 0.5]]], [true, [['a', 1]]]]);
+  c.set('a', 1); c._flush(false); assert.deepEqual(take(), [], 'nothing new');
+  c._onMessage('{"type":"feedback","name":"a","value":0}');
+  c.set('a', 1); c._flush(false); assert.deepEqual(take(), [[false, [['a', 1]]]], 'back to the top after the show pulled it down');
+  c._onMessage('{"type":"feedback","name":"a","value":1}');
+  c.set('a', 1); c._flush(false); assert.deepEqual(take(), []);
+  const got = [], show = new RelayClient({ role: 'runner', id: 's', url: 'ws://x', onSignal: (n, v, m) => got.push(m.again) });
+  show._onMessage('{"type":"batch","from":"x","again":true,"items":[{"name":"a","value":1}]}'); show._onMessage('{"type":"batch","from":"x","items":[{"name":"a","value":1}]}');
+  assert.deepEqual(got, [true, undefined]);
 });
 
 test('pads: the hit starts the note, its level at 0 ends it; a tap shorter than one batch still plays; the repeat never restarts it', () => {
@@ -244,6 +280,90 @@ test('browser: scan, play on the phone, and the bytes leave the computer\'s virt
     await pc.waitForTimeout(700);
     assert.equal(relay.hub.rooms.size, 0, 'it left the room and stays out');
     assert.match(await pc.textContent('#wm-phone-status'), /No phone yet/);
+  });
+});
+
+// where a panel shows a control (0..127, or the XY's two), read off the screen; and the last value of a CC at the fake port
+const shown = (page, root) => page.evaluate((r) => { const w = (id) => document.querySelector(`${r} [data-widget="${id}"]`); return { f1: +w('f1').querySelector('.oav-val').textContent, f3: +w('f3').querySelector('.bigval').textContent, xy: w('xy').querySelector('.oav-val').textContent }; }, root);
+const PC = '#wm-surface', PH = '.rm-page.on .oav-surface';
+const lastCc = async (page, cc) => (await bytes(page)).filter((b) => b[1] === 0xb0 && b[2] === cc).at(-1)?.[3];
+const drag = async (page, root, id, to) => {                        // to: how high on the control, 0..1
+  const b = await page.locator(`${root} [data-widget="${id}"] .oav-body`).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height * (1 - to);
+  await page.mouse.move(x, b.y + b.height / 2); await page.mouse.down(); await page.mouse.move(x, Math.max(b.y + 1, Math.min(b.y + b.height - 1, y)), { steps: 5 }); await page.mouse.up();
+};
+const agree = async (pc, phones, what) => {                         // two and a half seconds: two rounds of repeats and the half second a touched control is deaf
+  await pc.waitForTimeout(2500);
+  const seen = [await shown(pc, PC)]; for (const p of phones) seen.push(await shown(p, PH));
+  for (const s of seen.slice(1)) assert.deepEqual(s, seen[0], `${what}: every panel shows the same`);
+  const out = [await lastCc(pc, 20), await lastCc(pc, 22)];
+  if (out[0] !== undefined) assert.equal(seen[0].f1, out[0], `${what}: and it is what the port heard last (CC 20)`);
+  if (out[1] !== undefined) assert.equal(seen[0].f3, out[1], `${what}: and it is what the port heard last (CC 22)`);
+  return seen[0];
+};
+const stage = async (open, phones) => {
+  const pc = await open(DESKTOP, '/controllers/web-midi/');
+  await pc.waitForFunction(() => window.oavWebMidi);
+  await pc.click('#wm-connect'); await pc.click('#wm-phone-go'); await pc.waitForSelector('#wm-qr svg');
+  const href = await pc.getAttribute('#wm-phone-url', 'href'), list = [];
+  for (let i = 0; i < phones; i++) { const p = await open(PHONE, href); await upright(p); list.push(p); }
+  await pc.waitForFunction((n) => window.oavWebMidi.phone.relay.peers.controllers === n, phones);
+  await pc.locator(PC).scrollIntoViewIfNeeded();
+  return [pc, ...list];
+};
+
+test('browser: phone and computer take turns on the same controls; nothing springs back, and the next move starts where the last one ended', { skip: SKIP, timeout: 90000 }, async () => {
+  await world(async ({ open }) => {
+    const [pc, phone] = await stage(open, 1), log = [];
+    await drag(phone, PH, 'f1', 0.9); log.push((await agree(pc, [phone], 'phone first')).f1);
+    await drag(pc, PC, 'f1', 0.3); log.push((await agree(pc, [phone], 'then the computer')).f1);
+    await drag(phone, PH, 'f1', 0.9); log.push((await agree(pc, [phone], 'then the phone again')).f1);
+    assert.ok(log[0] > 100 && log[1] < 60 && log[2] > 100, log.join());
+    // a knob is relative: turned on the phone, it goes on from where the computer left it
+    await drag(pc, PC, 'f3', 1); const k = (await agree(pc, [phone], 'knob on the computer')).f3;
+    assert.ok(k > 20, `knob ${k}`);
+    const before = (await bytes(pc)).length;
+    await drag(phone, PH, 'f3', 0.6); await agree(pc, [phone], 'knob on the phone');
+    const steps = (await bytes(pc)).slice(before).filter((b) => b[2] === 22).map((b) => b[3]);
+    assert.ok(steps.length && steps[0] >= k && steps[0] - k < 20, `from ${k}: ${steps}`);
+    console.log(`  CC 20 after phone, computer, phone: ${log}; knob from ${k}: ${steps}`);
+  });
+});
+
+test('browser: the same value again after the other side moved it is sent; new numbers start a new panel', { skip: SKIP, timeout: 90000 }, async () => {
+  await world(async ({ open }) => {
+    const [pc, phone] = await stage(open, 1);
+    // the top, pulled down on the computer, the top again: the same value from the same phone, and it is sent
+    await drag(phone, PH, 'f1', 1); await agree(pc, [phone], 'top');
+    const top = await lastCc(pc, 20);
+    await drag(pc, PC, 'f1', 0); await agree(pc, [phone], 'bottom');
+    assert.ok(await lastCc(pc, 20) < 5);
+    await drag(phone, PH, 'f1', 1); await agree(pc, [phone], 'top again');
+    assert.equal(await lastCc(pc, 20), top);
+    await drag(phone, PH, 'xy', 0.8); await drag(pc, PC, 'xy', 0.2); await agree(pc, [phone], 'xy');
+    // other numbers: a new panel, at rest on both sides
+    await pc.evaluate(() => { const i = document.getElementById('wm-cc1'); i.value = '30'; i.dispatchEvent(new Event('change', { bubbles: true })); });
+    await pc.waitForTimeout(2500);
+    assert.deepEqual([(await shown(pc, PC)).f1, (await shown(phone, PH)).f1], [0, 0], 'a new panel starts at rest and stays there');
+    await drag(phone, PH, 'f1', 1); await pc.waitForTimeout(400);
+    assert.equal(await lastCc(pc, 30), top, 'and the phone\'s old value is a move on it');
+  });
+});
+
+test('browser: two phones and the computer share one fader; all three end on the last move', { skip: SKIP, timeout: 90000 }, async () => {
+  await world(async ({ open }) => {
+    const [pc, a, b] = await stage(open, 2);
+    await drag(a, PH, 'f1', 0.5); await drag(b, PH, 'f1', 0.2); const one = (await agree(pc, [a, b], 'A then B')).f1;
+    const quiet = (await bytes(pc)).length, frames = new Set();
+    for (let i = 0; i < 25; i++) { frames.add((await shown(pc, PC)).f1); await pc.waitForTimeout(100); }
+    assert.deepEqual([[...frames], (await bytes(pc)).length], [[one], quiet], 'the computer\'s fader stands still and the port is silent');
+    await drag(a, PH, 'f1', 0.5); const two = (await agree(pc, [a, b], 'A again, to the value it had')).f1;
+    assert.ok(two > one, `${one} ${two}`);
+    await drag(pc, PC, 'f1', 0.8); const three = (await agree(pc, [a, b], 'the computer')).f1;
+    assert.ok(three > two);
+    await shot(pc, 'mixed-desktop'); await shot(a, 'mixed-phone-a'); await shot(b, 'mixed-phone-b');
+    const late = await open(PHONE, await pc.getAttribute('#wm-phone-url', 'href')); await upright(late);
+    await agree(pc, [a, b, late], 'a phone that joins late');
+    console.log(`  B ${one}, A ${two}, computer ${three}`);
   });
 });
 

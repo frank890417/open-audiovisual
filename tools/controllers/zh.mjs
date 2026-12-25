@@ -478,7 +478,7 @@ export default {
         ['Mac', '內建 IAC Driver（中文介面叫 IAC 驅動程式）。在「音訊 MIDI 設定」打開 MIDI 工作室，雙按它，勾「裝置在線上」，需要的話多加幾個埠。Chrome 會把裝置名稱和埠名接在一起列出來，例如 IAC DriverPort2，沒改過埠名的話是 Bus 1。'],
         ['Windows', '裝 loopMIDI（Tobias Erichsen 做的免費軟體），按 + 新增一個埠。這一頁送進去，TouchDesigner 從同一個埠收。'],
         ['瀏覽器', 'Chrome 和 Edge 有 Web MIDI。Safari（Mac、iPhone、iPad）沒有，控制項會動，但送不出 MIDI。Firefox 要先裝網站權限附加元件（這裡沒有測過）。網頁要在 https 或 localhost 底下，瀏覽器會問一次權限。'],
-        ['手機', '手機沒有虛擬 MIDI 線，這一頁在手機上送不出 MIDI。想用手機控，就在電腦上開這一頁，用<a href="#wm-phone">用手機來彈</a>。細節在{phones}。'],
+        ['手機', '手機沒有虛擬 MIDI 線，這一頁在手機上送不出 MIDI。想用手機控，就在電腦上開這一頁，照<a href="#wm-phone">用手機來彈</a>的步驟做。細節在{phones}。'],
       ],
       phones: '〈手機與 iPad 當控制器〉',
     },

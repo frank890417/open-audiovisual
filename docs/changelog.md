@@ -167,7 +167,7 @@ The first tagged version; it gathers 0.1 to 0.2.4 (from 2026-10-13).
 
 ### 2026-12-26
 
-- **A phone plays into TouchDesigner.** On the [Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/#wm-phone) press **Use a phone** and scan the code: the phone gets the same panel, and what you play on it leaves the computer as MIDI through the IAC Driver or loopMIDI. Its keys and MIDI tabs work too. SysEx is refused, the rate is limited, and notes end when the phone leaves. Tried between two browser tabs with a stand-in MIDI port; a real phone into a running TouchDesigner is still to be tried. [Phone to TouchDesigner](remote.md#phone-to-touchdesigner)
+- **A phone plays into TouchDesigner.** On the [Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/#wm-phone) press **Use a phone** and scan the code: the phone gets the same panel, and what you play on it leaves the computer as MIDI through the IAC Driver or loopMIDI. Its keys and MIDI tabs work too. The phone, a second phone and the computer can share a control: the last move counts and every panel follows. SysEx is refused, the rate is limited, and notes end when the phone leaves. Tried between two browser tabs with a stand-in MIDI port; a real phone into a running TouchDesigner is still to be tried. [Phone to TouchDesigner](remote.md#phone-to-touchdesigner)
 
 ### 2026-12-25
 

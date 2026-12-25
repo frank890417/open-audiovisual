@@ -104,6 +104,8 @@ What the phone plays, and what leaves the computer:
   messages a second. Past that, a control keeps its newest value until there is room, a new note is dropped, and a note off always goes out.
 - **Notes do not hang.** When a phone leaves or the relay drops, the page ends every note the phones held. A phone whose
   screen locks or whose Wi-Fi goes can take about 40 seconds to be noticed; **Release all** on the computer ends the notes at once.
+- **The last hand has the control.** Move a fader on the phone, on the computer or on a second phone: every panel follows, and the
+  next move starts where the last one ended. New numbers on the page start a new panel, with every control at rest.
 - **Leave the tab open.** It can sit behind TouchDesigner. Open it once: two copies in one room send every move twice, and the page says so.
 - **The room** follows the rules above: random on openaudiovisual.com, `web-midi` on your own `node serve.js`, `?room=` to choose.
 - **Tried so far:** two browser tabs, a relay on the same computer and a stand-in MIDI port whose bytes were read. A real phone all
@@ -309,6 +311,9 @@ const phone = new RelayClient({ role: 'controller', room: 'main' }).connect();
 phone.set('phone/me/tilt/x', 0.3);                 // continuous: batched at 30 Hz, re-sent every second
 phone.send('midi/note/on', { note: 60 }, true);    // pulse: immediate, never coalesced
 ```
+
+The once-a-second repeat below carries `"again":true`, and what a phone sends carries `"from":"<id>"`: a page that keeps its own state can
+tell a repeat from a move, and one phone from another.
 
 Continuous values are re-sent once a second so a phone that joins late, or a
 show page reloaded mid-performance, is never stuck on stale defaults. Pulses are

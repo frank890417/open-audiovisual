@@ -146,7 +146,7 @@
 
 ### 2026-12-26
 
-- **手機可以控 TouchDesigner 了。** 在[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/#wm-phone)按**用手機彈**，掃一下 QR code，手機就會拿到同一塊面板，在上面彈的東西會從電腦以 MIDI 送出，經過 IAC Driver 或 loopMIDI。手機的琴鍵和 MIDI 分頁也能用。SysEx 不收，送出的速度有上限，手機離開時音會自動放開。目前用兩個瀏覽器分頁和假的 MIDI 埠試過，真正的手機控到執行中的 TouchDesigner 還沒試過。[手機控 TouchDesigner](remote.md#phone-to-touchdesigner)
+- **手機可以控 TouchDesigner 了。** 在[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/#wm-phone)按**用手機彈**，掃一下 QR code，手機就會拿到同一塊面板，在上面彈的東西會從電腦以 MIDI 送出，經過 IAC Driver 或 loopMIDI。手機的琴鍵和 MIDI 分頁也能用。手機、第二支手機和電腦可以輪流動同一個控制項，以最後動的為準，每一塊面板都會跟上。SysEx 不收，送出的速度有上限，手機離開時音會自動放開。目前用兩個瀏覽器分頁和假的 MIDI 埠試過，真正的手機控到執行中的 TouchDesigner 還沒試過。[手機控 TouchDesigner](remote.md#phone-to-touchdesigner)
 
 ### 2026-12-25
 

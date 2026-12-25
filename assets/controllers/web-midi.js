@@ -57,6 +57,7 @@ function send(m, bytes = bytesOf(m), phone = false) {
   const k = `${m.ch}:${m.note}`;
   if (m.type === 'noteon') held.set(k, m); else if (m.type === 'noteoff') held.delete(k);
   const live = armed();
+  if (!phone) link?.phone.overtake(bytes);
   if (live) midi.send(bytes);
   show(m, live, phone);
   return live;
@@ -81,9 +82,17 @@ function layout() {
   }] };
 }
 
+// Where each fader, knob and XY axis is now: the last hand to move it, here or on a phone, put it there. This page's panel, every
+// phone's panel and the MIDI port all follow this one list, so nothing that is merely repeated can pull a control back.
+const PANEL = ['f1', 'f2', 'f3', 'f4', 'xy/x', 'xy/y'].map((id) => `surface/main/${id}`);
+const desk = new Map();
+const rest = () => { for (const n of PANEL) desk.set(n, n.includes('/xy/') ? 0.5 : 0); };   // where a new panel starts
+rest();
+function moved(name, value) { if (desk.has(name)) { desk.set(name, value); link?.echo(); } }
+
 function sink(name, value, info = {}) {
   if (info.pulse || name.endsWith('/raw')) return;      // pads/hit (the same press as pads/<n>) and the raw twins carry nothing new
-  link?.echo(name, value);
+  moved(name, value);
   const m = messageFor(name, value, cfg);
   if (!m || !filter.pass(m)) return;                   // an XY reports both axes on every move: only a new 7-bit value leaves
   send(m);
@@ -118,7 +127,7 @@ function apply(next) {
   const was = JSON.stringify(layout());
   cfg = normalizeConfig(next);
   filter.clear();
-  if (JSON.stringify(layout()) !== was) { surface.setLayout(layout()); link?.publish(); }   // a new channel keeps the faders where they are
+  if (JSON.stringify(layout()) !== was) { surface.setLayout(layout()); rest(); link?.publish(); }   // a new channel keeps the faders where they are
   table(); fields(); store(); ready();
 }
 $('wm-ch').addEventListener('change', () => apply({ ...cfg, channel: $('wm-ch').value }));
@@ -162,7 +171,8 @@ async function openPhone() {
   const phone = new PhoneMidi({ channel: cfg.channel, control: (name, value) => {
     const m = messageFor(name, value, cfg);
     return m && filter.pass(m) ? bytesOf(m) : null;
-  } });
+  }, onMove: (name, value) => { moved(name, value); follow(); } });
+  const follow = () => { for (const [n, v] of desk) surface.feedback(n, v); };   // a control under a finger here ignores it
   const play = (list) => {
     for (const bytes of list) {
       const m = parseMessage(bytes);
@@ -172,7 +182,8 @@ async function openPhone() {
   };
   const id = 'wm-' + Math.random().toString(36).slice(2, 8);
   let phones = 0, over = false;
-  const publish = () => { phone.channel = cfg.channel; relay.config('surface', { layout: layout() }); };
+  const echo = () => { for (const [n, v] of desk) relay.feedback(n, v); };   // only what changed goes on the wire
+  const publish = () => { phone.channel = cfg.channel; relay.config('surface', { layout: layout() }); echo(); };
   const paint = () => {
     phone.channel = cfg.channel;
     const p = relay.peers;
@@ -183,10 +194,7 @@ async function openPhone() {
   };
   let wasOpen = false;
   const relay = new RelayClient({ role: 'runner', room: pick.room, id, url: pick.url ? relayUrlFor(pick.url, { role: 'runner', room: pick.room, id }) : null,
-    onSignal: (name, value, msg) => {
-      play(phone.receive(name, value, msg));
-      if (typeof value === 'number' && name.startsWith('surface/')) surface.feedback(name, value);   // the panel here follows the phone
-    },
+    onSignal: (name, value, msg) => play(phone.receive(name, value, msg)),
     onStatus: (c) => {
       if (over) return;                                 // the socket says goodbye after close()
       const open = c.status === 'open', n = open ? c.peers.controllers : 0;
@@ -197,18 +205,18 @@ async function openPhone() {
       paint();
     } });
   relay.connect();
-  const beat = setInterval(() => play(phone.flush()), 100);
+  const beat = setInterval(() => { play(phone.flush()); follow(); echo(); }, 100);   // follow(): a move that came while a finger was on the control here
 
   const href = await joinUrl({ room: pick.room, relay: pick.url, tab: 'control' });
   $('wm-phone-url').textContent = href; $('wm-phone-url').href = href;
   try { $('wm-qr').innerHTML = qrSvg(href, { ecc: 'M', margin: 2, scale: 4 }); } catch { /* a ?relay= too long for the encoder: the address is still there */ }
   $('wm-phone-live').hidden = false; $('wm-phone-go').hidden = true;
   return {
-    relay, phone, room: pick.room, href, publish, paint,
+    relay, phone, room: pick.room, href, publish, paint, echo,
     release: () => play(phone.release()),
-    echo: (name, value) => { if (typeof value === 'number') relay.feedback(name, value); },
     close() {
       over = true; play(phone.release()); clearInterval(beat); relay.close(); link = null;
+      filter.clear();                                   // a value still waiting for room never left
       $('wm-phone-live').hidden = true; $('wm-phone-go').hidden = false; $('wm-qr').replaceChildren(); phoneStatus(S.phoneIdle);
       $('wm-phone-go').focus();
     },

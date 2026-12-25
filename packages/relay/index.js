@@ -56,6 +56,7 @@ export class RelayClient {
     this.peers = { controllers: 0, runners: 0, monitors: 0, leaders: 0, followers: 0 };
     this.sent = 0;
     this._values = new Map(); this._dirty = new Set(); this._fb = new Map(); this._fbDirty = new Set();
+    this._overruled = new Set();   // names the runner has since shown another value for
     this._ws = null; this._retry = 0; this._timers = []; this._closed = false;
   }
 
@@ -110,8 +111,11 @@ export class RelayClient {
       case 'status': case 'hello':
         this.peers = { controllers: m.controllers, runners: m.runners, monitors: m.monitors, leaders: m.leaders ?? 0, followers: m.followers ?? 0 }; this._emit(); break;
       case 'signal': this.onSignal?.(m.name, m.value, m); break;
-      case 'batch': for (const it of m.items || []) this.onSignal?.(it.name, it.value, m.from === undefined ? it : { ...it, from: m.from }); break;
-      case 'feedback': this.onFeedback?.(m.name, m.value); break;
+      case 'batch': for (const it of m.items || []) this.onSignal?.(it.name, it.value, m.from === undefined && !m.again ? it : { ...it, from: m.from, again: m.again }); break;
+      case 'feedback':
+        // the show moved this control since: pushing it back to the value we sent last is news again, see set()
+        if (this._values.has(m.name)) { if (this._values.get(m.name) === m.value) this._overruled.delete(m.name); else this._overruled.add(m.name); }
+        this.onFeedback?.(m.name, m.value); break;
       case 'config': this.onConfig?.(m.key, m.data); break;
       case 'sync': this.onSync?.(m); break;
     }
@@ -124,8 +128,9 @@ export class RelayClient {
   send(name, value, pulse = false, extra) {
     this._raw({ type: 'signal', name, value, t: Date.now(), pulse: pulse ? true : undefined, from: this._from(), ...extra });
   }
-  /** Continuous value: only the latest per name survives a flush. */
-  set(name, value) { if (this._values.get(name) !== value) { this._values.set(name, value); this._dirty.add(name); } }
+  /** Continuous value: only the latest per name survives a flush. The value it already has is not sent again, unless the runner's
+   *  feedback has moved that control in between (a fader at the top, pulled down by the show, pushed to the top again). */
+  set(name, value) { if (this._values.get(name) !== value || this._overruled.has(name)) { this._overruled.delete(name); this._values.set(name, value); this._dirty.add(name); } }
   /** Runner → controllers: a value to display (meter) or echo (fader follows the timeline). */
   feedback(name, value) { if (this._fb.get(name) !== value) { this._fb.set(name, value); this._fbDirty.add(name); } }
   /** Runner → controllers: standing config (e.g. 'surface' layout). Stored by the server for late joiners. */
@@ -138,9 +143,12 @@ export class RelayClient {
   _flush(all) {
     if (!this.open) return;
     const t = Date.now();
-    const names = all ? [...this._values.keys()] : [...this._dirty];
+    const batch = (names, again) => { if (names.length) this._raw({ type: 'batch', from: this._from(), again, items: names.map((name) => ({ type: 'signal', name, value: this._values.get(name), t })) }); };
+    // what moved, then (once a second) everything else, marked `again`: a receiver that keeps its own state can tell the two apart
+    const rest = all ? [...this._values.keys()].filter((name) => !this._dirty.has(name)) : [];
+    batch([...this._dirty]);
     this._dirty.clear();
-    if (names.length) this._raw({ type: 'batch', from: this._from(), items: names.map((name) => ({ type: 'signal', name, value: this._values.get(name), t })) });
+    batch(rest, true);
     if (this.role === 'runner') {
       const fb = all ? [...this._fb.keys()] : [...this._fbDirty];
       this._fbDirty.clear();

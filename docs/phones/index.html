@@ -230,6 +230,8 @@ it for the phone:</p>
 messages a second. Past that, a control keeps its newest value until there is room, a new note is dropped, and a note off always goes out.</li>
 <li><strong>Notes do not hang.</strong> When a phone leaves or the relay drops, the page ends every note the phones held. A phone whose
 screen locks or whose Wi-Fi goes can take about 40 seconds to be noticed; <strong>Release all</strong> on the computer ends the notes at once.</li>
+<li><strong>The last hand has the control.</strong> Move a fader on the phone, on the computer or on a second phone: every panel follows, and the
+next move starts where the last one ended. New numbers on the page start a new panel, with every control at rest.</li>
 <li><strong>Leave the tab open.</strong> It can sit behind TouchDesigner. Open it once: two copies in one room send every move twice, and the page says so.</li>
 <li><strong>The room</strong> follows the rules above: random on openaudiovisual.com, <code>web-midi</code> on your own <code>node serve.js</code>, <code>?room=</code> to choose.</li>
 <li><strong>Tried so far:</strong> two browser tabs, a relay on the same computer and a stand-in MIDI port whose bytes were read. A real phone all
@@ -405,6 +407,8 @@ show.config(<span class="ts">'surface'</span>, { layout });                <span
 <span class="tk">const</span> phone = <span class="tk">new</span> RelayClient({ role: <span class="ts">'controller'</span>, room: <span class="ts">'main'</span> }).connect();
 phone.<span class="tk">set</span>(<span class="ts">'phone/me/tilt/x'</span>, 0.3);                 <span class="tc">// continuous: batched at 30 Hz, re-sent every second</span>
 phone.send(<span class="ts">'midi/note/on'</span>, { note: 60 }, <span class="tk">true</span>);    <span class="tc">// pulse: immediate, never coalesced</span></code></pre></div>
+<p>The once-a-second repeat below carries <code>"again":true</code>, and what a phone sends carries <code>"from":"&lt;id&gt;"</code>: a page that keeps its own state can
+tell a repeat from a move, and one phone from another.</p>
 <p>Continuous values are re-sent once a second so a phone that joins late, or a
 show page reloaded mid-performance, is never stuck on stale defaults. Pulses are
 never batched or repeated: a note-on delivered twice is a bug. The client
