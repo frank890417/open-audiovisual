@@ -91,7 +91,43 @@
       <div class="lede d-lede">
         <p>PMJ 9 Faders Controller is a MIDI hardware controller by PMJ: 9 faders.</p>
         <p>It sends CC on channel 1. The profile cites 1 source. 9 of its controls are marked <em>unverified</em>: the number is our best reading, and Learn rebinds it in one move.</p>
-        <ul class="badges"><li class="b-comm">Community notes</li><li class="b-comm">From QLC+</li><li class="b-unv">9 unverified</li></ul>
+      </div>
+      <ul class="badges"><li class="b-comm">Community notes</li><li class="b-comm">From QLC+</li><li class="b-unv">9 unverified</li></ul>
+    </div>
+
+    <div class="stage">
+      <oav-controller id="d-ctl" profile="pmj-9-faders-controller" hardware="ask" readout data-oav-event="controller_play"><svg class="fp" viewBox="0 0 100 60" role="img" aria-label="Faceplate of PMJ 9 Faders Controller" focusable="false" preserveAspectRatio="xMidYMid meet"><rect class="fp-body" width="100" height="60" rx="2.1" fill="#111214"/><text class="fp-fl" x="2" y="2.6">PMJ</text><rect class="fp-slot" x="11.07" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="9.17" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="11.47" y="54.7">Slider 1</text><rect class="fp-slot" x="20.7" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="18.8" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="21.1" y="54.7">Slider 2</text><rect class="fp-slot" x="30.33" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="28.43" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="30.73" y="54.7">Slider 3</text><rect class="fp-slot" x="39.97" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="38.07" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="40.37" y="54.7">Slider 4</text><rect class="fp-slot" x="49.6" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="47.7" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="50" y="54.7">Slider 5</text><rect class="fp-slot" x="59.23" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="57.33" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="59.63" y="54.7">Slider 6</text><rect class="fp-slot" x="68.87" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="66.97" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="69.27" y="54.7">Slider 7</text><rect class="fp-slot" x="78.5" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="76.6" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="78.9" y="54.7">Slider 8</text><rect class="fp-slot" x="88.13" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="86.23" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="88.53" y="54.7">Slider 9</text></svg></oav-controller>
+    </div>
+    <div class="take" id="take" role="region" aria-labelledby="take-title" hidden>
+      <p class="take-title" id="take-title">Take PMJ 9 Faders Controller into your own sketch</p>
+      <button type="button" class="copy take-main" data-copy="snip-p5-start" data-oav-copy="loader">Copy the sketch</button>
+      <button type="button" class="take-file" data-oav-event="export_download" data-oav-format="p5" data-oav-id="pmj-9-faders-controller">Download one file</button>
+      <button type="button" class="take-send">Send the sketch to your computer</button>
+      <a class="take-ex" href="../../examples/15-p5-one-line/" data-oav-event="next_step" data-oav-to="example">See example 15 →</a>
+      <button type="button" class="take-x" aria-label="Close">×</button>
+    </div>
+    <div class="stage-foot">
+      <p class="stage-meta"><b>Play PMJ 9 Faders Controller on screen</b> <a class="js-only" href="#send-midi">Send it into TouchDesigner ↓</a> <a href="../../packages/midi/profiles/imported/pmj-9-faders-controller.json">Raw JSON ↗</a> <a href="../../controllers/">All controllers</a></p>
+    </div>
+    
+    <p class="hint js-only">Drag knobs and faders · tap pads and keys · or plug the real one in and press Connect. Nothing is sent anywhere until you press Send MIDI below.</p>
+    <noscript><p class="noscript">This is a live, playable controller: turn on JavaScript to play it. The complete MIDI map is in the table below.</p></noscript>
+
+    <div class="hero-use">
+      <div class="p5-start" id="p5-start">
+        <h2>PMJ 9 Faders Controller in your p5.js sketch</h2>
+        <p>A whole sketch: paste it into OpenProcessing or your own page. The first line puts PMJ 9 Faders Controller on screen, so it plays before anything is plugged in.</p>
+        <div class="term"><div class="term-bar"><span>p5.js sketch</span><button type="button" class="copy" data-copy="snip-p5-start" data-oav-copy="loader">Copy</button></div><pre id="snip-p5-start"><code>document.head.prepend(Object.assign(document.createElement(<span class="ts">'script'</span>), { src: <span class="ts">'https://openaudiovisual.com/p5/oav-p5.js?profile=pmj-9-faders-controller&amp;panel=open'</span> }));
+
+<span class="tk">function</span> setup() {
+  createCanvas(windowWidth, windowHeight);
+}
+
+<span class="tk">function</span> draw() {
+  background(fader2 * 120);   <span class="tc">// Slider 3 · CC 2</span>
+  circle(width / 2, height / 4, 60 + fader1 * 300);   <span class="tc">// Slider 1 · CC 1</span>
+}</code></pre></div>
+        <p><a class="more" href="#p5">Every name you can read ↓</a></p>
       </div>
       <div class="hero-facts">
         <dl class="d-facts">
@@ -108,16 +144,6 @@
         </dl>
       </div>
     </div>
-
-    <div class="stage">
-      <oav-controller id="d-ctl" profile="pmj-9-faders-controller" hardware="ask" readout data-oav-event="controller_play"><svg class="fp" viewBox="0 0 100 60" role="img" aria-label="Faceplate of PMJ 9 Faders Controller" focusable="false" preserveAspectRatio="xMidYMid meet"><rect class="fp-body" width="100" height="60" rx="2.1" fill="#111214"/><text class="fp-fl" x="2" y="2.6">PMJ</text><rect class="fp-slot" x="11.07" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="9.17" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="11.47" y="54.7">Slider 1</text><rect class="fp-slot" x="20.7" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="18.8" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="21.1" y="54.7">Slider 2</text><rect class="fp-slot" x="30.33" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="28.43" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="30.73" y="54.7">Slider 3</text><rect class="fp-slot" x="39.97" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="38.07" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="40.37" y="54.7">Slider 4</text><rect class="fp-slot" x="49.6" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="47.7" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="50" y="54.7">Slider 5</text><rect class="fp-slot" x="59.23" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="57.33" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="59.63" y="54.7">Slider 6</text><rect class="fp-slot" x="68.87" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="66.97" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="69.27" y="54.7">Slider 7</text><rect class="fp-slot" x="78.5" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="76.6" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="78.9" y="54.7">Slider 8</text><rect class="fp-slot" x="88.13" y="9.6" width="0.8" height="43.1" rx="0.4"/><rect class="fp-fcap" x="86.23" y="51.4" width="4.6" height="1.6" rx="0.3"/><text class="fp-cl" x="88.53" y="54.7">Slider 9</text></svg></oav-controller>
-    </div>
-    <div class="stage-foot">
-      <p class="stage-meta"><b>Play PMJ 9 Faders Controller on screen</b> <a class="js-only" href="#send-midi">Send it into TouchDesigner ↓</a> <a href="../../packages/midi/profiles/imported/pmj-9-faders-controller.json">Raw JSON ↗</a> <a href="../../controllers/">All controllers</a></p>
-    </div>
-    
-    <p class="hint js-only">Drag knobs and faders · tap pads and keys · or plug the real one in and press Connect. Nothing is sent anywhere until you press Send MIDI below.</p>
-    <noscript><p class="noscript">This is a live, playable controller: turn on JavaScript to play it. The complete MIDI map is in the table below.</p></noscript>
   </section>
 
   <!-- ═════ plug it in: cable, browser, the driver question, the unit's own facts ═════ -->
@@ -504,7 +530,7 @@ document.head.prepend(Object.assign(document.createElement(<span class="ts">'scr
   </div>
 </footer>
 
-<script type="application/json" id="ctl-i18n">{"lang":"en","copy":"Copy","copied":"Copied","profile":"pmj-9-faders-controller","imported":true,"sysex":null,"out":{"off":"Off. Nothing leaves this page until you press Send MIDI. Play anyway: the messages show here.","asking":"Waiting for the browser to allow MIDI…","noMidi":"This browser has no Web MIDI, or the request was refused. Use Chrome or Edge on a computer and allow MIDI in the address bar.","noPorts":"No MIDI output found. Mac: turn the IAC Driver on. Windows: add a port in loopMIDI. It appears here as soon as it exists.","pick":"No IAC or loopMIDI port found, so nothing was picked. Pick an output: nothing is sent until you do.","ready":"Sending to {port} · {ch}","chOwn":"the unit's own channels","chOne":"all on channel {ch}","released":"Released {n} notes","portGone":"{port} is gone. Pick another port or plug it back in.","notSent":"(not sent)","held":"on","let":"off (0)","tdNone":"not measured in TouchDesigner yet","on":"Send MIDI","stop":"Stop sending","pickOption":"Pick an output…"}}</script>
+<script type="application/json" id="ctl-i18n">{"lang":"en","copy":"Copy","copied":"Copied","profile":"pmj-9-faders-controller","imported":true,"sysex":null,"take":{"fileTitle":"PMJ 9 Faders Controller in p5.js","sent":"Link copied"},"out":{"off":"Off. Nothing leaves this page until you press Send MIDI. Play anyway: the messages show here.","asking":"Waiting for the browser to allow MIDI…","noMidi":"This browser has no Web MIDI, or the request was refused. Use Chrome or Edge on a computer and allow MIDI in the address bar.","noPorts":"No MIDI output found. Mac: turn the IAC Driver on. Windows: add a port in loopMIDI. It appears here as soon as it exists.","pick":"No IAC or loopMIDI port found, so nothing was picked. Pick an output: nothing is sent until you do.","ready":"Sending to {port} · {ch}","chOwn":"the unit's own channels","chOne":"all on channel {ch}","released":"Released {n} notes","portGone":"{port} is gone. Pick another port or plug it back in.","notSent":"(not sent)","held":"on","let":"off (0)","tdNone":"not measured in TouchDesigner yet","on":"Send MIDI","stop":"Stop sending","pickOption":"Pick an output…"}}</script>
 <script type="module" src="../../assets/controllers/detail.js?v=9dcf21a3a"></script>
 <!--/email_off-->
 </body>

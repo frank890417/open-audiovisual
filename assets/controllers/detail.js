@@ -5,12 +5,16 @@
 
 import { PROFILES } from '../../packages/midi/element.js?v=9dcf21a3a';
 import { mountWebOut } from './web-out.js?v=9dcf21a3a';
+import { mountTake } from './take.js?v=9dcf21a3a';
 
 const T = JSON.parse(document.getElementById('ctl-i18n').textContent);
 if (!T.imported && !PROFILES.some((p) => p.id === T.profile)) console.warn('[controllers] unknown profile', T.profile);
 
 // Send MIDI: the faceplate as a Web MIDI controller into TouchDesigner (off until pressed; see web-out.js)
 window.oavWebOut = mountWebOut(document.getElementById('d-ctl'), T.out);
+
+// the row under the faceplate after the first move: copy the sketch, one file, an example (take.js)
+mountTake({ row: document.getElementById('take'), ctl: document.getElementById('d-ctl'), T: T.take, profile: T.profile });
 
 // SysEx: nothing is asked for until the button is pressed, and nothing is sent until a Send is
 const sxOn = document.getElementById('sx-on');
@@ -40,8 +44,9 @@ if (sxOn) {
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('.copy[data-copy]'); if (!b) return;
   const pre = document.getElementById(b.dataset.copy); if (!pre) return;
+  b.dataset.label ??= b.textContent;   // each button gets its own words back
   try { await navigator.clipboard.writeText(pre.textContent); }
-  catch { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); return; }
+  catch { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); pre.scrollIntoView({ block: 'center' }); return; }
   b.textContent = T.copied; b.dataset.done = '';
-  setTimeout(() => { b.textContent = T.copy; delete b.dataset.done; }, 1400);
+  setTimeout(() => { b.textContent = b.dataset.label; delete b.dataset.done; }, 1400);
 });

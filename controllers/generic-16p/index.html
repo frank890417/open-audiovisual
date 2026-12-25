@@ -90,7 +90,54 @@
     <div class="hero-cols">
       <div class="lede d-lede">
         <p>Generic 16 pads is a generic layout, not a product: 16 pads. Its messages are conventions rather than one maker's chart. Pick it for a controller that is not in the library, press Learn and move your controls in order.</p>
-        <ul class="badges"><li class="b-gen">Generic layout</li></ul>
+      </div>
+      <ul class="badges"><li class="b-gen">Generic layout</li></ul>
+    </div>
+
+    <div class="stage">
+      <oav-controller id="d-ctl" profile="generic-16p" hardware="ask" readout data-oav-event="controller_play"><svg class="fp" viewBox="0 0 100 100" role="img" aria-label="Faceplate of Generic 16 pads" focusable="false" preserveAspectRatio="xMidYMid meet"><rect class="fp-body" width="100" height="100" rx="3.5"/><text class="fp-fl" x="2" y="2.6">16 PADS</text><rect class="fp-pad" x="4" y="4" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="27.18" y="4" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="50.35" y="4" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="73.53" y="4" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="4" y="27.18" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="27.18" y="27.18" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="50.35" y="27.18" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="73.53" y="27.18" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="4" y="50.35" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="27.18" y="50.35" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="50.35" y="50.35" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="73.53" y="50.35" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="4" y="73.53" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="27.18" y="73.53" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="50.35" y="73.53" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="73.53" y="73.53" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/></svg></oav-controller>
+    </div>
+    <div class="take" id="take" role="region" aria-labelledby="take-title" hidden>
+      <p class="take-title" id="take-title">Take Generic 16 pads into your own sketch</p>
+      <button type="button" class="copy take-main" data-copy="snip-p5-start" data-oav-copy="loader">Copy the sketch</button>
+      <button type="button" class="take-file" data-oav-event="export_download" data-oav-format="p5" data-oav-id="generic-16p">Download one file</button>
+      <button type="button" class="take-send">Send the sketch to your computer</button>
+      <a class="take-ex" href="../../examples/15-p5-one-line/" data-oav-event="next_step" data-oav-to="example">See example 15 →</a>
+      <button type="button" class="take-x" aria-label="Close">×</button>
+    </div>
+    <div class="stage-foot">
+      <p class="stage-meta"><b>Play Generic 16 pads on screen</b> <a class="js-only" href="#send-midi">Send it into TouchDesigner ↓</a> <a href="../../examples/09-midi-controllers/?view=controller&amp;profile=generic-16p">Full screen ↗</a> <a href="../../packages/midi/profiles/generic-16p.json">Raw JSON ↗</a> <a href="../../controllers/">All controllers</a></p>
+    </div>
+    
+    <p class="hint js-only">Drag knobs and faders · tap pads and keys · or plug the real one in and press Connect. Nothing is sent anywhere until you press Send MIDI below.</p>
+    <noscript><p class="noscript">This is a live, playable controller: turn on JavaScript to play it. The complete MIDI map is in the table below.</p></noscript>
+
+    <div class="hero-use">
+      <div class="p5-start" id="p5-start">
+        <h2>Generic 16 pads in your p5.js sketch</h2>
+        <p>A whole sketch: paste it into OpenProcessing or your own page. The first line puts Generic 16 pads on screen, so it plays before anything is plugged in.</p>
+        <div class="term"><div class="term-bar"><span>p5.js sketch</span><button type="button" class="copy" data-copy="snip-p5-start" data-oav-copy="loader">Copy</button></div><pre id="snip-p5-start"><code>document.head.prepend(Object.assign(document.createElement(<span class="ts">'script'</span>), { src: <span class="ts">'https://openaudiovisual.com/p5/oav-p5.js?profile=generic-16p&amp;panel=open'</span> }));
+
+<span class="tk">let</span> hits = [];
+
+<span class="tk">function</span> setup() {
+  createCanvas(windowWidth, windowHeight);
+}
+
+<span class="tk">function</span> draw() {
+  background(20);
+  circle(width / 2, height / 4, 60 + 20 * sin(frameCount * 0.05));
+  for (<span class="tk">const</span> h of hits) {
+    circle(h.x, h.y, h.size);
+    h.size *= 0.95;   <span class="tc">// each hit fades</span>
+  }
+  hits = hits.filter((h) =&gt; h.size &gt; 1);
+}
+
+<span class="tk">function</span> padPressed(n, velocity) {   <span class="tc">// n = 1 to 16</span>
+  hits.push({ x: random(width), y: random(height / 2), size: 40 + velocity * 160 });
+}</code></pre></div>
+        <p><a class="more" href="#p5">Every name you can read ↓</a></p>
       </div>
       <div class="hero-facts">
         <dl class="d-facts">
@@ -104,16 +151,6 @@
         </dl>
       </div>
     </div>
-
-    <div class="stage">
-      <oav-controller id="d-ctl" profile="generic-16p" hardware="ask" readout data-oav-event="controller_play"><svg class="fp" viewBox="0 0 100 100" role="img" aria-label="Faceplate of Generic 16 pads" focusable="false" preserveAspectRatio="xMidYMid meet"><rect class="fp-body" width="100" height="100" rx="3.5"/><text class="fp-fl" x="2" y="2.6">16 PADS</text><rect class="fp-pad" x="4" y="4" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="27.18" y="4" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="50.35" y="4" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="73.53" y="4" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="4" y="27.18" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="27.18" y="27.18" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="50.35" y="27.18" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="73.53" y="27.18" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="4" y="50.35" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="27.18" y="50.35" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="50.35" y="50.35" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="73.53" y="50.35" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="4" y="73.53" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="27.18" y="73.53" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="50.35" y="73.53" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/><rect class="fp-pad" x="73.53" y="73.53" width="22.48" height="22.48" rx="2.25" fill="#35d4e6"/></svg></oav-controller>
-    </div>
-    <div class="stage-foot">
-      <p class="stage-meta"><b>Play Generic 16 pads on screen</b> <a class="js-only" href="#send-midi">Send it into TouchDesigner ↓</a> <a href="../../examples/09-midi-controllers/?view=controller&amp;profile=generic-16p">Full screen ↗</a> <a href="../../packages/midi/profiles/generic-16p.json">Raw JSON ↗</a> <a href="../../controllers/">All controllers</a></p>
-    </div>
-    
-    <p class="hint js-only">Drag knobs and faders · tap pads and keys · or plug the real one in and press Connect. Nothing is sent anywhere until you press Send MIDI below.</p>
-    <noscript><p class="noscript">This is a live, playable controller: turn on JavaScript to play it. The complete MIDI map is in the table below.</p></noscript>
   </section>
 
   <!-- ═════ plug it in: cable, browser, the driver question, the unit's own facts ═════ -->
@@ -555,7 +592,7 @@ document.head.prepend(Object.assign(document.createElement(<span class="ts">'scr
   </div>
 </footer>
 
-<script type="application/json" id="ctl-i18n">{"lang":"en","copy":"Copy","copied":"Copied","profile":"generic-16p","imported":false,"sysex":null,"out":{"off":"Off. Nothing leaves this page until you press Send MIDI. Play anyway: the messages show here.","asking":"Waiting for the browser to allow MIDI…","noMidi":"This browser has no Web MIDI, or the request was refused. Use Chrome or Edge on a computer and allow MIDI in the address bar.","noPorts":"No MIDI output found. Mac: turn the IAC Driver on. Windows: add a port in loopMIDI. It appears here as soon as it exists.","pick":"No IAC or loopMIDI port found, so nothing was picked. Pick an output: nothing is sent until you do.","ready":"Sending to {port} · {ch}","chOwn":"the unit's own channels","chOne":"all on channel {ch}","released":"Released {n} notes","portGone":"{port} is gone. Pick another port or plug it back in.","notSent":"(not sent)","held":"on","let":"off (0)","tdNone":"not measured in TouchDesigner yet","on":"Send MIDI","stop":"Stop sending","pickOption":"Pick an output…"}}</script>
+<script type="application/json" id="ctl-i18n">{"lang":"en","copy":"Copy","copied":"Copied","profile":"generic-16p","imported":false,"sysex":null,"take":{"fileTitle":"Generic 16 pads in p5.js","sent":"Link copied"},"out":{"off":"Off. Nothing leaves this page until you press Send MIDI. Play anyway: the messages show here.","asking":"Waiting for the browser to allow MIDI…","noMidi":"This browser has no Web MIDI, or the request was refused. Use Chrome or Edge on a computer and allow MIDI in the address bar.","noPorts":"No MIDI output found. Mac: turn the IAC Driver on. Windows: add a port in loopMIDI. It appears here as soon as it exists.","pick":"No IAC or loopMIDI port found, so nothing was picked. Pick an output: nothing is sent until you do.","ready":"Sending to {port} · {ch}","chOwn":"the unit's own channels","chOne":"all on channel {ch}","released":"Released {n} notes","portGone":"{port} is gone. Pick another port or plug it back in.","notSent":"(not sent)","held":"on","let":"off (0)","tdNone":"not measured in TouchDesigner yet","on":"Send MIDI","stop":"Stop sending","pickOption":"Pick an output…"}}</script>
 <script type="module" src="../../assets/controllers/detail.js?v=9dcf21a3a"></script>
 <!--/email_off-->
 </body>

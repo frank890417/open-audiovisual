@@ -150,6 +150,7 @@
 - **麥克風聽到的大鼓，在每一種更新率下暗下來的時間都一樣。** 它的波封以前在 30 fps 要 633 毫秒才掉下來，144 fps 只要 132 毫秒，現在 24 到 144 fps 都在 306 到 333 毫秒。60 fps 的行為沒有變，更快的螢幕抓到的鼓點也跟以前一樣，低於 60 fps 時會多抓到一些。[麥克風](inputs.md#microphone)
 - **`hits: 'rise'` 聽得到低音底下的大鼓。** 一段墊著長低音的合成節奏，128 bpm、60 fps，預設 41 下只抓到 9 下，`'rise'` 全部抓到，另外多報約 10 下。沒開就不會用到。[麥克風](inputs.md#microphone)
 - **有人敲，和節目自己的琴，分得開了。** `audio: { knock: true }` 只在房間裡有人敲、而且不是節目自己的聲音時發出 `audio/knock`，用 `own(node)` 告訴它哪個聲音是你的。`Together` 算的是幾個人在敲，不是敲了幾下。[敲桌子的那一下](inputs.md#a-knock-on-the-table)
+- **每一台控制器的頁面，先給你一份草圖。** 面板正下方就是這一台的完整 p5.js 草圖，用的都是這台真的動得到的名稱，複製就能跑。彈過之後會出現一列，可以複製同一份草圖，或下載成一個檔，手機上則是傳到電腦。原本頁面上的內容都還在。[Arturia MiniLab 3](https://openaudiovisual.com/zh/controllers/arturia-minilab3/#p5-start)
 - **這些從哪裡來。** 研究過 [audiorective](https://github.com/rytho-ai/audiorective)（MIT）：「聽到的時間」和「先把歌讀過」是他們的想法，程式是我們自己寫的。借了什麼、沒借什麼與原因、接下來做什麼：[研究報告](https://github.com/frank890417/open-audiovisual/blob/main/docs/evolve/2026-12-25-audiorective.md)。
 
 ### 2026-12-24

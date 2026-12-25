@@ -203,8 +203,33 @@ fieldset.f > legend { margin-bottom: 6px; }
 .page-controller .ch-hero h1 { font-size: clamp(32px, 4.2vw, 68px); overflow-wrap: anywhere; }
 html[lang^="zh"] .page-controller .ch-hero h1 { font-size: clamp(30px, 4vw, 64px); }
 .d-lede p { margin: 0 0 12px; }
-.d-lede .badges { margin-top: 14px; }
 .d-lede em { font-style: normal; color: var(--sig); }
+.page-controller .hero-cols .badges { margin: 6px 0 0; align-content: flex-start; }
+/* the sketch beside the facts, right under the instrument */
+.hero-use { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin: clamp(20px, 2.2vw, 32px) 0 0; }
+.p5-start { min-width: 0; scroll-margin-top: 72px; }
+.p5-start h2 { margin: 0; font: 700 clamp(22px, 2vw, 30px)/1.15 var(--sans); font-stretch: 108%; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.p5-start > p { max-width: 62ch; margin: 8px 0 12px; color: var(--fg-2); font-size: 15px; }
+.p5-start .term { margin: 0; }
+/* after the first move: take it with you. In the flow under the faceplate, never over it */
+.take { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; position: relative; padding: 10px 52px 10px 14px; border: 1px solid var(--line); border-top: 2px solid var(--sig); background: var(--ink-2); }
+.take[hidden] { display: none; }
+.take-title { flex: 1 1 15em; min-width: 0; margin: 0; color: var(--fg); font: 600 15px/1.35 var(--sans); overflow-wrap: anywhere; }
+.take button, .take-ex { min-height: 40px; box-sizing: border-box; font: 500 13px/1.2 var(--mono); letter-spacing: 0; text-transform: none; }
+.take button { padding: 8px 14px; border: 1px solid var(--fg-3); background: transparent; color: var(--fg); cursor: pointer; }
+.take button:hover { border-color: var(--sig); }
+.take button:focus-visible, .take-ex:focus-visible { outline: 2px solid var(--sig); outline-offset: 2px; }
+.take .take-main, .take .take-send { background: var(--sig); border-color: var(--sig); color: #000; }
+.take .take-main[data-done] { color: #000; border-color: var(--sig); }
+.take .take-send { display: none; overflow-wrap: anywhere; }
+.take-ex { display: inline-flex; align-items: center; padding: 0 4px; color: var(--fg); text-decoration-color: var(--sig); }
+.take .take-x { position: absolute; top: 8px; right: 6px; width: 40px; padding: 0; border: 0; color: var(--fg-2); font-size: 20px; }
+/* the same test as the phone bar (assets/send-bar.js): nowhere to paste a sketch on a phone, so its link goes to the computer */
+@media (max-width: 760px) and (pointer: coarse) {
+  .take .take-main, .take .take-file { display: none; }
+  .take .take-send { display: inline-block; }
+}
+[data-take-seen] .oav-send { visibility: hidden; }
 .d-facts { margin: 0; border-top: 1px solid var(--line); font-size: 14.5px; }
 .d-facts div { display: grid; grid-template-columns: minmax(8.5em, 11em) minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .d-facts dt { font: 500 11.5px/1.7 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
@@ -272,7 +297,7 @@ html[lang^="zh"] .page-controller .ch-hero h1 { font-size: clamp(30px, 4vw, 64px
 }
 
 @media (max-width: 1080px) {
-  .hero-cols, .builder, .embed-grid, .model-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-cols, .hero-use, .builder, .embed-grid, .model-grid { grid-template-columns: minmax(0, 1fr); }
   .spec-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -284,6 +309,10 @@ html[lang^="zh"] .page-controller .ch-hero h1 { font-size: clamp(30px, 4vw, 64px
   .ch-hero { display: flex; flex-direction: column; }
   .ch-hero > .hero-cols { order: 9; margin: 26px 0 0; }
   .ch-hero > .crumbs { order: -1; }
+  /* the sketch, then the words, then the facts */
+  .ch-hero > .hero-use { display: contents; }
+  .hero-use > .p5-start { order: 8; margin: 22px 0 0; }
+  .hero-use > .hero-facts { order: 10; margin: 26px 0 0; }
   .d-facts div { grid-template-columns: minmax(7em, 9em) minmax(0, 1fr); }
   .step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .step .back { grid-column: 1 / -1; grid-row: 2; justify-self: start; }

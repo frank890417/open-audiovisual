@@ -91,7 +91,54 @@
       <div class="lede d-lede">
         <p>Korg nanoKEY2 is a MIDI hardware controller by KORG: 25 keys, 2 buttons and 1 touch strip.</p>
         <p>It sends Pitch bend, CC and Note on channel 1. The profile cites 3 sources. 25 of its controls are marked <em>unverified</em>: the number is our best reading, and Learn rebinds it in one move.</p>
-        <ul class="badges"><li class="b-maker">Manufacturer docs</li><li class="b-unv">25 unverified</li></ul>
+      </div>
+      <ul class="badges"><li class="b-maker">Manufacturer docs</li><li class="b-unv">25 unverified</li></ul>
+    </div>
+
+    <div class="stage">
+      <oav-controller id="d-ctl" profile="korg-nanokey2" hardware="ask" readout data-oav-event="controller_play"><svg class="fp" viewBox="0 0 100 25.5" role="img" aria-label="Faceplate of Korg nanoKEY2" focusable="false" preserveAspectRatio="xMidYMid meet"><rect class="fp-body" width="100" height="25.5" rx="0.89" fill="#1c1c1f"/><text class="fp-fl" x="2" y="2.29">NANOKEY2</text><rect class="fp-btn" x="2.5" y="9.5" width="5.7" height="5" rx="0.4"/><text class="fp-bl fp-small" x="5.35" y="12.35">OCT−</text><rect class="fp-btn" x="8.8" y="9.5" width="5.7" height="5" rx="0.4"/><text class="fp-bl fp-small" x="11.65" y="12.35">OCT+</text><rect class="fp-btn" x="15.5" y="9.5" width="6.5" height="5" rx="0.75"/><rect class="fp-strip" x="6.4" y="15.5" width="4.2" height="6.3" rx="0.76"/><rect class="fp-thumb" x="6.7" y="18.3" width="3.6" height="0.7" rx="0.35" fill="#e8ecf5"/><text class="fp-cl" x="8.5" y="23.2">Pitch −/+</text><rect class="fp-btn" x="15.5" y="16" width="6.5" height="5" rx="0.75"/><text class="fp-bl" x="18.75" y="18.95">MOD</text><rect class="fp-kw" x="24" y="2" width="4.97" height="22"/><rect class="fp-kw" x="28.97" y="2" width="4.97" height="22"/><rect class="fp-kw" x="33.93" y="2" width="4.97" height="22"/><rect class="fp-kw" x="38.9" y="2" width="4.97" height="22"/><rect class="fp-kw" x="43.87" y="2" width="4.97" height="22"/><rect class="fp-kw" x="48.83" y="2" width="4.97" height="22"/><rect class="fp-kw" x="53.8" y="2" width="4.97" height="22"/><rect class="fp-kw" x="58.77" y="2" width="4.97" height="22"/><rect class="fp-kw" x="63.73" y="2" width="4.97" height="22"/><rect class="fp-kw" x="68.7" y="2" width="4.97" height="22"/><rect class="fp-kw" x="73.67" y="2" width="4.97" height="22"/><rect class="fp-kw" x="78.63" y="2" width="4.97" height="22"/><rect class="fp-kw" x="83.6" y="2" width="4.97" height="22"/><rect class="fp-kw" x="88.57" y="2" width="4.97" height="22"/><rect class="fp-kw" x="93.53" y="2" width="4.97" height="22"/><rect class="fp-kb" x="27.43" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="32.39" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="42.33" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="47.29" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="52.26" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="62.19" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="67.16" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="77.09" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="82.06" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="87.03" y="2" width="3.08" height="13.2"/></svg></oav-controller>
+    </div>
+    <div class="take" id="take" role="region" aria-labelledby="take-title" hidden>
+      <p class="take-title" id="take-title">Take Korg nanoKEY2 into your own sketch</p>
+      <button type="button" class="copy take-main" data-copy="snip-p5-start" data-oav-copy="loader">Copy the sketch</button>
+      <button type="button" class="take-file" data-oav-event="export_download" data-oav-format="p5" data-oav-id="korg-nanokey2">Download one file</button>
+      <button type="button" class="take-send">Send the sketch to your computer</button>
+      <a class="take-ex" href="../../examples/15-p5-one-line/" data-oav-event="next_step" data-oav-to="example">See example 15 →</a>
+      <button type="button" class="take-x" aria-label="Close">×</button>
+    </div>
+    <div class="stage-foot">
+      <p class="stage-meta"><b>Play Korg nanoKEY2 on screen</b> <a class="js-only" href="#send-midi">Send it into TouchDesigner ↓</a> <a href="../../examples/09-midi-controllers/?view=controller&amp;profile=korg-nanokey2">Full screen ↗</a> <a href="../../packages/midi/profiles/korg-nanokey2.json">Raw JSON ↗</a> <a href="../../controllers/">All controllers</a></p>
+    </div>
+    
+    <p class="hint js-only">Drag knobs and faders · tap pads and keys · or plug the real one in and press Connect. Nothing is sent anywhere until you press Send MIDI below.</p>
+    <noscript><p class="noscript">This is a live, playable controller: turn on JavaScript to play it. The complete MIDI map is in the table below.</p></noscript>
+
+    <div class="hero-use">
+      <div class="p5-start" id="p5-start">
+        <h2>Korg nanoKEY2 in your p5.js sketch</h2>
+        <p>A whole sketch: paste it into OpenProcessing or your own page. The first line puts Korg nanoKEY2 on screen, so it plays before anything is plugged in.</p>
+        <div class="term"><div class="term-bar"><span>p5.js sketch</span><button type="button" class="copy" data-copy="snip-p5-start" data-oav-copy="loader">Copy</button></div><pre id="snip-p5-start"><code>document.head.prepend(Object.assign(document.createElement(<span class="ts">'script'</span>), { src: <span class="ts">'https://openaudiovisual.com/p5/oav-p5.js?profile=korg-nanokey2&amp;panel=open'</span> }));
+
+<span class="tk">let</span> hits = [];
+
+<span class="tk">function</span> setup() {
+  createCanvas(windowWidth, windowHeight);
+}
+
+<span class="tk">function</span> draw() {
+  background(20);
+  circle(width / 2, height / 4, 60 + 20 * sin(frameCount * 0.05));
+  for (<span class="tk">const</span> h of hits) {
+    circle(h.x, h.y, h.size);
+    h.size *= 0.95;   <span class="tc">// each hit fades</span>
+  }
+  hits = hits.filter((h) =&gt; h.size &gt; 1);
+}
+
+<span class="tk">function</span> notePressed(note, velocity) {   <span class="tc">// a key goes down</span>
+  hits.push({ x: random(width), y: random(height / 2), size: 40 + velocity * 160 });
+}</code></pre></div>
+        <p><a class="more" href="#p5">Every name you can read ↓</a></p>
       </div>
       <div class="hero-facts">
         <dl class="d-facts">
@@ -107,16 +154,6 @@
         </dl>
       </div>
     </div>
-
-    <div class="stage">
-      <oav-controller id="d-ctl" profile="korg-nanokey2" hardware="ask" readout data-oav-event="controller_play"><svg class="fp" viewBox="0 0 100 25.5" role="img" aria-label="Faceplate of Korg nanoKEY2" focusable="false" preserveAspectRatio="xMidYMid meet"><rect class="fp-body" width="100" height="25.5" rx="0.89" fill="#1c1c1f"/><text class="fp-fl" x="2" y="2.29">NANOKEY2</text><rect class="fp-btn" x="2.5" y="9.5" width="5.7" height="5" rx="0.4"/><text class="fp-bl fp-small" x="5.35" y="12.35">OCT−</text><rect class="fp-btn" x="8.8" y="9.5" width="5.7" height="5" rx="0.4"/><text class="fp-bl fp-small" x="11.65" y="12.35">OCT+</text><rect class="fp-btn" x="15.5" y="9.5" width="6.5" height="5" rx="0.75"/><rect class="fp-strip" x="6.4" y="15.5" width="4.2" height="6.3" rx="0.76"/><rect class="fp-thumb" x="6.7" y="18.3" width="3.6" height="0.7" rx="0.35" fill="#e8ecf5"/><text class="fp-cl" x="8.5" y="23.2">Pitch −/+</text><rect class="fp-btn" x="15.5" y="16" width="6.5" height="5" rx="0.75"/><text class="fp-bl" x="18.75" y="18.95">MOD</text><rect class="fp-kw" x="24" y="2" width="4.97" height="22"/><rect class="fp-kw" x="28.97" y="2" width="4.97" height="22"/><rect class="fp-kw" x="33.93" y="2" width="4.97" height="22"/><rect class="fp-kw" x="38.9" y="2" width="4.97" height="22"/><rect class="fp-kw" x="43.87" y="2" width="4.97" height="22"/><rect class="fp-kw" x="48.83" y="2" width="4.97" height="22"/><rect class="fp-kw" x="53.8" y="2" width="4.97" height="22"/><rect class="fp-kw" x="58.77" y="2" width="4.97" height="22"/><rect class="fp-kw" x="63.73" y="2" width="4.97" height="22"/><rect class="fp-kw" x="68.7" y="2" width="4.97" height="22"/><rect class="fp-kw" x="73.67" y="2" width="4.97" height="22"/><rect class="fp-kw" x="78.63" y="2" width="4.97" height="22"/><rect class="fp-kw" x="83.6" y="2" width="4.97" height="22"/><rect class="fp-kw" x="88.57" y="2" width="4.97" height="22"/><rect class="fp-kw" x="93.53" y="2" width="4.97" height="22"/><rect class="fp-kb" x="27.43" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="32.39" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="42.33" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="47.29" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="52.26" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="62.19" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="67.16" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="77.09" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="82.06" y="2" width="3.08" height="13.2"/><rect class="fp-kb" x="87.03" y="2" width="3.08" height="13.2"/></svg></oav-controller>
-    </div>
-    <div class="stage-foot">
-      <p class="stage-meta"><b>Play Korg nanoKEY2 on screen</b> <a class="js-only" href="#send-midi">Send it into TouchDesigner ↓</a> <a href="../../examples/09-midi-controllers/?view=controller&amp;profile=korg-nanokey2">Full screen ↗</a> <a href="../../packages/midi/profiles/korg-nanokey2.json">Raw JSON ↗</a> <a href="../../controllers/">All controllers</a></p>
-    </div>
-    
-    <p class="hint js-only">Drag knobs and faders · tap pads and keys · or plug the real one in and press Connect. Nothing is sent anywhere until you press Send MIDI below.</p>
-    <noscript><p class="noscript">This is a live, playable controller: turn on JavaScript to play it. The complete MIDI map is in the table below.</p></noscript>
   </section>
 
   <!-- ═════ plug it in: cable, browser, the driver question, the unit's own facts ═════ -->
@@ -449,7 +486,7 @@ document.head.prepend(Object.assign(document.createElement(<span class="ts">'scr
   </div>
 </footer>
 
-<script type="application/json" id="ctl-i18n">{"lang":"en","copy":"Copy","copied":"Copied","profile":"korg-nanokey2","imported":false,"sysex":null,"out":{"off":"Off. Nothing leaves this page until you press Send MIDI. Play anyway: the messages show here.","asking":"Waiting for the browser to allow MIDI…","noMidi":"This browser has no Web MIDI, or the request was refused. Use Chrome or Edge on a computer and allow MIDI in the address bar.","noPorts":"No MIDI output found. Mac: turn the IAC Driver on. Windows: add a port in loopMIDI. It appears here as soon as it exists.","pick":"No IAC or loopMIDI port found, so nothing was picked. Pick an output: nothing is sent until you do.","ready":"Sending to {port} · {ch}","chOwn":"the unit's own channels","chOne":"all on channel {ch}","released":"Released {n} notes","portGone":"{port} is gone. Pick another port or plug it back in.","notSent":"(not sent)","held":"on","let":"off (0)","tdNone":"not measured in TouchDesigner yet","on":"Send MIDI","stop":"Stop sending","pickOption":"Pick an output…"}}</script>
+<script type="application/json" id="ctl-i18n">{"lang":"en","copy":"Copy","copied":"Copied","profile":"korg-nanokey2","imported":false,"sysex":null,"take":{"fileTitle":"Korg nanoKEY2 in p5.js","sent":"Link copied"},"out":{"off":"Off. Nothing leaves this page until you press Send MIDI. Play anyway: the messages show here.","asking":"Waiting for the browser to allow MIDI…","noMidi":"This browser has no Web MIDI, or the request was refused. Use Chrome or Edge on a computer and allow MIDI in the address bar.","noPorts":"No MIDI output found. Mac: turn the IAC Driver on. Windows: add a port in loopMIDI. It appears here as soon as it exists.","pick":"No IAC or loopMIDI port found, so nothing was picked. Pick an output: nothing is sent until you do.","ready":"Sending to {port} · {ch}","chOwn":"the unit's own channels","chOne":"all on channel {ch}","released":"Released {n} notes","portGone":"{port} is gone. Pick another port or plug it back in.","notSent":"(not sent)","held":"on","let":"off (0)","tdNone":"not measured in TouchDesigner yet","on":"Send MIDI","stop":"Stop sending","pickOption":"Pick an output…"}}</script>
 <script type="module" src="../../assets/controllers/detail.js?v=9dcf21a3a"></script>
 <!--/email_off-->
 </body>

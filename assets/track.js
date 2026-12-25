@@ -11,12 +11,12 @@
 //   oav_copy             kind (loader | code | import_map | other), page_type
 //   oav_outbound         kind (github | vendor | work | course | openprocessing | other), host, page_type
 //   oav_controller_play  controller, page_type        once per page view: the first move on an on-screen controller
-//   oav_export_download  format (qlc | mixxx | json), controller (the id of the controller, fixture or device), page_type
+//   oav_export_download  format (qlc | mixxx | json | p5), controller (the id of the controller, fixture or device), page_type
 //   oav_example_start    example                       once per page view: the first click or key inside an example
 //   oav_next_step        from (the page_type), to (p5 | example | docs | reference | …)
 //   oav_search           page_type                     once per page view: the first input in a search box, never its text
 //   oav_lang_switch      page_type, to (en | zh)
-//   oav_send_to_desktop  method (share | copy), page_type   the phone bar's button (assets/send-bar.js)
+//   oav_send_to_desktop  method (share | copy), page_type   the phone bar's button (assets/send-bar.js), and the one a controller page shows
 //
 // The hooks are declarative: the generators write data-oav-event="…" (with data-oav-to, -format, -id, -link, -copy) on
 // the elements, the chrome writes <meta name="oav-page-type" content="…" data-oav-id="…">, and one listener per kind of
@@ -43,7 +43,7 @@
   var COPY_KINDS = ['loader', 'code', 'import_map', 'other'];
   var OUT_KINDS = ['github', 'vendor', 'work', 'course', 'openprocessing', 'other'];
   var NEXT_TO = ['p5', 'example', 'examples', 'docs', 'reference', 'cheatsheet', 'controllers', 'made_with', 'changelog', 'home'];
-  var FORMATS = ['qlc', 'mixxx', 'json'];
+  var FORMATS = ['qlc', 'mixxx', 'json', 'p5'];
   var LANGS = ['en', 'zh'];
   var SEND = ['share', 'copy'];
   var OWN = /(^|\.)openaudiovisual\.com$/;

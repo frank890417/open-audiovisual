@@ -208,12 +208,12 @@ XY 板和打擊墊，編號可以自己改。</p>
 <tr><td><code>oav_copy</code></td><td>按下「複製」，或在程式碼區塊裡按 ⌘C、Ctrl+C</td><td><code>kind</code>（loader、code、import_map、other）、<code>page_type</code></td></tr>
 <tr><td><code>oav_outbound</code></td><td>點了連到別的網站的連結</td><td><code>kind</code>（github、vendor、work、course、openprocessing、other）、<code>host</code>、<code>page_type</code></td></tr>
 <tr><td><code>oav_controller_play</code></td><td>第一次動頁面上的螢幕控制器，每次瀏覽只記一次</td><td><code>controller</code>、<code>page_type</code></td></tr>
-<tr><td><code>oav_export_download</code></td><td>從控制器、燈具或設備頁下載 QLC+、Mixxx 或 JSON 檔</td><td><code>format</code>（qlc、mixxx、json）、<code>controller</code>（控制器、燈具或設備的 id）、<code>page_type</code></td></tr>
+<tr><td><code>oav_export_download</code></td><td>從控制器、燈具或設備頁下載 QLC+、Mixxx 或 JSON 檔，或把控制器的 p5.js 草圖下載成一個檔</td><td><code>format</code>（qlc、mixxx、json、p5）、<code>controller</code>（控制器、燈具或設備的 id）、<code>page_type</code></td></tr>
 <tr><td><code>oav_example_start</code></td><td>在範例裡第一次點擊或按鍵，每次瀏覽只記一次</td><td><code>example</code></td></tr>
-<tr><td><code>oav_next_step</code></td><td>點了頁面「下一步」區塊裡的連結</td><td><code>from</code>（頁面類型）、<code>to</code>（p5、example、docs、reference 等）</td></tr>
+<tr><td><code>oav_next_step</code></td><td>點了頁面「下一步」區塊裡的連結，或控制器頁彈第一下之後那一列的連結</td><td><code>from</code>（頁面類型）、<code>to</code>（p5、example、docs、reference 等）</td></tr>
 <tr><td><code>oav_search</code></td><td>在搜尋框打下第一個字，每次瀏覽只記一次</td><td><code>page_type</code></td></tr>
 <tr><td><code>oav_lang_switch</code></td><td>按 EN 或中文</td><td><code>page_type</code>、<code>to</code>（en、zh）</td></tr>
-<tr><td><code>oav_send_to_desktop</code></td><td>按下手機上那一條「把這一頁傳到電腦」的按鈕</td><td><code>method</code>（share、copy）、<code>page_type</code></td></tr>
+<tr><td><code>oav_send_to_desktop</code></td><td>在手機上按下那一條「把這一頁傳到電腦」的按鈕，或控制器頁上「把草圖傳到電腦」</td><td><code>method</code>（share、copy）、<code>page_type</code></td></tr>
 </tbody>
 </table></div>
 <p><code>page_type</code> 是頁面的類型：home、controller、controllers_index、verify、example、examples_index、docs、docs_chapter（/docs/&lt;章&gt;/）、reference、reference_name（/docs/reference/&lt;名稱&gt;/）、cheatsheet、p5、made_with、changelog、webtoe、check、not_found、devices_index（/devices/）、fixture（/fixtures/&lt;id&gt;/）或 device（/devices/&lt;id&gt;/）。每個內容都只是一個短字或 id，不會有複製了什麼、在搜尋框打了什麼，也不會有連結的路徑或查詢字串：<code>host</code> 只有對方網站的名稱。跟每一次瀏覽一樣，Google Analytics 本身也會記下頁面的網址，並寫入它自己的 cookie。這支程式只在網站的分析程式有跑的地方跑，也就是 openaudiovisual.com，localhost 和複製出去的 repository 都不會。原始碼：<code>assets/track.js</code>。</p>
