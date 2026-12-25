@@ -71,7 +71,23 @@
 | `audio/kick` | 脈衝 | `{level}` | 20–120 Hz 的暫態（冷卻 90 ms） |
 | `audio/snare` | 脈衝 | `{level}` | 150–800 Hz 的暫態（冷卻 90 ms） |
 | `audio/hat` | 脈衝 | `{level}` | 6–14 kHz 的暫態（冷卻 60 ms） |
+| `audio/knock` | pulse | `{strength, bands}` | 有人敲，而且不是節目自己的聲音（`audio: { knock: true }`） |
 | `audio/kick/env` `/snare/env` `/hat/env` | 連續 | 0..1 | 每種鼓各自的衰減波封（可以直接映射到參數） |
+
+## @openav/audio：一首歌
+
+`modules: { song }` 會發出這些。每一個都只看歌的第幾秒（[手上已經有的一首歌](inputs.md#a-song-you-already-have)）。
+
+| 訊號 | 種類 | 範圍 | 意義 |
+|---|---|---|---|
+| `song/level` `/low` `/mid` `/high` | continuous | 0..1 | 整體與各頻段的音量，以這首歌自己的最大值為 1 |
+| `song/beat` | pulse | `{i, t, late}` | 聽到一拍，`late` 是過了幾秒，最多一格 |
+| `song/beat/phase` | continuous | 0..1 | 到下一拍走了多少 |
+| `song/beat/env` | continuous | 0..1 | 拍子上是 1，0.12 秒掉到 37% |
+| `song/hit/low` `/mid` `/high` | pulse | `{t, strength, late}` | 20–150 Hz、150 Hz–2 kHz、2–12 kHz 裡的一下 |
+| `song/hit/low/env` `/mid/env` `/high/env` | continuous | 0..1 | 一樣的衰減，從這一下的強度開始 |
+
+`new Together({ signals })` 會加上 `crowd/together`（0..1，最近兩秒有幾個不同來源）、`crowd/count`（幾個）、`crowd/sync`（0..1，有多齊）。
 
 ## @openav/pose
 

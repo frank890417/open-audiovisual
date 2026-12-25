@@ -2021,6 +2021,90 @@
           }
         }
       ],
+      "next": "32-song-on-time"
+    },
+    {
+      "id": "32-song-on-time",
+      "num": "32",
+      "dir": "examples/32-song-on-time/",
+      "route": "show-control",
+      "title": {
+        "en": "A song, on time",
+        "zh": "跟歌準時"
+      },
+      "teaches": {
+        "en": "A song is read before it plays, so each ring sets out early and arrives on the beat you hear.",
+        "zh": "先把歌讀過一遍再播，所以每一圈都能提早出發，剛好在你聽到拍子的那一刻到。"
+      },
+      "summary": {
+        "en": "A song is read before it plays: every beat and hit has its second. Rings set out early and arrive when the beat is heard, and stay on it after a stall, a pause or a jump. Open a song of your own: it stays in the page.",
+        "zh": "歌在播之前先讀過一遍，每一拍、每一下打點都有自己的秒數。圓圈提早出發，在聽到拍子的那一刻到，畫面卡住、暫停、跳段之後照樣對得上。也可以打開自己的歌，檔案不會離開這一頁。"
+      },
+      "plays": {
+        "en": "a built-in song · your own sound file",
+        "zh": "內建的一首歌 · 你自己的音檔"
+      },
+      "needs": [],
+      "standIn": [
+        "auto"
+      ],
+      "p5Line": false,
+      "thumb": "assets/home/works/32.webp",
+      "alt": {
+        "en": "Thin pale rings close in on a glowing orange core on black, with orange, yellow and blue dots flying inwards and a loudness strip of the whole song along the bottom.",
+        "zh": "黑底上，細細的白色圓圈往中央發光的橘色核心收攏，橘、黃、藍的小點一起飛進來，底部是整首歌的音量長條。"
+      },
+      "docs": [
+        {
+          "id": "inputs-a-song-you-already-have",
+          "en": "A song you already have",
+          "zh": "手上已經有的一首歌"
+        }
+      ],
+      "tryThree": {
+        "en": [
+          "Press Play (or Space): each ring touches the core on the beat you hear, and thick dots land with the kick.",
+          "Press Stall 1 s while it plays: the page freezes, the song does not, and the next ring still lands on its beat.",
+          "Press Open a song and choose a file of yours: its tempo and hits are read in this page, and it starts."
+        ],
+        "zh": [
+          "按 Play（或空白鍵）：每一圈都在你聽到拍子的那一刻碰到核心，大顆的點跟著大鼓落下。",
+          "播放時按 Stall 1 s：畫面故意凍住一秒，歌照樣走，下一圈還是準時落在拍子上。",
+          "按 Open a song 選一個自己的音檔：速度和打點就在這一頁裡讀出來，讀完就開始播。"
+        ]
+      },
+      "read": [
+        {
+          "file": "main.js",
+          "from": 71,
+          "to": 71,
+          "match": "modules: { keys: false, midi: false, song:",
+          "note": {
+            "en": "modules.song: the song is read, then it runs the timeline's clock.",
+            "zh": "modules.song：先把歌讀過，再讓它當時間軸的時鐘。"
+          }
+        },
+        {
+          "file": "main.js",
+          "from": 39,
+          "to": 43,
+          "match": "for (const [i, b] of m.beats.entries()) {",
+          "note": {
+            "en": "The map holds the beats still to come, so the radius can be the time left.",
+            "zh": "map 裡有還沒到的拍子，所以半徑可以就是剩下的時間。"
+          }
+        },
+        {
+          "file": "main.js",
+          "from": 73,
+          "to": 75,
+          "match": "{ source: 'song/hit/low/env'",
+          "note": {
+            "en": "song/* signals reach params through routes, like a knob or a microphone.",
+            "zh": "song/* 訊號經過路由接到參數，和旋鈕、麥克風一樣。"
+          }
+        }
+      ],
       "next": "21-p5-record"
     },
     {

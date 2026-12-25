@@ -83,7 +83,23 @@ the IRCAM × C-LAB performance in Taipei: "dissonance detection wasn't strict en
 | `audio/kick` | pulse | `{level}` | 20–120 Hz transient (90 ms refractory) |
 | `audio/snare` | pulse | `{level}` | 150–800 Hz transient (90 ms refractory) |
 | `audio/hat` | pulse | `{level}` | 6–14 kHz transient (60 ms refractory) |
+| `audio/knock` | pulse | `{strength, bands}` | somebody knocked, and it was not the show (`audio: { knock: true }`) |
 | `audio/kick/env` `/snare/env` `/hat/env` | continuous | 0..1 | decay envelope per drum (map straight onto params) |
+
+## @openav/audio: a song
+
+With `modules: { song }`. Each is a function of the song's second ([A song you already have](inputs.md#a-song-you-already-have)).
+
+| signal | kind | range | meaning |
+|---|---|---|---|
+| `song/level` `/low` `/mid` `/high` | continuous | 0..1 | loudness, whole and per band, of this song's own maximum |
+| `song/beat` | pulse | `{i, t, late}` | a beat was heard; `late` = seconds since, at most one frame |
+| `song/beat/phase` | continuous | 0..1 | how far to the next beat |
+| `song/beat/env` | continuous | 0..1 | 1 on the beat, falls to 37 % in 0.12 s |
+| `song/hit/low` `/mid` `/high` | pulse | `{t, strength, late}` | a hit in 20–150 Hz, 150 Hz–2 kHz, 2–12 kHz |
+| `song/hit/low/env` `/mid/env` `/high/env` | continuous | 0..1 | the same fall, from the hit's strength |
+
+`new Together({ signals })` adds `crowd/together` (0..1, how many different sources in the last two seconds), `crowd/count` (how many) and `crowd/sync` (0..1, how close together).
 
 ## @openav/pose
 

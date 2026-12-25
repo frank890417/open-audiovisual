@@ -92,6 +92,71 @@ await audio.enableMic();            // or audio.enableElement(videoEl), or someN
 // every frame: audio.update()      → also returns { rms, peak, low, mid, high, centroid, onset, kick, snare, hat }
 ```
 
+平滑和波封都會照兩格之間實際過了多久來修正，所以一下大鼓在 120 Hz 的螢幕上，和在掉到 30 fps 的草圖裡，亮的時間一樣長。鼓點偵測有兩種聽法。`hits: 'floor'`（預設）要這一下比該頻段最近的平均更大聲，底下墊著不停的低音時會漏掉大鼓。`hits: 'rise'` 找的是 70 毫秒內往上爬了 5 dB 的頻段：
+
+```js
+const show = await createShow({ world, modules: { audio: { hits: 'rise' } } });
+```
+
+## 敲桌子的那一下
+
+`audio/onset` 聽到任何突然的聲音都算，節目自己彈的琴也算。加上 `audio: { knock: true }`，分析器會多發一個 `audio/knock` `{ strength, bands }`：房間裡有人敲，而且不是節目自己的聲音。
+
+```js
+import { Together } from '@openav/audio';
+
+const show = await createShow({ world, modules: { audio: { knock: true } }, routes: [{ source: 'crowd/together', target: 'bloom' }] });
+show.audio.own(masterGain);                       // the AudioNode your show's sound goes through
+const crowd = new Together({ signals: show.signals });
+show.signals.on('audio/knock', () => crowd.hit({ t: performance.now() / 1000, who: 'table 1' }));
+// every frame: crowd.update(performance.now() / 1000);
+```
+
+- **`own(node)`** 看著你送去喇叭的聲音，學會它繞回麥克風要多久、有多大聲。要先聽過幾個自己的聲音才學得會。`modules.song` 會自動接好。
+- **`expect({ at, dur })`** 給沒有節點可以看的聲音用，例如 MIDI 線另一頭的合成器：接下來 0.45 秒內的每一下都當成你的，真的有人敲也會一起略過。`modules.sound` 的音和 `modules.drums` 的鼓都是這樣報的，所以彈得很密的時候，用 `own()` 比較好。
+- **`Together`** 說有幾個人在一起敲，0..1：算的是最近兩秒有幾個不同的來源（`full` 個就是 1），不是敲了幾下。一個人敲得再快也是 0。`crowd/sync` 是大家有多齊。一支麥克風分不出是誰，`who` 要來自手機、感測器或另一路輸入。如果每桌敲出來的音高不同，就不給 `who`，設定 `pitch`（半音數）並在每一下附上音高。
+
+> [!NOTE]
+> 在算出來的房間裡量的（像鋼琴的音加回音、一分鐘敲 40 下，用的是調參數時沒看過的設定）。60 fps：節目自己的音一分鐘最多一個被當成敲擊，每秒 2、3、5 個音時抓到 98%、97%、90% 的敲擊。30 fps 抓得少，剩 71%、61%、44%，一分鐘最多會把自己的三個音當成敲擊，所以頁面要維持 60。真的房間還沒試過。
+
+## 手上已經有的一首歌
+
+麥克風是反應：先有聲音，畫面才動。音樂如果是一個檔案，就先把它讀過。`modules: { song }` 會抓檔案、在演出開始前找出速度、拍子和打點，然後讓時間軸走在觀眾聽到的那一秒上：
+
+```js
+const show = await createShow({
+  world,
+  modules: { song: { url: 'music.mp3', lead: 0.05 } },   // or just 'music.mp3'
+  routes: [
+    { source: 'song/hit/low/env', target: 'thump' },
+    { source: 'song/beat/phase', target: 'swing' },
+  ],
+});
+show.song.map.beats;      // [0.5, 1.036, 1.571, …] seconds: draw what is coming, not only what is here
+```
+
+- **時間軸還是主人。** 空白鍵、場景、hold、cue、循環、← → 都照舊，歌跟著它們走。沒寫 `timeline.total` 的話，演出就和歌一樣長。`at` 是歌從演出的第幾秒開始。
+- **畫面在聲音上。** 時鐘用的是正從喇叭出來的那一秒，不是正在計算的那一秒，所以只要瀏覽器知道藍牙的延遲，就會算進去。頁面凍住一秒之後，會從歌現在的位置接下去。
+- **`lead`** 讓畫面提早這麼多秒，給會慢半拍的投影機或螢幕用。用手機把牆面和聲音一起錄下來，數中間差幾格，把數字和場地記在一起。
+- **還沒有聲音？** 瀏覽器要等一次點擊或按鍵。在那之前演出無聲地跑，歌會在正確的那一秒加入。
+- **跟隨頁**（`sync`）和 `loop: 'manual'` 的逐格錄製，拿到一樣的訊號，但不出聲。
+
+每一影格發出：`song/level`、`song/low`、`song/mid`、`song/high`（音量，以這首歌自己的最大值為 1）、`song/beat/phase`（到下一拍走了多少，0..1）、`song/beat/env`、`song/hit/low|mid|high/env`，以及脈衝 `song/beat` `{ i, t, late }` 和 `song/hit/low|mid|high` `{ t, strength, late }`。每一個都只看歌的第幾秒，所以彩排、正式演出和逐格錄影看到的數值都一樣。
+
+讀一分鐘的音樂大約要四分之一秒。想在當晚省下這一步，就先存起來：
+
+```js
+import { loadSong } from '@openav/audio';
+
+const song = await loadSong('music.mp3', { bpm: 174 });     // a tempo you know beats one that is guessed
+console.log(JSON.stringify(song.map));                      // save it as music.json: { url: 'music.mp3', map: 'music.json' }
+```
+
+> [!NOTE]
+> 它做不到的事：整首歌當成同一個速度、不知道哪一拍是小節的第一拍，速度高於 160 或低於 75 左右時，可能被算成一半或兩倍。寫上 `bpm`（和 `first`，你知道的某一拍在第幾秒）就是一條規則的格線。`low`、`mid`、`high` 是頻段，不是樂器，一下小鼓三段都有。
+
+範例 [32 跟歌準時](https://openaudiovisual.com/examples/32-song-on-time/) 畫出正在路上的拍子，也能打開你自己的檔案。
+
 ## 和弦
 
 `modules: { chord: true }`（或 `{ chord: { window: 80 } }`）會加上一個 `ChordDetector`，把每一個 `midi/note/on` 和 `midi/note/off` 餵給它。它把 `window` 毫秒內（預設 80）按下的音歸成一次彈奏，每次彈奏發出：

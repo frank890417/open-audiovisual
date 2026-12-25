@@ -165,6 +165,14 @@ The first tagged version; it gathers 0.1 to 0.2.4 (from 2026-10-13).
 
 ## Framework and site
 
+### 2026-12-25
+
+- **A song the picture is on time with.** `modules: { song: 'music.mp3' }` reads the file before the show starts (tempo, beats, hits, loudness) and runs the timeline on the seconds the audience hears. A dropped second, a pause, a jump or Bluetooth's delay no longer pulls the picture off the music. `lead` allows for a late projector. [A song you already have](inputs.md#a-song-you-already-have), [example 32](https://openaudiovisual.com/examples/32-song-on-time/)
+- **The microphone's kick fades in the same time at every frame rate.** Its envelope took 633 ms to fall at 30 fps and 132 ms at 144; now it takes 306 to 333 ms from 24 to 144 fps. At 60 fps nothing changed, and faster screens find the same hits as before; below 60 fps more kicks are found. [Microphone](inputs.md#microphone)
+- **`hits: 'rise'` hears kicks over a bass.** On a synthesized loop with a held bass at 128 bpm and 60 fps, the default finds 9 of 41 kicks; `'rise'` finds them all, with about 10 extra. It is off unless you ask. [Microphone](inputs.md#microphone)
+- **A knock is not the show's own piano.** `audio: { knock: true }` publishes `audio/knock` for a hit in the room that the show did not make; `own(node)` tells it what is yours. `Together` turns knocks into how many people, not how many times. [A knock on the table](inputs.md#a-knock-on-the-table)
+- **Where it came from.** Reading [audiorective](https://github.com/rytho-ai/audiorective) (MIT): the ideas of a heard clock and of reading the song first are theirs, the code is ours. What we took, what we left and why, and what comes next: [the study](https://github.com/frank890417/open-audiovisual/blob/main/docs/evolve/2026-12-25-audiorective.md) (in Chinese).
+
 ### 2026-12-24
 
 - **What you play on a controller reaches TouchDesigner: 0.14.0.** A page pinned to this version gets everything under 2026-12-01 below: `<oav-controller>` with `midi-out="virtual"` or `midi-out="ask"`, Release all, the `sent` event, and nine new names in `@openav/midi`. Nothing was renamed or removed. [MIDI controllers & embedding](https://openaudiovisual.com/docs/controllers/)

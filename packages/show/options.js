@@ -35,6 +35,24 @@ export function monitorOptions(monitor) {
   return { ...(url !== undefined ? { url } : {}), ...(hz !== undefined ? { hz } : {}) };
 }
 
+const SONG_KEYS = ['url', 'map', 'at', 'lead', 'volume', 'decay', 'bpm', 'first', 'minBpm', 'maxBpm', 'sensitivity', 'ctx', 'output', 'silent', 'onProgress'];
+
+/**
+ * `modules.song`: the one piece of music the show is on time with (@openav/audio, Song).
+ *   undefined | false     no song
+ *   'music.mp3'           its address
+ *   { url, … }            url: an address, a File or an AudioBuffer · map: a saved song map (skips the analysis) · at: the show second it
+ *                         starts at · lead: seconds your projector delays the picture · bpm, first: a tempo and a beat you know · volume, decay …
+ * @returns {object|null} the options for loadSong(), or null
+ */
+export function songOptions(song) {
+  if (song === undefined || song === null || song === false) return null;
+  const o = typeof song === 'object' && 'url' in song ? { ...song } : { url: song };
+  if (o.url === true || !o.url) throw new Error(`createShow: modules.song needs the address of a sound file, or { url, … }, got ${JSON.stringify(song)}`);
+  for (const k of Object.keys(o)) if (!SONG_KEYS.includes(k)) throw new Error(`createShow: modules.song.${k} is not an option (allowed: ${SONG_KEYS.join(', ')})`);
+  return o;
+}
+
 /** The modules that make input. A follower page takes none of its own (the leader is the only one that plays), so `sync` switches these off for it. */
 export const SYNC_INPUT_MODULES = ['midi', 'keys', 'drums', 'audio', 'hands', 'pose', 'leap', 'remote'];
 const SYNC_KEYS = ['role', 'channel', 'url', 'input', 'id', 'now', 'follow', 'extra', 'state', 'hz', 'onHello', 'info', 'accept', 'onFrame', 'onState', 'onGap', 'resync', 'helloEvery', 'takeoverAfter', 'resyncAfter', 'forgetAfter', 'aliveEvery'];

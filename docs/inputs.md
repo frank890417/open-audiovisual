@@ -155,6 +155,93 @@ await audio.enableMic();            // or audio.enableElement(videoEl), or someN
 // every frame: audio.update()      → also returns { rms, peak, low, mid, high, centroid, onset, kick, snare, hat }
 ```
 
+The smoothing and the envelopes are corrected for the time between two frames, so a kick thumps as long on a 120 Hz
+screen as in a sketch that has dropped to 30 fps. Drum detection has two ways to listen. `hits: 'floor'` (the default)
+wants a hit louder than its band's recent average, and misses kicks over a bass that never stops. `hits: 'rise'` looks for
+a band that climbed 5 dB within 70 ms:
+
+```js
+const show = await createShow({ world, modules: { audio: { hits: 'rise' } } });
+```
+
+## A knock on the table
+
+`audio/onset` hears every sudden sound, the show's own piano included. With `audio: { knock: true }` the analyzer also
+publishes `audio/knock` `{ strength, bands }`: a hit in the room that is not the show's.
+
+```js
+import { Together } from '@openav/audio';
+
+const show = await createShow({ world, modules: { audio: { knock: true } }, routes: [{ source: 'crowd/together', target: 'bloom' }] });
+show.audio.own(masterGain);                       // the AudioNode your show's sound goes through
+const crowd = new Together({ signals: show.signals });
+show.signals.on('audio/knock', () => crowd.hit({ t: performance.now() / 1000, who: 'table 1' }));
+// every frame: crowd.update(performance.now() / 1000);
+```
+
+- **`own(node)`** watches what you send to the speakers and learns how late and how loud it comes back through the microphone. It
+  needs a few of your own sounds to learn that. A `modules.song` is connected for you.
+- **`expect({ at, dur })`** is for a sound with no node, such as a synthesizer on a MIDI cable: every hit in the next 0.45 s is taken as
+  yours, a real knock too. Notes of `modules.sound` and hits of `modules.drums` are announced this way, so with busy playing prefer `own()`.
+- **`Together`** says how many are knocking together, 0..1: different sources in the last two seconds (`full` of them make 1), not
+  how often. One person drumming fast stays 0. `crowd/sync` is how close to one moment they are. One microphone cannot tell people
+  apart: `who` comes from a phone, a sensor or a second input. If each table sounds a different note, leave `who` out, set `pitch`
+  (semitones) and give each hit its note.
+
+> [!NOTE]
+> Measured in a computed room (piano-like notes with an echo, 40 knocks a minute, settings the detector was not tuned on). At 60
+> fps: at most one of the show's own notes a minute taken for a knock, and 98 %, 97 % and 90 % of the knocks found at 2, 3 and 5 notes a
+> second. At 30 fps it finds fewer, 71 %, 61 % and 44 %, and takes up to three of its own notes a minute for a knock: keep the page at 60.
+> No real room yet.
+
+## A song you already have
+
+A microphone reacts: something sounds, then something moves. When the music is a file, read it first.
+`modules: { song }` fetches the file, finds its tempo, beats and hits before the show starts, and then runs the timeline on
+the seconds the audience hears:
+
+```js
+const show = await createShow({
+  world,
+  modules: { song: { url: 'music.mp3', lead: 0.05 } },   // or just 'music.mp3'
+  routes: [
+    { source: 'song/hit/low/env', target: 'thump' },
+    { source: 'song/beat/phase', target: 'swing' },
+  ],
+});
+show.song.map.beats;      // [0.5, 1.036, 1.571, …] seconds: draw what is coming, not only what is here
+```
+
+- **The timeline stays in charge.** Space, scenes, holds, cues, loops and ← → work as always, and the song follows them. The
+  show is as long as the song unless `timeline.total` says otherwise. `at` is the show second the song starts at.
+- **The picture is on the sound.** The clock is the second leaving the speakers, not the one being computed, so Bluetooth's
+  delay is allowed for as far as the browser knows it. A page that froze for a second picks the song up where it is.
+- **`lead`** draws that many seconds early, for a projector or screen that is late. Film the wall and the sound with a phone,
+  count the frames between them, and write the number down with the venue.
+- **No sound yet?** Browsers wait for a click or a key. Until then the show runs silently and the song joins at the right second.
+- **A follower page** (`sync`) and a `loop: 'manual'` recording get the same signals without the sound.
+
+Published every frame: `song/level`, `song/low`, `song/mid`, `song/high` (loudness, 0..1 of this song's own maximum),
+`song/beat/phase` (0..1 to the next beat), `song/beat/env` and `song/hit/low|mid|high/env`; and the pulses `song/beat`
+`{ i, t, late }` and `song/hit/low|mid|high` `{ t, strength, late }`. Each is a function of the song's second and nothing else, so a
+rehearsal, the night and a frame-by-frame recording see the same values.
+
+The reading takes about a quarter of a second per minute of music. To skip it on the night, save it:
+
+```js
+import { loadSong } from '@openav/audio';
+
+const song = await loadSong('music.mp3', { bpm: 174 });     // a tempo you know beats one that is guessed
+console.log(JSON.stringify(song.map));                      // save it as music.json: { url: 'music.mp3', map: 'music.json' }
+```
+
+> [!NOTE]
+> What the reading does not do: it assumes one tempo for the whole song, it does not know which beat is the first of a bar, and
+> a tempo above about 160 or below about 75 may come out halved or doubled. Say `bpm` (and `first`, the second of a beat you
+> know) and it is a plain grid. `low`, `mid` and `high` are bands, not instruments: a snare is in all three.
+
+Example [32, A song, on time](https://openaudiovisual.com/examples/32-song-on-time/) draws the beats on their way in, and opens a file of yours.
+
 ## Chords
 
 `modules: { chord: true }` (or `{ chord: { window: 80 } }`) adds a

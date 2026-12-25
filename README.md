@@ -123,7 +123,7 @@ Two rules make the whole thing composable:
 
 ## 🖼 Examples
 
-<!--gen:w-examples-->Thirty-one<!--/gen:w-examples--> works, all playable in the browser. In any example: <kbd>Space</kbd> plays the timeline (at a hold: releases it), <kbd>←</kbd>/<kbd>→</kbd> jump scenes, <kbd>T</kbd> is performance mode, <kbd>F</kbd> is fullscreen.
+<!--gen:w-examples-->Thirty-two<!--/gen:w-examples--> works, all playable in the browser. In any example: <kbd>Space</kbd> plays the timeline (at a hold: releases it), <kbd>←</kbd>/<kbd>→</kbd> jump scenes, <kbd>T</kbd> is performance mode, <kbd>F</kbd> is fullscreen.
 
 <!--gen:examples-grid-->
 All examples, by route: [openaudiovisual.com/examples/](https://openaudiovisual.com/examples/)
@@ -189,7 +189,7 @@ All examples, by route: [openaudiovisual.com/examples/](https://openaudiovisual.
 <tr>
 <td width="33%" align="center" valign="top"><a href="https://openaudiovisual.com/examples/20-p5-rhythm-visual/"><img src="assets/home/works/20.webp" width="260" alt="One rhythm drawn three ways on the canvas: a ring of coloured steps with a white hand, a spiral of the last four bars, and a 16-step grid with a playhead, under the drum card."></a><br><b>20 · p5 rhythm you can see</b><br>drawRhythm() draws the rhythm on the canvas as a grid, a circle or a spiral, so a recording has it; the cells and the line on the card edit each other.<br><a href="https://openaudiovisual.com/examples/20-p5-rhythm-visual/">play</a> · <a href="examples/20-p5-rhythm-visual/">source</a></td>
 <td width="33%" align="center" valign="top"><a href="https://openaudiovisual.com/examples/13-score-director/"><img src="assets/home/works/13.webp" width="260" alt="A pale moon in a blue and teal dusk sky, with the word dusk in the corner."></a><br><b>13 · Score &amp; director</b><br>A day of sky as segment lengths: two cuts, a hold, cues, a segment that can crash.<br><a href="https://openaudiovisual.com/examples/13-score-director/">play</a> · <a href="examples/13-score-director/">source</a></td>
-<td></td>
+<td width="33%" align="center" valign="top"><a href="https://openaudiovisual.com/examples/32-song-on-time/"><img src="assets/home/works/32.webp" width="260" alt="Thin pale rings close in on a glowing orange core on black, with orange, yellow and blue dots flying inwards and a loudness strip of the whole song along the bottom."></a><br><b>32 · A song, on time</b><br>A song is read before it plays, so each ring sets out early and arrives on the beat you hear.<br><a href="https://openaudiovisual.com/examples/32-song-on-time/">play</a> · <a href="examples/32-song-on-time/">source</a></td>
 </tr>
 </table>
 
@@ -446,7 +446,7 @@ L4 video/audio split, timeline, **Score &amp; Director**, console, backstage mon
 an MCP server, and a handbook site.
 
 <!-- facts:start (written by tools/build-examples.mjs) -->
-34 packages · 31 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1539 tests
+34 packages · 32 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1560 tests
 <!-- facts:end -->
 
 Planned ([full roadmap](docs/roadmap.md)):

@@ -37,6 +37,8 @@ before it was generalized.)
 - [x] a wall of several outputs from one layout file: test patterns, a vendor chart and the output mapping read the same
   data; corners, mesh, feather and masks by hand; the Gray-code frames (`@openav/align`, [Projector and LED alignment](align.md));
   on a real projector: still to be tried
+- [x] a song read before it plays: beats and hits as signals, the timeline on the seconds the audience hears (`@openav/audio`,
+  [A song you already have](inputs.md#a-song-you-already-have)); on a real projector and Bluetooth speaker: still to be tried
 - [ ] automatic alignment with a camera: capture, decode, the camera ↔ projector correspondence, a solved mesh, a measured
   blend ([what is not built yet](align.md#what-is-not-built-yet))
   - first on synthetic photos (a rendered wall, known warp, the decoded mesh compared with the truth), then on a real projector and camera
@@ -46,6 +48,21 @@ before it was generalized.)
 - [ ] small things known and not fixed: in example 28 the guide card covers the left of the DMX monitor at 1440 px wide; a finger
   that starts on the on-screen controller cannot scroll the page; the out-bridge's serial sink opens ports on macOS only; no
   helper builds the bridge's safe values from a DMX patch (position channels are listed as `"hold"` by hand)
+
+## Next, in this order
+
+From how people use the site and from [studying audiorective](https://github.com/frank890417/open-audiovisual/blob/main/docs/evolve/2026-12-25-audiorective.md) (the study, with its numbers, is in Chinese):
+
+1. take it with you: a controller's page shows that unit in a p5 sketch after the first note, one button to copy it
+2. the written path always works: a starter file that says why it is blank, version numbers in the docs that follow the release
+3. pages that answer the search they appear for
+4. a song in the one-line p5 version
+5. a phone's controls through the computer into TouchDesigner
+6. the real thing, measured: Bluetooth speakers, a projector, a microphone on a table, ten recorded songs, four controllers
+7. the drum machine on the same heard clock as the song
+8. a test of the agent skill: does it pick the right example and keep the two rules
+9. params with a unit and a log scale, optional
+10. type hints generated from the JSDoc, with no build step for you
 
 ## So that nobody rebuilds this layer
 

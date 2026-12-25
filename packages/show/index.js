@@ -11,6 +11,8 @@
 //     modules: { keys: { base: 48 }, sound: true, audio: 'mic', hands: true, pose: true, leap: true,
 //                remote: { room: 'main' },     // phones/iPads become controllers (packages/remote); on a static host: the public relay, a random room, a QR code
 //                midi: { controllers: { profile: 'arturia-minilab3' } } },  // on-screen MIDI controller (packages/midi)
+//     // modules.song: 'music.mp3' — one song the show is on time with: it is read before it plays (beats, hits), the timeline runs
+//     // on the seconds the audience hears, and song/* signals land on the frame. { url, map, at, lead, bpm, first, volume } (packages/audio)
 //     artwork: { title: '3D Cylinder Earth', artist: 'Che-Yu Wu 吳哲宇', year: 2020 },
 //     // a show with structure: segments as lengths, modules that perform them (packages/score)
 //     score: { cuts: [{ id: 'full', segments: [{ id: 'dawn', dur: 20 }, …] }, { id: 'short', from: 'full', scale: 0.5 }],
@@ -37,13 +39,13 @@
 // sync follower of the show page, &play starts the timeline. The address to give a kiosk browser, OBS or TouchDesigner.
 //
 // createShow returns { signals, params, stage, timeline, mapper, midi, keys,
-// sound, audio, hands, pose, leap, remote, score, director, sync, loop, monitor, console } — every part reachable, nothing
+// sound, audio, song, hands, pose, leap, remote, score, director, sync, loop, monitor, console } — every part reachable, nothing
 // hidden. It also sets window.openav for devtools (with a score: window.openav.show.goto('dusk'), .table(), …).
 
 import { Signals, Params, Loop, VERSION, sign } from '../core/index.js?v=e485d57c5';
 import { Midi } from '../midi/index.js?v=e485d57c5';
 import { mountKeys } from '../keys/index.js?v=e485d57c5';
-import { AudioAnalyzer } from '../audio/index.js?v=e485d57c5';
+import { AudioAnalyzer, loadSong } from '../audio/index.js?v=e485d57c5';
 import { ChordDetector } from '../chord/index.js?v=e485d57c5';
 import { mountDrums } from '../drums/index.js?v=e485d57c5';
 import { PoseTracker, HandTracker } from '../pose/index.js?v=e485d57c5';
@@ -54,7 +56,7 @@ import { mountConsole, resolveKeys, keyLabel } from '../console/index.js?v=e485d
 import { MonitorFeed, snapshotOf } from '../monitor/index.js?v=e485d57c5';
 import { track } from '../midi/telemetry.js?v=e485d57c5';
 import { SHELL_CSS } from './layout.js?v=e485d57c5';
-import { loopOptions, monitorOptions, syncOptions, syncModules } from './options.js?v=e485d57c5';
+import { loopOptions, monitorOptions, songOptions, syncOptions, syncModules } from './options.js?v=e485d57c5';
 import { writesMode } from '../core/src/writes.js?v=e485d57c5';
 import { outputQuery } from '../output/url.js?v=e485d57c5';
 import { adoptOverrides, PARAMS_EXTRA } from '../output/follow.js?v=e485d57c5';
@@ -62,7 +64,7 @@ import { adoptOverrides, PARAMS_EXTRA } from '../output/follow.js?v=e485d57c5';
 export async function createShow({
   world = null,
   worlds = [],
-  timeline: timelineCfg = { total: 120 },
+  timeline: timelineIn = null,   // default { total: 120 }, or the length of modules.song
   routes = [],
   modules = {},
   artwork = null,
@@ -97,6 +99,7 @@ export async function createShow({
   const monitorOpts = monitorOptions(monitorCfg);
   const keyMap = resolveKeys(consoleOpts?.keys);
   const syncOpts = syncOptions(syncCfg);
+  const songOpts = songOptions(modules.song);
   if (syncOpts) modules = syncModules(modules, syncOpts);      // a follower plays nothing of its own: no keyboard piano, MIDI, microphone, camera, phones
   track('oav_show_start', { oav_kind: 'show' }, { enabled: telemetry !== false });
   if (signature !== false) sign();
@@ -162,6 +165,15 @@ export async function createShow({
       onCue: (c) => { scoreMidi?.cue(c); scoreCfg.onCue?.(c); },
     });
   }
+  // ---------- the song: read before the show starts, because the timeline's length and the first beat come from it ----------
+  let song = null;
+  if (songOpts) {
+    const { url, ...rest } = songOpts;
+    // a follower page and a frame-by-frame recording have the beats without the sound: another clock moves their timeline
+    song = await loadSong(url, { silent: syncOpts?.role === 'follower' || !!loopOpts.manual, ...rest, signals });
+  }
+  // the song's own length, unless the show says; without a song, what it always was (a `timeline` with no total keeps Timeline's default)
+  const timelineCfg = song ? { ...timelineIn, total: timelineIn?.total ?? song.at + song.duration } : timelineIn ?? { total: 120 };
   const timeline = new Timeline({ params, ...timelineCfg, score });
   if (director) {
     timeline.layer = (key, value, t) => director.param(key, value, t);                 // modules rewrite params; a performer's override still wins
@@ -228,7 +240,14 @@ export async function createShow({
     : null;
   if (!keys && !drums) keysSlot.remove();
 
-  const audio = modules.audio ? new AudioAnalyzer({ signals }) : null;
+  const audio = modules.audio ? new AudioAnalyzer({ ...(typeof modules.audio === 'object' ? modules.audio : {}), signals }) : null;
+  // audio: { knock: true }: the show's own sound is not somebody at the table. The song is compared as it plays; what the sound module
+  // plays is announced note by note. Your own synthesizer: show.audio.own(node)
+  if (audio?.knock) {
+    if (song?.gain) audio.own(song.gain);
+    if (modules.sound) signals.on('midi/note/on', () => audio.expect());
+    if (drums) for (const lane of ['kick', 'snare', 'hat', 'clap']) signals.on(`drum/${lane}`, () => audio.expect());
+  }
   // chord is an ANALYZER (L1.5): it subscribes to signals and publishes richer
   // signals — the canonical middle level between raw sources and mapping
   let chord = null;
@@ -286,20 +305,21 @@ export async function createShow({
 
   // ---------- desk + backstage ----------
   // midiPanel is in `app` so the desk's own key map can toggle it (the M key, or the one the show moved it to)
-  const app = { timeline, params, mapper, signals, midi, controllers, midiPanel, sound, stage, keys, drums, audio, hands, pose, leap, chord, remote, artwork, score, director };
+  const app = { timeline, params, mapper, signals, midi, controllers, midiPanel, sound, stage, keys, drums, audio, hands, pose, leap, chord, remote, artwork, score, director, song };
   const consoleUI = mountConsole(desk, app, consoleOpts);
   const monitor = monitorOpts ? new MonitorFeed(monitorOpts) : null;     // monitor: false → no feed, and no socket
   monitor?.connect();
   if (sync && monitor) monitor.extra(() => sync.monitor());     // the backstage sees the sync: error, silence, a red LOST
 
-  const show = { signals, params, stage, timeline, mapper, midi, controllers, midiPanel, keys, drums, sound, audio, hands, pose, leap, chord, remote, score, director, scoreMidi, sync, monitor, console: consoleUI, app, loop: null };
+  const show = { signals, params, stage, timeline, mapper, midi, controllers, midiPanel, keys, drums, sound, audio, hands, pose, leap, chord, remote, score, director, song, scoreMidi, sync, monitor, console: consoleUI, app, loop: null };
   if (score) show.show = scoreControls(timeline, score, director);
   const loop = app.loop = new Loop((dt) => {
     keys?.update(dt);
     drums?.update(dt);
     audio?.update();
     onFrame?.(dt, show);
-    timeline.advance(dt);
+    timeline.advance(song ? song.drive(timeline, dt) : dt);                              // with a song: the seconds the audience heard
+    song?.update(timeline.t);
     sync?.frame();                                                                       // 1a. leader: say where we are · follower: hello again if nobody answered
     director?.update(timeline.t, dt, { holding: timeline.holding, playing: timeline.playing });   // 1b. the segment modules perform the segment
     mapper.update(dt);
@@ -314,6 +334,11 @@ export async function createShow({
   if (outQ) {
     const { mountOutputPage } = await import('../output/page.js?v=e485d57c5');
     show.output = mountOutputPage(show, outQ);
+  }
+  if (song && !song.silent) {      // sound may start after a click or a key: the first one anywhere on the page (Space, which also plays, counts)
+    const wake = () => { song.enable().catch(() => {}); };
+    for (const n of ['pointerdown', 'keydown', 'touchend']) window.addEventListener(n, wake, true);
+    wake();
   }
   loop.start();
   show.version = VERSION;      // window.openav.version: which open-audiovisual this page runs

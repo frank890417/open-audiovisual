@@ -58,8 +58,8 @@ JSON-RPC error with code −32000 and a message.
 
 Good donors for `scaffold_world`: `01-hello-particles` (minimal 2D canvas),
 `02-chord-garden` (chord-driven), `03-pose-field` (camera, hands),
-`05-prebiotic-flake` (p5 with sound). Start with `read_doc agents`, then
-`read_doc writing-a-world`.
+`05-prebiotic-flake` (p5 with sound), `32-song-on-time` (music that is a file).
+Start with `read_doc agents`, then `read_doc writing-a-world`.
 
 ## llms.txt and llms-full.txt
 
@@ -99,7 +99,7 @@ openav.mapper.routes                                    // the wiring
 ```text
 Clone https://github.com/frank890417/open-audiovisual and read AGENTS.md first.
 Run `node serve.js` and open http://localhost:8080/examples/01-hello-particles/ to see the smallest complete show.
-Create examples/32-<name>/ by copying 01-hello-particles (or call the openav MCP tool scaffold_world), then write a World in its main.js for this piece:
+Create examples/33-<name>/ by copying 01-hello-particles (or call the openav MCP tool scaffold_world), then write a World in its main.js for this piece:
 
   <describe the performance, e.g. "a jellyfish world that blooms on consonant chords">
 

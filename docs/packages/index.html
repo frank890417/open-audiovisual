@@ -218,7 +218,13 @@ the shim: <a href="../../docs/controllers/">MIDI controllers &amp; embedding</a>
 <div class="table-wrap"><table>
 <thead><tr><th>export</th><th>signature</th></tr></thead>
 <tbody>
-<tr><td><code>AudioAnalyzer</code></td><td><code>new AudioAnalyzer({ signals, fftSize = 2048, smooth = 0.7 })</code> · <code>enableMic()</code> · <code>enableElement(mediaEl)</code> · <code>input()</code> → an <code>AnalyserNode</code> to connect into · <code>update()</code> per frame → <code>{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }</code></td></tr>
+<tr><td><code>AudioAnalyzer</code></td><td><code>new AudioAnalyzer({ signals, fftSize = 2048, smooth = 0.7, hits = 'floor' })</code> · <code>enableMic()</code> · <code>enableElement(mediaEl)</code> · <code>input()</code> → an <code>AnalyserNode</code> to connect into · <code>update()</code> per frame → <code>{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }</code></td></tr>
+<tr><td><code>loadSong</code></td><td><code>await loadSong(src, { map, ctx, signals, at, lead, volume, bpm, first, onProgress, … })</code> → a <code>Song</code>: fetch, decode, read</td></tr>
+<tr><td><code>Song</code></td><td><code>new Song({ map, buffer, ctx, signals, at = 0, lead = 0, volume = 1, decay = 0.12, silent, output })</code> · per frame <code>timeline.advance(song.drive(timeline, dt))</code>, <code>song.update(timeline.t)</code> · <code>heard</code> · <code>play(pos)</code> · <code>pause()</code> · <code>use({ map, buffer })</code> · <code>enable()</code></td></tr>
+<tr><td><code>analyzeSong</code>, <code>analyzeSongAsync</code></td><td><code>(audio, { bpm, first, minBpm = 60, maxBpm = 200, sensitivity = 1 })</code> → the song map <code>{ bpm, confidence, beats, onsets, rate, curves, duration }</code>, pure data</td></tr>
+<tr><td><code>checkSongMap</code>, <code>SONG_MAP_FORMAT</code></td><td>says what is wrong with a map from a file · <code>'openav-song-map'</code></td></tr>
+<tr><td><code>KnockDetector</code>, <code>Together</code></td><td><code>{ own(t, bands), expect(t, dur), step(t, bands) }</code> behind <code>AudioAnalyzer({ knock: true })</code>, <code>own(node)</code>, <code>expect()</code> · <code>new Together({ window = 2, full = 4, tight = 0.08, pitch = 0, signals })</code> · <code>hit({ t, who, pitch })</code> · <code>update(t)</code> → <code>{ together, count, sync }</code></td></tr>
+<tr><td><code>HeardClock</code></td><td><code>new HeardClock(ctx)</code> · <code>heard</code> · <code>heardAt(event.timeStamp)</code> · <code>pageTime(contextTime)</code> · <code>latency</code> · <code>live</code></td></tr>
 </tbody>
 </table></div>
 <div class="term" data-lang="js"><div class="term-bar"><span>js</span><button type="button" class="copy" hidden>Copy</button></div><pre><code class="language-js"><span class="tk">import</span> { AudioAnalyzer } <span class="tk">from</span> <span class="ts">'@openav/audio'</span>;

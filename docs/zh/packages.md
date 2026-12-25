@@ -72,7 +72,13 @@ L1 輸入 · 麥克風（或任何音訊節點）的分析。
 
 | 匯出 | 簽章 |
 |---|---|
-| `AudioAnalyzer` | `new AudioAnalyzer({ signals, fftSize = 2048, smooth = 0.7 })` · `enableMic()` · `enableElement(mediaEl)` · `input()` → 一個可以接進去的 `AnalyserNode` · 每個影格呼叫 `update()` → `{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }` |
+| `AudioAnalyzer` | `new AudioAnalyzer({ signals, fftSize = 2048, smooth = 0.7, hits = 'floor' })` · `enableMic()` · `enableElement(mediaEl)` · `input()` → 一個可以接進去的 `AnalyserNode` · 每個影格呼叫 `update()` → `{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }` |
+| `loadSong` | `await loadSong(src, { map, ctx, signals, at, lead, volume, bpm, first, onProgress, … })` → 一個 `Song`：抓檔、解碼、讀過 |
+| `Song` | `new Song({ map, buffer, ctx, signals, at = 0, lead = 0, volume = 1, decay = 0.12, silent, output })` · 每格 `timeline.advance(song.drive(timeline, dt))`、`song.update(timeline.t)` · `heard` · `play(pos)` · `pause()` · `use({ map, buffer })` · `enable()` |
+| `analyzeSong`、`analyzeSongAsync` | `(audio, { bpm, first, minBpm = 60, maxBpm = 200, sensitivity = 1 })` → 歌的地圖 `{ bpm, confidence, beats, onsets, rate, curves, duration }`，純資料 |
+| `checkSongMap`、`SONG_MAP_FORMAT` | 說出檔案裡的地圖哪裡不對 · `'openav-song-map'` |
+| `KnockDetector`、`Together` | `{ own(t, bands), expect(t, dur), step(t, bands) }`，在 `AudioAnalyzer({ knock: true })`、`own(node)`、`expect()` 底下 · `new Together({ window = 2, full = 4, tight = 0.08, pitch = 0, signals })` · `hit({ t, who, pitch })` · `update(t)` → `{ together, count, sync }` |
+| `HeardClock` | `new HeardClock(ctx)` · `heard` · `heardAt(event.timeStamp)` · `pageTime(contextTime)` · `latency` · `live` |
 
 ```js
 import { AudioAnalyzer } from '@openav/audio';

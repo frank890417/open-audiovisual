@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- oav:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A song, on time · open-audiovisual example</title>
+<meta name="description" content="A song is read before it plays, so each ring sets out early and arrives on the beat you hear. Runs in the browser, no hardware needed.">
+<link rel="canonical" href="https://openaudiovisual.com/examples/32-song-on-time/">
+<link rel="describedby" href="../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="A song, on time · open-audiovisual example">
+<meta property="og:description" content="A song is read before it plays, so each ring sets out early and arrives on the beat you hear. Runs in the browser, no hardware needed.">
+<meta property="og:url" content="https://openaudiovisual.com/examples/32-song-on-time/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A song, on time · open-audiovisual example">
+<meta name="twitter:description" content="A song is read before it plays, so each ring sets out early and arrives on the beat you hear. Runs in the browser, no hardware needed.">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="oav-page-type" content="example" data-oav-id="32-song-on-time">
+<script defer src="../../assets/track.js?v=e485d57c5"></script>
+<script defer src="../../assets/send-bar.js?v=e485d57c5" data-strings="{&quot;en&quot;:{&quot;send&quot;:&quot;Send this page to your computer&quot;,&quot;copied&quot;:&quot;Link copied. Open it on your computer.&quot;,&quot;close&quot;:&quot;Close&quot;},&quot;zh&quot;:{&quot;send&quot;:&quot;把這一頁傳到電腦&quot;,&quot;copied&quot;:&quot;已複製連結，到電腦上打開。&quot;,&quot;close&quot;:&quot;關閉&quot;}}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"WebPage","@id":"https://openaudiovisual.com/examples/32-song-on-time/#webpage","url":"https://openaudiovisual.com/examples/32-song-on-time/","name":"A song, on time · open-audiovisual example","description":"A song is read before it plays, so each ring sets out early and arrives on the beat you hear. Runs in the browser, no hardware needed.","inLanguage":["en","zh-Hant"],"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"about":{"@id":"https://openaudiovisual.com/#software"},"mainEntity":{"@id":"https://openaudiovisual.com/examples/32-song-on-time/#code"},"breadcrumb":{"@id":"https://openaudiovisual.com/examples/32-song-on-time/#breadcrumb"},"significantLink":"https://openaudiovisual.com/examples/21-p5-record/"},{"@type":"SoftwareSourceCode","@id":"https://openaudiovisual.com/examples/32-song-on-time/#code","name":"A song, on time (open-audiovisual example 32)","url":"https://github.com/frank890417/open-audiovisual/tree/main/examples/32-song-on-time","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","isPartOf":{"@id":"https://openaudiovisual.com/#software"},"author":{"@id":"https://cheyuwu.com/#person"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/examples/32-song-on-time/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://openaudiovisual.com/examples/"},{"@type":"ListItem","position":3,"name":"A song, on time","item":"https://openaudiovisual.com/examples/32-song-on-time/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/examples/guide.css?v=e485d57c5">
+<!-- /oav:head -->
+<script type="importmap">
+{
+  "imports": {
+    "@openav/core": "../../packages/core/index.js?v=e485d57c5",
+    "@openav/midi": "../../packages/midi/index.js?v=e485d57c5",
+    "@openav/keys": "../../packages/keys/index.js?v=e485d57c5",
+    "@openav/chord": "../../packages/chord/index.js?v=e485d57c5",
+    "@openav/audio": "../../packages/audio/index.js?v=e485d57c5",
+    "@openav/pose": "../../packages/pose/index.js?v=e485d57c5",
+    "@openav/sound": "../../packages/sound/index.js?v=e485d57c5",
+    "@openav/mapping": "../../packages/mapping/index.js?v=e485d57c5",
+    "@openav/timeline": "../../packages/timeline/index.js?v=e485d57c5",
+    "@openav/stage": "../../packages/stage/index.js?v=e485d57c5",
+    "@openav/console": "../../packages/console/index.js?v=e485d57c5",
+    "@openav/monitor": "../../packages/monitor/index.js?v=e485d57c5",
+    "@openav/show": "../../packages/show/index.js?v=e485d57c5",
+    "@openav/score": "../../packages/score/index.js?v=e485d57c5",
+    "@openav/world-webtoe": "../../packages/world-webtoe/index.js?v=e485d57c5"
+  }
+}
+</script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<style>
+  #bar { position: fixed; z-index: 5; top: 14px; left: 14px; right: 380px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 14px/1.4 system-ui, sans-serif; color: #cfcac2; }
+  #bar[hidden] { display: none; }
+  #bar button, #bar label { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid #4a4a50; background: #161618; color: #f2efe9; font: inherit; cursor: pointer; }
+  #bar button:focus-visible, #bar label:focus-within { outline: 2px solid #ff7a3d; outline-offset: 2px; }
+  #file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  @media (max-width: 900px) { #bar { right: 14px; } }
+</style>
+</head>
+<body>
+<!-- oav:guide -->
+<aside class="oav-guide" id="oav-guide" data-ui="en" aria-labelledby="g-title">
+  <div class="g-bar">
+    <p class="g-eyebrow"><span lang="en">Example 32 · <a href="../../examples/#route-show-control">Run a show</a></span><span lang="zh-Hant">範例 32 · <a href="../../zh/examples/#route-show-control">演出控制</a></span></p>
+    <span class="g-tools" hidden>
+      <button type="button" class="g-lang" data-set="en" aria-pressed="true" data-oav-event="lang_switch">EN</button><button type="button" class="g-lang" data-set="zh" aria-pressed="false" data-oav-event="lang_switch">中文</button>
+      <button type="button" class="g-toggle" aria-expanded="true" aria-controls="g-body" data-hide="Hide" data-show="Guide" data-hide-zh="收起" data-show-zh="帶路">Hide</button>
+    </span>
+  </div>
+  <div class="g-body" id="g-body">
+    <h1 id="g-title"><span lang="en">A song, on time</span><span lang="zh-Hant">跟歌準時</span></h1>
+    <p class="g-teaches"><span lang="en">A song is read before it plays, so each ring sets out early and arrives on the beat you hear.</span><span lang="zh-Hant">先把歌讀過一遍再播，所以每一圈都能提早出發，剛好在你聽到拍子的那一刻到。</span></p>
+    <h2><span lang="en">Try these three things</span><span lang="zh-Hant">試試這三件事</span></h2>
+        <ol class="g-try" lang="en"><li>Press Play (or Space): each ring touches the core on the beat you hear, and thick dots land with the kick.</li><li>Press Stall 1 s while it plays: the page freezes, the song does not, and the next ring still lands on its beat.</li><li>Press Open a song and choose a file of yours: its tempo and hits are read in this page, and it starts.</li></ol>
+        <ol class="g-try" lang="zh-Hant"><li>按 Play（或空白鍵）：每一圈都在你聽到拍子的那一刻碰到核心，大顆的點跟著大鼓落下。</li><li>播放時按 Stall 1 s：畫面故意凍住一秒，歌照樣走，下一圈還是準時落在拍子上。</li><li>按 Open a song 選一個自己的音檔：速度和打點就在這一頁裡讀出來，讀完就開始播。</li></ol>
+    <p class="g-row"><span lang="en"><b>No hardware needed.</b> Plays itself.</span><span lang="zh-Hant"><b>不需要硬體。</b>它自己會播。</span></p>
+    <h2><span lang="en">Read these lines</span><span lang="zh-Hant">讀這幾行</span></h2>
+    <ul class="g-read"><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/32-song-on-time/main.js#L71"><code>main.js:71</code></a> <span lang="en">modules.song: the song is read, then it runs the timeline's clock.</span><span lang="zh-Hant">modules.song：先把歌讀過，再讓它當時間軸的時鐘。</span></li><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/32-song-on-time/main.js#L39-L43"><code>main.js:39–43</code></a> <span lang="en">The map holds the beats still to come, so the radius can be the time left.</span><span lang="zh-Hant">map 裡有還沒到的拍子，所以半徑可以就是剩下的時間。</span></li><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/32-song-on-time/main.js#L73-L75"><code>main.js:73–75</code></a> <span lang="en">song/* signals reach params through routes, like a knob or a microphone.</span><span lang="zh-Hant">song/* 訊號經過路由接到參數，和旋鈕、麥克風一樣。</span></li></ul>
+    <h2><span lang="en">Next step</span><span lang="zh-Hant">下一步</span></h2>
+    
+    <p class="g-row"><span lang="en"><b>In the docs:</b> <a href="../../docs/inputs/#inputs-a-song-you-already-have" data-oav-event="next_step" data-oav-to="docs">A song you already have</a></span><span lang="zh-Hant"><b>文件裡：</b><a href="../../zh/docs/inputs/#inputs-a-song-you-already-have" data-oav-event="next_step" data-oav-to="docs">手上已經有的一首歌</a></span></p>
+    <p class="g-next"><span lang="en"><b>Next route:</b> Take it out of the browser, <a href="../../examples/21-p5-record/" data-oav-event="next_step" data-oav-to="example">21 p5 record a video →</a></span><span lang="zh-Hant"><b>下一條路線：</b>輸出與留存，<a href="../../examples/21-p5-record/" data-oav-event="next_step" data-oav-to="example">21 p5 錄成影片 →</a></span>
+    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span></p>
+    
+  </div>
+</aside>
+<script src="../../assets/examples/guide.js?v=e485d57c5"></script>
+<!-- /oav:guide -->
+<div id="bar" hidden>
+  <button type="button" id="play">▶ Play</button>
+  <button type="button" id="stall" title="Blocks the page for a second. The sound goes on.">Stall 1 s</button>
+  <label>Open a song<input type="file" id="file" accept="audio/*"></label>
+  <span id="says" role="status"></span>
+</div>
+<script type="module" src="./main.js?v=e485d57c5"></script>
+<noscript>A song is read before it plays: rings and dots travel inwards and touch a glowing core exactly when each beat and each hit is heard.</noscript>
+</body>
+</html>

@@ -15,13 +15,24 @@
   "lab": {
     "module": "audio",
     "files": [
+      "audio/fft.js",
+      "audio/analyze.js",
+      "audio/heard.js",
+      "audio/song.js",
+      "audio/knock.js",
       "audio/index.js"
     ],
     "exports": [
-      "AudioAnalyzer"
+      "AudioAnalyzer",
+      "Song",
+      "loadSong",
+      "analyzeSong",
+      "HeardClock",
+      "KnockDetector",
+      "Together"
     ],
     "wire": "lab.wire.js",
-    "autowire": "lab.audio publishes audio/* into lab.signals; a 🎤 button grants the microphone (lab.enableMic).",
+    "autowire": "lab.audio publishes audio/* into lab.signals; a \ud83c\udfa4 button grants the microphone (lab.enableMic).",
     "remoteTab": null,
     "since": "2026-09"
   }

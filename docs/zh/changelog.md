@@ -144,6 +144,14 @@
 
 ## 框架與網站
 
+### 2026-12-25
+
+- **畫面跟得上的一首歌。** `modules: { song: 'music.mp3' }` 會在演出開始前先讀過檔案（速度、拍子、打點、音量），再讓時間軸走在觀眾聽到的那一秒上。畫面卡住一秒、暫停、跳段、藍牙延遲，都不會再把畫面拉離音樂。`lead` 用來補投影機的延遲。[手上已經有的一首歌](inputs.md#a-song-you-already-have)、[範例 32](https://openaudiovisual.com/examples/32-song-on-time/)
+- **麥克風聽到的大鼓，在每一種更新率下暗下來的時間都一樣。** 它的波封以前在 30 fps 要 633 毫秒才掉下來，144 fps 只要 132 毫秒，現在 24 到 144 fps 都在 306 到 333 毫秒。60 fps 的行為沒有變，更快的螢幕抓到的鼓點也跟以前一樣，低於 60 fps 時會多抓到一些。[麥克風](inputs.md#microphone)
+- **`hits: 'rise'` 聽得到低音底下的大鼓。** 一段墊著長低音的合成節奏，128 bpm、60 fps，預設 41 下只抓到 9 下，`'rise'` 全部抓到，另外多報約 10 下。沒開就不會用到。[麥克風](inputs.md#microphone)
+- **有人敲，和節目自己的琴，分得開了。** `audio: { knock: true }` 只在房間裡有人敲、而且不是節目自己的聲音時發出 `audio/knock`，用 `own(node)` 告訴它哪個聲音是你的。`Together` 算的是幾個人在敲，不是敲了幾下。[敲桌子的那一下](inputs.md#a-knock-on-the-table)
+- **這些從哪裡來。** 研究過 [audiorective](https://github.com/rytho-ai/audiorective)（MIT）：「聽到的時間」和「先把歌讀過」是他們的想法，程式是我們自己寫的。借了什麼、沒借什麼與原因、接下來做什麼：[研究報告](https://github.com/frank890417/open-audiovisual/blob/main/docs/evolve/2026-12-25-audiorective.md)。
+
 ### 2026-12-24
 
 - **在控制器上彈的，送得進 TouchDesigner：0.14.0。** 固定在這一版的頁面，會拿到下面 2026-12-01 的全部內容：`<oav-controller>` 的 `midi-out="virtual"` 和 `midi-out="ask"`、全部放開、`sent` 事件，以及 `@openav/midi` 的九個新名稱。沒有任何名稱被改名或拿掉。[MIDI 控制器與嵌入](https://openaudiovisual.com/zh/docs/controllers/)

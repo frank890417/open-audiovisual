@@ -8,7 +8,7 @@
 > p5.js in one line: https://openaudiovisual.com/p5/ (oav-p5 0.8.5)
 > Changelog: https://openaudiovisual.com/changelog/
 > Repository: https://github.com/frank890417/open-audiovisual (MIT)
-> Today: 34 packages, 31 examples, 28 MIDI controller profiles (22 devices, 6 generic layouts).
+> Today: 34 packages, 32 examples, 28 MIDI controller profiles (22 devices, 6 generic layouts).
 
 ## MIDI controllers at a glance
 
@@ -176,7 +176,7 @@ Two rules make the whole thing composable:
 
 ## 🖼 Examples
 
-Thirty-one works, all playable in the browser. In any example: Space plays the timeline (at a hold: releases it), ←/→ jump scenes, T is performance mode, F is fullscreen.
+Thirty-two works, all playable in the browser. In any example: Space plays the timeline (at a hold: releases it), ←/→ jump scenes, T is performance mode, F is fullscreen.
 
 All examples, by route: [openaudiovisual.com/examples/](https://openaudiovisual.com/examples/)
 
@@ -199,7 +199,7 @@ All examples, by route: [openaudiovisual.com/examples/](https://openaudiovisual.
 **④ Run a show**: The show, not just the piece: a timeline you can see, a drum machine that counts the bars, and a score with a director.
 
 [A hexagonal ring of orange and yellow dots above a timeline with five curve lanes, scene blocks and a playhead.](https://openaudiovisual.com/examples/14-timeline/) 14 · Timeline Automation you can see: five lanes of keyframe curves drive a ring of light, scenes cut it, cues fire one-shot flashes. [play](https://openaudiovisual.com/examples/14-timeline/) · [source](examples/14-timeline/) | [A yellow and orange flower of long petals below a 16-step drum grid with kick, snare, hat and clap rows.](https://openaudiovisual.com/examples/18-p5-drums/) 18 · p5 drums and bars startDrums('breakbeat', 110) puts a 16-step drum machine on the page; kickDetected() and cueFired() turn its hits and its bars into the picture. [play](https://openaudiovisual.com/examples/18-p5-drums/) · [source](examples/18-p5-drums/) | [A blue circle with a yellow hand sweeping round it, below a drum card that shows the line bd*4, [~ sd]*2, hh*8 and its 16 steps.](https://openaudiovisual.com/examples/19-p5-rhythm/) 19 · p5 one line of rhythm startDrums("bd*4, [~ sd]*2, hh*8") writes the drums as one line of rhythm; drumPhase and beatPhase turn a hand once a bar and swell a circle on every beat. [play](https://openaudiovisual.com/examples/19-p5-rhythm/) · [source](examples/19-p5-rhythm/)
-[One rhythm drawn three ways on the canvas: a ring of coloured steps with a white hand, a spiral of the last four bars, and a 16-step grid with a playhead, under the drum card.](https://openaudiovisual.com/examples/20-p5-rhythm-visual/) 20 · p5 rhythm you can see drawRhythm() draws the rhythm on the canvas as a grid, a circle or a spiral, so a recording has it; the cells and the line on the card edit each other. [play](https://openaudiovisual.com/examples/20-p5-rhythm-visual/) · [source](examples/20-p5-rhythm-visual/) | [A pale moon in a blue and teal dusk sky, with the word dusk in the corner.](https://openaudiovisual.com/examples/13-score-director/) 13 · Score & director A day of sky as segment lengths: two cuts, a hold, cues, a segment that can crash. [play](https://openaudiovisual.com/examples/13-score-director/) · [source](examples/13-score-director/)
+[One rhythm drawn three ways on the canvas: a ring of coloured steps with a white hand, a spiral of the last four bars, and a 16-step grid with a playhead, under the drum card.](https://openaudiovisual.com/examples/20-p5-rhythm-visual/) 20 · p5 rhythm you can see drawRhythm() draws the rhythm on the canvas as a grid, a circle or a spiral, so a recording has it; the cells and the line on the card edit each other. [play](https://openaudiovisual.com/examples/20-p5-rhythm-visual/) · [source](examples/20-p5-rhythm-visual/) | [A pale moon in a blue and teal dusk sky, with the word dusk in the corner.](https://openaudiovisual.com/examples/13-score-director/) 13 · Score & director A day of sky as segment lengths: two cuts, a hold, cues, a segment that can crash. [play](https://openaudiovisual.com/examples/13-score-director/) · [source](examples/13-score-director/) | [Thin pale rings close in on a glowing orange core on black, with orange, yellow and blue dots flying inwards and a loudness strip of the whole song along the bottom.](https://openaudiovisual.com/examples/32-song-on-time/) 32 · A song, on time A song is read before it plays, so each ring sets out early and arrives on the beat you hear. [play](https://openaudiovisual.com/examples/32-song-on-time/) · [source](examples/32-song-on-time/)
 
 **⑤ Take it out of the browser**: One synced video, from one line in a p5 sketch, with or without a camera, a rig of stage lights over DMX, the picture on a projector, its corners pinned to the wall, one canvas across the screens lying on a table, and a wall of several outputs aligned by hand from one layout file.
 
@@ -432,7 +432,7 @@ L4 video/audio split, timeline, **Score &amp; Director**, console, backstage mon
 **oav-p5** (sound, a drum machine with one line of rhythm, recording, TouchDesigner-style lag, Strudel side by side),
 an MCP server, and a handbook site.
 
-34 packages · 31 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1539 tests
+34 packages · 32 examples · 28 MIDI controller profiles (22 devices, 6 generic layouts, 1200 controls) · 1560 tests
 
 Planned ([full roadmap](docs/roadmap.md)):
 
@@ -618,7 +618,7 @@ It handles the part every show rebuilds from scratch: MIDI plumbing, turning
 inputs into parameters, a timeline with scenes, a director's console, a
 performance mode for the performer, and a backstage page for the stage manager.
 You write the *world*, the piece itself. The pitch, a live instrument and the
-thirty-one example works are on the [homepage](https://openaudiovisual.com/).
+thirty-two example works are on the [homepage](https://openaudiovisual.com/).
 
 ## Who it is for
 
@@ -1694,6 +1694,93 @@ const audio = new AudioAnalyzer({ signals, fftSize: 2048, smooth: 0.7 });
 await audio.enableMic();            // or audio.enableElement(videoEl), or someNode.connect(audio.input())
 // every frame: audio.update()      → also returns { rms, peak, low, mid, high, centroid, onset, kick, snare, hat }
 ```
+
+The smoothing and the envelopes are corrected for the time between two frames, so a kick thumps as long on a 120 Hz
+screen as in a sketch that has dropped to 30 fps. Drum detection has two ways to listen. `hits: 'floor'` (the default)
+wants a hit louder than its band's recent average, and misses kicks over a bass that never stops. `hits: 'rise'` looks for
+a band that climbed 5 dB within 70 ms:
+
+```js
+const show = await createShow({ world, modules: { audio: { hits: 'rise' } } });
+```
+
+## A knock on the table
+
+`audio/onset` hears every sudden sound, the show's own piano included. With `audio: { knock: true }` the analyzer also
+publishes `audio/knock` `{ strength, bands }`: a hit in the room that is not the show's.
+
+```js
+import { Together } from '@openav/audio';
+
+const show = await createShow({ world, modules: { audio: { knock: true } }, routes: [{ source: 'crowd/together', target: 'bloom' }] });
+show.audio.own(masterGain);                       // the AudioNode your show's sound goes through
+const crowd = new Together({ signals: show.signals });
+show.signals.on('audio/knock', () => crowd.hit({ t: performance.now() / 1000, who: 'table 1' }));
+// every frame: crowd.update(performance.now() / 1000);
+```
+
+- **`own(node)`** watches what you send to the speakers and learns how late and how loud it comes back through the microphone. It
+  needs a few of your own sounds to learn that. A `modules.song` is connected for you.
+- **`expect({ at, dur })`** is for a sound with no node, such as a synthesizer on a MIDI cable: every hit in the next 0.45 s is taken as
+  yours, a real knock too. Notes of `modules.sound` and hits of `modules.drums` are announced this way, so with busy playing prefer `own()`.
+- **`Together`** says how many are knocking together, 0..1: different sources in the last two seconds (`full` of them make 1), not
+  how often. One person drumming fast stays 0. `crowd/sync` is how close to one moment they are. One microphone cannot tell people
+  apart: `who` comes from a phone, a sensor or a second input. If each table sounds a different note, leave `who` out, set `pitch`
+  (semitones) and give each hit its note.
+
+> [!NOTE]
+> Measured in a computed room (piano-like notes with an echo, 40 knocks a minute, settings the detector was not tuned on). At 60
+> fps: at most one of the show's own notes a minute taken for a knock, and 98 %, 97 % and 90 % of the knocks found at 2, 3 and 5 notes a
+> second. At 30 fps it finds fewer, 71 %, 61 % and 44 %, and takes up to three of its own notes a minute for a knock: keep the page at 60.
+> No real room yet.
+
+## A song you already have
+
+A microphone reacts: something sounds, then something moves. When the music is a file, read it first.
+`modules: { song }` fetches the file, finds its tempo, beats and hits before the show starts, and then runs the timeline on
+the seconds the audience hears:
+
+```js
+const show = await createShow({
+  world,
+  modules: { song: { url: 'music.mp3', lead: 0.05 } },   // or just 'music.mp3'
+  routes: [
+    { source: 'song/hit/low/env', target: 'thump' },
+    { source: 'song/beat/phase', target: 'swing' },
+  ],
+});
+show.song.map.beats;      // [0.5, 1.036, 1.571, …] seconds: draw what is coming, not only what is here
+```
+
+- **The timeline stays in charge.** Space, scenes, holds, cues, loops and ← → work as always, and the song follows them. The
+  show is as long as the song unless `timeline.total` says otherwise. `at` is the show second the song starts at.
+- **The picture is on the sound.** The clock is the second leaving the speakers, not the one being computed, so Bluetooth's
+  delay is allowed for as far as the browser knows it. A page that froze for a second picks the song up where it is.
+- **`lead`** draws that many seconds early, for a projector or screen that is late. Film the wall and the sound with a phone,
+  count the frames between them, and write the number down with the venue.
+- **No sound yet?** Browsers wait for a click or a key. Until then the show runs silently and the song joins at the right second.
+- **A follower page** (`sync`) and a `loop: 'manual'` recording get the same signals without the sound.
+
+Published every frame: `song/level`, `song/low`, `song/mid`, `song/high` (loudness, 0..1 of this song's own maximum),
+`song/beat/phase` (0..1 to the next beat), `song/beat/env` and `song/hit/low|mid|high/env`; and the pulses `song/beat`
+`{ i, t, late }` and `song/hit/low|mid|high` `{ t, strength, late }`. Each is a function of the song's second and nothing else, so a
+rehearsal, the night and a frame-by-frame recording see the same values.
+
+The reading takes about a quarter of a second per minute of music. To skip it on the night, save it:
+
+```js
+import { loadSong } from '@openav/audio';
+
+const song = await loadSong('music.mp3', { bpm: 174 });     // a tempo you know beats one that is guessed
+console.log(JSON.stringify(song.map));                      // save it as music.json: { url: 'music.mp3', map: 'music.json' }
+```
+
+> [!NOTE]
+> What the reading does not do: it assumes one tempo for the whole song, it does not know which beat is the first of a bar, and
+> a tempo above about 160 or below about 75 may come out halved or doubled. Say `bpm` (and `first`, the second of a beat you
+> know) and it is a plain grid. `low`, `mid` and `high` are bands, not instruments: a snare is in all three.
+
+Example [32, A song, on time](https://openaudiovisual.com/examples/32-song-on-time/) draws the beats on their way in, and opens a file of yours.
 
 ## Chords
 
@@ -5786,7 +5873,23 @@ the IRCAM × C-LAB performance in Taipei: "dissonance detection wasn't strict en
 | `audio/kick` | pulse | `{level}` | 20–120 Hz transient (90 ms refractory) |
 | `audio/snare` | pulse | `{level}` | 150–800 Hz transient (90 ms refractory) |
 | `audio/hat` | pulse | `{level}` | 6–14 kHz transient (60 ms refractory) |
+| `audio/knock` | pulse | `{strength, bands}` | somebody knocked, and it was not the show (`audio: { knock: true }`) |
 | `audio/kick/env` `/snare/env` `/hat/env` | continuous | 0..1 | decay envelope per drum (map straight onto params) |
+
+## @openav/audio: a song
+
+With `modules: { song }`. Each is a function of the song's second ([A song you already have](inputs.md#a-song-you-already-have)).
+
+| signal | kind | range | meaning |
+|---|---|---|---|
+| `song/level` `/low` `/mid` `/high` | continuous | 0..1 | loudness, whole and per band, of this song's own maximum |
+| `song/beat` | pulse | `{i, t, late}` | a beat was heard; `late` = seconds since, at most one frame |
+| `song/beat/phase` | continuous | 0..1 | how far to the next beat |
+| `song/beat/env` | continuous | 0..1 | 1 on the beat, falls to 37 % in 0.12 s |
+| `song/hit/low` `/mid` `/high` | pulse | `{t, strength, late}` | a hit in 20–150 Hz, 150 Hz–2 kHz, 2–12 kHz |
+| `song/hit/low/env` `/mid/env` `/high/env` | continuous | 0..1 | the same fall, from the hit's strength |
+
+`new Together({ signals })` adds `crowd/together` (0..1, how many different sources in the last two seconds), `crowd/count` (how many) and `crowd/sync` (0..1, how close together).
 
 ## @openav/pose
 
@@ -6013,7 +6116,13 @@ L1 input · microphone (or any audio node) analysis.
 
 | export | signature |
 |---|---|
-| `AudioAnalyzer` | `new AudioAnalyzer({ signals, fftSize = 2048, smooth = 0.7 })` · `enableMic()` · `enableElement(mediaEl)` · `input()` → an `AnalyserNode` to connect into · `update()` per frame → `{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }` |
+| `AudioAnalyzer` | `new AudioAnalyzer({ signals, fftSize = 2048, smooth = 0.7, hits = 'floor' })` · `enableMic()` · `enableElement(mediaEl)` · `input()` → an `AnalyserNode` to connect into · `update()` per frame → `{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }` |
+| `loadSong` | `await loadSong(src, { map, ctx, signals, at, lead, volume, bpm, first, onProgress, … })` → a `Song`: fetch, decode, read |
+| `Song` | `new Song({ map, buffer, ctx, signals, at = 0, lead = 0, volume = 1, decay = 0.12, silent, output })` · per frame `timeline.advance(song.drive(timeline, dt))`, `song.update(timeline.t)` · `heard` · `play(pos)` · `pause()` · `use({ map, buffer })` · `enable()` |
+| `analyzeSong`, `analyzeSongAsync` | `(audio, { bpm, first, minBpm = 60, maxBpm = 200, sensitivity = 1 })` → the song map `{ bpm, confidence, beats, onsets, rate, curves, duration }`, pure data |
+| `checkSongMap`, `SONG_MAP_FORMAT` | says what is wrong with a map from a file · `'openav-song-map'` |
+| `KnockDetector`, `Together` | `{ own(t, bands), expect(t, dur), step(t, bands) }` behind `AudioAnalyzer({ knock: true })`, `own(node)`, `expect()` · `new Together({ window = 2, full = 4, tight = 0.08, pitch = 0, signals })` · `hit({ t, who, pitch })` · `update(t)` → `{ together, count, sync }` |
+| `HeardClock` | `new HeardClock(ctx)` · `heard` · `heardAt(event.timeStamp)` · `pageTime(contextTime)` · `latency` · `live` |
 
 ```js
 import { AudioAnalyzer } from '@openav/audio';
@@ -6618,8 +6727,8 @@ JSON-RPC error with code −32000 and a message.
 
 Good donors for `scaffold_world`: `01-hello-particles` (minimal 2D canvas),
 `02-chord-garden` (chord-driven), `03-pose-field` (camera, hands),
-`05-prebiotic-flake` (p5 with sound). Start with `read_doc agents`, then
-`read_doc writing-a-world`.
+`05-prebiotic-flake` (p5 with sound), `32-song-on-time` (music that is a file).
+Start with `read_doc agents`, then `read_doc writing-a-world`.
 
 ## llms.txt and llms-full.txt
 
@@ -6659,7 +6768,7 @@ openav.mapper.routes                                    // the wiring
 ```text
 Clone https://github.com/frank890417/open-audiovisual and read AGENTS.md first.
 Run `node serve.js` and open http://localhost:8080/examples/01-hello-particles/ to see the smallest complete show.
-Create examples/32-<name>/ by copying 01-hello-particles (or call the openav MCP tool scaffold_world), then write a World in its main.js for this piece:
+Create examples/33-<name>/ by copying 01-hello-particles (or call the openav MCP tool scaffold_world), then write a World in its main.js for this piece:
 
   <describe the performance, e.g. "a jellyfish world that blooms on consonant chords">
 
@@ -7044,6 +7153,8 @@ before it was generalized.)
 - [x] a wall of several outputs from one layout file: test patterns, a vendor chart and the output mapping read the same
   data; corners, mesh, feather and masks by hand; the Gray-code frames (`@openav/align`, [Projector and LED alignment](align.md));
   on a real projector: still to be tried
+- [x] a song read before it plays: beats and hits as signals, the timeline on the seconds the audience hears (`@openav/audio`,
+  [A song you already have](inputs.md#a-song-you-already-have)); on a real projector and Bluetooth speaker: still to be tried
 - [ ] automatic alignment with a camera: capture, decode, the camera ↔ projector correspondence, a solved mesh, a measured
   blend ([what is not built yet](align.md#what-is-not-built-yet))
   - first on synthetic photos (a rendered wall, known warp, the decoded mesh compared with the truth), then on a real projector and camera
@@ -7053,6 +7164,21 @@ before it was generalized.)
 - [ ] small things known and not fixed: in example 28 the guide card covers the left of the DMX monitor at 1440 px wide; a finger
   that starts on the on-screen controller cannot scroll the page; the out-bridge's serial sink opens ports on macOS only; no
   helper builds the bridge's safe values from a DMX patch (position channels are listed as `"hold"` by hand)
+
+## Next, in this order
+
+From how people use the site and from [studying audiorective](https://github.com/frank890417/open-audiovisual/blob/main/docs/evolve/2026-12-25-audiorective.md) (the study, with its numbers, is in Chinese):
+
+1. take it with you: a controller's page shows that unit in a p5 sketch after the first note, one button to copy it
+2. the written path always works: a starter file that says why it is blank, version numbers in the docs that follow the release
+3. pages that answer the search they appear for
+4. a song in the one-line p5 version
+5. a phone's controls through the computer into TouchDesigner
+6. the real thing, measured: Bluetooth speakers, a projector, a microphone on a table, ten recorded songs, four controllers
+7. the drum machine on the same heard clock as the song
+8. a test of the agent skill: does it pick the right example and keep the two rules
+9. params with a unit and a log scale, optional
+10. type hints generated from the JSDoc, with no build step for you
 
 ## So that nobody rebuilds this layer
 
@@ -7119,7 +7245,7 @@ already runs. A layer earns that when people can build on it without asking. Wha
 
 # API reference (generated)
 
-> 682 public names of oav-p5 0.8.5 and every package, read from the code and checked against it in CI. Page: https://openaudiovisual.com/docs/reference/ (search it, every name has an anchor: #micLevel). Data: https://openaudiovisual.com/docs/reference/reference.json. An oav-p5 example starts, in a sketch, with this line: `document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));`
+> 691 public names of oav-p5 0.8.5 and every package, read from the code and checked against it in CI. Page: https://openaudiovisual.com/docs/reference/ (search it, every name has an anchor: #micLevel). Data: https://openaudiovisual.com/docs/reference/reference.json. An oav-p5 example starts, in a sketch, with this line: `document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));`
 
 ## midi
 
@@ -8321,7 +8447,16 @@ function draw() {
 }
 ```
 
-- `AudioAnalyzer` (class, @openav/audio): `new AudioAnalyzer({ signals = null, fftSize = 2048, smooth = 0.7 } = {})` — Listens to the microphone, an audio element or any Web Audio node, and turns it into loudness, three bands, onsets and kick, snare and hat hits. (before it has a value: Browsers start audio only after a user gesture. `enableMic()` asks for the microphone, and the analyser's `AudioContext` stays suspended until the page has had a click or a key: `update()` calls `resume()` on every frame, so the numbers start by themselves after the first click. Until then they are all 0. The page needs `https` or `localhost` for the microphone.)
+- `analyzeSong` (function, @openav/audio): `analyzeSong(audio, options = {})` — Reads a whole sound at once: tempo, beats, hits in three bands and loudness curves, as plain data.
+- `analyzeSongAsync` (function, @openav/audio): `async analyzeSongAsync(audio, { onProgress = null, slice = 8, signal = null, ...options } = {})` — The same reading as `analyzeSong()`, done in small slices so the page keeps drawing.
+- `AudioAnalyzer` (class, @openav/audio): `new AudioAnalyzer({ signals = null, fftSize = 2048, smooth = 0.7, hits = 'floor', knock = false } = {})` — Listens to the microphone, an audio element or any Web Audio node, and turns it into loudness, three bands, onsets and kick, snare and hat hits. (before it has a value: Browsers start audio only after a user gesture. `enableMic()` asks for the microphone, and the analyser's `AudioContext` stays suspended until the page has had a click or a key: the first `update()` asks once and then waits for the next click or key, so the numbers start by themselves after it. Until then they are all 0. The page needs `https` or `localhost` for the microphone.)
+- `checkSongMap` (function, @openav/audio): `checkSongMap(m)` — Checks that an object is a song map and says what is wrong if it is not.
+- `HeardClock` (class, @openav/audio): `new HeardClock(ctx, { now = () => performance.now() } = {})` — Tells which second of an `AudioContext` is being heard now, with the output delay taken off.
+- `KnockDetector` (class, @openav/audio): `new KnockDetector({ rest = 0.12 } = {})` — Tells a knock in the room from the show's own sound, frame by frame, from band levels.
+- `loadSong` (function, @openav/audio): `async loadSong(src, { map = null, ctx = null, onProgress = null, bpm, first, minBpm, maxBpm, sensitivity, ...rest } = {})` — Fetches a sound file, reads its tempo, beats and hits, and gives you a `Song` that can run a timeline.
+- `Song` (class, @openav/audio): `new Song({ map, buffer = null, ctx = null, signals = null, at = 0, lead = 0, volume = 1, decay = 0.12, silent = false, output = null, now } = {})` — One piece of music that runs a timeline on the seconds the audience hears, and publishes its beats and hits as signals. (before it has a value: A click or a key press before the first sound; call `enable()` in it. A show does this for you.)
+- `SONG_MAP_FORMAT` (constant, @openav/audio): `SONG_MAP_FORMAT = "openav-song-map"` — The `format` field of a song map: `'openav-song-map'`.
+- `Together` (class, @openav/audio): `new Together({ window = 2, full = 4, tight = 0.08, pitch = 0, signals = null } = {})` — Turns knocks into how many different people are knocking together, 0..1.
 
 ## sound
 
@@ -10836,7 +10971,7 @@ function draw() {
 - `sign` (function, @openav/core): `sign(doc = globalThis.document, { product = 'open-audiovisual', version = VERSION } = {})` — Marks a page as made with open-audiovisual by adding one `<meta name="generator">` tag, without sending anything.
 - `Signals` (class, @openav/core): `new Signals()` — The registry every input writes into and everything else reads from: named values that are either a level (continuous) or an event (pulse).
 - `VERSION` (constant, @openav/core): `VERSION = "0.14.0"` — The version of the framework as a string, the same number as the tag in a pinned address.
-- `createShow` (function, @openav/show): `async createShow({ world = null, worlds = [], timeline: timelineCfg = { total: 120 }, routes = [], modules = {}, artwork = null, hint = '', profile = null, map = null, onFrame = null, mount = null, telemetry = true, signature = true, score: scoreCfg = null, loop: loopCfg = 'auto', monitor: monitorCfg = true, console: consoleOpts = null, sync: syncCfg = null, writes = 'hold', } = {})` — Builds a whole show around a world in one call: signals, params, stage, timeline, mapper, the modules you switch on, the console, the backstage feed and the frame loop. (before it has a value: `await` it: it is async because it waits for the world's `init()` (and for lazily loaded modules). It needs a page (`document`, `location`, `localStorage`), and an import map or bundler that resolves every `@openav/*` package it imports (copy the one from `examples/01-hello-particles/index.html`). Browsers start audio only after a click, so sound and the microphone start from the console's buttons.)
+- `createShow` (function, @openav/show): `async createShow({ world = null, worlds = [], timeline: timelineIn = null, routes = [], modules = {}, artwork = null, hint = '', profile = null, map = null, onFrame = null, mount = null, telemetry = true, signature = true, score: scoreCfg = null, loop: loopCfg = 'auto', monitor: monitorCfg = true, console: consoleOpts = null, sync: syncCfg = null, writes = 'hold', } = {})` — Builds a whole show around a world in one call: signals, params, stage, timeline, mapper, the modules you switch on, the console, the backstage feed and the frame loop. (before it has a value: `await` it: it is async because it waits for the world's `init()` (and for lazily loaded modules). It needs a page (`document`, `location`, `localStorage`), and an import map or bundler that resolves every `@openav/*` package it imports (copy the one from `examples/01-hello-particles/index.html`). Browsers start audio only after a click, so sound and the microphone start from the console's buttons.)
 - `isStacked` (function, @openav/show): `isStacked(width, height)` — Whether a window of this size gets the stacked layout (stage on top, panel below): upright and no wider than 820 pixels.
 - `SHELL_CSS` (constant, @openav/show): `SHELL_CSS = "\n body { margin: 0; background: #000; height: 100vh; display: grid;\n grid…"` — The CSS text `createShow()` puts in the page: the two-column grid, the 340 px side panel, the hint and credit styles, and the stacked layout.
 - `STACK_MAX_WIDTH` (constant, @openav/show): `STACK_MAX_WIDTH = 820` — The widest window that can get the stacked layout: 820 pixels (a small tablet held upright).

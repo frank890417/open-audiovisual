@@ -41,7 +41,7 @@ repo 內附一個 Model Context Protocol（MCP，讓 AI 工具呼叫外部功能
 | `validate_profile` | `profile`（必填）：物件或 JSON 字串 | `{ ok, problems, conflicts }`：`validateProfile` 找到的問題，加上和內建設定檔的衝突（同 `id`、同 `short`、`match.ports` 重疊） |
 | `scaffold_profile` | `maker`、`model`、`controls`（都必填）：`[{ type, count, from? }]` | `{ profile, problems, unverified, next_steps }`：一份能過 `validateProfile` 的骨架，每個數字都是佔位值、標 `"verified": false`，附上「找出處、登記」的下一步。不會寫任何檔案 |
 
-適合給 `scaffold_world` 當底的範例：`01-hello-particles`（最精簡的 2D canvas）、`02-chord-garden`（和弦驅動）、`03-pose-field`（鏡頭、手）、`05-prebiotic-flake`（p5 加聲音）。先 `read_doc agents`，再 `read_doc writing-a-world`。
+適合給 `scaffold_world` 當底的範例：`01-hello-particles`（最精簡的 2D canvas）、`02-chord-garden`（和弦驅動）、`03-pose-field`（鏡頭、手）、`05-prebiotic-flake`（p5 加聲音）、`32-song-on-time`（音樂是一個檔案）。先 `read_doc agents`，再 `read_doc writing-a-world`。
 
 ## llms.txt 與 llms-full.txt
 
@@ -70,7 +70,7 @@ openav.mapper.routes                                    // the wiring
 ```text
 Clone https://github.com/frank890417/open-audiovisual and read AGENTS.md first.
 Run `node serve.js` and open http://localhost:8080/examples/01-hello-particles/ to see the smallest complete show.
-Create examples/32-<name>/ by copying 01-hello-particles (or call the openav MCP tool scaffold_world), then write a World in its main.js for this piece:
+Create examples/33-<name>/ by copying 01-hello-particles (or call the openav MCP tool scaffold_world), then write a World in its main.js for this piece:
 
   <describe the performance, e.g. "a jellyfish world that blooms on consonant chords">
 

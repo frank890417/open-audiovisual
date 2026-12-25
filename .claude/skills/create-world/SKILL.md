@@ -12,14 +12,27 @@ mapping, timeline, console, monitor) already exists — you only write the World
 
 1. **Extract the performance design from the description** (ask only if truly ambiguous):
    - What *inputs* matter? (chords → `@openav/chord`, body → `@openav/pose`,
-     loudness/onsets → `@openav/audio`, knobs/keys → `@openav/midi`)
+     loudness/onsets → `@openav/audio`, knobs/keys → `@openav/midi`; the table
+     below has the start for each)
    - What are the *performable params*? (3–6 is right; each must audibly/visibly matter)
    - What *events* trigger discrete reactions? (note-on, chord/event, audio/onset)
    - Does it have *acts*? → scenes + automation keyframes.
 
-2. **Scaffold**: copy `examples/01-hello-particles/` → `examples/<nn>-<slug>/`
-   (next free number). For chord-driven works, `02-chord-garden` is the better donor;
-   for camera-driven, `03-pose-field`.
+2. **Scaffold**: copy the donor from the table → `examples/<nn>-<slug>/`
+   (next free number). None fits: `01-hello-particles`.
+
+   | what they describe | donor | read first |
+   |---|---|---|
+   | knobs, keys, pads, "something simple" | `01-hello-particles` | `docs/writing-a-world.md` |
+   | chords, harmony, a pianist | `02-chord-garden` | `docs/inputs.md` § Chords |
+   | hands, a dancer, the camera | `03-pose-field` | `docs/inputs.md` § Body and hands |
+   | a live instrument or a voice in the room | `06-cylinder-earth` | `docs/inputs.md` § Microphone |
+   | **music that is a file** ("to this song", "on the beat") | `32-song-on-time` | `docs/inputs.md` § A song you already have |
+   | knocking or clapping while the piece plays its own sound | `01-hello-particles` | `docs/inputs.md` § A knock on the table |
+   | acts, cues, cuts, a hold | `13-score-director` | `docs/score.md` |
+
+   A song that is a file is never analysed through the microphone path: it is read
+   before the show, so the picture can know the beat before it is heard.
 
 3. **Write the World** per [docs/writing-a-world.md](../../../docs/writing-a-world.md):
    - continuous control ONLY via params (the mapper/timeline drive them)

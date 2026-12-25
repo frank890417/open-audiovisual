@@ -50,7 +50,7 @@ routes it unchanged) and carries MIDI between pages: Strudel in one tab and a p5
 oav-p5's `link=<room>` uses it.
 
 ```js
-import { MidiLink } from '@openav/relay/link.js';
+import { MidiLink } from './packages/relay/link.js';
 const link = new MidiLink({ url: 'wss://remote.cheyuwu.com/relay', room: 'class4', onMessages: (list) => list.forEach(({ bytes, at }) => …) });
 link.connect();
 link.send([0x90, 60, 100], performance.now() + 250);   // when it should sound, on this page's clock

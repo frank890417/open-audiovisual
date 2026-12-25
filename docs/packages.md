@@ -82,7 +82,13 @@ L1 input · microphone (or any audio node) analysis.
 
 | export | signature |
 |---|---|
-| `AudioAnalyzer` | `new AudioAnalyzer({ signals, fftSize = 2048, smooth = 0.7 })` · `enableMic()` · `enableElement(mediaEl)` · `input()` → an `AnalyserNode` to connect into · `update()` per frame → `{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }` |
+| `AudioAnalyzer` | `new AudioAnalyzer({ signals, fftSize = 2048, smooth = 0.7, hits = 'floor' })` · `enableMic()` · `enableElement(mediaEl)` · `input()` → an `AnalyserNode` to connect into · `update()` per frame → `{ rms, peak, low, mid, high, centroid, onset, kick, snare, hat }` |
+| `loadSong` | `await loadSong(src, { map, ctx, signals, at, lead, volume, bpm, first, onProgress, … })` → a `Song`: fetch, decode, read |
+| `Song` | `new Song({ map, buffer, ctx, signals, at = 0, lead = 0, volume = 1, decay = 0.12, silent, output })` · per frame `timeline.advance(song.drive(timeline, dt))`, `song.update(timeline.t)` · `heard` · `play(pos)` · `pause()` · `use({ map, buffer })` · `enable()` |
+| `analyzeSong`, `analyzeSongAsync` | `(audio, { bpm, first, minBpm = 60, maxBpm = 200, sensitivity = 1 })` → the song map `{ bpm, confidence, beats, onsets, rate, curves, duration }`, pure data |
+| `checkSongMap`, `SONG_MAP_FORMAT` | says what is wrong with a map from a file · `'openav-song-map'` |
+| `KnockDetector`, `Together` | `{ own(t, bands), expect(t, dur), step(t, bands) }` behind `AudioAnalyzer({ knock: true })`, `own(node)`, `expect()` · `new Together({ window = 2, full = 4, tight = 0.08, pitch = 0, signals })` · `hit({ t, who, pitch })` · `update(t)` → `{ together, count, sync }` |
+| `HeardClock` | `new HeardClock(ctx)` · `heard` · `heardAt(event.timeStamp)` · `pageTime(contextTime)` · `latency` · `live` |
 
 ```js
 import { AudioAnalyzer } from '@openav/audio';
