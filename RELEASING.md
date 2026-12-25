@@ -61,12 +61,23 @@ git revert <first>..<last> && tools/release.sh "revert …"
 The framework's version is one number in three places (`package.json`, `packages/core/src/signature.js`, `packages/midi/telemetry.js`;
 `tests/signature.test.js` keeps them equal). A page outside the repository pins it in an address
 (`https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.9.0/packages/openav.js`), and that address is a git tag.
-When a release changes the number, tag the commit the script pushed, after the script has finished:
+When a release changes the number, tag it after the script has finished. **Do not tag the release commit itself**: jsDelivr
+refuses a version over 50 MB (decimal), and the repository with its generated pages is past that. v0.13.0 (51.5 MB) and
+v0.14.0 (56.8 MB) are over: the version's root answers 403, and single files answered 200 when checked on 2026-12-26 but
+nothing promises they keep doing so. `tools/release-tree.mjs` makes the commit to tag: the framework, p5, the examples and
+the handbook's sources, without the website, as a child of the release commit.
 
 ```bash
-git tag -a v0.9.1 <last commit of the release> -m "open-audiovisual 0.9.1" && git push origin v0.9.1
-curl -sI https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.9.1/packages/openav.js | grep -i x-jsd-version   # 0.9.1
+node tools/release-tree.mjs --commit <last commit of the release>   # sizes, the commit, and the exact tag commands (it creates no tag)
+git tag -a v0.15.0 <the commit it printed> -m "open-audiovisual 0.15.0"
+node tools/release-tree.mjs --tag v0.15.0                            # red when it is over the limit: stop before the push
+git push origin v0.15.0
+curl -sI https://cdn.jsdelivr.net/gh/frank890417/open-audiovisual@v0.15.0/ | head -1        # 200, not 403
+PW=<playwright> VERSION=0.15.0 node packages/show/test/starter-smoke.cjs                     # the starter page in Chromium, from the CDN
 ```
+
+`tests/release-tree.test.js` measures the next tag, and every tag after 0.14.0, on every test run. A checkout of a tag runs
+the examples (`node serve.js`); the site, its generators and the tests are in the tag's parent (`git switch --detach v0.15.0^`).
 
 A tag is never moved or deleted: someone's show is pinned to it. A fix is a new patch version. A release that does not
 change the number (site pages, wording, oav-p5) gets no tag. Then update the address in `assets/starter/show.html`,
