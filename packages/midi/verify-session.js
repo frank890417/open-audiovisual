@@ -14,9 +14,9 @@
 // sweep after the step moved on are all ignored; only the first new message of a step counts, and a message
 // the profile gives to another control is flagged as probably the wrong control rather than offered as a fix.
 
-import { parseMessage, encodeMessage } from './parse.js?v=a5f77483f';
-import { normalizeProfile, indexProfile, eventKey, validateProfile } from './profiles.js?v=a5f77483f';
-import { ledSysex } from './sysex.js?v=a5f77483f';
+import { parseMessage, encodeMessage } from './parse.js?v=6f2ef9fe5';
+import { normalizeProfile, indexProfile, eventKey, validateProfile } from './profiles.js?v=6f2ef9fe5';
+import { ledSysex } from './sysex.js?v=6f2ef9fe5';
 
 /** Message types a person can answer with. The rest arrive around an answer, not as one. */
 const ANSWERS = new Set(['cc', 'noteon', 'pitchbend', 'chanat', 'program']);

@@ -15,7 +15,7 @@
 // What it does not do: it finds beats, not bar lines (which beat is "one" is yours to say: `first`, `beatsPerBar`), and it
 // assumes one tempo for the whole song. A song that changes tempo needs its beats given by hand.
 
-import { fftReal } from './fft.js?v=a5f77483f';
+import { fftReal } from './fft.js?v=6f2ef9fe5';
 
 export const SONG_MAP_FORMAT = 'openav-song-map';
 const N = 1024, FPS = 100;                       // a 23 ms window every 10 ms: finer than any frame, still quick to compute

@@ -36,9 +36,9 @@ How to cite: cite the canonical URL of the page you read. Code is MIT; examples 
 
 ## Start
 
-- Run: `git clone https://github.com/frank890417/open-audiovisual.git && cd open-audiovisual && node serve.js` → http://localhost:8080 (no npm install; Chrome/Edge for Web MIDI and camera)
+- Run: `git clone --depth 1 https://github.com/frank890417/open-audiovisual.git && cd open-audiovisual && node serve.js` → http://localhost:8080 (no npm install; Chrome/Edge for Web MIDI and camera)
 - Make a new work: copy `examples/01-hello-particles/` to `examples/33-<name>/`, write the World in `main.js`, open `http://localhost:8080/examples/33-<name>/`.
-- Verify: `npm test` (node --test) passes; the example loads with zero console errors (a refused `ws://localhost:7457` monitor connection is expected when no monitor runs).
+- Verify: `git fetch --unshallow --tags` once (some tests read the history), then `npm test` (node --test) passes; the example loads with zero console errors (a refused `ws://localhost:7457` monitor connection is expected when no monitor runs).
 
 ## Docs
 
