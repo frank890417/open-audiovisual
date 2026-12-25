@@ -33,29 +33,29 @@
 // an override on sound/<key> that the timeline, a route or a re-sent reading cannot undo, until sound.release(key) or ✕.
 // Sound({ writes: 'legacy' }) is 0.10.0: every sound/* value, every frame.
 
-import { writesMode } from '../core/src/writes.js?v=bac705389';
-import { SOUND_PARAMS, registerInstrument, getInstrument } from './registry.js?v=bac705389';
-import { piano } from './instruments/piano.js?v=bac705389';
-import { epiano } from './instruments/epiano.js?v=bac705389';
-import { organ } from './instruments/organ.js?v=bac705389';
-import { strings } from './instruments/strings.js?v=bac705389';
-import { choir } from './instruments/choir.js?v=bac705389';
-import { harp } from './instruments/harp.js?v=bac705389';
-import { xylophone } from './instruments/xylophone.js?v=bac705389';
-import { marimba } from './instruments/marimba.js?v=bac705389';
-import { vibraphone } from './instruments/vibraphone.js?v=bac705389';
-import { glockenspiel } from './instruments/glockenspiel.js?v=bac705389';
-import { musicBox } from './instruments/musicbox.js?v=bac705389';
-import { SYNTH_PRESETS, synthInstrument } from './instruments/synth.js?v=bac705389';
+import { writesMode } from '../core/src/writes.js?v=a5f77483f';
+import { SOUND_PARAMS, registerInstrument, getInstrument } from './registry.js?v=a5f77483f';
+import { piano } from './instruments/piano.js?v=a5f77483f';
+import { epiano } from './instruments/epiano.js?v=a5f77483f';
+import { organ } from './instruments/organ.js?v=a5f77483f';
+import { strings } from './instruments/strings.js?v=a5f77483f';
+import { choir } from './instruments/choir.js?v=a5f77483f';
+import { harp } from './instruments/harp.js?v=a5f77483f';
+import { xylophone } from './instruments/xylophone.js?v=a5f77483f';
+import { marimba } from './instruments/marimba.js?v=a5f77483f';
+import { vibraphone } from './instruments/vibraphone.js?v=a5f77483f';
+import { glockenspiel } from './instruments/glockenspiel.js?v=a5f77483f';
+import { musicBox } from './instruments/musicbox.js?v=a5f77483f';
+import { SYNTH_PRESETS, synthInstrument } from './instruments/synth.js?v=a5f77483f';
 
 export {
   SOUND_PARAMS, CATEGORIES, registerInstrument, unregisterInstrument, getInstrument, listInstruments,
   instrumentName, instrumentGroups, onInstrumentsChange, validateInstrument,
-} from './registry.js?v=bac705389';
-export { SYNTH_PRESETS, synthInstrument, registerSynthPreset, validateSynthPreset } from './instruments/synth.js?v=bac705389';
-export { modalInstrument } from './instruments/modal.js?v=bac705389';
-export { salamanderMap, SALAMANDER_NOTES } from './instruments/piano.js?v=bac705389';
-export { mountSoundPicker } from './picker.js?v=bac705389';
+} from './registry.js?v=a5f77483f';
+export { SYNTH_PRESETS, synthInstrument, registerSynthPreset, validateSynthPreset } from './instruments/synth.js?v=a5f77483f';
+export { modalInstrument } from './instruments/modal.js?v=a5f77483f';
+export { salamanderMap, SALAMANDER_NOTES } from './instruments/piano.js?v=a5f77483f';
+export { mountSoundPicker } from './picker.js?v=a5f77483f';
 
 export const TONE_CDN = 'https://cdn.jsdelivr.net/npm/tone@15.0.4/+esm';
 /** Where the built-in sample sets live when nobody says otherwise (GitHub Pages sends CORS headers).
@@ -96,8 +96,8 @@ const pageKey = () => {
 export class Sound {
   /**
    * @param {object} deps
-   * @param {import('../core/src/signals.js?v=bac705389').Signals} deps.signals
-   * @param {import('../core/src/params.js?v=bac705389').Params} [deps.params] register engine params (prefixed sound/)
+   * @param {import('../core/src/signals.js?v=a5f77483f').Signals} deps.signals
+   * @param {import('../core/src/params.js?v=a5f77483f').Params} [deps.params] register engine params (prefixed sound/)
    * @param {object} deps.engine engine implementing the contract above
    * @param {string} [deps.instrument] starting instrument (engines that have instruments)
    * @param {boolean|string} [deps.remember] keep the picker's last choice per page in localStorage (a string = your own key)

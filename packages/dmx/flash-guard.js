@@ -126,7 +126,7 @@ export class FlashGuard {
   #rule;
 
   /**
-   * @param {import('./patch.js?v=bac705389').Patch} patch  the fixtures whose light to read and hold
+   * @param {import('./patch.js?v=a5f77483f').Patch} patch  the fixtures whose light to read and hold
    * @param {object} [options]
    * @param {number} [options.maxFlashHz=3]  flashes a light may make in any second (Infinity: no limit)
    */

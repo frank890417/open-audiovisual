@@ -2,9 +2,9 @@
 // channel by its key), they go through the same Patch a show uses (its colour split, its 3 Hz strobe cap), and the swatch and
 // the byte table are read back from the BYTES, the way the light would read them (fixtureLook of the DMX monitor). Nothing is
 // sent anywhere, and the swatch never flashes: a strobe says its rate in words.
-import { Patch } from '../../packages/dmx/patch.js?v=bac705389';
-import { fixtureLook, cssColor } from '../../packages/dmx/monitor.js?v=bac705389';
-import { wireCopy } from './copy.js?v=bac705389';
+import { Patch } from '../../packages/dmx/patch.js?v=a5f77483f';
+import { fixtureLook, cssColor } from '../../packages/dmx/monitor.js?v=a5f77483f';
+import { wireCopy } from './copy.js?v=a5f77483f';
 
 const data = JSON.parse(document.getElementById('fx-data').textContent);
 const T = data.t, profile = data.profile;

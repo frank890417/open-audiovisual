@@ -96,7 +96,7 @@ export class Together {
    * @param {number} [o.full=4]     how many different people make 1
    * @param {number} [o.tight=0.08] seconds apart that still sound like one knock, for `sync`
    * @param {number} [o.pitch=0]    0: only `who` tells people apart. Above 0: a hit without `who` belongs to the pitch it is within this many semitones of
-   * @param {import('../core/src/signals.js?v=bac705389').Signals} [o.signals] publishes crowd/together, crowd/count, crowd/sync
+   * @param {import('../core/src/signals.js?v=a5f77483f').Signals} [o.signals] publishes crowd/together, crowd/count, crowd/sync
    */
   constructor({ window = 2, full = 4, tight = 0.08, pitch = 0, signals = null } = {}) {
     if (!(window > 0) || !(full > 1) || !(tight > 0) || !(pitch >= 0)) throw new RangeError(`[audio] Together: window and tight must be above 0, full above 1, pitch 0 or more (got ${window}, ${tight}, ${full}, ${pitch})`);
