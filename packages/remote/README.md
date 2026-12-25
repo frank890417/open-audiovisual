@@ -26,4 +26,9 @@ card uses (byte mode, v1–v10; checked against a reference encoder in `tests/qr
 rotation / knock as `phone/local/…` (mirrored to `phone/any/…`), same thresholds as the 感測 tab; call `.start()` from a
 tap (iOS, HTTPS). Example 08 shows a "📱 this phone" button on touch devices; the lab's `motion` module is this.
 
+**Phone → TouchDesigner**: `phone-midi.js` (pure, tested) turns what a phone plays into MIDI bytes: panel signals through a
+table you give it, `midi/virtual` as it is; no SysEx, a rate limit, every note remembered so it can be ended.
+`/controllers/web-midi/` joins it to the relay and to a virtual MIDI port, and `join.js` gives the address for its QR code.
+See [Phone to TouchDesigner](../../docs/remote.md#phone-to-touchdesigner).
+
 Signals: [docs/signals.md](../../docs/signals.md#openavremote--openavsurface).

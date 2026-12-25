@@ -4,9 +4,11 @@
 // Nothing is sent to a port the visitor did not pick, or that is not a virtual cable: a page that sends notes into the first
 // port it finds can make a hardware synth sound. The panic here releases this page's notes on its channel only: the engine's
 // full panic() sends 2,000-odd messages on 16 channels, and TouchDesigner's MIDI In CHOP would grow a channel for each one.
+// A phone can play it too (section "phone"): this page joins a relay room as the show side, shows the phone the same panel, and
+// what the phone sends leaves through the same port (packages/remote/phone-midi.js has the rules). Nothing connects until the button.
 // window.oavWebMidi is there for devtools and scripted checks, like window.openav in the examples.
 
-import { Midi } from '../../packages/midi/index.js?v=bac705389';
+import { Midi, parseMessage, describe } from '../../packages/midi/index.js?v=bac705389';
 import { Surface } from '../../packages/surface/index.js?v=bac705389';
 import { isVirtualPort } from '../../packages/midi/embed.js?v=bac705389';
 import { normalizeConfig, configFromQuery, messageFor, bytesOf, tdName, tdValue, CcFilter, describeMessage, controlsOf } from './web-midi-map.js?v=bac705389';
@@ -31,14 +33,15 @@ const filter = new CcFilter();
 // ------------------------------------------------------------------ status line
 function status(text, bad = false) { $('wm-status').textContent = text; if (bad) $('wm-status').setAttribute('data-bad', ''); else $('wm-status').removeAttribute('data-bad'); }
 const armed = () => !!(midi && chosen && midi.out && midi.out.name === chosen && midi.out.state !== 'disconnected');
-function ready() { if (armed()) status(fill(S.ready, { port: chosen, ch: cfg.channel })); }
+function ready() { link?.paint(); if (armed()) status(fill(S.ready, { port: chosen, ch: cfg.channel })); }
 
 // ------------------------------------------------------------------ what was sent
 const log = [];
-function show(m, live) {
-  const text = describeMessage(m, T.words);
+const KNOWN = new Set(['cc', 'noteon', 'noteoff']);
+function show(m, live, phone) {
+  const text = (phone ? `${T.words.phone} · ` : '') + (KNOWN.has(m.type) ? describeMessage(m, T.words) : describe(m));
   // a CC arrives in TD as its raw 0–127 (measured); a note's level there depends on the CHOP's settings, so only on / off is promised
-  const td = m.type === 'cc' ? `${tdName(m)} = ${tdValue(m)}` : `${tdName(m)} ${m.type === 'noteon' ? T.words.held : T.words.released}`;
+  const td = !tdName(m) ? '–' : m.type === 'cc' ? `${tdName(m)} = ${tdValue(m)}` : `${tdName(m)} ${m.type === 'noteon' ? T.words.held : T.words.released}`;
   $('wm-last').textContent = live ? text : `${text} ${S.notSent}`;
   $('wm-td').textContent = td;
   log.unshift([text, td]);
@@ -50,12 +53,12 @@ function show(m, live) {
   }));
 }
 
-function send(m) {
+function send(m, bytes = bytesOf(m), phone = false) {
   const k = `${m.ch}:${m.note}`;
   if (m.type === 'noteon') held.set(k, m); else if (m.type === 'noteoff') held.delete(k);
   const live = armed();
-  if (live) midi.send(bytesOf(m));
-  show(m, live);
+  if (live) midi.send(bytes);
+  show(m, live, phone);
   return live;
 }
 
@@ -80,6 +83,7 @@ function layout() {
 
 function sink(name, value, info = {}) {
   if (info.pulse || name.endsWith('/raw')) return;      // pads/hit (the same press as pads/<n>) and the raw twins carry nothing new
+  link?.echo(name, value);
   const m = messageFor(name, value, cfg);
   if (!m || !filter.pass(m)) return;                   // an XY reports both axes on every move: only a new 7-bit value leaves
   send(m);
@@ -108,13 +112,13 @@ function fields() {
   cfg.ccs.forEach((v, i) => { $(`wm-cc${i + 1}`).value = v; });
   $('wm-xy1').value = cfg.xy[0]; $('wm-xy2').value = cfg.xy[1]; $('wm-note').value = cfg.note;
 }
-function releaseHeld() { for (const m of [...held.values()]) send({ type: 'noteoff', ch: m.ch, note: m.note }); }
+function releaseHeld() { link?.release(); for (const m of [...held.values()]) send({ type: 'noteoff', ch: m.ch, note: m.note }); }
 function apply(next) {
   releaseHeld();                                          // a note must end on the channel and number it started on
   const was = JSON.stringify(layout());
   cfg = normalizeConfig(next);
   filter.clear();
-  if (JSON.stringify(layout()) !== was) surface.setLayout(layout());   // a new channel keeps the faders where they are
+  if (JSON.stringify(layout()) !== was) { surface.setLayout(layout()); link?.publish(); }   // a new channel keeps the faders where they are
   table(); fields(); store(); ready();
 }
 $('wm-ch').addEventListener('change', () => apply({ ...cfg, channel: $('wm-ch').value }));
@@ -126,6 +130,7 @@ $('wm-reset').addEventListener('click', () => apply({ channel: cfg.channel }));
 
 // panic: every note this page started, plus every pad note on the current channel (a note on whose note off got lost)
 $('wm-panic').addEventListener('click', () => {
+  link?.release();
   const notes = new Map(held);
   for (let i = 0; i < cfg.pads; i++) notes.set(`${cfg.channel}:${cfg.note + i}`, { ch: cfg.channel, note: cfg.note + i });
   for (const m of notes.values()) send({ type: 'noteoff', ch: m.ch, note: m.note });
@@ -133,6 +138,84 @@ $('wm-panic').addEventListener('click', () => {
   setTimeout(ready, 1500);
 });
 addEventListener('pagehide', releaseHeld);
+
+// ------------------------------------------------------------------ a phone as the hands
+let link = null;
+async function startPhone() {
+  if (link || $('wm-phone-go').disabled) return;
+  $('wm-phone-go').disabled = true;
+  try { link = await openPhone(); } catch (e) { console.error('[web-midi] phone', e); phoneStatus(S.phoneFailed, true); }
+  $('wm-phone-go').disabled = false;
+}
+function phoneStatus(text, bad = false) { $('wm-phone-status').textContent = text; $('wm-phone-status').toggleAttribute('data-bad', bad); }
+
+async function openPhone() {
+  const [{ RelayClient }, { pickRelay, relayUrlFor }, { joinUrl }, { PhoneMidi }, { qrSvg }] = await Promise.all([
+    import('../../packages/relay/index.js?v=bac705389'), import('../../packages/remote/relay-pick.js?v=bac705389'), import('../../packages/remote/join.js?v=bac705389'),
+    import('../../packages/remote/phone-midi.js?v=bac705389'), import('../../packages/remote/qr.js?v=bac705389'),
+  ]);
+  // a room of this page's own: in the room of a show open in the next tab, both would answer the phone
+  const kept = { getItem: () => localStorage.getItem(KEY + '-room'), setItem: (_, v) => localStorage.setItem(KEY + '-room', v) };
+  const pick = pickRelay({ hostname: location.hostname, search: location.search, declared: { room: 'web-midi' }, storage: kept });
+  if (pick.mode === 'off') { phoneStatus(S.phoneOff, true); return null; }
+
+  const phone = new PhoneMidi({ channel: cfg.channel, control: (name, value) => {
+    const m = messageFor(name, value, cfg);
+    return m && filter.pass(m) ? bytesOf(m) : null;
+  } });
+  const play = (list) => {
+    for (const bytes of list) {
+      const m = parseMessage(bytes);
+      if (m.type === 'cc') filter.pass(m);              // the panel's own filter knows what the port heard last
+      send(m, bytes, true);
+    }
+  };
+  const id = 'wm-' + Math.random().toString(36).slice(2, 8);
+  let phones = 0, over = false;
+  const publish = () => { phone.channel = cfg.channel; relay.config('surface', { layout: layout() }); };
+  const paint = () => {
+    phone.channel = cfg.channel;
+    const p = relay.peers;
+    if (relay.status !== 'open') phoneStatus(relay.status === 'closed' ? S.phoneDown : S.phoneConnecting, relay.status === 'closed');
+    else if (p.runners > 1) phoneStatus(S.phoneTwice, true);
+    else if (!p.controllers) phoneStatus(S.phoneWait);
+    else phoneStatus(fill(armed() ? S.phoneOn : S.phoneNoPort, { n: p.controllers, port: chosen }), !armed());
+  };
+  let wasOpen = false;
+  const relay = new RelayClient({ role: 'runner', room: pick.room, id, url: pick.url ? relayUrlFor(pick.url, { role: 'runner', room: pick.room, id }) : null,
+    onSignal: (name, value, msg) => {
+      play(phone.receive(name, value, msg));
+      if (typeof value === 'number' && name.startsWith('surface/')) surface.feedback(name, value);   // the panel here follows the phone
+    },
+    onStatus: (c) => {
+      if (over) return;                                 // the socket says goodbye after close()
+      const open = c.status === 'open', n = open ? c.peers.controllers : 0;
+      if (n < phones) play(phone.release());            // which phone left is not said: a note cut short is better than one that hangs
+      phones = n;
+      if (open && !wasOpen) publish();
+      wasOpen = open;
+      paint();
+    } });
+  relay.connect();
+  const beat = setInterval(() => play(phone.flush()), 100);
+
+  const href = await joinUrl({ room: pick.room, relay: pick.url, tab: 'control' });
+  $('wm-phone-url').textContent = href; $('wm-phone-url').href = href;
+  try { $('wm-qr').innerHTML = qrSvg(href, { ecc: 'M', margin: 2, scale: 4 }); } catch { /* a ?relay= too long for the encoder: the address is still there */ }
+  $('wm-phone-live').hidden = false; $('wm-phone-go').hidden = true;
+  return {
+    relay, phone, room: pick.room, href, publish, paint,
+    release: () => play(phone.release()),
+    echo: (name, value) => { if (typeof value === 'number') relay.feedback(name, value); },
+    close() {
+      over = true; play(phone.release()); clearInterval(beat); relay.close(); link = null;
+      $('wm-phone-live').hidden = true; $('wm-phone-go').hidden = false; $('wm-qr').replaceChildren(); phoneStatus(S.phoneIdle);
+      $('wm-phone-go').focus();
+    },
+  };
+}
+$('wm-phone-go').addEventListener('click', startPhone);
+$('wm-phone-stop').addEventListener('click', () => link?.close());
 
 // ------------------------------------------------------------------ MIDI out
 function choose(name) {
@@ -179,4 +262,4 @@ async function connect() {
 $('wm-connect').addEventListener('click', connect);
 
 fields(); table();
-window.oavWebMidi = { surface, get midi() { return midi; }, get config() { return cfg; }, get port() { return chosen; }, connect, choose, send };
+window.oavWebMidi = { surface, get midi() { return midi; }, get config() { return cfg; }, get port() { return chosen; }, get phone() { return link; }, connect, choose, send };

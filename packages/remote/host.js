@@ -17,7 +17,8 @@
 import { RelayClient, bindSignals } from '../relay/index.js?v=bac705389';
 import { autoSurface, feedbackFor, normalizeLayout, routesFromLayout } from '../surface/index.js?v=bac705389';
 import { linkControllers } from '../midi/link.js?v=bac705389';
-import { relayUrlFor, phoneUrl, PUBLIC_RELAY } from './relay-pick.js?v=bac705389';
+import { relayUrlFor, PUBLIC_RELAY } from './relay-pick.js?v=bac705389';
+import { joinUrl } from './join.js?v=bac705389';
 import { qrSvg } from './qr.js?v=bac705389';
 import { STACK_QUERY } from '../show/layout.js?v=bac705389';
 
@@ -98,17 +99,9 @@ export function mountJoinCard(parent, host) {
     '<div class="s" style="color:#8691a8"></div>';
   parent.appendChild(el);
   const $ = (c) => el.querySelector('.' + c);
-  const dir = new URL('../remote/', import.meta.url);
   const shared = host.relayMode === 'public' || host.relayMode === 'custom';
   const paint = async () => {
-    let u = new URL(dir.pathname.replace(/\/+$/, '/'), location.origin);
-    try {
-      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-        const info = await (await fetch('/__info')).json();
-        if (info.lan?.[0]) u = new URL(`${location.protocol}//${info.lan[0]}:${info.port}${u.pathname}`);
-      }
-    } catch {}
-    const href = phoneUrl({ base: u.href, room: host.room, relay: shared ? host.relayUrl : null });
+    const href = await joinUrl({ room: host.room, relay: shared ? host.relayUrl : null });
     $('u').textContent = href;
     try { $('q').innerHTML = qrSvg(href, { ecc: 'M', margin: 2, scale: 3 }); } catch { $('q').style.display = 'none'; }   // too long for the encoder: the URL is still there
   };

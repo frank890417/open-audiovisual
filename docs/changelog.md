@@ -165,6 +165,10 @@ The first tagged version; it gathers 0.1 to 0.2.4 (from 2026-10-13).
 
 ## Framework and site
 
+### 2026-12-26
+
+- **A phone plays into TouchDesigner.** On the [Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/#wm-phone) press **Use a phone** and scan the code: the phone gets the same panel, and what you play on it leaves the computer as MIDI through the IAC Driver or loopMIDI. Its keys and MIDI tabs work too. SysEx is refused, the rate is limited, and notes end when the phone leaves. Tried between two browser tabs with a stand-in MIDI port; a real phone into a running TouchDesigner is still to be tried. [Phone to TouchDesigner](remote.md#phone-to-touchdesigner)
+
 ### 2026-12-25
 
 - **A song the picture is on time with.** `modules: { song: 'music.mp3' }` reads the file before the show starts (tempo, beats, hits, loudness) and runs the timeline on the seconds the audience hears. A dropped second, a pause, a jump or Bluetooth's delay no longer pulls the picture off the music. `lead` allows for a late projector. [A song you already have](inputs.md#a-song-you-already-have), [example 32](https://openaudiovisual.com/examples/32-song-on-time/)

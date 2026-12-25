@@ -47,7 +47,33 @@
 
 每支手機會在 `localStorage` 存一個短短的隨機 id，也就是 `phone/<id>/…` 裡的 `<id>`。
 
-**手機送不進 TouchDesigner 的 MIDI。** 手機沒有虛擬 MIDI 線，它的 MIDI 分頁彈的東西，是經過中繼以訊號的形式到演出頁。演出頁會把這些動作畫在自己的控制器上，但不會再往外送：電腦上的 **送出 MIDI** 只轉送在那一頁自己的面板上彈的東西。現在想用手機控 TouchDesigner，要把手機的訊號對應到參數，再用 OSC 送出去（[OSC 輸出](show-control.md#osc-output)、[TouchDesigner 當接收端](show-control.md#touchdesigner-as-the-receiver)），`modules.remote` 不會自己做這件事。手機經 OSC 到 TouchDesigner 這條路還沒實際試過。
+## 手機控 TouchDesigner
+
+手機沒有虛擬 MIDI 線，自己送不出 MIDI 給 TouchDesigner，要由電腦上的一個網頁代送：
+
+手機 → 中繼 → 電腦上的[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/) → IAC Driver 或 loopMIDI → TouchDesigner 的 MIDI In CHOP
+
+1. 在電腦上打開 IAC Driver（Mac）或在 loopMIDI 新增一個埠（Windows），用 Chrome 或 Edge 開[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/)，按**連接 MIDI 輸出**，選好埠。
+2. 按**用手機彈**，用手機掃 QR code。手機會在「控制台」分頁打開同一塊面板。
+3. 在手機上推一下推桿，電腦上的推桿會跟著動，MIDI In CHOP 會出現 `ch1ctrl20`。
+
+手機上彈什麼，電腦就送出什麼：
+
+| 手機上 | MIDI |
+|---|---|
+| 控制台：推桿、旋鈕、XY 板 | 頁面上寫的那些 CC（沒改過就是 20 到 23、74、71） |
+| 控制台：打擊墊 | 按下送 note on，放開送 note off（36 到 43） |
+| 琴鍵 | 音符和延音踏板，走頁面設定的頻道 |
+| MIDI：畫面上的控制器 | 那台機器本來的訊息，走它自己的頻道 |
+| 感測 | 不送：傾斜和敲擊不會變成 MIDI |
+
+- **只收頻道訊息。** 手機傳來的 SysEx 和系統訊息一律不收，所有手機加起來每秒最多送 400 則。超過時，控制項會留著最新的值，等有空檔再送，新的音會丟掉，note off 一定送得出去。
+- **音不會卡住。** 手機離開或中繼斷線時，頁面會把手機按住的音全部放開。手機鎖螢幕或 Wi-Fi 斷掉，可能要大約 40 秒才會發現，按電腦上的**全部放開**就能馬上結束。
+- **分頁要開著。** 可以放在 TouchDesigner 後面。只開一個：同一個房間開兩份，每個動作都會送兩次，頁面會提醒。
+- **房間**照上面的規則：在 openaudiovisual.com 是隨機的，在自己的 `node serve.js` 是 `web-midi`，也可以用 `?room=` 指定。
+- **試到哪裡：** 用兩個瀏覽器分頁、同一台電腦上的中繼、一個假的 MIDI 埠，讀過它收到的位元組。真正的手機一路控到執行中的 TouchDesigner，還沒試過。
+
+只有那一頁會代送。在演出頁上，電腦的**送出 MIDI** 還是只轉送在那一頁自己的面板上彈的東西。要把演出的參數送進 TouchDesigner，請用 OSC（[OSC 輸出](show-control.md#osc-output)、[TouchDesigner 當接收端](show-control.md#touchdesigner-as-the-receiver)）。
 
 ## iOS 與 HTTPS
 

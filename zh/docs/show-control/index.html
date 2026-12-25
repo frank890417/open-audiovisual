@@ -483,6 +483,7 @@ show.app.osc = osc;          <span class="tc">// the Layers panel shows the OSC 
 show.stage.io.osc = osc;     <span class="tc">// worlds can send from update(dt, state, io)</span></code></pre></div>
 <h3 id="show-control-touchdesigner-as-the-receiver">TouchDesigner 當接收端<a class="anchor" href="#show-control-touchdesigner-as-the-receiver" aria-label="這一節的連結">#</a></h3>
 <p>OSC 照上面的方式送進 TouchDesigner。TouchDesigner 也可以用 Web Render TOP 把 open-audiovisual 的頁面當成畫面，它把網頁畫在同一台機器的 TouchDesigner 裡（<a href="https://docs.derivative.ca/Web_Render_TOP" rel="noopener">Web Render TOP</a>）。Web Render TOP 支不支援 Web MIDI 或 WebGPU，我們還沒有驗證。控制請維持走 OSC。</p>
+<p>想用手機控 TouchDesigner，不需要演出頁：網頁 MIDI 控制器會收下手機的動作，再以 MIDI 送出（<a href="../../../zh/docs/phones/#phones-phone-to-touchdesigner">手機控 TouchDesigner</a>）。</p>
 <p>頁面如果來自 openaudiovisual.com，Chrome 會先問，才讓頁面連到 <code>127.0.0.1</code> 上的橋接：見<a href="../../../zh/docs/troubleshooting/#troubleshooting-chrome-asks-about-the-local-network-or-about-apps-on-this-device">Chrome 跳出「區域網路」的詢問</a>（<a href="https://developer.chrome.com/blog/local-network-access" rel="noopener">Chrome 部落格</a>）。跑 <code>node serve.js</code>、從 <code>http://localhost:8080</code> 打開頁面，就不會跳出詢問。</p>
 <h2 id="show-control-midi-output-and-panic">MIDI 輸出與緊急靜音<a class="anchor" href="#show-control-midi-output-and-panic" aria-label="這一節的連結">#</a></h2>
 <p><code>midi.noteOn/noteOff/cc/send</code> 會送到選定的輸出埠。<code>midi.panic()</code> 會在全部 16 個頻道送出 all-notes-off、all-sound-off、放開延音踏板，再逐音送 note-off。它跟其他輸出走同一個出口，一樣看得到。把它綁在一個摸黑也找得到的打擊墊上。每個演奏者遲早都會用到它，在這裡只要呼叫一次。</p>

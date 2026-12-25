@@ -459,6 +459,18 @@ table.sx th:first-child { width: 30%; }
 .wm-log b { font-weight: 500; color: var(--sig-2); }
 .wm-log li:first-child { color: var(--fg); }
 .wm-steps { max-width: 80ch; }
+.wm-toc { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 14px; font: 500 13px/1.5 var(--mono); }
+.wm-toc a { padding: 8px 0; color: var(--sig); }
+.wm-phone { margin: 16px 0; }
+.wm-join { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 22px; }
+.wm-join[hidden], .wm-phone .vf-btn[hidden] { display: none; }
+#wm-phone > h2 { margin-bottom: 10px; }
+#wm-phone > .wm-steps { margin-top: 14px; }
+.wm-qr { flex: none; max-width: 100%; line-height: 0; }
+.wm-qr svg { max-width: 100%; height: auto; }
+.wm-join-t { flex: 1 1 260px; min-width: 0; max-width: 520px; }
+.wm-join-t a { color: var(--sig); font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+.wm-phone .vf-status { margin-top: 12px; }
 .wm-where { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 @media (max-width: 760px) {
   .wm-grid { grid-template-columns: minmax(0, 1fr); }

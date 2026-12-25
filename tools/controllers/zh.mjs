@@ -434,6 +434,7 @@ export default {
   webMidi: {
     meta: { title: '網頁 MIDI 控制器：沒有控制器也能控 TouchDesigner | open-audiovisual', description: '在瀏覽器裡的 MIDI 控制器：推桿、旋鈕、XY 板和八個打擊墊送出真的 MIDI，經過 Mac 的 IAC Driver 或 Windows 的 loopMIDI 進到 TouchDesigner、Ableton、Resolume。用 Chrome 或 Edge 打開就能用。' },
     eyebrow: '網頁 MIDI 控制器',
+    toc: '這一頁有什麼',
     h1: '沒有控制器，就用這一頁',
     lede: '這一頁就是一台 MIDI 控制器。推桿、旋鈕、XY 板和打擊墊送出真的 MIDI 訊息，經過電腦裡的虛擬 MIDI 線（Mac 的 IAC Driver、Windows 的 loopMIDI）送進 TouchDesigner，或任何收 MIDI 的軟體。每動一下，旁邊會寫出送了什麼，以及 TouchDesigner 裡會看到的頻道名稱。',
     how: ['Mac 先打開 IAC Driver（音訊 MIDI 設定 → 視窗 → 顯示 MIDI 工作室 → 雙按 IAC 驅動程式 → 勾「裝置在線上」）。Windows 先裝 loopMIDI，新增一個埠。', '在同一台電腦用 Chrome 或 Edge 開這一頁，按「連接 MIDI 輸出」。第一次瀏覽器會問能不能使用 MIDI 裝置，按允許。', '選輸出埠，選 TouchDesigner 的 MIDI In 收的那一個。', '推一下推桿、點一下打擊墊，TouchDesigner 的 MIDI In CHOP 就會出現 ch1ctrl20、ch1n36。'],
@@ -444,6 +445,17 @@ export default {
       numbersNote: '改過的編號只存在這個瀏覽器。網址也能帶：?ch=1&amp;cc=20,21,22,23&amp;xy=74,71&amp;note=36。',
     },
     play: { label: '控制器', sent: '送出', td: 'TouchDesigner 裡', log: '最近送出的訊息' },
+    phone: {
+      title: '用手機來彈',
+      lede: '手機自己送不出 MIDI 給 TouchDesigner，但可以把手指的動作傳到這一頁，再由這一頁送出 MIDI。',
+      steps: [
+        '在電腦上先接好上面的 MIDI 輸出，再按「用手機彈」。',
+        '用手機相機掃 QR code。手機會打開同一塊面板：推桿、旋鈕、XY 板和打擊墊，編號也一樣。',
+        '在手機上推一下推桿，這裡的推桿會跟著動，TouchDesigner 的 MIDI In CHOP 會出現 ch1ctrl20。',
+      ],
+      go: '用手機彈', stop: '中斷手機連線', qr: '手機要開的網址的 QR code', open: '或在手機上打開這個網址',
+      note: '這個分頁要開著，可以放在 TouchDesigner 後面。手機的「琴鍵」分頁用上面設定的頻道彈，「MIDI」分頁送的是畫面上那台控制器本來的訊息，動作感測器不會變成 MIDI。拿到 QR code 的人都能彈，只給在場的人看就好。細節在{phones}。',
+    },
     table: {
       title: '每個控制送什麼',
       note: 'TouchDesigner 的 MIDI In CHOP 會用這個名稱開頻道。這裡的名稱以 1 Based Index 關閉為準（搭配這一頁的課程示範檔是關的），開著的話，名稱裡的編號會差 1。',
@@ -466,11 +478,11 @@ export default {
         ['Mac', '內建 IAC Driver（中文介面叫 IAC 驅動程式）。在「音訊 MIDI 設定」打開 MIDI 工作室，雙按它，勾「裝置在線上」，需要的話多加幾個埠。Chrome 會把裝置名稱和埠名接在一起列出來，例如 IAC DriverPort2，沒改過埠名的話是 Bus 1。'],
         ['Windows', '裝 loopMIDI（Tobias Erichsen 做的免費軟體），按 + 新增一個埠。這一頁送進去，TouchDesigner 從同一個埠收。'],
         ['瀏覽器', 'Chrome 和 Edge 有 Web MIDI。Safari（Mac、iPhone、iPad）沒有，控制項會動，但送不出 MIDI。Firefox 要先裝網站權限附加元件（這裡沒有測過）。網頁要在 https 或 localhost 底下，瀏覽器會問一次權限。'],
-        ['手機', '手機沒有虛擬 MIDI 線，這一頁在手機上送不出 MIDI。想用手機控，請看{phones}：手機透過中繼把訊號送到電腦上的頁面。'],
+        ['手機', '手機沒有虛擬 MIDI 線，這一頁在手機上送不出 MIDI。想用手機控，就在電腦上開這一頁，用<a href="#wm-phone">用手機來彈</a>。細節在{phones}。'],
       ],
       phones: '〈手機與 iPad 當控制器〉',
     },
-    words: { on: 'Note On', off: 'Note Off', vel: '力度', ch: '頻道', held: '按下', released: '放開（回 0）' },
+    words: { on: 'Note On', off: 'Note Off', vel: '力度', ch: '頻道', held: '按下', released: '放開（回 0）', phone: '手機' },
     names: { fader: '推桿', knob: '旋鈕', xyX: 'XY 橫向', xyY: 'XY 直向', pad: '打擊墊', padsLabel: '音符' },
     run: {
       idle: '還沒連接。可以先動動看，旁邊會寫出要送的訊息，連接之後才會真的送出。',
@@ -479,6 +491,11 @@ export default {
       noPorts: '找不到 MIDI 輸出。Mac 請先打開 IAC Driver，Windows 請先在 loopMIDI 新增一個埠，開好之後會自己出現在這裡。',
       pick: '選一個輸出埠，選好才會送出。', pickOption: '選擇輸出埠…',
       ready: '送到 {port} · 頻道 {ch}', notSent: '（還沒連接，沒有送出）', released: '已放開 {n} 個音', portGone: '{port} 不見了，選另一個埠，或重新接上。',
+      phoneIdle: '還沒有手機。按下按鈕之前不會連線。', phoneConnecting: '正在連到中繼…', phoneWait: '等手機加入，請掃 QR code。',
+      phoneOn: '已連上 {n} 支手機 · 送到 {port}', phoneNoPort: '已連上 {n} 支手機，但還沒有 MIDI 輸出，請按上面的「連接 MIDI 輸出」。',
+      phoneTwice: '同一個房間開了兩個這一頁，每個動作都會送兩次，請關掉其中一個。',
+      phoneDown: '連不到中繼，正在重試。在自己的電腦上，請用 node serve.js 打開這一頁。',
+      phoneOff: '網址寫了 relay=off，手機不能加入。', phoneFailed: '手機的部分沒有載入，請重新整理再試一次。',
     },
   },
 };

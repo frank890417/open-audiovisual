@@ -110,16 +110,19 @@ export class RelayClient {
       case 'status': case 'hello':
         this.peers = { controllers: m.controllers, runners: m.runners, monitors: m.monitors, leaders: m.leaders ?? 0, followers: m.followers ?? 0 }; this._emit(); break;
       case 'signal': this.onSignal?.(m.name, m.value, m); break;
-      case 'batch': for (const it of m.items || []) this.onSignal?.(it.name, it.value, it); break;
+      case 'batch': for (const it of m.items || []) this.onSignal?.(it.name, it.value, m.from === undefined ? it : { ...it, from: m.from }); break;
       case 'feedback': this.onFeedback?.(m.name, m.value); break;
       case 'config': this.onConfig?.(m.key, m.data); break;
       case 'sync': this.onSync?.(m); break;
     }
   }
 
+  // A phone signs what it sends (`from`: its id): surface/… names carry no device, and a runner that hears two phones has to
+  // tell one phone's once-a-second repeat from the other one moving. Clients that do not know the key ignore it.
+  _from() { return this.role === 'controller' ? this.id : undefined; }
   /** Immediate, un-coalesced. For events (pulses). */
   send(name, value, pulse = false, extra) {
-    this._raw({ type: 'signal', name, value, t: Date.now(), pulse: pulse ? true : undefined, ...extra });
+    this._raw({ type: 'signal', name, value, t: Date.now(), pulse: pulse ? true : undefined, from: this._from(), ...extra });
   }
   /** Continuous value: only the latest per name survives a flush. */
   set(name, value) { if (this._values.get(name) !== value) { this._values.set(name, value); this._dirty.add(name); } }
@@ -137,7 +140,7 @@ export class RelayClient {
     const t = Date.now();
     const names = all ? [...this._values.keys()] : [...this._dirty];
     this._dirty.clear();
-    if (names.length) this._raw({ type: 'batch', items: names.map((name) => ({ type: 'signal', name, value: this._values.get(name), t })) });
+    if (names.length) this._raw({ type: 'batch', from: this._from(), items: names.map((name) => ({ type: 'signal', name, value: this._values.get(name), t })) });
     if (this.role === 'runner') {
       const fb = all ? [...this._fb.keys()] : [...this._fbDirty];
       this._fbDirty.clear();
