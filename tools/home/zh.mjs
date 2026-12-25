@@ -343,8 +343,8 @@ export default {
   next: {
     label: '下一步',
     made: made.meta.ogDescription,   // /made-with/ 頁面本來就用來介紹自己的那一句
-    // 首頁最後的課程連結。空著就什麼都不顯示：由站長自己填 label 和 url，en.mjs 也要填（tests/home.test.js 會確認空著時不留痕跡）。
-    course: { label: '', url: '' },
+    // 首頁最後的一行課程連結，en.mjs 也有一行。任一欄清空就什麼都不顯示。
+    course: { label: '作者吳哲宇的線上課（Hahow）', url: 'https://hahow.in/cr/creative-code?utm_source=openaudiovisual&utm_medium=site&utm_campaign=home' },
   },
 
   footer: {

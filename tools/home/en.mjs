@@ -344,9 +344,8 @@ export default {
   next: {
     label: 'Next step',
     made: made.meta.ogDescription,   // the sentence /made-with/ already says about itself
-    // A course link at the end of the homepage. Empty, nothing is rendered: the owner fills in the label and the url,
-    // here and in zh.mjs (tests/home.test.js holds that an empty slot leaves no trace).
-    course: { label: '', url: '' },
+    // The one course line at the end of the homepage, here and in zh.mjs. Empty either field and nothing is rendered.
+    course: { label: 'The author’s online course on Hahow (taught in Chinese)', url: 'https://hahow.in/cr/creative-code?utm_source=openaudiovisual&utm_medium=site&utm_campaign=home' },
   },
 
   footer: {

@@ -128,7 +128,7 @@ test('next step, example pages: the chapters the example uses, then the next exa
 });
 
 // ---------------------------------------------------------------------------- homepage
-test('next step, homepage: Made with at the end of the main content, and the course slot renders nothing while empty', async () => {
+test('next step, homepage: Made with at the end of the main content, one course line in both languages, nothing when empty', async () => {
   const en = (await import('../tools/home/en.mjs')).default, zh = (await import('../tools/home/zh.mjs')).default;
   const { courseLine } = await import('../tools/home/page.mjs');
   for (const [lang, t, rel] of [['en', en, 'index.html'], ['zh', zh, 'zh/index.html']]) {
@@ -136,8 +136,9 @@ test('next step, homepage: Made with at the end of the main content, and the cou
     const at = main.indexOf('<nav class="next-step next-home"');
     assert.ok(at > main.lastIndexOf('</section>'), `${lang}: after the last section`);
     assert.deepEqual(linksTo(main.slice(at), 'made_with'), [lang === 'zh' ? '../zh/made-with/' : './made-with/'], `${lang}: Made with`);
-    assert.deepEqual(t.next.course, { label: '', url: '' }, `${lang}: the course slot is there, empty (the owner fills it)`);
-    assert.ok(!s.includes('next-course') && !s.includes('data-oav-link="course"'), `${lang}: an empty slot leaves no trace`);
+    assert.match(t.next.course.url, /^https:\/\/hahow\.in\/cr\/creative-code\?/, `${lang}: the public course page`);
+    assert.equal(s.split('data-oav-link="course"').length, 2, `${lang}: exactly one course line`);
+    assert.ok(main.slice(at).includes(t.next.course.label), `${lang}: the line is in the next step block`);
     for (const v of [t.next.label, t.next.made]) assert.ok(v && !(lang === 'zh' && ZH_BAD.test(v)), `${lang}: ${v}`);
   }
   assert.equal(courseLine({ label: '', url: '' }), '');
