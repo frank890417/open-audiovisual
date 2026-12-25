@@ -166,6 +166,8 @@ const shot = async (page, name) => { if (process.env.OAV_SHOTS) { fs.mkdirSync(p
 async function playOne(page) {
   await page.waitForFunction(() => { const c = document.getElementById('d-ctl'); return c && c.shadowRoot && c.profileData; });
   await page.evaluate(() => document.getElementById('d-ctl').ready);
+  // a reload restores the scroll position of the visit before, which can leave the faceplate above the window: start at the top, as a new visit does
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.evaluate(() => { window.__moved = 0; document.getElementById('d-ctl').addEventListener('control', (e) => { if (e.detail.source === 'ui') window.__moved++; }); });
   const controls = page.locator('#d-ctl .mcv-c.t-fader, #d-ctl .mcv-c.t-knob, #d-ctl .mcv-c.t-pad'), size = page.viewportSize();
   for (let i = 0, n = Math.min(await controls.count(), 12); i < n; i++) {
@@ -175,7 +177,7 @@ async function playOne(page) {
     await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x, y - 20, { steps: 4 }); await page.mouse.up();
     if (await page.evaluate(() => window.__moved)) return;
   }
-  assert.fail('nothing on the faceplate answered');
+  assert.fail(`nothing on the faceplate answered (scrollY ${await page.evaluate(() => scrollY)})`);
 }
 
 test('browser: the sketch starts within a screen and a half, desktop and phone, and nothing overflows', { skip: SKIP, timeout: 180000 }, async () => {
