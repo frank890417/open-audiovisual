@@ -16,8 +16,12 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const STARTER = 'assets/starter/show.html';
 const PINNED = [STARTER, 'packages/openav.js', 'docs/getting-started.md', 'docs/zh/getting-started.md'];
 
-// only tags this checkout contains: a newer tag elsewhere must not turn an older branch red
-const tags = execFileSync('git', ['tag', '--merged', 'HEAD', '--list', 'v*', '--sort=-v:refname'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter((t) => /^v\d+\.\d+\.\d+$/.test(t));
+// only tags this checkout contains: a newer tag elsewhere must not turn an older branch red. A version tag sits one commit
+// beside the history (tools/release-tree.mjs tags a child of the release commit), so its parent counts as well.
+const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+const inHistory = (rev) => { try { git('merge-base', '--is-ancestor', rev, 'HEAD'); return true; } catch { return false; } };   // false too when a shallow clone has no parent
+const tags = git('tag', '--list', 'v*', '--sort=-v:refname').split('\n')
+  .filter((t) => /^v\d+\.\d+\.\d+$/.test(t) && (inHistory(t) || inHistory(`${t}^1`)));
 
 test('every pinned address names the newest tag', { skip: tags.length ? false : 'no tags in this clone (git fetch --unshallow --tags)' }, () => {
   const docs = ['README.md', ...['docs', 'docs/zh'].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.md') && f !== 'changelog.md').map((f) => `${d}/${f}`)),

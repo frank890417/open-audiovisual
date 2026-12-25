@@ -2,9 +2,11 @@
 // (tools/release-tree.mjs; v0.13.0 and v0.14.0 went over with the generated website inside).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { LIMIT, bytes, filesOf, fits, keeps, missingImports, writeCommit } from '../tools/release-tree.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,4 +51,39 @@ test('every version tag after 0.14.0 is under the limit', () => {
     const m = t.match(/^v(\d+)\.(\d+)\.(\d+)$/); return m && (+m[1] > 0 || +m[2] > 14 || (+m[2] === 14 && +m[3] > 0));
   });
   assert.deepEqual(later.filter((t) => !fits(bytes(filesOf(t)))), [], 'tag the commit from `node tools/release-tree.mjs --commit`, not the release commit');
+});
+
+test('a slim tag is the newest tag: the pinned addresses are red until they name it, then green', () => {
+  // the whole next release, walked in a throwaway clone; no tag is made in this repository
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oav-next-tag-'));
+  try {
+    const run = (cmd, args) => execFileSync(cmd, args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const g = (...a) => run('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...a]);
+    execFileSync('git', ['clone', '-q', '--shared', '--no-checkout', ROOT, dir], { stdio: 'ignore' });
+    g('checkout', '-q', '--detach', git('rev-parse', 'HEAD'));
+    for (const f of ['tools/release-tree.mjs', 'tests/starter.test.js']) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
+    const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
+    const write = (f, s) => fs.writeFileSync(path.join(dir, f), s);
+    const pkg = JSON.parse(read('package.json')), [major, minor] = pkg.version.split('.').map(Number);
+    const next = `${major}.${minor + 1}.0`;
+    write('package.json', JSON.stringify({ ...pkg, version: next }, null, 2) + '\n');
+    g('commit', '-q', '-m', 'the next version', 'package.json');
+    const sha = run(process.execPath, ['tools/release-tree.mjs', '--commit', 'HEAD']).match(/^commit ([0-9a-f]+)$/m)[1];
+    g('tag', '-a', `v${next}`, sha, '-m', next);
+    const env = { ...process.env };
+    delete env.NODE_TEST_CONTEXT; delete env.OAV_PLAYWRIGHT;
+    const pins = () => spawnSync(process.execPath, ['--test', '--test-name-pattern=pinned address', 'tests/starter.test.js'], { cwd: dir, env, encoding: 'utf8' });
+
+    const before = pins();
+    assert.notEqual(before.status, 0, 'addresses that still name the old version are red');
+    assert.ok(before.stdout.includes(`the newest tag is v${next}`), before.stdout);
+
+    const old = read('assets/starter/show.html').match(/@v(\d+\.\d+\.\d+)/)[1];
+    for (const f of g('grep', '-l', `@v${old}`, '--', '*.md', 'assets/starter/show.html', 'packages/openav.js').split('\n').filter((f) => f && !f.endsWith('changelog.md') && f !== 'RELEASING.md')) {
+      write(f, read(f).replaceAll(`@v${old}`, `@v${next}`).replaceAll(`open-audiovisual ${old}.`, `open-audiovisual ${next}.`)
+        .replace(`| exactly ${old}, for good |`, `| exactly ${next}, for good |`).replace(`| 就是 ${old}，永遠是 |`, `| 就是 ${next}，永遠是 |`));
+    }
+    const after = pins();
+    assert.equal(after.status, 0, after.stdout);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

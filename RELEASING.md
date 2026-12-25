@@ -79,6 +79,9 @@ PW=<playwright> VERSION=0.15.0 node packages/show/test/starter-smoke.cjs        
 `tests/release-tree.test.js` measures the next tag, and every tag after 0.14.0, on every test run. A checkout of a tag runs
 the examples (`node serve.js`); the site, its generators and the tests are in the tag's parent (`git switch --detach v0.15.0^`).
 
+**Never merge a slim tag back into `main`**: its commit is the repository without the website, so the merge would delete every page.
+`tests/starter.test.js` finds the tag through its parent, the release commit.
+
 A tag is never moved or deleted: someone's show is pinned to it. A fix is a new patch version. A release that does not
 change the number (site pages, wording, oav-p5) gets no tag.
 
