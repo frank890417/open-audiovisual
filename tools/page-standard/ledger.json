@@ -58,7 +58,7 @@
   "devices/": {"score":88,"failed":["all.og-own","collection.preview"]},
   "devices/arduino-leonardo/": {"score":94,"failed":["all.og-own"]},
   "devices/arduino-uno-r3/": {"score":94,"failed":["all.og-own"]},
-  "devices/audinate-dante-virtual-soundcard/": {"score":90,"failed":["all.title","all.og-own"]},
+  "devices/audinate-dante-virtual-soundcard/": {"score":94,"failed":["all.og-own"]},
   "devices/enttec-dmx-usb-pro/": {"score":94,"failed":["all.og-own"]},
   "devices/feather-huzzah-esp8266/": {"score":90,"failed":["all.title","all.og-own"]},
   "devices/lipo-1s/": {"score":94,"failed":["all.og-own"]},

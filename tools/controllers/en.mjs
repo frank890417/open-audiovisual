@@ -12,8 +12,8 @@ export default {
   htmlLang: 'en',
 
   meta: {
-    title: 'MIDI controller library: CC & note maps · open-audiovisual',
-    description: `${facts.modelPageCount} MIDI controllers, a page each: every knob, pad and key with its exact MIDI message and source. Play on screen, send MIDI to TouchDesigner.`,
+    title: `MIDI controllers: CC maps for ${facts.modelPageCount} models · open-audiovisual`,
+    description: `${facts.modelPageCount} MIDI controllers from Akai, Arturia, Korg, Novation and more: the CC or note of every knob, pad and key, how to check for a driver, and a playable copy.`,
     ogDescription: 'Every knob, pad and key with its exact MIDI message and its source. Play it on screen, plug the real one in, embed it with one line.',
     ldName: 'open-audiovisual MIDI controller profiles',
     ldDescription: 'Machine-readable MIDI implementation charts for hardware controllers: faceplate layout, every control\'s MIDI message, LED feedback, port-name matching and cited sources, as JSON (MIT).',
@@ -254,6 +254,20 @@ export default {
       head: { device: '{name} MIDI map: {counts}.', generic: '{name} MIDI layout: {counts}.' },
       tails: ['Exact CC and note numbers, channels and sources.', 'Play it on screen, embed it, use it in p5.js.'],
       max: 158,
+    },
+    // pages many people see in search and few open (Search Console, 2026-12-25): a title and a description that answer what they typed.
+    // {counts}, {total}, {cc} and {notes} are counted from the profile. "No driver" only where the maker says so (profiles/hardware/<id>.json).
+    search: {
+      'arturia-minilab3': { title: '{name} MIDI map & CC list, no driver needed — open-audiovisual', desc: '{name} needs no driver: it is class compliant. MIDI map: {counts}, each CC and note listed.' },
+      'akai-lpd8': { title: '{name}: MIDI map & CC list, no driver needed — open-audiovisual', desc: '{name} needs no driver: it is class compliant. Knobs send CC {cc}, pads notes {notes}: {counts} to play on screen or use in p5.js.' },
+      'pmj-9-faders-controller': { title: '{name}: MIDI map, CC {cc} — open-audiovisual', desc: 'PMJ MIDI controller with {counts} on CC {cc}: which fader sends which number. Check if it needs a driver on your computer, and play it on screen.' },
+      'pmj-midikey': { title: '{name}: MIDI map, {total} buttons, notes {notes} — open-audiovisual', desc: 'PMJ MIDI controller with {counts} on notes {notes}: which button sends which note. Check if it needs a driver on your computer, and play it on screen.' },
+      'pmj-circus': { title: '{name}: MIDI map, CC & notes of {total} controls — open-audiovisual', desc: 'PMJ MIDI controller with {counts}, and the CC or note each one sends. Check if it needs a driver on your computer.' },
+      'odd-ball': { title: '{name} MIDI map: CC & notes for tap, shake, twist — open-audiovisual', desc: 'What {name} sends over MIDI: tap, shake and twist on notes {notes}, motion on CC {cc}. {total} controls to play on screen, and a driver check.' },
+    },
+    ledeDriver: {
+      none: 'It needs no driver: {maker} says it is class compliant (<a href="#connect">in its own words</a>).',
+      ask: 'Does it need a driver? We have found no statement from {maker}, so <a href="#connect">check it on your computer</a>: if the browser lists it, no driver is missing.',
     },
     and: ' and ',
     sep: ', ',
