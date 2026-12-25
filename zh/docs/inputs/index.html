@@ -210,7 +210,7 @@ show.signals.on(<span class="ts">'audio/knock'</span>, () =&gt; crowd.hit({ t: p
 <li><strong><code>Together</code></strong> 說有幾個人在一起敲，0..1：算的是最近兩秒有幾個不同的來源（<code>full</code> 個就是 1），不是敲了幾下。一個人敲得再快也是 0。<code>crowd/sync</code> 是大家有多齊。一支麥克風分不出是誰，<code>who</code> 要來自手機、感測器或另一路輸入。如果每桌敲出來的音高不同，就不給 <code>who</code>，設定 <code>pitch</code>（半音數）並在每一下附上音高。</li>
 </ul>
 <aside class="callout callout-note" role="note"><p class="callout-title">說明</p>
-<p>在算出來的房間裡量的（像鋼琴的音加回音、一分鐘敲 40 下，用的是調參數時沒看過的設定）。60 fps：節目自己的音一分鐘最多一個被當成敲擊，每秒 2、3、5 個音時抓到 98%、97%、90% 的敲擊。30 fps 抓得少，剩 71%、61%、44%，一分鐘最多會把自己的三個音當成敲擊，所以頁面要維持 60。真的房間還沒試過。</p>
+<p>在算出來的房間裡量的（像鋼琴的音加回音、一分鐘敲 40 下，用的是調參數時沒看過的設定）。60 fps：節目自己的音一分鐘最多一個被當成敲擊，每秒 2、3、5 個音時抓到 98%、97%、90% 的敲擊。30 fps 抓得少，剩 71%、61%、44%，一分鐘最多會把自己的三個音當成敲擊，所以頁面要維持 60。開頭三秒它還在學這個房間，更新不平均時可能會有一兩個自己的音混進來。真的房間還沒試過。</p>
 </aside>
 <h2 id="inputs-a-song-you-already-have">手上已經有的一首歌<a class="anchor" href="#inputs-a-song-you-already-have" aria-label="這一節的連結">#</a></h2>
 <p>麥克風是反應：先有聲音，畫面才動。音樂如果是一個檔案，就先把它讀過。<code>modules: { song }</code> 會抓檔案、在演出開始前找出速度、拍子和打點，然後讓時間軸走在觀眾聽到的那一秒上：</p>

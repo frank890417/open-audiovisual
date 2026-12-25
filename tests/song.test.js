@@ -56,7 +56,8 @@ function room(o, tell = true) {
   let ms = 0; globalThis.window = { AudioContext: function () { return mic; } }; performance.now = () => ms;
   try {
     const a = new AudioAnalyzer({ knock: true }), at = [], onsets = []; a.input(); if (tell) a.own({ context: own, connect() {}, disconnect() {} });
-    for (let i = 1; i / 60 < o.seconds; i++) { mic.currentTime = own.currentTime = i / 60; ms = i / 60 * 1000; const f = a.update(); if (f.knock) at.push(i / 60); if (f.onset) onsets.push(i / 60); }
+    let s = o.seed; const u = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32), uneven = o.uneven || 0;      // uneven 0.5: frames from 8 to 25 ms
+    for (let i = 1, t = 1 / 60; t < o.seconds; t = uneven ? t + (1 + uneven * (2 * u() - 1)) / 60 : ++i / 60) { mic.currentTime = own.currentTime = t; ms = t * 1000; const f = a.update(); if (f.knock) at.push(t); if (f.onset) onsets.push(t); }
     return { at, onsets, delay: a.knock.delay, ...score(at, r.knocks, 0.12) };
   } finally { globalThis.window = w; performance.now = now; }
 }
@@ -65,6 +66,10 @@ test("knock: a minute of the show's own notes is at most one knock, where audio/
 });
 test('knock: nine of ten real knocks are found while the show plays', () => {
   const r = room({ seconds: 60, seed: 62, knockCount: 40 }); assert.ok(r.recall >= 0.9 && r.precision >= 0.9, `recall ${r.recall}, precision ${r.precision}`);
+});
+test('knock: frames of uneven length do not turn our own notes into knocks', () => {
+  let n = 0; for (const [delay, seed] of [[0.05, 201], [0.12, 202], [0.2, 203], [0.07, 204]]) n += room({ seconds: 30, notesPerSecond: 3, delay, seed, uneven: 0.5 }).at.length;
+  assert.ok(n <= 1, `${n} false in two minutes`);          // sized by the average frame it was 5
 });
 test('knock: expect() covers a sound with no node; off unless asked', () => {
   const k = new KnockDetector(), q = new Float32Array(14).fill(-90), l = new Float32Array(14).fill(-40);

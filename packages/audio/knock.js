@@ -29,7 +29,7 @@ export class KnockDetector {
   /** @param {{rest?:number}} [o] rest: seconds after a knock in which the same knock may still ring (default 0.12) */
   constructor({ rest = 0.12 } = {}) {
     this.rest = rest; this.last = -Infinity;
-    this._mic = []; this._own = []; this._expected = [];
+    this._mic = []; this._own = []; this._expected = []; this._gaps = [];
     this._gain = new Float32Array(BANDS).fill(6); this._seen = new Float32Array(BANDS); this._lag = new Float64Array(LAGS); this._delay = null;     // room gain per band, dB: starts careful, comes down as it is learned
   }
   /** We are about to sound at `t` (seconds, the clock of step()) for `dur` seconds, with no node to compare: hits in that window are ours. */
@@ -58,10 +58,12 @@ export class KnockDetector {
     const past = this._mic; while (past.length && t - past[0].t > 0.07) past.shift();
     let n = 0, sum = 0;
     const rises = new Float32Array(BANDS), d = this._delay;
-    if (this._t !== undefined && t > this._t) this._dt = Math.min(0.1, (this._dt ?? t - this._t) * 0.9 + (t - this._t) * 0.1);
-    this._t = t;
-    const margin = MARGIN + 8 * Math.min(1, Math.max(0, (this._dt || 0) * 60 - 1.2) / 0.6);
-    const near = Math.max(NEAR, 1.5 * (this._dt || 0));
+    // the longest look-away while our sound could still be in the room: one dropped frame can hide the attack of a note, and an average hides the frame
+    if (this._t !== undefined && t > this._t) this._gaps.push({ t, d: Math.min(0.1, t - this._t) });
+    while (this._gaps.length && t - this._gaps[0].t > ROOM) this._gaps.shift();
+    this._t = t; let gap = 0; for (const g of this._gaps) if (g.d > gap) gap = g.d;
+    const margin = MARGIN + 8 * Math.min(1, Math.max(0, gap * 60 - 1.2) / 0.6);
+    const near = Math.max(NEAR, 1.5 * gap);
     for (let b = 0; b < BANDS; b++) {
       let low = Infinity; for (const p of past) if (p.b[b] < low) low = p.b[b];
       let ours = -Infinity;

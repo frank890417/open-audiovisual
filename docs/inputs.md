@@ -192,7 +192,7 @@ show.signals.on('audio/knock', () => crowd.hit({ t: performance.now() / 1000, wh
 > Measured in a computed room (piano-like notes with an echo, 40 knocks a minute, settings the detector was not tuned on). At 60
 > fps: at most one of the show's own notes a minute taken for a knock, and 98 %, 97 % and 90 % of the knocks found at 2, 3 and 5 notes a
 > second. At 30 fps it finds fewer, 71 %, 61 % and 44 %, and takes up to three of its own notes a minute for a knock: keep the page at 60.
-> No real room yet.
+> The first three seconds are when it learns the room: with frames of uneven length one or two of its own notes may slip through there. No real room yet.
 
 ## A song you already have
 
