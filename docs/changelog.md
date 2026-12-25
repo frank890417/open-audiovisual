@@ -165,6 +165,10 @@ The first tagged version; it gathers 0.1 to 0.2.4 (from 2026-10-13).
 
 ## Framework and site
 
+### 2026-12-26
+
+- **A phone plays into TouchDesigner.** On the [Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/#wm-phone) press **Use a phone** and scan the code: the phone gets the same panel, and what you play on it leaves the computer as MIDI through the IAC Driver or loopMIDI. Its keys and MIDI tabs work too. The phone, a second phone and the computer can share a control: the last move counts and every panel follows. SysEx is refused, the rate is limited, and notes end when the phone leaves. Tried between two browser tabs with a stand-in MIDI port; a real phone into a running TouchDesigner is still to be tried. [Phone to TouchDesigner](remote.md#phone-to-touchdesigner)
+
 ### 2026-12-25
 
 - **A song the picture is on time with.** `modules: { song: 'music.mp3' }` reads the file before the show starts (tempo, beats, hits, loudness) and runs the timeline on the seconds the audience hears. A dropped second, a pause, a jump or Bluetooth's delay no longer pulls the picture off the music. `lead` allows for a late projector. [A song you already have](inputs.md#a-song-you-already-have), [example 32](https://openaudiovisual.com/examples/32-song-on-time/)
@@ -172,6 +176,7 @@ The first tagged version; it gathers 0.1 to 0.2.4 (from 2026-10-13).
 - **`hits: 'rise'` hears kicks over a bass.** On a synthesized loop with a held bass at 128 bpm and 60 fps, the default finds 9 of 41 kicks; `'rise'` finds them all, with about 10 extra. It is off unless you ask. [Microphone](inputs.md#microphone)
 - **A knock is not the show's own piano.** `audio: { knock: true }` publishes `audio/knock` for a hit in the room that the show did not make; `own(node)` tells it what is yours. `Together` turns knocks into how many people, not how many times. [A knock on the table](inputs.md#a-knock-on-the-table)
 - **Every controller page starts with your sketch.** Right under the faceplate there is a whole p5.js sketch for that device, with names that device really moves: copy it and run it. After you play something, a row offers the same sketch as a copy or as one file, and on a phone sends it to your computer. Everything that was on the page is still there. [Arturia MiniLab 3](https://openaudiovisual.com/controllers/arturia-minilab3/#p5-start)
+- **The one-file starter tells you what went wrong.** When a file does not load, `show.html` tries once more by itself, then shows which address failed, where it used to stay blank. It is pinned to 0.14.0 now, and a copy you saved earlier keeps its own version. [One file, no clone](getting-started.md#one-file-no-clone)
 - **Where it came from.** Reading [audiorective](https://github.com/rytho-ai/audiorective) (MIT): the ideas of a heard clock and of reading the song first are theirs, the code is ours. What we took, what we left and why, and what comes next: [the study](https://github.com/frank890417/open-audiovisual/blob/main/docs/evolve/2026-12-25-audiorective.md) (in Chinese).
 
 ### 2026-12-24

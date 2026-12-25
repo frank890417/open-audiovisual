@@ -144,6 +144,10 @@
 
 ## 框架與網站
 
+### 2026-12-26
+
+- **手機可以控 TouchDesigner 了。** 在[網頁 MIDI 控制器](https://openaudiovisual.com/zh/controllers/web-midi/#wm-phone)按**用手機彈**，掃一下 QR code，手機就會拿到同一塊面板，在上面彈的東西會從電腦以 MIDI 送出，經過 IAC Driver 或 loopMIDI。手機的琴鍵和 MIDI 分頁也能用。手機、第二支手機和電腦可以輪流動同一個控制項，以最後動的為準，每一塊面板都會跟上。SysEx 不收，送出的速度有上限，手機離開時音會自動放開。目前用兩個瀏覽器分頁和假的 MIDI 埠試過，真正的手機控到執行中的 TouchDesigner 還沒試過。[手機控 TouchDesigner](remote.md#phone-to-touchdesigner)
+
 ### 2026-12-25
 
 - **畫面跟得上的一首歌。** `modules: { song: 'music.mp3' }` 會在演出開始前先讀過檔案（速度、拍子、打點、音量），再讓時間軸走在觀眾聽到的那一秒上。畫面卡住一秒、暫停、跳段、藍牙延遲，都不會再把畫面拉離音樂。`lead` 用來補投影機的延遲。[手上已經有的一首歌](inputs.md#a-song-you-already-have)、[範例 32](https://openaudiovisual.com/examples/32-song-on-time/)
@@ -151,6 +155,7 @@
 - **`hits: 'rise'` 聽得到低音底下的大鼓。** 一段墊著長低音的合成節奏，128 bpm、60 fps，預設 41 下只抓到 9 下，`'rise'` 全部抓到，另外多報約 10 下。沒開就不會用到。[麥克風](inputs.md#microphone)
 - **有人敲，和節目自己的琴，分得開了。** `audio: { knock: true }` 只在房間裡有人敲、而且不是節目自己的聲音時發出 `audio/knock`，用 `own(node)` 告訴它哪個聲音是你的。`Together` 算的是幾個人在敲，不是敲了幾下。[敲桌子的那一下](inputs.md#a-knock-on-the-table)
 - **每一台控制器的頁面，先給你一份草圖。** 面板正下方就是這一台的完整 p5.js 草圖，用的都是這台真的動得到的名稱，複製就能跑。彈過之後會出現一列，可以複製同一份草圖，或下載成一個檔，手機上則是傳到電腦。原本頁面上的內容都還在。[Arturia MiniLab 3](https://openaudiovisual.com/zh/controllers/arturia-minilab3/#p5-start)
+- **一個檔的起手檔，壞了會說是哪裡壞。** 有檔案載不到時，`show.html` 會自己再試一次，還是不行就寫出是哪個網址，以前只會是一片空白。它現在固定在 0.14.0，你以前存下來的那一份維持原本的版本。[一個檔，不用 clone](getting-started.md#one-file-no-clone)
 - **這些從哪裡來。** 研究過 [audiorective](https://github.com/rytho-ai/audiorective)（MIT）：「聽到的時間」和「先把歌讀過」是他們的想法，程式是我們自己寫的。借了什麼、沒借什麼與原因、接下來做什麼：[研究報告](https://github.com/frank890417/open-audiovisual/blob/main/docs/evolve/2026-12-25-audiorective.md)。
 
 ### 2026-12-24

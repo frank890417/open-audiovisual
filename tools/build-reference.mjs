@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // build-reference — the API reference: /docs/reference/ (en), /zh/docs/reference/ (繁中) and docs/reference/reference.json,
-// one page per oav-p5 name, /docs/reference/<name>/ (tools/reference/name-page.mjs; the index keeps a short card for each),
+// one page per oav-p5 name, /docs/reference/<name>/ (tools/reference/name-page.mjs), one per package, /docs/reference/openav-<package>/
+// (tools/reference/package-page.mjs); the index keeps one line for each name,
 // and the one-page cheat sheet built from the same entries: /docs/cheatsheet/ and /zh/docs/cheatsheet/ (tools/reference/cheatsheet.mjs).
 //
 //   node tools/build-reference.mjs            # write the three files (and sitemap.xml); exit 1 if a gate is red
@@ -23,7 +24,8 @@ import { fileURLToPath } from 'node:url';
 import { loadModel, toDataset, LEDGER_FILE, P5 } from './reference/model.mjs';
 import { renderReferencePage, keyMap, hasPage } from './reference/page.mjs';
 import { renderNamePage } from './reference/name-page.mjs';
-import { nameSlug, slugProblems, NAME_BASE } from './reference/slug.mjs';
+import { renderPackagePage } from './reference/package-page.mjs';
+import { nameSlug, packageSlug, slugProblems, NAME_BASE } from './reference/slug.mjs';
 import { renderCheatsheetPage } from './reference/cheatsheet.mjs';
 import { CATEGORIES } from './reference/categories.mjs';
 import { SITE, BLOB, pathCtx } from './site/chrome.mjs';
@@ -44,6 +46,8 @@ export const CHEAT_PAGES = { en: 'docs/cheatsheet/index.html', zh: 'zh/docs/chea
 export const DATASET = 'docs/reference/reference.json';
 /** The file of an oav-p5 name's own page (repo-relative). */
 export const namePageFile = (id, locale) => (locale === 'zh' ? 'zh/' : '') + NAME_BASE + nameSlug(id) + '/index.html';
+/** The file of a package's page (repo-relative): packagePageFile('@openav/midi', 'zh'). */
+export const packagePageFile = (pkg, locale) => (locale === 'zh' ? 'zh/' : '') + NAME_BASE + packageSlug(pkg) + '/index.html';
 const STRINGS = { en, zh };
 const HOME = { en: homeEn, zh: homeZh };
 export const GUIDE_URL = `${BLOB}AGENTS.md#documenting-a-public-name`;
@@ -64,8 +68,9 @@ export function buildFiles(model) {
   const files = {};
   // one page per oav-p5 name (tools/reference/slug.mjs says where); two names on one address is an error, not a quiet "-2"
   const named = model.records.filter(hasPage);
-  const clash = slugProblems(named.map((r) => r.id));
-  if (clash.length) throw new Error('reference: two oav-p5 names would share a page:\n  ' + clash.map(([s, ids]) => `${s || '(empty)'}: ${ids.join(', ')}`).join('\n  '));
+  const pkgs = [...new Set(model.records.filter((r) => r.ns !== P5).map((r) => r.pkg))].sort();
+  const clash = slugProblems([...named.map((r) => r.id), ...pkgs.map((p) => p.replace(/^@/, ''))]);
+  if (clash.length) throw new Error('reference: two entries would share a page:\n  ' + clash.map(([s, ids]) => `${s || '(empty)'}: ${ids.join(', ')}`).join('\n  '));
   const byKey = keyMap(model.records);
   for (const locale of ['en', 'zh']) {
     const c = pathCtx('docs/reference/', locale, { page: 'docs' });
@@ -74,6 +79,9 @@ export function buildFiles(model) {
     for (const r of named) {
       const p = NAME_BASE + nameSlug(r.id) + '/';
       files[namePageFile(r.id, locale)] = renderNamePage(STRINGS[locale], HOME[locale], { c: pathCtx(p, locale, { page: 'docs' }), r, records: model.records, byKey, version: pkg.version, assets });
+    }
+    for (const name of pkgs) {
+      files[packagePageFile(name, locale)] = renderPackagePage(STRINGS[locale], HOME[locale], { c: pathCtx(`${NAME_BASE}${packageSlug(name)}/`, locale, { page: 'docs' }), pkg: name, pkgs, records: model.records, byKey, version: pkg.version, assets });
     }
   }
   files[DATASET] = datasetText(toDataset(model, { p5Version, version: pkg.version }));
@@ -138,10 +146,10 @@ if (isMain(import.meta.url)) {
     fs.writeFileSync(path.join(ROOT, rel), out);
     if (!/\/index\.html$/.test(rel) || !rel.includes(NAME_BASE) || /reference\/index\.html$/.test(rel)) console.log('wrote', rel, `(${out.length} bytes)`);
   }
-  if (!check) console.log(`wrote ${Object.keys(files).filter((f) => /reference\/[\w-]+\/index\.html$/.test(f)).length} name pages (en and zh)`);
+  if (!check) console.log(`wrote ${Object.keys(files).filter((f) => /reference\/[\w-]+\/index\.html$/.test(f)).length} name and package pages (en and zh)`);
   if (check) {
     if (stale.length) { console.error('stale (run node tools/build-reference.mjs):\n  ' + stale.join('\n  ')); process.exit(1); }
-    console.log('✅ reference up to date (en, zh, the name pages, reference.json, sitemap.xml)');
+    console.log('✅ reference up to date (en, zh, the name and package pages, reference.json, sitemap.xml)');
   }
   void SITE; void CATEGORIES;
   process.exit(0);

@@ -80,8 +80,13 @@ PW=<playwright> VERSION=0.15.0 node packages/show/test/starter-smoke.cjs        
 the examples (`node serve.js`); the site, its generators and the tests are in the tag's parent (`git switch --detach v0.15.0^`).
 
 A tag is never moved or deleted: someone's show is pinned to it. A fix is a new patch version. A release that does not
-change the number (site pages, wording, oav-p5) gets no tag. Then update the address in `assets/starter/show.html`,
-`packages/openav.js` (its comment) and `docs/getting-started.md` (en and zh) in the next release.
+change the number (site pages, wording, oav-p5) gets no tag.
+
+**Right after the tag is pushed**, move the pinned address to it in `assets/starter/show.html`, `packages/openav.js` (its comment)
+and `docs/getting-started.md` (en and zh), and release that. Not before: until the tag exists the address answers 404. And first open the
+starter with the new address in a real browser: on 2026-12-26 jsDelivr answered 403 for some files of v0.14.0 while v0.13.0 loaded.
+v0.14.0 is over the limit above, and waiting does not help: the next tag has to be the smaller commit. And not
+later: `tests/starter.test.js` compares those files with the newest tag, so from the moment the tag exists the next release stops until they agree.
 
 ## Not in the script (need a person)
 

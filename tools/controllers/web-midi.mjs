@@ -72,6 +72,9 @@ ${topBar(home, c)}
         ${W.how.map((x) => `<li>${x}</li>`).join('\n        ')}
       </ol>
     </div>
+    <nav class="wm-toc" aria-label="${attr(W.toc)}">
+      ${[['wm-phone', W.phone.title], ['wm-map', W.table.title], ['wm-in-td', W.td.title], ['wm-where', W.where.title]].map(([id, x]) => `<a href="#${id}">${x}</a>`).join('\n      ')}
+    </nav>
     <noscript><p class="noscript">${W.noscript}</p></noscript>
   </section>
 
@@ -112,6 +115,27 @@ ${topBar(home, c)}
         <ol class="wm-log" id="wm-log"></ol>
       </aside>
     </div>
+  </section>
+
+  <section class="sec" id="wm-phone" aria-labelledby="wm-phone-title">
+    <h2 id="wm-phone-title">${W.phone.title}</h2>
+    <p class="vf-note">${W.phone.lede}</p>
+    <ol class="vf-how wm-steps">
+      ${W.phone.steps.map((x) => `<li>${x}</li>`).join('\n      ')}
+    </ol>
+    <div class="wm-phone js-only">
+      <button type="button" class="vf-btn vf-go" id="wm-phone-go">${W.phone.go}</button>
+      <div class="wm-join" id="wm-phone-live" hidden>
+        <div class="wm-qr" id="wm-qr" role="img" aria-label="${attr(W.phone.qr)}"></div>
+        <div class="wm-join-t">
+          <p class="wm-k">${W.phone.open}</p>
+          <p><a id="wm-phone-url" target="_blank" rel="noopener"></a></p>
+          <button type="button" class="vf-btn vf-quiet" id="wm-phone-stop">${W.phone.stop}</button>
+        </div>
+      </div>
+      <p class="vf-status" id="wm-phone-status" role="status">${W.run.phoneIdle}</p>
+    </div>
+    <p class="vf-note">${W.phone.note.replace('{phones}', `<a href="${c.root}${locale === 'zh' ? 'zh/' : ''}${chapterPath('phones')}#phones-phone-to-touchdesigner">${W.where.phones}</a>`)}</p>
   </section>
 
   <section class="sec" id="wm-map" aria-labelledby="wm-map-title">

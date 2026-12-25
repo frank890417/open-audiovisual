@@ -32,13 +32,15 @@ test('a file the framework imports cannot go missing unnoticed', () => {
   assert.ok(missingImports(kept.filter((f) => f.file !== 'packages/core/index.js')).some((m) => m.startsWith('packages/openav.js → ')));
 });
 
-test('the commit to tag: a child of the release, the same every time, and no ref or index moves', () => {
-  const before = git('for-each-ref', 'refs/tags', 'refs/heads') + git('ls-files', '-s');
+test('the commit to tag: a child of the release, the same every time, and no tag, HEAD or index moves', () => {
+  // only the tags and this checkout's own HEAD: another worktree of the same repository may commit to its branch meanwhile
+  const state = () => [git('for-each-ref', 'refs/tags'), git('rev-parse', 'HEAD'), git('ls-files', '-s')].join('\n');
+  const before = state();
   const sha = writeCommit('HEAD');
   assert.equal(writeCommit('HEAD'), sha);
   assert.equal(git('rev-parse', `${sha}^`), git('rev-parse', 'HEAD'));
   assert.deepEqual(filesOf(sha), kept);
-  assert.equal(git('for-each-ref', 'refs/tags', 'refs/heads') + git('ls-files', '-s'), before);
+  assert.equal(state(), before);
 });
 
 test('every version tag after 0.14.0 is under the limit', () => {

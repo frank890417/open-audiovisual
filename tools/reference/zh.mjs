@@ -28,6 +28,7 @@ export default {
 
   loaderTitle: '每個草圖的第一行',
   loaderBody: '底下的範例為了簡短把這一行省略了。按「複製」會自動把它放在最上面，貼進 OpenProcessing（或 p5 編輯器）就能直接跑。',
+  loaderIndex: '範例為了簡短把這一行省略了。在名稱自己的那一頁按「複製」，會自動把它放在最上面，貼進 OpenProcessing（或 p5 編輯器）就能直接跑。',
   loaderCopy: '複製這一行',
   p5Version: '活範例用的 p5',
 
@@ -116,7 +117,18 @@ export default {
     title: '{name}｜oav-p5 參考｜open-audiovisual',
     eyebrow: 'oav-p5 參考',
     all: '所有名稱',
-    more: '完整說明',
+    uses: '用到 {name} 的範例',
+  },
+  // 一個套件所有匯出的一頁（/zh/docs/reference/openav-<套件>/，tools/reference/package-page.mjs）
+  pkg: {
+    title: '{name}｜套件參考｜open-audiovisual',
+    eyebrow: '套件參考',
+    description: '{name} 的 {n} 個公開名稱，附參數、範例與原始碼位置：{list}。',
+    descriptionShort: 'open-audiovisual 的套件 {name}，每個公開名稱都附參數、範例與原始碼位置：{list}。',
+    sep: '、',
+    lede: '{name} 的每一個公開名稱（{n} 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。',
+    handbook: '手冊裡的 {name}',
+    others: '其他套件',
     uses: '用到 {name} 的範例',
   },
   cheatLink: '一頁速查表',

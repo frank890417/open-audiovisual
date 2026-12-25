@@ -74,6 +74,6 @@ test('wiring: createShow asks pickRelay, the join card draws a QR, the phone pag
   const host = fs.readFileSync(new URL('../packages/remote/host.js', import.meta.url), 'utf8');
   const app = fs.readFileSync(new URL('../packages/remote/app.js', import.meta.url), 'utf8');
   assert.match(show, /pickRelay\(/); assert.match(show, /pick\.mode !== 'off'/);
-  assert.match(host, /qrSvg\(/); assert.match(host, /phoneUrl\(/); assert.match(host, /relayUrlFor\(/);
+  assert.match(host, /qrSvg\(/); assert.match(host, /joinUrl\(/); assert.match(fs.readFileSync(new URL('../packages/remote/join.js', import.meta.url), 'utf8'), /phoneUrl\(/); assert.match(host, /relayUrlFor\(/);
   assert.match(app, /q\.get\('relay'\)/);
 });

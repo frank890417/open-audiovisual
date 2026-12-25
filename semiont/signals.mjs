@@ -1,20 +1,22 @@
 #!/usr/bin/env node
 // semiont/signals.mjs — what OAV senses about itself this morning, as one JSON object.
 //
-//   node semiont/signals.mjs              # everything: repo, git, GitHub (needs `gh`), the live site, the usage row
+//   node semiont/signals.mjs              # everything: repo, git, GitHub (needs `gh`), the live site, the usage row, the traffic
 //   node semiont/signals.mjs --offline    # only what the checkout itself can answer (the tests run this)
 //   node semiont/signals.mjs --out f.json # also write it to a file
 //
 // It reads and never writes (except --out). Each section that cannot be reached says so in `notes` instead of
 // guessing: a sense that is missing today is reported as missing (semiont/CHASSIS.md, gene 6).
 // Not part of the framework, the site build or the release. The daily soundcheck (semiont/SOUNDCHECK.md) runs it
-// first; the traffic numbers come from the author's analytics, outside this repository.
+// first. The traffic numbers come from the author's analytics: semiont/traffic.mjs asks for them when the environment
+// carries the key (OAV_GA_KEY, OAV_GA_PROPERTY), and `traffic` is null with a line in `notes` when it does not.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isMain } from '../tools/site/is-main.mjs';
+import { traffic } from './traffic.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'frank890417/open-audiovisual';
@@ -173,10 +175,11 @@ export async function signals({ offline = false } = {}) {
   const notes = [];
   const s = { date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }), body: body(), git: git(), semiont: semiont() };
   s.completeness = completeness(notes);
-  if (offline) { notes.push('offline: github, live site and usage skipped'); } else {
+  if (offline) { notes.push('offline: github, live site, usage and traffic skipped'); } else {
     s.github = github(notes);
     s.live = await live(notes);
     s.usage = usage(notes);
+    s.traffic = await traffic(notes);
   }
   s.notes = notes;
   return s;

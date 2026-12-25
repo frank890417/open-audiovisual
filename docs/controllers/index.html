@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/home/home.css?v=a5f77483f">
-<script type="module" src="../../assets/search/search.js?v=a5f77483f"></script>
+<link rel="stylesheet" href="../../assets/home/home.css?v=a416b2240">
+<script type="module" src="../../assets/search/search.js?v=a416b2240"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="controllers">
-<script defer src="../../assets/track.js?v=a5f77483f"></script>
+<script defer src="../../assets/track.js?v=a416b2240"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/controllers/#article","url":"https://openaudiovisual.com/docs/controllers/","name":"MIDI controllers & embedding · open-audiovisual","description":"open-audiovisual models MIDI controllers as data: one JSON file per device, with the faceplate layout, every control's exact MIDI message, LED feedback, how…","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"MIDI controllers & embedding","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["Play one in a page","Listen to it","Without the element","In an iframe","Play your DAW with it","Telemetry","SysEx: modes, templates, LED colours","In other software","Add a controller"],"position":14,"breadcrumb":{"@id":"https://openaudiovisual.com/docs/controllers/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/controllers/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"MIDI controllers & embedding","item":"https://openaudiovisual.com/docs/controllers/"}]}]}</script>
-<link rel="stylesheet" href="../../assets/docs/docs.css?v=a5f77483f">
+<link rel="stylesheet" href="../../assets/docs/docs.css?v=a416b2240">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -190,7 +190,7 @@ note-off for each note it sent, on the channel it went out on, and nothing else 
 note on 16 channels would grow TouchDesigner's MIDI In CHOP 2,000-odd channels). Every message that
 leaves fires <code>sent</code> <code>{ bytes, message, port, td }</code>; <code>td</code> is the channel name the MIDI In CHOP shows
 (<code>ch1ctrl70</code>, <code>ch10n36</code>, with 1 Based Index off; see <code>tdChannel()</code> in the
-<a href="../../docs/reference/#tdChannel">reference</a>). <code>el.setOutputChannel(2)</code>
+<a href="../../docs/reference/openav-midi/#tdChannel">reference</a>). <code>el.setOutputChannel(2)</code>
 sends everything on channel 2; <code>el.releaseSent()</code> is the button.</p>
 <p>Every controller page has this built in: <strong>Send MIDI</strong> under its faceplate (off until pressed), the
 output, the channel, Release all, and a TouchDesigner column in its MIDI table. Without a controller
@@ -218,9 +218,9 @@ an XY pad and pads on numbers you choose.</p>
 <tr><td><code>oav_copy</code></td><td>a Copy button, or ⌘C / Ctrl+C inside a code block</td><td><code>kind</code> (loader · code · import_map · other), <code>page_type</code></td></tr>
 <tr><td><code>oav_outbound</code></td><td>a link to another site</td><td><code>kind</code> (github · vendor · work · course · openprocessing · other), <code>host</code>, <code>page_type</code></td></tr>
 <tr><td><code>oav_controller_play</code></td><td>the first move on a page's on-screen controller, once per page view</td><td><code>controller</code>, <code>page_type</code></td></tr>
-<tr><td><code>oav_export_download</code></td><td>a QLC+, Mixxx or JSON file from a controller, fixture or device page, or a controller's p5.js sketch as one file</td><td><code>format</code> (qlc · mixxx · json · p5), <code>controller</code> (the controller's, fixture's or device's id), <code>page_type</code></td></tr>
+<tr><td><code>oav_export_download</code></td><td>a QLC+, Mixxx or JSON file from a controller, fixture or device page, or a controller's or an example's p5.js sketch as one file</td><td><code>format</code> (qlc · mixxx · json · p5), <code>controller</code> (the controller's, fixture's, device's or example's id), <code>page_type</code></td></tr>
 <tr><td><code>oav_example_start</code></td><td>the first click or key inside an example, once per page view</td><td><code>example</code></td></tr>
-<tr><td><code>oav_next_step</code></td><td>a link in a page's next-step block, or in the row a controller page shows after the first move</td><td><code>from</code> (the page type), <code>to</code> (p5 · example · docs · reference · …)</td></tr>
+<tr><td><code>oav_next_step</code></td><td>a link in a page's next-step block, in an example's guide card, or in the row a controller page shows after the first move</td><td><code>from</code> (the page type), <code>to</code> (p5 · example · docs · reference · …)</td></tr>
 <tr><td><code>oav_search</code></td><td>the first letter typed in a search box, once per page view</td><td><code>page_type</code></td></tr>
 <tr><td><code>oav_lang_switch</code></td><td>EN or 中文</td><td><code>page_type</code>, <code>to</code> (en · zh)</td></tr>
 <tr><td><code>oav_send_to_desktop</code></td><td>on a phone, the bar's button "Send this page to your computer", or the same offer for the sketch on a controller page</td><td><code>method</code> (share · copy), <code>page_type</code></td></tr>
@@ -288,7 +288,7 @@ its source), <code>palette</code> (the LED colour table) and <code>verifications
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Contents","tocClose":"Close contents"}</script>
-<script type="module" src="../../assets/docs/docs.js?v=a5f77483f"></script>
+<script type="module" src="../../assets/docs/docs.js?v=a416b2240"></script>
 <!--/email_off-->
 </body>
 </html>

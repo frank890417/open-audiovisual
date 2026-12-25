@@ -22,7 +22,7 @@ Roles in a room (`?role=controller|runner|monitor|leader|follower&room=<name>&id
 | follower (a show page) | leaders | `sync`: `hello` |
 
 Wire format = the cheyuwu-lab relay's (`{"type":"signal","name","value","t","pulse"?}`, `batch`,
-`ping`/`pong`, `status`) plus `feedback`, `config` and `sync`; clients ignore types they do not know.
+`ping`/`pong`, `status`) plus `feedback`, `config` and `sync`, `from` (the phone's id) on what a controller sends, and `again` on the once-a-second repeat; clients ignore types they do not know.
 The hub does not read a `sync` message past its `to`; what a frame means is [`@openav/sync`](../sync)'s business.
 Messages over 256 KB are dropped and frames over 1 MiB close the connection, unless `attachRelay(server, { maxMessageChars, maxBytes })` says otherwise
 (a `state` that carries a whole tape needs it).

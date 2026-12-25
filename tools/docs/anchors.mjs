@@ -51,6 +51,12 @@ export function englishHeadings() {
   return heads;
 }
 
+/** A chapter's title as its own file says it (the # heading), in one language: for a link to the chapter from another page. */
+export function chapterTitle(id, locale) {
+  const ch = CHAPTERS.find((x) => x.id === id);
+  return /^#\s+(.+)$/m.exec(fs.readFileSync(path.join(ROOT, locale === 'zh' ? ch.zh : ch.en), 'utf8'))[1].trim();
+}
+
 let map = null;
 /** anchor → chapter id, for every heading of every chapter. */
 export function anchorMap() {

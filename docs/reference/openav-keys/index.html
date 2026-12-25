@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/keys · package reference · open-audiovisual</title>
+<meta name="description" content="@openav/keys: 4 public names with parameters, examples and source lines: KeysPiano, mountKeys(), PIANO_KEYMAP, SimPlayer.">
+<link rel="canonical" href="https://openaudiovisual.com/docs/reference/openav-keys/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-keys/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-keys/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-keys/">
+<link rel="describedby" href="../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/keys · package reference · open-audiovisual">
+<meta property="og:description" content="@openav/keys: 4 public names with parameters, examples and source lines: KeysPiano, mountKeys(), PIANO_KEYMAP, SimPlayer.">
+<meta property="og:url" content="https://openaudiovisual.com/docs/reference/openav-keys/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/keys · package reference · open-audiovisual">
+<meta name="twitter:description" content="@openav/keys: 4 public names with parameters, examples and source lines: KeysPiano, mountKeys(), PIANO_KEYMAP, SimPlayer.">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/home/home.css?v=a416b2240">
+<script type="module" src="../../../assets/search/search.js?v=a416b2240"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-keys">
+<script defer src="../../../assets/track.js?v=a416b2240"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/reference/openav-keys/#article","url":"https://openaudiovisual.com/docs/reference/openav-keys/","name":"@openav/keys · package reference · open-audiovisual","description":"@openav/keys: 4 public names with parameters, examples and source lines: KeysPiano, mountKeys(), PIANO_KEYMAP, SimPlayer.","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/keys","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["Keyboard (@openav/keys)"],"breadcrumb":{"@id":"https://openaudiovisual.com/docs/reference/openav-keys/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/reference/openav-keys/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"API reference","item":"https://openaudiovisual.com/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/keys","item":"https://openaudiovisual.com/docs/reference/openav-keys/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=a416b2240">
+<link rel="stylesheet" href="../../../assets/reference/reference.css?v=a416b2240">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../../../" aria-label="open-audiovisual home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../../../#play">Play</a>
+    <a href="../../../#how">How it works</a>
+    <a href="../../../#works">Works</a>
+    <a href="../../../controllers/">Controllers</a>
+    <a href="../../../docs/" aria-current="page">Docs</a>
+    <a href="../../../webtoe/">WebToe</a>
+    <a href="../../../#agents">For agents</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../docs/reference/" data-search data-placeholder="Search the API reference, handbook, examples…" data-loading="Loading the index…" aria-label="Search the whole site" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">Search</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <a href="../../../docs/reference/openav-keys/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../../../zh/docs/reference/openav-keys/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">Categories</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="Reference categories">
+      <p class="toc-title">@openav/keys</p>
+      <p class="toc-ref"><a href="../">All names</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-keys"><a href="#cat-keys"><span class="t">Keyboard (@openav/keys)</span></a>
+          <ol class="toc-secs">
+            <li><a href="#KeysPiano"><code>KeysPiano</code></a></li>
+            <li><a href="#mountKeys"><code>mountKeys()</code></a></li>
+            <li><a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a></li>
+            <li><a href="#SimPlayer"><code>SimPlayer</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">Package reference</a></p>
+      <h1>@openav/keys</h1>
+      <p class="docs-lede">Every public name of @openav/keys (4), read from the code on each build: what it does, its parameters, an example to copy and the line it is defined on.</p>
+      <p class="docs-note"><a href="../../../docs/packages/#packages-openav-keys">@openav/keys in the handbook →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-keys" aria-labelledby="cat-keys">
+<h2 id="cat-keys">Keyboard (@openav/keys)<a class="anchor" href="#cat-keys" aria-label="Link to this entry">#</a></h2>
+<article class="ref" data-name="KeysPiano" data-kind="class" data-pkg="@openav/keys" data-cat="keys"><header class="ref-head"><h3 id="KeysPiano"><code>KeysPiano</code><a class="anchor" href="#KeysPiano" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="Create one with new.">class</span><span class="badge badge-pkg">@openav/keys</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> KeysPiano(container, opts = {})</code></pre>
+<p class="ref-summary">An on-screen piano you can play with the mouse, a finger or the computer keyboard, that calls a function for every note.</p>
+<div class="ref-body"><p><code>new KeysPiano(el, { onNote })</code> builds the keys inside <code>el</code>. Whatever plays a key (a click or a touch on it, sweeping across the keys with the button held, the computer keyboard, or your own call to <code>press()</code>) ends up in <code>onNote(note, vel01, on)</code>: <code>on</code> is <code>true</code> for a key going down and <code>false</code> for one coming up, and <code>vel01</code> is 0..1 (0 on the way up). The black and white pattern follows the real pitch, so a piano can start on any note. A key that is already down ignores a second <code>press()</code>.</p><p>The computer keyboard is off until you set <code>piano.captureEnabled = true</code>, and it is up to you to pass the page's <code>keydown</code> and <code>keyup</code> events to <a href="#KeysPiano"><code>handleKeyDown(e)</code></a> and <code>handleKeyUp(e)</code> (see <a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a> for which letter is which note). <a href="#mountKeys"><code>mountKeys()</code></a> does all of that for you.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>container</code></td><td><code>HTMLElement</code></td><td>The element the keys are built in. It gets the class <code>oav-keys</code> and is emptied first. </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td>Options: <code>base</code> (lowest key, default 48), <code>octaves</code> (default 2), <code>semitones</code> (the number of keys, default <code>octaves × 12 + 1</code>), <code>velocity</code> (0..127 for the mouse and the computer keyboard, default 100), <code>onNote(note, vel01, on)</code>, <code>onOctave(base)</code>, <code>fill</code> (size the keys in percent of the container, so it can be any width), <code>keyWidth</code> (px per white key when not filling, default 27), <code>minBase</code> (24) and <code>maxBase</code> (84), the range the octave keys can move <code>base</code> in. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Members</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th></th><th>Description</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L74"><code>noteName(n)</code></a></td><td><span class="ref-tag">method</span></td><td>The name of a MIDI note with sharps: <code>noteName(60)</code> is <code>'C4'</code>, <code>noteName(61)</code> is <code>'C#4'</code>.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L119"><code>setBase(n)</code></a></td><td><span class="ref-tag">method</span></td><td>Moves the piano to start on note <code>n</code>, held between <code>minBase</code> and <code>maxBase</code>. Sounding keys are released first, so no note sticks. <code>onOctave(base)</code> is called with the new value when it changed.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L126"><code>press(note, vel01)</code></a></td><td><span class="ref-tag">method</span></td><td>Presses a key as if it was played: <code>press(60, 0.8)</code>. The key lights up and <code>onNote(60, 0.8, true)</code> is called. Pressing a key that is already down does nothing.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L132"><code>release(note)</code></a></td><td><span class="ref-tag">method</span></td><td>Lets a key go: <code>release(60)</code> calls <code>onNote(60, 0, false)</code>. A key that is not down does nothing.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L137"><code>releaseAll()</code></a></td><td><span class="ref-tag">method</span></td><td>Releases every key that is down, from the mouse, touch or computer keyboard. Call it when focus is lost so nothing sticks.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L142"><code>handleKeyDown(e)</code></a></td><td><span class="ref-tag">method</span></td><td>Give it a <code>keydown</code> event. <code>Z</code> and <code>X</code> move the piano an octave down and up, a letter in <a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a> presses its note (<code>Shift</code> adds 20 to the velocity), and the other letters are swallowed. Returns <code>true</code> when the event was used. A key held down (<code>e.repeat</code>) does not retrigger.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L158"><code>handleKeyUp(e)</code></a></td><td><span class="ref-tag">method</span></td><td>Give it a <code>keyup</code> event: it releases the note that key pressed. Returns <code>true</code> when the event was used.</td></tr></tbody></table></div></div><div class="ref-sec"><h4>Notes</h4><ul><li><code>handleKeyDown(e)</code> returns <code>true</code> when the piano used the event, and then you should call <code>e.preventDefault()</code>. While capturing, every letter <code>a</code>–<code>z</code> counts as used, even those that play no note, so a stray letter cannot trigger a hotkey; digits, space and the arrows pass through. Held keys with <code>Ctrl</code>, <code>Cmd</code> or <code>Alt</code> are never used.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { KeysPiano } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> piano = <span class="tk">new</span> KeysPiano(document.getElementById(<span class="ts">'app'</span>), {
+  base: 60, octaves: 1,
+  onNote: (note, vel, on) =&gt; console.log(on ? <span class="ts">'on'</span> : <span class="ts">'off'</span>, piano.noteName(note), vel.toFixed(2)),
+});
+piano.press(64, 0.5);     <span class="tc">// on E4 0.50</span>
+piano.release(64);        <span class="tc">// off E4 0.00</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A one-octave piano from middle C appears on the page. Click its keys and the console logs each note by name.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { KeysPiano } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> piano = <span class="tk">new</span> KeysPiano(document.getElementById(<span class="ts">'app'</span>), {
+  fill: <span class="tk">true</span>,                                     <span class="tc">// as wide as the container</span>
+  onNote: (note, vel, on) =&gt; { <span class="tk">if</span> (on) console.log(<span class="ts">'note'</span>, note); },
+});
+piano.captureEnabled = <span class="tk">true</span>;                      <span class="tc">// the computer keyboard plays</span>
+window.addEventListener(<span class="ts">'keydown'</span>, (e) =&gt; { <span class="tk">if</span> (piano.handleKeyDown(e)) e.preventDefault(); });
+window.addEventListener(<span class="ts">'keyup'</span>, (e) =&gt; piano.handleKeyUp(e));
+window.addEventListener(<span class="ts">'blur'</span>, () =&gt; piano.releaseAll());</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Click the page, then press A, S, D, F… to play from C3, Z and X to change octave. The letter keys no longer reach the rest of the page.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#mountKeys"><code>mountKeys()</code></a> <span>Puts a playable piano on the page in one call, with a keyboard switch and a self-playing performer, and publishes every note as <code>midi/note/on</code> and <code>midi/note/off</code>.</span></li><li><a href="#SimPlayer"><code>SimPlayer</code></a> <span>A hands-free performer: it presses and releases notes on its own, in a scale, so a demo can play itself.</span></li><li><a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a> <span>Which computer-keyboard letter plays which note: <code>a</code> is the base note, <code>w</code> a semitone higher, <code>s</code> two.</span></li><li><a href="../note-pressed/"><code>notePressed()</code></a> <span>You define this function; oav-p5 calls it each time a key (or a pad) goes down.</span></li><li><a href="../note-name/"><code>noteName()</code></a> <span>Turns a MIDI number into a note name: <code>noteName(61)</code> is <code>'C#4'</code>.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { KeysPiano } from '@openav/keys';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L48">packages/keys/index.js, line 48</a></p></article>
+<article class="ref" data-name="mountKeys" data-kind="function" data-pkg="@openav/keys" data-cat="keys"><header class="ref-head"><h3 id="mountKeys"><code>mountKeys()</code><a class="anchor" href="#mountKeys" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/keys</span></span></header><pre class="ref-sig"><code>mountKeys(container, { signals, chord = <span class="tk">null</span>, base = 48, octaves = 2, sim = <span class="tk">true</span>, capture = <span class="tk">true</span> } = {})</code></pre>
+<p class="ref-summary">Puts a playable piano on the page in one call, with a keyboard switch and a self-playing performer, and publishes every note as <code>midi/note/on</code> and <code>midi/note/off</code>.</p>
+<div class="ref-body"><p><code>mountKeys()</code> is the whole keyboard department in one line: a <a href="#KeysPiano"><code>KeysPiano</code></a> you can play with the mouse, a finger or the computer keyboard, and a <a href="#SimPlayer"><code>SimPlayer</code></a> that plays by itself. Above the piano are two checkboxes, both off to begin with: <strong>keyboard</strong> (the QWERTY keys play, <code>Z</code> and <code>X</code> move an octave, <code>Shift</code> plays harder) and <strong>simulate performance</strong>.</p><p>Everything is published as the standard <code>midi/note/on</code> and <code>midi/note/off</code>, the same names a real MIDI keyboard uses, so a world, a sound engine or a chord detector cannot tell a QWERTY performance from hardware. Call <code>keys.update(dt)</code> once per frame, or the simulated performer does not move.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Before you call it</p><p>A page with a DOM. The keyboard checkbox must be ticked before the computer keyboard plays, on purpose: while it is on, every letter key is taken by the piano, so hotkeys on letters stop working. A key listener goes on <code>window</code> until <code>dispose()</code>.</p></div><div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>container</code></td><td><code>HTMLElement</code></td><td>The element to put the piano in. It gets a small bar of checkboxes and the piano under it. <code>dispose()</code> empties it again. </td></tr><tr><td><code>signals</code></td><td><code>Signals</code></td><td>The <a href="../openav-core/#Signals"><code>Signals</code></a> bus to publish into. Every key down is <code>midi/note/on</code> <code>{ note, vel, ch: 0 }</code> (<code>vel</code> 0..1) and every key up <code>midi/note/off</code> <code>{ note, ch: 0 }</code>. Without a bus the piano still works and calls <code>chord</code>. <span class="ref-tag">optional</span></td></tr><tr><td><code>chord</code></td><td><code>ChordDetector</code></td><td>Anything with <code>noteOn(note, vel01)</code> and <code>noteOff(note)</code>, usually a chord detector from <code>@openav/chord</code>, to be fed every note directly. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr><tr><td><code>base</code></td><td><code>Number</code></td><td>The MIDI note of the lowest key (48 is C3). The simulated performer plays an octave above it. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>48</code></span></td></tr><tr><td><code>octaves</code></td><td><code>Number</code></td><td>How many octaves the piano shows. It has <code>octaves × 12 + 1</code> keys, so two octaves end on a C. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>2</code></span></td></tr><tr><td><code>sim</code></td><td><code>Boolean</code></td><td>Show the "simulate performance" checkbox. The performer exists either way: <code>keys.sim.toggle(true)</code> starts it from code. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>true</code></span></td></tr><tr><td><code>capture</code></td><td><code>Boolean</code></td><td>Show the "keyboard" checkbox that lets the computer keyboard play the piano. With <code>false</code> there is no checkbox and <code>captureBox</code> is <code>null</code>; you can still set <code>keys.piano.captureEnabled = true</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>true</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ piano, sim, update(dt), dispose(), captureBox }</code>: the <a href="#KeysPiano"><code>KeysPiano</code></a>, the <a href="#SimPlayer"><code>SimPlayer</code></a>, a function to call every frame with the seconds since the last one (it drives the performer), a function that takes everything down again, and the "keyboard" checkbox (or <code>null</code>).</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>In a p5 sketch you do not need this: the 🎹 panel of oav-p5 is a piano like this one, and <a href="../note-pressed/"><code>notePressed()</code></a> hears it. <code>mountKeys()</code> is for a page that has no oav-p5.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { mountKeys } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+<span class="tk">import</span> { Signals } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+signals.on(<span class="ts">'midi/note/on'</span>, ({ note, vel }) =&gt; console.log(<span class="ts">'on'</span>, note, vel.toFixed(2)));
+signals.on(<span class="ts">'midi/note/off'</span>, ({ note }) =&gt; console.log(<span class="ts">'off'</span>, note));
+
+<span class="tk">const</span> keys = mountKeys(document.getElementById(<span class="ts">'app'</span>), { signals, base: 48 });
+keys.piano.press(60, 0.8);     <span class="tc">// as if C4 was clicked</span>
+keys.piano.release(60);
+<span class="tc">// on 60 0.80</span>
+<span class="tc">// off 60</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A two-octave piano appears on the page with its two checkboxes; click a key and the console logs the same events the code below sends.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { mountKeys } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+<span class="tk">import</span> { Signals } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> heard = [];
+signals.on(<span class="ts">'midi/note/on'</span>, ({ note }) =&gt; heard.push(note));
+
+<span class="tk">const</span> keys = mountKeys(document.getElementById(<span class="ts">'app'</span>), { signals, octaves: 3, capture: <span class="tk">false</span> });
+keys.sim.toggle(<span class="tk">true</span>);                          <span class="tc">// the performer plays by itself</span>
+<span class="tk">const</span> t0 = performance.now();
+<span class="tk">let</span> last = t0;
+(<span class="tk">function</span> frame(now) {
+  keys.update((now - last) / 1000); last = now;   <span class="tc">// seconds since the last frame</span>
+  <span class="tk">if</span> (now - t0 &lt; 3000) <span class="tk">return</span> requestAnimationFrame(frame);
+  console.log(heard.length &gt; 0, keys.captureBox);  <span class="tc">// true null</span>
+  keys.dispose();                                   <span class="tc">// the piano is taken down</span>
+})(t0);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A three-octave piano plays itself for three seconds, its keys lighting up, and then it is taken down. <code>capture: false</code> leaves out the keyboard checkbox.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#KeysPiano"><code>KeysPiano</code></a> <span>An on-screen piano you can play with the mouse, a finger or the computer keyboard, that calls a function for every note.</span></li><li><a href="#SimPlayer"><code>SimPlayer</code></a> <span>A hands-free performer: it presses and releases notes on its own, in a scale, so a demo can play itself.</span></li><li><a href="#PIANO_KEYMAP"><code>PIANO_KEYMAP</code></a> <span>Which computer-keyboard letter plays which note: <code>a</code> is the base note, <code>w</code> a semitone higher, <code>s</code> two.</span></li><li><a href="../openav-core/#Signals"><code>Signals</code></a> <span>The registry every input writes into and everything else reads from: named values that are either a level (continuous) or an event (pulse).</span></li><li><a href="../note-pressed/"><code>notePressed()</code></a> <span>You define this function; oav-p5 calls it each time a key (or a pad) goes down.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { mountKeys } from '@openav/keys';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L229">packages/keys/index.js, line 229</a></p></article>
+<article class="ref" data-name="PIANO_KEYMAP" data-kind="constant" data-pkg="@openav/keys" data-cat="keys"><header class="ref-head"><h3 id="PIANO_KEYMAP"><code>PIANO_KEYMAP</code><a class="anchor" href="#PIANO_KEYMAP" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="A value the package exports.">constant</span><span class="badge badge-pkg">@openav/keys</span></span></header><pre class="ref-sig"><code>PIANO_KEYMAP = object, 17 keys</code></pre>
+<p class="ref-summary">Which computer-keyboard letter plays which note: <code>a</code> is the base note, <code>w</code> a semitone higher, <code>s</code> two.</p>
+<div class="ref-body"><p>The layout the music software calls the DAW standard: the <code>A S D F G H J K L ;</code> row is the white keys and the <code>W E T Y U O P</code> row above it is the black keys, placed where they sit on a piano. With a piano that starts on C (<code>base</code> 48, 60…) it reads C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯, B, C, C♯, D, D♯, E. The keys are lowercase letters; <a href="#KeysPiano"><code>KeysPiano.handleKeyDown(e)</code></a> lowercases the key first. <code>Z</code> and <code>X</code> are not in the map: they move the octave.</p></div>
+<dl class="ref-value"><div><dt>Type</dt><dd><code>Object</code></dd></div></dl><p><code>{ a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, ';': 16 }</code>: key to semitones above the piano's <code>base</code>.</p><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { PIANO_KEYMAP } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> base = 60;                                   <span class="tc">// middle C</span>
+<span class="tk">const</span> noteFor = (key) =&gt; (key <span class="tk">in</span> PIANO_KEYMAP ? base + PIANO_KEYMAP[key] : <span class="tk">null</span>);
+console.log(noteFor(<span class="ts">'a'</span>), noteFor(<span class="ts">'w'</span>), noteFor(<span class="ts">'k'</span>), noteFor(<span class="ts">'q'</span>));   <span class="tc">// 60 61 72 null</span>
+console.log(Object.keys(PIANO_KEYMAP).join(<span class="ts">''</span>));                        <span class="tc">// awsedftgyhujkolp;</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Looks up the note of a few letters on a piano that starts on middle C: <code>k</code> is the C an octave up, and <code>q</code> plays nothing.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#KeysPiano"><code>KeysPiano</code></a> <span>An on-screen piano you can play with the mouse, a finger or the computer keyboard, that calls a function for every note.</span></li><li><a href="#mountKeys"><code>mountKeys()</code></a> <span>Puts a playable piano on the page in one call, with a keyboard switch and a self-playing performer, and publishes every note as <code>midi/note/on</code> and <code>midi/note/off</code>.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { PIANO_KEYMAP } from '@openav/keys';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L18">packages/keys/index.js, line 18</a></p></article>
+<article class="ref" data-name="SimPlayer" data-kind="class" data-pkg="@openav/keys" data-cat="keys"><header class="ref-head"><h3 id="SimPlayer"><code>SimPlayer</code><a class="anchor" href="#SimPlayer" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="Create one with new.">class</span><span class="badge badge-pkg">@openav/keys</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> SimPlayer({ press, release, base = 60, scale = [0, 2, 4, 7, 9], density = 1 } = {})</code></pre>
+<p class="ref-summary">A hands-free performer: it presses and releases notes on its own, in a scale, so a demo can play itself.</p>
+<div class="ref-body"><p>It plays like someone noodling. Every gesture it picks at random: mostly a step up or down the scale, sometimes a leap, now and then a triad stacked in the scale, and real rests. Notes last 0.18 to 0.68 seconds (a triad twice as long), the next gesture comes 0.22 to 0.77 seconds later (a rest lasts 0.6 to 2 seconds), all at the default <code>density</code> of 1, and the notes are kept between 36 and 96. Because it presses and releases through your own two functions, whatever listens downstream cannot tell it from a person.</p><p>It starts off. Call <code>toggle(true)</code> and then <code>update(dt)</code> once per frame with the seconds since the last frame; it does nothing while it is off. <code>toggle(false)</code> releases every note it is holding, so none sticks. The notes are random (it uses <code>Math.random</code>, there is no seed).</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>press</code></td><td><code>Function</code></td><td><code>press(note, vel01)</code>: called when a note starts, with its MIDI number and a velocity between 0.45 and 0.85. Usually the <code>press</code> of a <a href="#KeysPiano"><code>KeysPiano</code></a>, so the keys light up. </td></tr><tr><td><code>release</code></td><td><code>Function</code></td><td><code>release(note)</code>: called when the note ends. </td></tr><tr><td><code>base</code></td><td><code>Number</code></td><td>The MIDI note the scale starts on. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>60</code></span></td></tr><tr><td><code>scale</code></td><td><code>Number[]</code></td><td>The notes it may play, as semitones above <code>base</code>. The default is a pentatonic scale, which sounds fine whatever happens. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>[0, 2, 4, 7, 9]</code></span></td></tr><tr><td><code>density</code></td><td><code>Number</code></td><td>How busy it is. The gaps between notes are divided by it, so 2 plays about twice as often. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>1</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Members</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th></th><th>Description</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L181"><code>toggle(on = !this.enabled)</code></a></td><td><span class="ref-tag">method</span></td><td>Turns the performer on or off; with no argument it flips. Returns the new state. Turning it off releases every note it holds.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L201"><code>update(dt)</code></a></td><td><span class="ref-tag">method</span></td><td>Advance by <code>dt</code> seconds: release the notes that are due and, when it is time, start the next gesture. Call it every frame. Does nothing while the performer is off.</td></tr></tbody></table></div></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { SimPlayer } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> played = [];
+<span class="tk">const</span> sim = <span class="tk">new</span> SimPlayer({
+  press: (note, vel) =&gt; played.push(note),
+  release: () =&gt; {},
+  base: 60, density: 2,
+});
+sim.toggle(<span class="tk">true</span>);
+<span class="tk">for</span> (<span class="tk">let</span> i = 0; i &lt; 600; i++) sim.update(1 / 60);   <span class="tc">// ten seconds, in frames</span>
+console.log(played.length &gt; 5, Math.min(...played) &gt;= 36, Math.max(...played) &lt;= 96);   <span class="tc">// true true true</span>
+sim.toggle(<span class="tk">false</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Runs the performer for ten simulated seconds without any sound or screen and logs that it played a good number of notes, all inside 36 to 96.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { KeysPiano, SimPlayer } <span class="tk">from</span> <span class="ts">'@openav/keys'</span>;
+
+<span class="tk">const</span> piano = <span class="tk">new</span> KeysPiano(document.getElementById(<span class="ts">'app'</span>), { base: 48, octaves: 2 });
+<span class="tk">const</span> sim = <span class="tk">new</span> SimPlayer({
+  press: (n, v) =&gt; piano.press(n, v),        <span class="tc">// through the piano: the keys light up</span>
+  release: (n) =&gt; piano.release(n),
+  base: 60, scale: [0, 2, 3, 5, 7, 8, 10],   <span class="tc">// a natural minor scale</span>
+});
+sim.toggle(<span class="tk">true</span>);
+<span class="tk">const</span> t0 = performance.now();
+<span class="tk">let</span> last = t0;
+(<span class="tk">function</span> frame(now) {
+  sim.update((now - last) / 1000); last = now;
+  <span class="tk">if</span> (now - t0 &lt; 4000) requestAnimationFrame(frame); <span class="tk">else</span> sim.toggle(<span class="tk">false</span>);
+})(t0);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A piano plays itself in a minor scale for four seconds: the keys light up as the notes go down and up.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#KeysPiano"><code>KeysPiano</code></a> <span>An on-screen piano you can play with the mouse, a finger or the computer keyboard, that calls a function for every note.</span></li><li><a href="#mountKeys"><code>mountKeys()</code></a> <span>Puts a playable piano on the page in one call, with a keyboard switch and a self-playing performer, and publishes every note as <code>midi/note/on</code> and <code>midi/note/off</code>.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { SimPlayer } from '@openav/keys';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/keys/index.js#L170">packages/keys/index.js, line 170</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">The other packages</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">Next step</p>
+      <h2 id="next-step-title">Examples that use @openav/keys</h2>
+      <dl class="next-groups">
+        <div><dt>@openav/keys</dt><dd><a href="../../../examples/01-hello-particles/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">01</span> Hello particles</a><a href="../../../examples/02-chord-garden/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">02</span> Chord garden</a><a href="../../../examples/03-pose-field/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">03</span> Hand instrument</a><a href="../../../examples/27-hand-gestures/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">27</span> Hand gestures</a></dd></div>
+      </dl>
+      <p class="next-made"><a class="more" href="../../../made-with/" data-oav-event="next_step" data-oav-to="made_with">Made with →</a> <span>Works, tools and classes that run on open-audiovisual, and how to add yours.</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ Back to top</a> · <a href="../">All names</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT license. Made by <a href="https://cheyuwu.com">Che-Yu Wu 吳哲宇</a>.</p>
+      <p class="note">Examples 05 to 07 integrate artworks © Che-Yu Wu, all rights reserved.</p>
+    </div>
+    <nav aria-label="Pages">
+      <a href="../../../">Home</a>
+      <a href="../../../examples/">Examples</a>
+      <a href="../../../controllers/">Controllers</a>
+      <a href="../../../docs/">Docs</a>
+      <a href="../../../p5/">p5.js in one line</a>
+      <a href="../../../webtoe/">WebToe</a>
+      <a href="../../../made-with/">Made with</a>
+      <a href="../../../changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="For machines">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Categories","tocClose":"Close categories"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ Run","stop":"■ Stop","copy":"Copy","copied":"Copied","copyTitle":"Copies the example with the line that loads oav-p5 on top","open":"OpenProcessing ↗","frameTitle":"Live example","notRun":"Not run on this page (a module): run it in your own page, or see the examples.","needsMic":"Asks for the microphone","reset":"↺ Reset","auto":"Run the examples as they scroll into view","editHint":"Edit the code: the example reruns as you type","micOn":"🎤 Click to use the microphone"},"searchNone":"Nothing matches “{q}”. Try a shorter word, or browse the categories on the left.","searchCount":"{n} of {total}","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../p5/oav-p5.js","lang":"en"}</script>
+<script type="module" src="../../../assets/docs/docs.js?v=a416b2240"></script>
+<script type="module" src="../../../assets/reference/reference.js?v=a416b2240"></script>
+<!--/email_off-->
+</body>
+</html>

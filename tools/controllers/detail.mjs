@@ -16,6 +16,7 @@ import { verificationSummary } from '../../packages/midi/verify.js';
 import { LOADER } from '../reference/model.mjs';
 import { byId as exampleById, L as pick } from '../examples/catalog.mjs';
 import { nextLink } from '../site/next-step.mjs';
+import { chapterTitle } from '../docs/anchors.mjs';
 import { startSketch } from './start.mjs';
 import { ISSUE_NEW, CONTRIBUTING, noMidiStrip, catalog, faceSvg, specParts, nameOf, countsText, detailPath, detailUrl, fill, noteName, TYPE_ORDER, PROFILE_DIR } from './page.mjs';
 
@@ -478,7 +479,7 @@ ${topBar(home, c)}
         <h2>${fill(D.start.title, { name: esc(name) })}</h2>
         <p>${fill(D.start.text, { name: esc(name) })}</p>
         ${term(D.use.p5Sketch, 'snip-p5-start', startSketch(p), 'loader')}
-        <p><a class="more" href="#p5">${D.start.names} ↓</a></p>
+        <p><a class="more" href="#p5">${D.start.names} ↓</a> · ${nextLink(c.to('p5'), 'p5', `${home.footer.p5} →`)}</p>
       </div>
       <div class="hero-facts">
         <dl class="d-facts">
@@ -578,7 +579,7 @@ ${topBar(home, c)}
   <section class="sec next-step" id="next-step" aria-labelledby="next-step-title">
     ${sec('next-step', home.next.label, fill(D.next.title, { name: esc(name) }), fill(D.next.lede, { name: esc(name) }))}
     ${term(D.use.p5Sketch, 'snip-next-p5', p5NextSketch(d, names), 'loader')}
-    <p class="next-links">${nextLink(c.to('p5'), 'p5', `${home.footer.p5} →`)} ${nextLink(`${c.root}${nextEx.dir}`, 'example', `${esc(fill(D.next.example, { num: nextEx.num, title: pick(nextEx.title, locale) }))} →`)}</p>
+    <p class="next-links">${nextLink(c.to('p5'), 'p5', `${home.footer.p5} →`)} ${nextLink(`${c.root}${nextEx.dir}`, 'example', `${esc(fill(D.next.example, { num: nextEx.num, title: pick(nextEx.title, locale) }))} →`)} ${nextLink(c.to('docs', '#controllers'), 'docs', `${esc(fill(D.next.chapter, { title: chapterTitle('controllers', locale) }))} →`)} ${nextLink(c.to('docs'), 'docs', `${D.next.docs} →`)}</p>
   </section>
 
 </main>

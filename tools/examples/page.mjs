@@ -195,14 +195,26 @@ export function exampleGuide(e) {
     : '';
   const p5 = e.p5Line
     ? `<p class="g-row g-p5">${bi(`<b>${esc(G.en.p5)}</b>`, `<b>${esc(G.zh.p5)}</b>`)} ${bi(`${step(href(c, 'examples/15-p5-one-line/'), 'example', G.en.p5Example)} · ${step(href(c, 'p5/'), 'p5', G.en.p5Docs)}`, `${step(href(c, 'examples/15-p5-one-line/'), 'example', G.zh.p5Example)} · ${step(href(c, 'zh/p5/'), 'p5', G.zh.p5Docs)}`)}</p>`
-    : '';
+    : `<p class="g-row">${bi(`${G.en.p5Too} ${step(href(c, 'p5/'), 'p5', `${G.en.p5Line} →`)}`, `${G.zh.p5Too}${step(href(c, 'zh/p5/'), 'p5', `${G.zh.p5Line} →`)}`)}</p>`;
+  // what a visitor can take away, before anything to read: a p5 example's own sketch.js (assets/examples/guide.js fetches the
+  // very file the page runs), and for the rest, which need their folder around them, the source on GitHub
+  const button = (cls, words, hooks) => `<button type="button" class="${cls}" ${hooks} hidden>${bi(esc(words.en), esc(words.zh))}</button>`;
+  const take = e.sketch
+    ? `<div class="g-take" data-title="${attr(e.title.en)}" data-title-zh="${attr(e.title.zh)}">
+      ${button('g-copy', { en: G.en.copy, zh: G.zh.copy }, 'data-oav-copy="loader"')}
+      ${button('g-file', { en: G.en.file, zh: G.zh.file }, `data-oav-event="export_download" data-oav-format="p5" data-oav-id="${e.id}"`)}
+      <p>${bi(G.en.takeNote, G.zh.takeNote)}</p>
+      <p class="g-said" role="status" data-copied="${attr(G.en.copied)}" data-copied-zh="${attr(G.zh.copied)}" data-failed="${attr(G.en.takeFailed)}" data-failed-zh="${attr(G.zh.takeFailed)}"></p>
+    </div>`
+    : `<p class="g-take"><a class="g-source" href="${sourceUrl(e)}" rel="noopener" data-oav-link="github">${bi(`${G.en.source} ↗`, `${G.zh.source} ↗`)}</a></p>`;
   const credit = e.credit
     ? `<p class="g-credit">${bi(`${G.en.copyright}: ${e.credit.en}. ${esc(e.credit.rights.en)}`, `${G.zh.copyright}：${e.credit.zh}。${esc(e.credit.rights.zh)}`)}</p>`
     : '';
   const nextRow = `<p class="g-next">${next
     ? bi(nextLine(c, G, e, next, 'en'), nextLine(c, G, e, next, 'zh'))
     : bi(esc(G.en.last), esc(G.zh.last))}
-    ${bi(step(href(c, 'examples/'), 'examples', G.en.all), step(href(c, 'zh/examples/'), 'examples', G.zh.all))}</p>`;
+    ${bi(step(href(c, 'examples/'), 'examples', G.en.all), step(href(c, 'zh/examples/'), 'examples', G.zh.all))}
+    ${bi(step(href(c, 'docs/'), 'docs', G.en.handbook), step(href(c, 'zh/docs/'), 'docs', G.zh.handbook))}</p>`;
   return `<aside class="oav-guide" id="oav-guide" data-ui="en" aria-labelledby="g-title">
   <div class="g-bar">
     <p class="g-eyebrow">${bi(`${G.en.example} ${e.num} · <a href="${href(c, 'examples/')}#route-${e.route}">${esc(route[0])}</a>`, `${G.zh.example} ${e.num} · <a href="${href(c, 'zh/examples/')}#route-${e.route}">${esc(route[1])}</a>`)}</p>
@@ -214,6 +226,7 @@ export function exampleGuide(e) {
   <div class="g-body" id="g-body">
     <h1 id="g-title">${bi(esc(e.title.en), esc(e.title.zh))}</h1>
     <p class="g-teaches">${bi(esc(e.teaches.en), esc(e.teaches.zh))}</p>
+    ${take}
     <h2>${bi(G.en.try, G.zh.try)}</h2>
         ${tries}
     ${needsRow}

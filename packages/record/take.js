@@ -14,7 +14,7 @@
 // (`midi/minilab3/pad1`): replaying all of them is what makes it faithful.
 // Conversions to MIDI (midiEventsOf, toMidiFile) pick ONE family so nothing doubles.
 
-import { bendToUnit, unitToBend } from '../midi/parse.js?v=a5f77483f';
+import { bendToUnit, unitToBend } from '../midi/parse.js?v=a416b2240';
 
 export const TAKE_VERSION = 1;
 

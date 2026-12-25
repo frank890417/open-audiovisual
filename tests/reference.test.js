@@ -17,8 +17,9 @@ import { fileURLToPath } from 'node:url';
 import { loadModel, checkCoverage, checkEntry, itemsOf, buildRecords, checkModel, parseParams, exampleSyntaxError, toDataset, P5, LEDGER_FILE, signatureOf } from '../tools/reference/model.mjs';
 import { CATEGORIES, CATEGORY_IDS, PACKAGE_CATEGORY } from '../tools/reference/categories.mjs';
 import { packageDirs } from '../tools/reference/scan.mjs';
-import { buildFiles, PAGES, DATASET, namePageFile } from '../tools/build-reference.mjs';
+import { buildFiles, PAGES, DATASET, namePageFile, packagePageFile } from '../tools/build-reference.mjs';
 import { nameSlug, slugProblems, NAME_BASE } from '../tools/reference/slug.mjs';
+import { HASH_JUMP } from '../tools/reference/page.mjs';
 import { ldNode } from './_ld.js';
 import { unstamp } from '../tools/site/pages.mjs';
 
@@ -230,7 +231,7 @@ test('G8 docs/reference/ (en), zh/docs/reference/, every name page and reference
 
 // ---------------------------------------------------------------------------- the pages
 const html = { en: read(PAGES.en), zh: read(PAGES.zh) };
-test('both pages: one card per record, an anchor for every name (aliases too), a search box, source links that point into the repository', () => {
+test('both pages: one line per record, an anchor for every name (aliases too), a search box, source links that point into the repository', () => {
   for (const [lang, h] of Object.entries(html)) {
     const cards = [...h.matchAll(/<article class="ref[ "]/g)].length;
     assert.equal(cards, model.records.length, `${lang}: a card per record`);
@@ -347,11 +348,9 @@ test('name pages: every documented oav-p5 name has a page in both languages, at 
   }
   assert.equal(nameSlug('micLevel'), 'mic-level');
   assert.equal(nameSlug('OAVp5.drums.strudelUrl'), 'oavp5-drums-strudel-url');
-  // nothing else lives in docs/reference/ but the name pages and the dataset
-  const want = new Set(named.map((r) => nameSlug(r.id)));
-  for (const d of fs.readdirSync(path.join(ROOT, NAME_BASE), { withFileTypes: true }).filter((e) => e.isDirectory())) assert.ok(want.has(d.name), `docs/reference/${d.name}/ is a name page`);
-  const pkgNames = model.records.filter((r) => r.ns !== P5);
-  assert.ok(pkgNames.length > 300 && pkgNames.every((r) => !exists(namePageFile(r.id, 'en')) || want.has(nameSlug(r.id))), 'the package exports stay on the index');
+  // nothing else lives in docs/reference/ but the name pages, the package pages and the dataset
+  const want = new Set([...named.map((r) => nameSlug(r.id)), ...packages.map((p) => p.replace('@openav/', 'openav-'))]);
+  for (const d of fs.readdirSync(path.join(ROOT, NAME_BASE), { withFileTypes: true }).filter((e) => e.isDirectory())) assert.ok(want.has(d.name), `docs/reference/${d.name}/ is a name or package page`);
 });
 
 test('a name page: the whole entry with every example, the loader line, related names as links, title, description, canonical, hreflang, breadcrumb', () => {
@@ -374,10 +373,10 @@ test('a name page: the whole entry with every example, the loader line, related 
       assert.ok(desc.length >= 50 && desc.length <= 200, `${rel}: description length ${desc.length}`);
       assert.deepEqual(ldNode(s, 'BreadcrumbList').itemListElement.map((x) => x.item), [SITE + (lang === 'zh' ? 'zh/' : ''), SITE + (lang === 'zh' ? 'zh/' : '') + 'docs/', SITE + (lang === 'zh' ? 'zh/' : '') + NAME_BASE, self], `${rel}: breadcrumb`);
       assert.match(s, new RegExp(`<meta name="oav-page-type" content="reference_name" data-oav-id="${nameSlug(r.id)}">`), `${rel}: page type`);
-      // related names: a name with a page links its page, a package export its card on the index
+      // related names: a name with a page links its page, a package export its card on the package's page
       for (const k of e.related) {
         const x = model.records.find((y) => y.covers.includes(k)) || model.records.find((y) => y.id === k);
-        const href = x.ns === P5 && x.entry ? `../${nameSlug(x.id)}/` : `../#${x.id}`;
+        const href = x.ns === P5 && x.entry ? `../${nameSlug(x.id)}/` : `../openav-${x.pkg.slice(8)}/#${x.id}`;
         assert.ok(s.includes(`<li><a href="${href}">`), `${rel}: related ${k} → ${href}`);
       }
       for (const m of s.matchAll(/href="#([^"]+)"/g)) assert.ok(s.includes(`id="${m[1]}"`), `${rel}: #${m[1]} has a target on this page`);
@@ -386,24 +385,84 @@ test('a name page: the whole entry with every example, the loader line, related 
   }
 });
 
-test('the index keeps every name: an oav-p5 name is a short card whose heading links its page; a package export keeps its full entry', () => {
+test('the index is one line per name, under 500 KB: the name linked to its entry, its kind, its summary; no example, no signature', () => {
   for (const [lang, h] of Object.entries(html)) {
-    for (const r of named) {
-      const at = h.indexOf(`<h3 id="${r.id}">`);
-      assert.ok(at > 0, `${lang}: #${r.id} is on the index`);
-      assert.ok(h.startsWith(`<h3 id="${r.id}"><a href="${nameSlug(r.id)}/">`, at), `${lang}: #${r.id}'s heading links ${nameSlug(r.id)}/`);
+    assert.ok(Buffer.byteLength(h) < 500_000, `${lang}: ${Buffer.byteLength(h)} bytes of HTML (it was 3.2 MB when the package entries were on it)`);
+    const rows = h.split('<article class="ref ref-row"').slice(1).map((x) => x.slice(0, x.indexOf('</article>')));
+    assert.equal(rows.length, model.records.length, `${lang}: one line per name`);
+    assert.ok(!h.includes('<figure class="ref-ex"') && !h.includes('class="ref-sig"'), `${lang}: examples and signatures are on the entries' pages`);
+    // an id on the h3 would be picked up by docs.js, and the language switch would carry the reader off the index
+    assert.doesNotMatch(h, /<h3 id=/, `${lang}: the anchors are on the rows, not on the headings`);
+    const an = rows.find((x) => x.startsWith(' id="AudioAnalyzer"'));
+    assert.match(an, /data-kw="[^"]*enableMic/, `${lang}: a class is found by its methods too`);
+  }
+});
+
+test('every old address arrives: /docs/reference/#<any name or alias> jumps to the page that has that anchor, in both languages', () => {
+  const script = HASH_JUMP.replace(/^<script>|<\/script>$/g, '');
+  let n = 0;
+  for (const [lang, h] of Object.entries(html)) {
+    assert.ok(h.includes(HASH_JUMP) && h.indexOf(HASH_JUMP) > h.lastIndexOf('class="ref ref-row"'), `${lang}: the jump runs after the rows are there`);
+    const base = `https://openaudiovisual.com/${lang === 'zh' ? 'zh/' : ''}docs/reference/`;
+    const links = new Map([...h.matchAll(/<article class="ref ref-row" id="([^"]+)"[^>]*>(.*?)<h3><a href="([^"]+)">/g)].map((m) => [m[1], { href: m[3], aliases: [...m[2].matchAll(/<i id="([^"]+)">/g)].map((x) => x[1]) }]));
+    // the page's own script, against just enough of a document
+    const jump = (hash) => {
+      let to = null;
+      const rowOf = (id) => { for (const [rid, l] of links) if (rid === id || l.aliases.includes(id)) return [rid, l]; return null; };
+      const document = { getElementById: (id) => {
+        const hit = rowOf(id);
+        if (!hit) return /^(cat-|top$)/.test(id) ? { closest: () => null } : null;
+        const url = new URL(hit[1].href, base), row = { querySelector: () => ({ href: url.href, hash: url.hash }) };
+        const el = hit[0] === id ? row : {};
+        el.closest = () => row;
+        return el;
+      } };
+      new Function('location', 'document', 'addEventListener', script)({ hash, replace: (u) => { to = u; } }, document, () => {});
+      return to;
+    };
+    for (const r of model.records) for (const id of [r.id, ...r.aliasIds]) {
+      const to = jump('#' + encodeURIComponent(id));
+      assert.ok(to && to.startsWith(base), `${lang}: #${id} → ${to}`);
+      const u = new URL(to), rel = u.pathname.slice(1) + 'index.html';
+      assert.ok(built[rel], `${lang}: #${id} → ${rel} is a page the build writes`);
+      const at = decodeURIComponent(u.hash.slice(1)) || r.id;
+      assert.equal(at, id, `${lang}: #${id} keeps its anchor`);
+      assert.ok(built[rel].includes(`id="${id}"`), `${lang}: ${rel} has #${id}`);
+      n++;
     }
-    const briefs = h.split('<article class="ref ref-brief"').slice(1).map((x) => x.slice(0, x.indexOf('</article>')));
-    assert.equal(briefs.length, named.length, `${lang}: one short card per oav-p5 name`);
-    assert.ok(briefs.every((x) => !x.includes('class="ref-ex"')), `${lang}: no example on a short card (they are on the name's page)`);
-    assert.ok(h.includes('<figure class="ref-ex" data-run="module"'), `${lang}: a package export keeps its examples on the index`);
+    for (const stay of ['', '#cat-mic', '#top', '#noSuchName', '#%E0%A4%A']) assert.equal(jump(stay), null, `${lang}: "${stay}" stays on the index`);
+  }
+  assert.ok(n > 1400, `${n} addresses`);
+});
+
+const pkgRecords = model.records.filter((r) => r.ns !== P5);
+const packages = [...new Set(pkgRecords.map((r) => r.pkg))];
+test('package pages: every export keeps its whole entry, once, on its package\'s page, in both languages', () => {
+  const ds = JSON.parse(read(DATASET));
+  const SITE = 'https://openaudiovisual.com/';
+  assert.ok(packages.length >= 30 && pkgRecords.length > 500, `${packages.length} packages, ${pkgRecords.length} exports`);
+  for (const pkg of packages) for (const lang of ['en', 'zh']) {
+    const rel = packagePageFile(pkg, lang), s = built[rel], mine = ds.entries.filter((e) => e.package === pkg);
+    assert.equal(rel, `${lang === 'zh' ? 'zh/' : ''}docs/reference/openav-${pkg.slice(8)}/index.html`);
+    assert.equal((s.match(/<article class="ref[ "]/g) || []).length, mine.length, `${rel}: a card per export`);
+    assert.equal((s.match(/<figure class="ref-ex"/g) || []).length, mine.reduce((a, e) => a + e.examples.length, 0), `${rel}: every example`);
+    for (const e of mine) assert.ok(s.includes(`<h3 id="${e.id}">`), `${rel}: #${e.id}`);
+    for (const m of s.matchAll(/href="#([^"]+)"/g)) assert.ok(s.includes(`id="${m[1]}"`), `${rel}: #${m[1]} has a target on this page`);
+    for (const m of s.matchAll(/href="\.\.\/([a-z0-9-]+)\/(?:#([^"]+))?"/g)) {
+      const to = `${lang === 'zh' ? 'zh/' : ''}docs/reference/${m[1]}/index.html`;
+      if (m[1] === 'cheatsheet' || !built[to]) assert.fail(`${rel}: ${m[0]} goes nowhere`);
+      if (m[2]) assert.ok(built[to].includes(`id="${m[2]}"`), `${rel}: ${m[0]} has a target`);
+    }
+    const self = `${SITE}${lang === 'zh' ? 'zh/' : ''}${NAME_BASE}openav-${pkg.slice(8)}/`;
+    assert.ok(s.includes(`<link rel="canonical" href="${self}">`), `${rel}: canonical`);
+    assert.match(s, /<a href="[^"]*docs\/packages\/#packages-openav-[\w-]+">/, `${rel}: the way to the handbook`);
   }
 });
 
 test('the name pages are registered (sitemap, stamp list) and the site links them: cheat sheet, /p5/, search, c.to(reference, #name)', async () => {
   const { registry } = await import('../tools/site/pages.mjs');
   const reg = registry().filter((e) => e.group === 'reference');
-  assert.equal(reg.length, named.length, 'one register entry per name page');
+  assert.equal(reg.length, named.length + packages.length, 'one register entry per name page and package page');
   const sm = read('sitemap.xml');
   for (const r of named.slice(0, 20)) assert.ok(sm.includes(`<loc>https://openaudiovisual.com/${NAME_BASE}${nameSlug(r.id)}/</loc>`), `sitemap: ${r.id}`);
   assert.match(read('tools/stamp-version.mjs'), /'docs\/reference', 'zh\/docs\/reference'/, 'stamp-version walks the name pages');
@@ -411,5 +470,5 @@ test('the name pages are registered (sitemap, stamp list) and the site links the
   assert.ok(read('p5/index.html').includes('href="../docs/reference/mic-level/"'), '/p5/\'s cheat sheet links micLevel\'s page');
   const { pathCtx } = await import('../tools/site/chrome.mjs');
   assert.equal(pathCtx('docs/', 'zh').to('reference', '#fader2'), '../../zh/docs/reference/fader1/#fader2', 'an alias is on its owner\'s page');
-  assert.equal(pathCtx('docs/', 'en').to('reference', '#out-startBridge'), '../docs/reference/#out-startBridge', 'a package export stays on the index');
+  assert.equal(pathCtx('docs/', 'en').to('reference', '#out-startBridge'), '../docs/reference/openav-out/#out-startBridge', 'a package export is on its package\'s page');
 });

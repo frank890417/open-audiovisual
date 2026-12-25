@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/remote · package reference · open-audiovisual</title>
+<meta name="description" content="@openav/remote: 6 public names with parameters, examples and source lines: attachTouchPad(), localSensors(), mountJoinCard(), mountRemote(), mountRemoteHost()…">
+<link rel="canonical" href="https://openaudiovisual.com/docs/reference/openav-remote/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-remote/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-remote/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-remote/">
+<link rel="describedby" href="../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/remote · package reference · open-audiovisual">
+<meta property="og:description" content="@openav/remote: 6 public names with parameters, examples and source lines: attachTouchPad(), localSensors(), mountJoinCard(), mountRemote(), mountRemoteHost()…">
+<meta property="og:url" content="https://openaudiovisual.com/docs/reference/openav-remote/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/remote · package reference · open-audiovisual">
+<meta name="twitter:description" content="@openav/remote: 6 public names with parameters, examples and source lines: attachTouchPad(), localSensors(), mountJoinCard(), mountRemote(), mountRemoteHost()…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/home/home.css?v=a416b2240">
+<script type="module" src="../../../assets/search/search.js?v=a416b2240"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-remote">
+<script defer src="../../../assets/track.js?v=a416b2240"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/reference/openav-remote/#article","url":"https://openaudiovisual.com/docs/reference/openav-remote/","name":"@openav/remote · package reference · open-audiovisual","description":"@openav/remote: 6 public names with parameters, examples and source lines: attachTouchPad(), localSensors(), mountJoinCard(), mountRemote(), mountRemoteHost()…","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/remote","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["Phones, relay and control surfaces"],"breadcrumb":{"@id":"https://openaudiovisual.com/docs/reference/openav-remote/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/reference/openav-remote/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"API reference","item":"https://openaudiovisual.com/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/remote","item":"https://openaudiovisual.com/docs/reference/openav-remote/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=a416b2240">
+<link rel="stylesheet" href="../../../assets/reference/reference.css?v=a416b2240">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../../../" aria-label="open-audiovisual home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../../../#play">Play</a>
+    <a href="../../../#how">How it works</a>
+    <a href="../../../#works">Works</a>
+    <a href="../../../controllers/">Controllers</a>
+    <a href="../../../docs/" aria-current="page">Docs</a>
+    <a href="../../../webtoe/">WebToe</a>
+    <a href="../../../#agents">For agents</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../docs/reference/" data-search data-placeholder="Search the API reference, handbook, examples…" data-loading="Loading the index…" aria-label="Search the whole site" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">Search</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <a href="../../../docs/reference/openav-remote/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../../../zh/docs/reference/openav-remote/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">Categories</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="Reference categories">
+      <p class="toc-title">@openav/remote</p>
+      <p class="toc-ref"><a href="../">All names</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-remote"><a href="#cat-remote"><span class="t">Phones, relay and control surfaces</span></a>
+          <ol class="toc-secs">
+            <li><a href="#attachTouchPad"><code>attachTouchPad()</code></a></li>
+            <li><a href="#localSensors"><code>localSensors()</code></a></li>
+            <li><a href="#mountJoinCard"><code>mountJoinCard()</code></a></li>
+            <li><a href="#mountRemote"><code>mountRemote()</code></a></li>
+            <li><a href="#mountRemoteHost"><code>mountRemoteHost()</code></a></li>
+            <li><a href="#PhoneSensors"><code>PhoneSensors</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">Package reference</a></p>
+      <h1>@openav/remote</h1>
+      <p class="docs-lede">Every public name of @openav/remote (6), read from the code on each build: what it does, its parameters, an example to copy and the line it is defined on.</p>
+      <p class="docs-note"><a href="../../../docs/packages/#packages-openav-remote">@openav/remote in the handbook →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-remote" aria-labelledby="cat-remote">
+<h2 id="cat-remote">Phones, relay and control surfaces<a class="anchor" href="#cat-remote" aria-label="Link to this entry">#</a></h2>
+<article class="ref" data-name="attachTouchPad" data-kind="function" data-pkg="@openav/remote" data-cat="remote"><header class="ref-head"><h3 id="attachTouchPad"><code>attachTouchPad()</code><a class="anchor" href="#attachTouchPad" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/remote</span></span></header><pre class="ref-sig"><code>attachTouchPad(pad, io, { onMove, onEnd } = {})</code></pre>
+<p class="ref-summary">Makes an element a multi-touch pad: each finger publishes <code>touch/x</code>, <code>touch/y</code> and <code>touch/down</code> (0..1 inside the element), and <code>touch/count</code> says how many are down.</p>
+<div class="ref-body"><p>The first finger down is slot 0 and publishes <code>touch/x</code>, <code>touch/y</code>, <code>touch/down</code>; the second is slot 1 and publishes <code>touch/1/x</code>, <code>touch/1/y</code>, <code>touch/1/down</code>, and so on. A slot is given back when its finger lifts, so the lowest free number is used next. <code>x</code> runs 0 at the left edge to 1 at the right, <code>y</code> runs 0 at the top to 1 at the bottom, both held inside the element and rounded to 4 decimals. <code>touch/down</code> is 1 or 0, and <code>touch/count</code> is the number of fingers down.</p><p>It publishes <code>touch/down</code> 0 and <code>touch/count</code> 0 at once, so a receiver knows the pad is there before anyone touches it. It uses pointer events, so a mouse works too (one finger).</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>pad</code></td><td><code>HTMLElement</code></td><td>The element to listen on. Give it <code>touch-action: none</code> in CSS, or the browser may take a drag for a scroll and cancel the touch. </td></tr><tr><td><code>io</code></td><td><code>{ set(name, value) }</code></td><td>Where the values go, as for <a href="#PhoneSensors"><code>PhoneSensors</code></a>: only <code>set</code> is used, and the names have no <code>phone/&lt;id&gt;/</code> in front. </td></tr><tr><td><code>onMove</code></td><td><code>Function</code></td><td><code>(slot, x, y, down) =&gt; {}</code>, when a finger touches and each time it moves. <code>x</code> and <code>y</code> are 0..1 and <code>down</code> is true. Use it to draw the finger. <span class="ref-tag">optional</span></td></tr><tr><td><code>onEnd</code></td><td><code>Function</code></td><td><code>(slot) =&gt; {}</code>, when a finger lifts or the touch is cancelled. <span class="ref-tag">optional</span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Notes</h4><ul><li>The sense tab uses this on its touch pad, with <code>io</code> writing to a <a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> under <code>phone/&lt;id&gt;/</code>.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { attachTouchPad } <span class="tk">from</span> <span class="ts">'@openav/remote'</span>;
+
+<span class="tk">const</span> pad = document.createElement(<span class="ts">'div'</span>);
+pad.style.cssText = <span class="ts">'width:200px;height:200px;background:#222;touch-action:none'</span>;
+document.getElementById(<span class="ts">'app'</span>).append(pad);
+
+<span class="tk">const</span> seen = [];
+attachTouchPad(pad, { <span class="tk">set</span>: (name, value) =&gt; seen.push(name + <span class="ts">'='</span> + value) });
+
+<span class="tc">// a finger lands a quarter of the way across, halfway down, then moves right</span>
+<span class="tk">const</span> r = pad.getBoundingClientRect();
+<span class="tk">const</span> touch = (type, id, fx, fy) =&gt; pad.dispatchEvent(<span class="tk">new</span> PointerEvent(type, {
+  pointerId: id, clientX: r.left + fx * r.width, clientY: r.top + fy * r.height, bubbles: <span class="tk">true</span>,
+}));
+touch(<span class="ts">'pointerdown'</span>, 1, 0.25, 0.5);
+touch(<span class="ts">'pointermove'</span>, 1, 0.5, 0.5);
+touch(<span class="ts">'pointerup'</span>, 1, 0.5, 0.5);
+pad.after(Object.assign(document.createElement(<span class="ts">'p'</span>), { innerHTML: seen.join(<span class="ts">'&lt;br&gt;'</span>) }));</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A 200 px square appears, and under it the values a finger would publish: touch/down=0, touch/count=0 at the start, then x, y, down and count as it lands, moves and lifts.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { attachTouchPad } <span class="tk">from</span> <span class="ts">'@openav/remote'</span>;
+
+<span class="tk">const</span> pad = document.createElement(<span class="ts">'div'</span>);
+pad.style.cssText = <span class="ts">'width:200px;height:100px;background:#222;touch-action:none'</span>;
+document.getElementById(<span class="ts">'app'</span>).append(pad);
+
+<span class="tk">const</span> seen = [];
+attachTouchPad(pad, { <span class="tk">set</span>: (name, value) =&gt; { <span class="tk">if</span> (name.endsWith(<span class="ts">'/count'</span>) || name.endsWith(<span class="ts">'/down'</span>)) seen.push(name + <span class="ts">'='</span> + value); } }, {
+  onMove: (slot, x, y) =&gt; seen.push(<span class="ts">'finger '</span> + slot + <span class="ts">' at '</span> + x.toFixed(2) + <span class="ts">', '</span> + y.toFixed(2)),
+  onEnd: (slot) =&gt; seen.push(<span class="ts">'finger '</span> + slot + <span class="ts">' lifted'</span>),
+});
+<span class="tk">const</span> r = pad.getBoundingClientRect();
+<span class="tk">const</span> touch = (type, id, fx, fy) =&gt; pad.dispatchEvent(<span class="tk">new</span> PointerEvent(type, {
+  pointerId: id, clientX: r.left + fx * r.width, clientY: r.top + fy * r.height, bubbles: <span class="tk">true</span>,
+}));
+touch(<span class="ts">'pointerdown'</span>, 1, 0.1, 0.5);   <span class="tc">// slot 0</span>
+touch(<span class="ts">'pointerdown'</span>, 2, 0.9, 0.5);   <span class="tc">// slot 1: touch/1/…</span>
+touch(<span class="ts">'pointerup'</span>, 1, 0.1, 0.5);     <span class="tc">// slot 0 is free again</span>
+touch(<span class="ts">'pointerdown'</span>, 3, 0.5, 0.5);   <span class="tc">// takes slot 0</span>
+pad.after(Object.assign(document.createElement(<span class="ts">'p'</span>), { innerHTML: seen.join(<span class="ts">'&lt;br&gt;'</span>) }));</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Two fingers get slots 0 and 1; after the first lifts, the next finger takes slot 0 again. The list shows the callbacks and the count.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#PhoneSensors"><code>PhoneSensors</code></a> <span>Turns a phone's tilt, acceleration, rotation, knocks and front-camera light into named signals, in screen axes, and hands them to the <code>io</code> you give it.</span></li><li><a href="#mountRemote"><code>mountRemote()</code></a> <span>The whole phone app in one call: a status bar and the tabs sense, keys, control and MIDI, talking to the relay as a controller. <code>/packages/remote/</code> is exactly this.</span></li><li><a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> <span>The browser end of the room relay: sends signals to the other pages in a room and receives theirs, as a phone (controller), the show (runner) or a backstage monitor.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { attachTouchPad } from '@openav/remote';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L138">packages/remote/sensors.js, line 138</a></p></article>
+<article class="ref" data-name="localSensors" data-kind="function" data-pkg="@openav/remote" data-cat="remote"><header class="ref-head"><h3 id="localSensors"><code>localSensors()</code><a class="anchor" href="#localSensors" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/remote</span></span></header><pre class="ref-sig"><code>localSensors(signals, { prefix = <span class="ts">'phone/local/'</span>, alias = <span class="ts">'any'</span>, source = <span class="ts">'local'</span>, hooks = {} } = {})</code></pre>
+<p class="ref-summary">For a show page that runs on the phone itself: the phone's own sensors go straight into a <code>Signals</code> as <code>phone/local/…</code>, with a <code>phone/any/…</code> copy.</p>
+<div class="ref-body"><p>A remote phone reaches the show through a relay. When the show page is open on the phone itself, there is no one to relay to, so this reads the sensors in place. The names and thresholds are the same as a remote phone's (<code>phone/local/tilt/x</code> is −1..1, <code>phone/local/knock</code> is a pulse), declared the same way by <a href="../openav-relay/#fileSignal"><code>fileSignal()</code></a>, and mirrored to <code>phone/any/…</code>, so a route written for "the latest phone", <code>phone/any/tilt/x</code>, works whether the phone is in your hand as a controller or is the show.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Before you call it</p><p>Call <code>.start()</code> on the result from a tap (iOS asks for permission only inside a gesture, and only on https pages). Until then nothing is published. See <a href="#PhoneSensors"><code>PhoneSensors</code></a>.</p></div><div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>signals</code></td><td><code>Signals</code></td><td>The registry to fill (from <code>@openav/core</code>). </td></tr><tr><td><code>prefix</code></td><td><code>String</code></td><td>What goes in front of each sensor name. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>'phone/local/'</code></span></td></tr><tr><td><code>alias</code></td><td><code>String | null</code></td><td>The word for the copy, <code>phone/&lt;alias&gt;/…</code>. <code>null</code> turns the copy off. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>'any'</code></span></td></tr><tr><td><code>source</code></td><td><code>String</code></td><td>Stored as the signals' <code>source</code> in <code>signals.meta</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>'local'</code></span></td></tr><tr><td><code>hooks</code></td><td><code>Object</code></td><td>The <code>hooks</code> of <a href="#PhoneSensors"><code>PhoneSensors</code></a>: <code>onKnock</code>, <code>onSample</code>, <code>notify</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>PhoneSensors</code> Nothing is listening yet: call <code>.start()</code> from a tap.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { localSensors } <span class="tk">from</span> <span class="ts">'@openav/remote'</span>;
+<span class="tk">import</span> { Signals } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> own = localSensors(signals);
+<span class="tk">await</span> own.start();   <span class="tc">// on a phone: from a tap</span>
+
+window.dispatchEvent(<span class="tk">new</span> DeviceOrientationEvent(<span class="ts">'deviceorientation'</span>, { alpha: 0, beta: 22.5, gamma: -45 }));
+own.stop();
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'phone/local/tilt/x = '</span> + signals.<span class="tk">get</span>(<span class="ts">'phone/local/tilt/x'</span>),
+  <span class="ts">'phone/any/tilt/y = '</span> + signals.<span class="tk">get</span>(<span class="ts">'phone/any/tilt/y'</span>),
+  <span class="ts">'source: '</span> + signals.meta.<span class="tk">get</span>(<span class="ts">'phone/local/tilt/x'</span>).source,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints the tilt under both names (-1 and 0.5) and the source "local". On a phone the events come from the sensors instead of from this made-up one.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { localSensors } <span class="tk">from</span> <span class="ts">'@openav/remote'</span>;
+<span class="tk">import</span> { Signals } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> own = localSensors(signals, { prefix: <span class="ts">'phone/me/'</span>, alias: <span class="tk">null</span> });   <span class="tc">// no phone/any copy</span>
+<span class="tk">await</span> own.start();
+window.dispatchEvent(<span class="tk">new</span> DeviceOrientationEvent(<span class="ts">'deviceorientation'</span>, { alpha: 0, beta: 0, gamma: 9 }));
+own.stop();
+document.getElementById(<span class="ts">'app'</span>).textContent =
+  <span class="ts">'phone/me/tilt/x = '</span> + signals.<span class="tk">get</span>(<span class="ts">'phone/me/tilt/x'</span>) + <span class="ts">', copy exists: '</span> + signals.meta.has(<span class="ts">'phone/any/tilt/x'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A different prefix and no alias: prints "phone/me/tilt/x = 0.2, copy exists: false".</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#PhoneSensors"><code>PhoneSensors</code></a> <span>Turns a phone's tilt, acceleration, rotation, knocks and front-camera light into named signals, in screen axes, and hands them to the <code>io</code> you give it.</span></li><li><a href="../openav-relay/#fileSignal"><code>fileSignal()</code></a> <span>Files one incoming signal into a <code>Signals</code> registry: declares the name the first time, fills in the velocity, then sets it or pulses it.</span></li><li><a href="../openav-relay/#aliasOf"><code>aliasOf()</code></a> <span>The "latest phone" name of a phone signal: <code>aliasOf('phone/ab12/tilt/x')</code> is <code>'phone/any/tilt/x'</code>. <code>null</code> for anything else.</span></li><li><a href="../openav-relay/#bindSignals"><code>bindSignals()</code></a> <span>Connects a runner's <code>RelayClient</code> to a <code>Signals</code> registry: every signal a phone sends is filed there, plus a <code>phone/any/…</code> copy. Returns an undo function.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { localSensors } from '@openav/remote';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L163">packages/remote/sensors.js, line 163</a></p></article>
+<article class="ref" data-name="mountJoinCard" data-kind="function" data-pkg="@openav/remote" data-cat="remote"><header class="ref-head"><h3 id="mountJoinCard"><code>mountJoinCard()</code><a class="anchor" href="#mountJoinCard" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/remote</span></span></header><pre class="ref-sig"><code>mountJoinCard(parent, host)</code></pre>
+<p class="ref-summary">Puts a small card on the show page with a QR code and the URL a phone should open, and a line that says whether the relay is reachable and how many phones are in.</p>
+<div class="ref-body"><p>The URL is the phone page (<code>packages/remote/</code> next to this file) with <code>?room=&lt;room&gt;</code> on it, and with <code>?relay=…</code> as well when the show uses the public relay or a relay of your own, so the phone ends up in the same room on the same relay. On <code>localhost</code> it asks <code>node serve.js</code> for this machine's LAN address at <code>/__info</code> and puts that in the URL, because a phone cannot open <code>localhost</code>. The QR code is drawn from the URL; if the URL is too long for the encoder, the code is left out and the URL stays.</p><p>The status line reads <code>relay ok · 2 phones · room demo</code> when the connection is open (and adds <code>· public relay</code> on the public one), <code>relay offline — is it </code>node serve.js<code>?</code> when a local relay cannot be reached, and <code>can't reach the relay (…) — retrying</code> for a shared one. On a phone held upright the card starts folded, because the stage is small; tap it to open or fold it.</p></div>
+<div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>parent</code></td><td><code>HTMLElement</code></td><td>The element to add the card to. The card is <code>position: absolute</code> at its top left, so the parent should be positioned (<code>position: relative</code>) and big enough to show it. </td></tr><tr><td><code>host</code></td><td><code>Object</code></td><td>The host from <a href="#mountRemoteHost"><code>mountRemoteHost()</code></a>. The card reads <code>host.room</code>, <code>host.relayMode</code> and <code>host.relayUrl</code>, and takes over <code>host.onStatus</code> to write the status line. </td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>HTMLElement</code> The card's element, already in <code>parent</code>. Remove it with <code>.remove()</code>.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>The words on the card are in English.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { mountRemoteHost, mountJoinCard } <span class="tk">from</span> <span class="ts">'@openav/remote/host'</span>;
+<span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> params = <span class="tk">new</span> Params([{ key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 200 }]);
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params });
+<span class="tk">const</span> host = mountRemoteHost({ signals, params, mapper, room: <span class="ts">'demo'</span> });   <span class="tc">// not connected</span>
+
+<span class="tk">const</span> card = mountJoinCard(document.getElementById(<span class="ts">'app'</span>), host);
+host.onStatus({ status: <span class="ts">'open'</span>, peers: { controllers: 2 } });   <span class="tc">// pretend the relay answered</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> A card appears at the top left with a QR code, the phone URL ending in ?room=demo, and the line "relay ok · 2 phones · room demo".</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#mountRemoteHost"><code>mountRemoteHost()</code></a> <span>The show side of the phone remote: joins the relay as the runner, files phone signals, builds the control panel from the params and echoes values back.</span></li><li><a href="#mountRemote"><code>mountRemote()</code></a> <span>The whole phone app in one call: a status bar and the tabs sense, keys, control and MIDI, talking to the relay as a controller. <code>/packages/remote/</code> is exactly this.</span></li><li><a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> <span>The browser end of the room relay: sends signals to the other pages in a room and receives theirs, as a phone (controller), the show (runner) or a backstage monitor.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { mountJoinCard } from '@openav/remote/host';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/host.js#L91">packages/remote/host.js, line 91</a></p></article>
+<article class="ref" data-name="mountRemote" data-kind="function" data-pkg="@openav/remote" data-cat="remote"><header class="ref-head"><h3 id="mountRemote"><code>mountRemote()</code><a class="anchor" href="#mountRemote" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/remote</span></span></header><pre class="ref-sig"><code>mountRemote(root, opts = {})</code></pre>
+<p class="ref-summary">The whole phone app in one call: a status bar and the tabs sense, keys, control and MIDI, talking to the relay as a controller. <code>/packages/remote/</code> is exactly this.</p>
+<div class="ref-body"><p>It is what a phone opens: <code>lockViewport()</code> so nothing scrolls or zooms, <code>keepAwake()</code> so the screen stays on, one <a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> as a controller that every tab shares, and the tabs. Sense is a tilt ball, readouts, a multi-touch pad (<a href="#attachTouchPad"><code>attachTouchPad()</code></a>) and the sensors (<a href="#PhoneSensors"><code>PhoneSensors</code></a>) behind a start button. Keys is a piano that is one row in landscape and two stacked rows in portrait. Control is a <a href="../openav-surface/#Surface"><code>Surface</code></a>. MIDI is a virtual controller.</p><p>The control tab's layout comes from, in order: <code>surfaceUrl</code> or <code>?surface=</code>, <code>metaUrl</code> or <code>?meta=</code>, whatever layout the show publishes over the relay (the config <code>surface</code>), and finally a small generic panel so the page is never blank. The signals are <code>phone/&lt;id&gt;/…</code> (sense), <code>midi/note/on|off</code> and <code>midi/cc/64</code> (keys), and <code>surface/&lt;page&gt;/&lt;id&gt;</code> (control). The app opens on <code>?tab=</code>, else the tab used last in this browser, else sense.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Before you call it</p><p>A page of its own (it takes over the whole screen) and a relay to reach: the same origin's <code>/relay</code> unless <code>relayUrl</code> or <code>?relay=</code> says otherwise. Without a show in the room the header says it is waiting for the work to open.</p></div><div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>root</code></td><td><code>HTMLElement</code></td><td>Where to put the app. It fills the whole page (<code>position: fixed</code>), so pass <code>document.body</code>. </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><code>{ room, relayUrl, surfaceUrl, metaUrl }</code>, each optional. <code>room</code> is the relay room (else <code>?room=</code> in the address, else <code>window.__REMOTE__.room</code>, else <code>default</code>). <code>relayUrl</code> is a <code>ws://</code> or <code>wss://</code> relay (else <code>?relay=</code>; only those two schemes are accepted, so a link cannot point the phone anywhere else). <code>surfaceUrl</code> is a layout JSON for the control tab and <code>metaUrl</code> a JSON with a <code>params</code> array, which the control tab turns into <a href="../openav-surface/#autoSurface"><code>autoSurface()</code></a>. The address can also say <code>?tab=sense|keys|control|midi</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ relay, show(tab), surface, dispose() }</code>: the <a href="../openav-relay/#RelayClient"><code>RelayClient</code></a>, a function that switches tab, the control tab's <a href="../openav-surface/#Surface"><code>Surface</code></a> (a getter, <code>null</code> until that tab has been opened), and <code>dispose()</code>, which closes the relay, unlocks the viewport, lets go of the wake lock and removes the app.</p></div><div class="ref-sec"><h4>Notes</h4><ul><li>The words on the app's tabs and header are in Chinese.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="static">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { mountRemote } <span class="tk">from</span> <span class="ts">'@openav/remote'</span>;
+
+<span class="tc">// the whole phone app: this is what /packages/remote/ does</span>
+<span class="tk">const</span> app = mountRemote(document.body, { room: <span class="ts">'main'</span> });
+
+<span class="tc">// later: app.show('keys') switches tab, app.dispose() takes everything down</span></code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> On a phone: the status bar with the connection and latency, and the four tabs (sense, keys, control and MIDI, labelled in Chinese) along the bottom.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">To be confirmed</p><p>Not opened on a real phone for this entry: how the tabs behave is read from <code>packages/remote/app.js</code> and docs/remote.md.</p></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#mountRemoteHost"><code>mountRemoteHost()</code></a> <span>The show side of the phone remote: joins the relay as the runner, files phone signals, builds the control panel from the params and echoes values back.</span></li><li><a href="#PhoneSensors"><code>PhoneSensors</code></a> <span>Turns a phone's tilt, acceleration, rotation, knocks and front-camera light into named signals, in screen axes, and hands them to the <code>io</code> you give it.</span></li><li><a href="#attachTouchPad"><code>attachTouchPad()</code></a> <span>Makes an element a multi-touch pad: each finger publishes <code>touch/x</code>, <code>touch/y</code> and <code>touch/down</code> (0..1 inside the element), and <code>touch/count</code> says how many are down.</span></li><li><a href="../openav-surface/#Surface"><code>Surface</code></a> <span>A TouchOSC-style control panel: draws the pages and widgets of a layout in a container, and sends each touch out as a named signal.</span></li><li><a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> <span>The browser end of the room relay: sends signals to the other pages in a room and receives theirs, as a phone (controller), the show (runner) or a backstage monitor.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { mountRemote } from '@openav/remote';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/app.js#L105">packages/remote/app.js, line 105</a></p></article>
+<article class="ref" data-name="mountRemoteHost" data-kind="function" data-pkg="@openav/remote" data-cat="remote"><header class="ref-head"><h3 id="mountRemoteHost"><code>mountRemoteHost()</code><a class="anchor" href="#mountRemoteHost" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="Call it.">function</span><span class="badge badge-pkg">@openav/remote</span></span></header><pre class="ref-sig"><code>mountRemoteHost({ signals, params, mapper, world = <span class="tk">null</span>, room = <span class="ts">'default'</span>, auto = {}, surface = <span class="tk">null</span>, feedbackHz = 10, url = <span class="tk">null</span>, mode = <span class="tk">null</span>, controllers = <span class="tk">null</span> } = {})</code></pre>
+<p class="ref-summary">The show side of the phone remote: joins the relay as the runner, files phone signals, builds the control panel from the params and echoes values back.</p>
+<div class="ref-body"><p><code>createShow({ modules: { remote: true } })</code> calls this for you, so the world never has to know about phones. Calling it yourself does five things: it makes a <a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> as the room's runner; files every phone signal into <code>signals</code> with <a href="../openav-relay/#bindSignals"><code>bindSignals()</code></a> (so <code>phone/any/…</code> always holds the latest phone); builds the layout from <code>surface</code>, <code>world.surface</code> or <a href="../openav-surface/#autoSurface"><code>autoSurface()</code></a> of the params; adds the <code>surface/… → param</code> routes to the mapper; and, when you call <code>host.frame(dt, state)</code> every frame, sends the resolved param values back about <code>feedbackHz</code> times a second so the phones' faders follow the timeline.</p><p>Making the host does not connect it: call <code>host.connect()</code> when you want the socket. On every (re)connection it publishes the layout as relay config <code>surface</code>, so a phone that joins later gets the right panel. <code>host.layout</code>, <code>host.routes</code> and <code>host.bindings</code> are there to look at straight away, and <code>host.dispose()</code> closes the socket.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Before you call it</p><p>A relay for <code>connect()</code> to reach: <code>node serve.js</code> hosts one at <code>/relay</code>, a static site uses the public relay (see <code>pickRelay()</code>), or pass <code>url</code>. Building the host needs none of that.</p></div><div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>signals</code></td><td><code>Signals</code></td><td>The registry that phone signals are filed in. <span class="ref-tag">optional</span></td></tr><tr><td><code>params</code></td><td><code>Params</code></td><td>The world's params. Its <code>schema</code> is what the control surface is built from. <span class="ref-tag">optional</span></td></tr><tr><td><code>mapper</code></td><td><code>Mapper</code></td><td>The mapper that gets the <code>surface/… → param</code> routes (a route it already has is not added twice). <span class="ref-tag">optional</span></td></tr><tr><td><code>world</code></td><td><code>Object</code></td><td>The world: its <code>params</code> are used when <code>params.schema</code> is empty, its <code>name</code> becomes the layout's title, and its <code>surface</code> (a hand-written layout) is used instead of a generated one. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr><tr><td><code>room</code></td><td><code>String</code></td><td>The relay room to join. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>'default'</code></span></td></tr><tr><td><code>auto</code></td><td><code>Object</code></td><td>Options for <a href="../openav-surface/#autoSurface"><code>autoSurface()</code></a>: <code>pairs</code>, <code>meters</code>, <code>style</code>, <code>perPage</code>, <code>smooth</code>, <code>title</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>{}</code></span></td></tr><tr><td><code>surface</code></td><td><code>Object</code></td><td>An explicit layout. It wins over <code>world.surface</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr><tr><td><code>feedbackHz</code></td><td><code>Number</code></td><td>How many times a second <code>host.frame()</code> sends the param values back to the phones. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>10</code></span></td></tr><tr><td><code>url</code></td><td><code>String</code></td><td>A relay to use instead of this page's own <code>/relay</code>, such as <code>wss://host/relay</code>. <code>role</code>, <code>room</code> and <code>id</code> are added to it for you. The runner id is then <code>show-</code> plus four random characters, so two tabs of one show do not collide; without <code>url</code> it is <code>show</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr><tr><td><code>mode</code></td><td><code>'local' | 'public' | 'custom'</code></td><td>What <code>pickRelay()</code> decided. Only the words of the join card depend on it; the host reports it as <code>host.relayMode</code>. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr><tr><td><code>controllers</code></td><td><code>MidiControllers</code></td><td>The on-screen MIDI controllers of <code>@openav/midi</code>: the phone's MIDI tab then shows the same device, and what is played on either screen shows on the other. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Returns</h4><p><code>Object</code> <code>{ relay, layout, routes, bindings, publish, room, relayUrl, relayMode, onStatus, frame(dt, state), connect(), dispose() }</code>. <code>connect()</code> returns the host again.</p></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { mountRemoteHost } <span class="tk">from</span> <span class="ts">'@openav/remote/host'</span>;
+<span class="tk">import</span> { Signals, Params } <span class="tk">from</span> <span class="ts">'@openav/core'</span>;
+<span class="tk">import</span> { Mapper } <span class="tk">from</span> <span class="ts">'@openav/mapping'</span>;
+
+<span class="tk">const</span> world = { name: <span class="ts">'Bloom'</span>, params: [
+  { key: <span class="ts">'hue'</span>, min: 0, max: 360, def: 200 },
+  { key: <span class="ts">'burst'</span>, pulse: <span class="tk">true</span> },
+] };
+<span class="tk">const</span> signals = <span class="tk">new</span> Signals();
+<span class="tk">const</span> params = <span class="tk">new</span> Params(world.params);
+<span class="tk">const</span> mapper = <span class="tk">new</span> Mapper({ signals, params });
+
+<span class="tk">const</span> host = mountRemoteHost({ signals, params, mapper, world, room: <span class="ts">'demo'</span> });   <span class="tc">// not connected yet</span>
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'title: '</span> + host.layout.title,
+  <span class="ts">'widgets: '</span> + host.layout.pages[0].widgets.map((w) =&gt; w.id + <span class="ts">' ('</span> + w.type + <span class="ts">')'</span>).join(<span class="ts">', '</span>),
+  <span class="ts">'routes: '</span> + host.routes.map((r) =&gt; r.source + <span class="ts">' &gt; '</span> + r.target).join(<span class="ts">', '</span>),
+  <span class="ts">'in the mapper: '</span> + mapper.routes.length,
+].join(<span class="ts">'&lt;br&gt;'</span>);
+host.dispose();</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints what the host built from two params: a layout titled Bloom with a fader and a button, the two routes, and that the mapper now has them.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="static">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { mountRemoteHost, mountJoinCard } <span class="tk">from</span> <span class="ts">'@openav/remote/host'</span>;
+
+<span class="tc">// signals, params, mapper and world as above</span>
+<span class="tk">const</span> host = mountRemoteHost({ signals, params, mapper, world, room: <span class="ts">'main'</span> }).connect();
+mountJoinCard(document.body, host);   <span class="tc">// the QR code and URL for phones</span>
+
+<span class="tk">function</span> frame(dt, state) {
+  host.frame(dt, state);               <span class="tc">// echo the params back to the phones</span>
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">static</span> The usual wiring on a show page: connect, show the join card, and call <code>host.frame()</code> from the frame loop. A phone that scans the card moves the faders.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#mountJoinCard"><code>mountJoinCard()</code></a> <span>Puts a small card on the show page with a QR code and the URL a phone should open, and a line that says whether the relay is reachable and how many phones are in.</span></li><li><a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> <span>The browser end of the room relay: sends signals to the other pages in a room and receives theirs, as a phone (controller), the show (runner) or a backstage monitor.</span></li><li><a href="../openav-relay/#bindSignals"><code>bindSignals()</code></a> <span>Connects a runner's <code>RelayClient</code> to a <code>Signals</code> registry: every signal a phone sends is filed there, plus a <code>phone/any/…</code> copy. Returns an undo function.</span></li><li><a href="../openav-surface/#autoSurface"><code>autoSurface()</code></a> <span>Turns a world's params into a control panel: a layout, the routes that drive the params, and the bindings for echoing values back.</span></li><li><a href="../openav-surface/#routesFromLayout"><code>routesFromLayout()</code></a> <span>Writes the mapper routes for a hand-written layout: every widget that names a param in <code>target</code> gets a route from its signal to that param.</span></li><li><a href="../openav-surface/#feedbackFor"><code>feedbackFor()</code></a> <span>Turns the resolved param state into the normalized values the phone's widgets should show right now: <code>[{ name, value }]</code>.</span></li><li><a href="../openav-relay/#attachRelay"><code>attachRelay()</code></a> <span>Attaches the room relay to a Node <code>http.Server</code>: WebSocket clients that connect to <code>path</code> are put in rooms and routed by role. Returns <code>{ hub, close() }</code>.</span></li><li><a href="#mountRemote"><code>mountRemote()</code></a> <span>The whole phone app in one call: a status bar and the tabs sense, keys, control and MIDI, talking to the relay as a controller. <code>/packages/remote/</code> is exactly this.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { mountRemoteHost } from '@openav/remote/host';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/host.js#L42">packages/remote/host.js, line 42</a></p></article>
+<article class="ref" data-name="PhoneSensors" data-kind="class" data-pkg="@openav/remote" data-cat="remote"><header class="ref-head"><h3 id="PhoneSensors"><code>PhoneSensors</code><a class="anchor" href="#PhoneSensors" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="class" title="Create one with new.">class</span><span class="badge badge-pkg">@openav/remote</span></span></header><pre class="ref-sig"><code><span class="tk">new</span> PhoneSensors(io, hooks = {})</code></pre>
+<p class="ref-summary">Turns a phone's tilt, acceleration, rotation, knocks and front-camera light into named signals, in screen axes, and hands them to the <code>io</code> you give it.</p>
+<div class="ref-body"><p>This is the phone half of the sense tab, with no page in it: make one with an <code>io</code>, call <code>start()</code> from a tap, and signals flow. From the phone's own events it produces <code>tilt/x</code> and <code>tilt/y</code> (−1..1, which is ±45° from the resting pose, x to the right and y toward you, in screen axes, so a phone turned sideways still reports "tilt right is +x"), <code>orient/alpha|beta|gamma</code> (degrees), <code>accel/x|y|z</code> (m/s², gravity included), <code>rot/alpha|beta|gamma</code> (degrees per second), <code>knock</code> (a pulse <code>{ strength, delta, t }</code>) and, if you turn the camera on, <code>light</code> (0..1).</p><p>A knock is a jolt: when the acceleration vector changes by more than <code>threshold</code> (10 m/s² by default) between two motion samples, and at least 130 ms after the last knock, <code>io.send('knock', { strength, delta, t }, true)</code> fires. <code>delta</code> is the size of the change, and <code>strength</code> runs from 0.15 just over the threshold up to 1. The phone also vibrates for 10 ms where it can. Hold the phone how you want to play it and call <code>calibrate()</code> to make that pose the zero of the tilt.</p><p>For the show page itself running on a phone, <a href="#localSensors"><code>localSensors()</code></a> wraps this class and files straight into a <code>Signals</code>.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Before you call it</p><p>Call <code>start()</code> from a tap or click, not on page load. iOS asks for motion permission only inside a user gesture, and it only gives motion sensors to pages on <code>https://</code>; touch and keys work over plain <code>http://</code>. <code>start()</code> always resolves <code>true</code>: look at <code>denied</code> for a refusal. If no sensor data arrives within 2.5 s, <code>hooks.notify</code> says so (a desktop, or an iPhone page on http). <code>setCamera(true)</code> also needs a gesture and HTTPS on iOS.</p></div><div class="ref-sec"><h4>Parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>io</code></td><td><code>{ set(name, value), send(name, value, pulse?) }</code></td><td>Where the signals go. <code>set</code> gets the continuous ones, <code>send</code> the knocks (with <code>pulse</code> true). The names have no <code>phone/&lt;id&gt;/</code> in front: <code>tilt/x</code>, <code>accel/z</code>. A <a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> with a prefix, or a <code>Signals</code> registry, can sit behind it. </td></tr><tr><td><code>hooks</code></td><td><code>{ onKnock?, onSample?, notify? }</code></td><td>Optional callbacks. <code>onKnock(strength)</code> after each knock, <code>onSample(name, value)</code> for every continuous sample (to draw a readout), <code>notify(message)</code> with a one-line problem report such as a refused permission. The messages are written in Chinese. <span class="ref-tag">optional</span> <span class="ref-tag">default <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>Members</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th></th><th>Description</th></tr></thead><tbody><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L43"><code>start()</code></a></td><td><span class="ref-tag">method</span></td><td><code>start()</code>: async. Ask for the motion permission where the browser requires it, then listen to <code>deviceorientation</code> and <code>devicemotion</code>. Resolves <code>true</code> even when the answer was no (then <code>denied</code> is true and the listeners are attached anyway). Calling it again does nothing.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L59"><code>stop()</code></a></td><td><span class="ref-tag">method</span></td><td><code>stop()</code>: stop listening and turn the camera off.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L65"><code>calibrate()</code></a></td><td><span class="ref-tag">method</span></td><td><code>calibrate()</code>: take the current tilt as the resting pose. Tilt reads 0 here, until the phone moves.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L66"><code>cycleThreshold()</code></a></td><td><span class="ref-tag">method</span></td><td><code>cycleThreshold()</code>: make the knock threshold 2 m/s² higher and return it; past 24 it wraps to 4. For a "knock sensitivity" button.</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L113"><code>setCamera(on)</code></a></td><td><span class="ref-tag">method</span></td><td><code>setCamera(on)</code>: async. <code>true</code> opens the front camera and publishes <code>light</code> (the mean brightness of a 32 × 24 picture, 0..1) ten times a second; <code>false</code> stops it. Resolves <code>true</code> when done, <code>false</code> if the camera is not available (then <code>hooks.notify</code> says why).</td></tr><tr><td><a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L69"><code>screenTilt(beta, gamma, angle = 0)</code></a></td><td><span class="ref-tag">static method</span></td><td><code>PhoneSensors.screenTilt(beta, gamma, angle?)</code>: static. Turn the two raw tilt angles into screen axes for a screen angle of 0, 90, 180 or 270 degrees. Returns <code>{ x, y }</code> in degrees.</td></tr></tbody></table></div></div><div class="ref-sec"><h4>Notes</h4><ul><li>Public fields: <code>io</code>, <code>hooks</code>, <code>started</code>, <code>gotSensor</code> (true once any sensor data has arrived), <code>denied</code> (iOS said no; it stays no until the Settings app is changed), <code>rest</code> and <code>deg</code> (tilt in degrees), <code>threshold</code> (the knock threshold, 10) and <code>COOLDOWN</code> (130 ms).</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { PhoneSensors } <span class="tk">from</span> <span class="ts">'@openav/remote'</span>;
+
+<span class="tk">const</span> seen = [];
+<span class="tk">const</span> sensors = <span class="tk">new</span> PhoneSensors({
+  <span class="tk">set</span>: (name, value) =&gt; seen.push(name + <span class="ts">' = '</span> + value),
+  send: (name, value) =&gt; seen.push(name + <span class="ts">' '</span> + JSON.stringify(value)),
+});
+<span class="tk">await</span> sensors.start();   <span class="tc">// on a phone: call this from a tap</span>
+
+<span class="tc">// the event a phone fires; here a made-up one, tipped 22.5° toward you and 45° to the left</span>
+window.dispatchEvent(<span class="tk">new</span> DeviceOrientationEvent(<span class="ts">'deviceorientation'</span>, { alpha: 5, beta: 22.5, gamma: -45 }));
+sensors.stop();
+document.getElementById(<span class="ts">'app'</span>).innerHTML = seen.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints tilt/x = -1 (45° left is the end of the range), tilt/y = 0.5, then the three raw orient angles.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { PhoneSensors } <span class="tk">from</span> <span class="ts">'@openav/remote'</span>;
+
+<span class="tk">const</span> seen = [];
+<span class="tk">const</span> sensors = <span class="tk">new</span> PhoneSensors(
+  { <span class="tk">set</span>() {}, send: (name, v) =&gt; seen.push(name + <span class="ts">': strength '</span> + v.strength + <span class="ts">', delta '</span> + v.delta) },
+  { onKnock: (s) =&gt; seen.push(<span class="ts">'onKnock('</span> + s + <span class="ts">')'</span>) },
+);
+<span class="tk">await</span> sensors.start();
+<span class="tk">await</span> <span class="tk">new</span> Promise((r) =&gt; setTimeout(r, 200));   <span class="tc">// the 130 ms knock cooldown counts from page load</span>
+navigator.vibrate = () =&gt; <span class="tk">true</span>;                 <span class="tc">// a knock also buzzes the phone; a stand-in for a desktop page</span>
+
+<span class="tk">const</span> motion = (x) =&gt; window.dispatchEvent(<span class="tk">new</span> DeviceMotionEvent(<span class="ts">'devicemotion'</span>, {
+  accelerationIncludingGravity: { x, y: 0, z: 9.8 },
+}));
+motion(0);    <span class="tc">// at rest, gravity only</span>
+motion(15);   <span class="tc">// a jolt: the acceleration changed by 15 m/s²</span>
+motion(15.5); <span class="tc">// too small to count</span>
+sensors.stop();
+seen.push(<span class="ts">'threshold now '</span> + sensors.cycleThreshold());
+document.getElementById(<span class="ts">'app'</span>).innerHTML = seen.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints one knock with strength 0.35 and delta 15 (and the onKnock call), then the new threshold 12 after cycleThreshold().</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { PhoneSensors } <span class="tk">from</span> <span class="ts">'@openav/remote'</span>;
+
+<span class="tc">// the same tilt (beta 10, gamma 20) as the screen turns: x is always "to the right of the screen"</span>
+<span class="tk">const</span> rows = [0, 90, 180, 270].map((angle) =&gt; {
+  <span class="tk">const</span> { x, y } = PhoneSensors.screenTilt(10, 20, angle);
+  <span class="tk">return</span> <span class="ts">'screen angle '</span> + angle + <span class="ts">': x '</span> + x + <span class="ts">', y '</span> + y;
+});
+document.getElementById(<span class="ts">'app'</span>).innerHTML = rows.join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints x and y for the four screen angles: (20, 10), (10, -20), (-20, -10), (-10, 20).</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">To be confirmed</p><p>Not tried on a real iPhone or Android phone for this entry: the iOS permission flow, the HTTPS requirement and the 2.5 s "no data" message are read from the code and from docs/remote.md. The examples feed the class real <code>DeviceOrientationEvent</code> and <code>DeviceMotionEvent</code> objects in a desktop browser instead.</p></div><div class="ref-sec ref-rel"><h4>Related</h4><ul><li><a href="#localSensors"><code>localSensors()</code></a> <span>For a show page that runs on the phone itself: the phone's own sensors go straight into a <code>Signals</code> as <code>phone/local/…</code>, with a <code>phone/any/…</code> copy.</span></li><li><a href="#attachTouchPad"><code>attachTouchPad()</code></a> <span>Makes an element a multi-touch pad: each finger publishes <code>touch/x</code>, <code>touch/y</code> and <code>touch/down</code> (0..1 inside the element), and <code>touch/count</code> says how many are down.</span></li><li><a href="../openav-relay/#RelayClient"><code>RelayClient</code></a> <span>The browser end of the room relay: sends signals to the other pages in a room and receives theirs, as a phone (controller), the show (runner) or a backstage monitor.</span></li><li><a href="#mountRemote"><code>mountRemote()</code></a> <span>The whole phone app in one call: a status bar and the tabs sense, keys, control and MIDI, talking to the relay as a controller. <code>/packages/remote/</code> is exactly this.</span></li><li><a href="../openav-relay/#signalMeta"><code>signalMeta()</code></a> <span>What the relay knows about a signal name: its range and unit, or that it is a pulse. Returns <code>null</code> for names it does not know.</span></li></ul></div><p class="ref-source"><code class="ref-import">import { PhoneSensors } from '@openav/remote';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/remote/sensors.js#L24">packages/remote/sensors.js, line 24</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">The other packages</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">Next step</p>
+      <h2 id="next-step-title">Examples that use @openav/remote</h2>
+      <dl class="next-groups">
+        <div><dt>@openav/remote</dt><dd><a href="../../../examples/09-midi-controllers/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">09</span> MIDI controllers</a><a href="../../../examples/08-remote-surface/" data-oav-event="next_step" data-oav-to="example"><span class="next-n">08</span> Remote surface</a></dd></div>
+      </dl>
+      <p class="next-made"><a class="more" href="../../../made-with/" data-oav-event="next_step" data-oav-to="made_with">Made with →</a> <span>Works, tools and classes that run on open-audiovisual, and how to add yours.</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ Back to top</a> · <a href="../">All names</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT license. Made by <a href="https://cheyuwu.com">Che-Yu Wu 吳哲宇</a>.</p>
+      <p class="note">Examples 05 to 07 integrate artworks © Che-Yu Wu, all rights reserved.</p>
+    </div>
+    <nav aria-label="Pages">
+      <a href="../../../">Home</a>
+      <a href="../../../examples/">Examples</a>
+      <a href="../../../controllers/">Controllers</a>
+      <a href="../../../docs/">Docs</a>
+      <a href="../../../p5/">p5.js in one line</a>
+      <a href="../../../webtoe/">WebToe</a>
+      <a href="../../../made-with/">Made with</a>
+      <a href="../../../changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="For machines">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Categories","tocClose":"Close categories"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ Run","stop":"■ Stop","copy":"Copy","copied":"Copied","copyTitle":"Copies the example with the line that loads oav-p5 on top","open":"OpenProcessing ↗","frameTitle":"Live example","notRun":"Not run on this page (a module): run it in your own page, or see the examples.","needsMic":"Asks for the microphone","reset":"↺ Reset","auto":"Run the examples as they scroll into view","editHint":"Edit the code: the example reruns as you type","micOn":"🎤 Click to use the microphone"},"searchNone":"Nothing matches “{q}”. Try a shorter word, or browse the categories on the left.","searchCount":"{n} of {total}","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../p5/oav-p5.js","lang":"en"}</script>
+<script type="module" src="../../../assets/docs/docs.js?v=a416b2240"></script>
+<script type="module" src="../../../assets/reference/reference.js?v=a416b2240"></script>
+<!--/email_off-->
+</body>
+</html>

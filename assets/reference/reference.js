@@ -1,6 +1,6 @@
 // open-audiovisual API reference — the behaviour the static page needs. The page is complete without this file
-// (every entry is in the HTML); this adds:
-//   · the search box: type and the entries narrow, best match first; ?q=micLevel arrives pre-filled; "/" focuses it
+// (every name is in the HTML, linked to its entry); this adds:
+//   · the search box (the index only): type and the entries narrow, best match first; ?q=micLevel arrives pre-filled; "/" focuses it
 //   · live examples, the way p5.js's reference shows them: an oav-p5 example runs by itself, in a sandboxed iframe
 //     (p5 + oav-p5 + the example) beside its code, while it is on screen, and stops when it scrolls away. The code is
 //     editable and the example reruns as you type; ↺ Reset puts the original back. A preview that ran by itself is
@@ -9,7 +9,7 @@
 //   · copy: an oav-p5 example is copied WITH the line that loads oav-p5, so it runs as pasted into OpenProcessing
 // The categories drawer, scroll-spy and copy-link on anchors come from assets/docs/docs.js (same frame).
 
-import { prepare, rank, tokens } from '../search/core.js?v=a5f77483f';
+import { prepare, rank, tokens } from '../search/core.js?v=a416b2240';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -78,7 +78,7 @@ input?.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { if (input.value) { input.value = ''; apply(''); } else input.blur(); }
   if (e.key === 'Enter') {
     const first = articles.find((el) => !el.hidden && el.style.order === '0') || articles.find((el) => !el.hidden);
-    if (first) { e.preventDefault(); const h3 = $('h3[id]', first); if (h3) { input.blur(); h3.scrollIntoView({ block: 'start' }); } }
+    if (first) { e.preventDefault(); input.blur(); first.scrollIntoView({ block: 'start' }); }
   }
 });
 addEventListener('keydown', (e) => {
@@ -87,25 +87,22 @@ addEventListener('keydown', (e) => {
   }
 });
 
-// ?q= on arrival; a #hash that the search would hide wins over the search
+// ?q= on arrival. A #name goes on to that name's entry before this runs (HASH_JUMP, tools/reference/page.mjs); a #cat-… the search would hide wins over it
 (function arrive() {
   const q = new URL(location.href).searchParams.get('q') || '';
   if (!q || !input) return;
   input.value = q;
   apply(q, { push: false });
   const id = decodeURIComponent(location.hash.slice(1));
-  const target = id && document.getElementById(id);
-  const card = target && target.closest('.ref');
-  if (card && card.hidden) { input.value = ''; apply(''); }
+  if (id && document.getElementById(id)) { input.value = ''; apply(''); }
   const first = articles.find((el) => !el.hidden && el.style.order === '0');
-  if (!id && first) requestAnimationFrame(() => $('h3[id]', first)?.scrollIntoView({ block: 'start' }));
+  if (!id && first) requestAnimationFrame(() => first.scrollIntoView({ block: 'start' }));
 })();
 
-// a link to a card the search has hidden (the nav's search dialog, a pasted #anchor): drop the search so the card is there
+// a link to a category while the search hides the headings: drop the search so it is there
 addEventListener('hashchange', () => {
-  const id = decodeURIComponent(location.hash.slice(1));
-  const card = id && document.getElementById(id) && document.getElementById(id).closest('.ref');
-  if (card && card.hidden && input) { input.value = ''; apply(''); document.getElementById(id).scrollIntoView({ block: 'start' }); }
+  const el = document.getElementById(location.hash.slice(1));
+  if (el && input?.value) { input.value = ''; apply(''); el.scrollIntoView({ block: 'start' }); }
 });
 
 // ───────── the loader line ─────────

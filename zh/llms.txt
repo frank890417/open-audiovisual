@@ -36,9 +36,9 @@
 
 ## Start
 
-- 執行：`git clone https://github.com/frank890417/open-audiovisual.git && cd open-audiovisual && node serve.js` → http://localhost:8080（不用 npm install；Web MIDI 與鏡頭請用 Chrome／Edge）
+- 執行：`git clone --depth 1 https://github.com/frank890417/open-audiovisual.git && cd open-audiovisual && node serve.js` → http://localhost:8080（不用 npm install；Web MIDI 與鏡頭請用 Chrome／Edge）
 - 做一件新作品：把 `examples/01-hello-particles/` 複製成 `examples/33-<名稱>/`，在 `main.js` 寫 World，打開 `http://localhost:8080/examples/33-<名稱>/`。
-- 驗證：`npm test`（node --test）全過；範例載入時 console 沒有錯誤（沒開監看時，被拒絕的 `ws://localhost:7457` 連線是正常的）。
+- 驗證：先跑一次 `git fetch --unshallow --tags`（有些測試要讀歷史），`npm test`（node --test）全過；範例載入時 console 沒有錯誤（沒開監看時，被拒絕的 `ws://localhost:7457` 連線是正常的）。
 
 ## Docs
 

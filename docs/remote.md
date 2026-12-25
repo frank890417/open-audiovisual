@@ -78,16 +78,42 @@ room, the phone's id) and tabs:
 Each phone keeps a short random id in `localStorage`; it is the `<id>` in
 `phone/<id>/…`.
 
-**A phone does not reach TouchDesigner as MIDI.** A phone has no virtual MIDI
-cable, and what its MIDI tab plays reaches the show page as signals over the
-relay. The show page draws those plays on its own controller but does not pass
-them on: **Send MIDI** on the computer forwards only what is played on that
-page's own panel. To drive TouchDesigner from a phone today, map the phone's
-signals to params and send them on as OSC
-([OSC output](show-control.md#osc-output),
-[TouchDesigner as the receiver](show-control.md#touchdesigner-as-the-receiver));
-`modules.remote` does not do that by itself. Phone to OSC to TouchDesigner is
-still to be tried.
+## Phone to TouchDesigner
+
+A phone has no virtual MIDI cable, so it cannot send MIDI into TouchDesigner by itself. A page on the computer does
+it for the phone:
+
+phone → relay → [the Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/) on the computer → IAC Driver or loopMIDI → TouchDesigner's MIDI In CHOP
+
+1. On the computer, turn on the IAC Driver (Mac) or add a loopMIDI port (Windows), open the
+   [Web MIDI controller](https://openaudiovisual.com/controllers/web-midi/) in Chrome or Edge, press **Connect MIDI output** and pick the port.
+2. Press **Use a phone** and scan the QR code. The phone opens the same panel on its 控制台 (control) tab.
+3. Move a fader on the phone. The fader on the computer follows and the MIDI In CHOP shows `ch1ctrl20`.
+
+What the phone plays, and what leaves the computer:
+
+| on the phone | MIDI |
+|---|---|
+| 控制台 (control): faders, knobs, XY pad | the CCs shown on the page (20 to 23, 74, 71 unless you change them) |
+| 控制台 (control): pads | note on when hit, note off when let go (36 to 43) |
+| 琴鍵 (keys) | notes and the sustain pedal, on the page's channel |
+| MIDI: a controller on screen | what that device sends, on its own channels |
+| 感測 (sensors) | nothing: tilt and knocks do not become MIDI |
+
+- **Channel messages only.** SysEx and system messages from a phone are refused, and all phones together send at most 400
+  messages a second. Past that, a control keeps its newest value until there is room, a new note is dropped, and a note off always goes out.
+- **Notes do not hang.** When a phone leaves or the relay drops, the page ends every note the phones held. A phone whose
+  screen locks or whose Wi-Fi goes can take about 40 seconds to be noticed; **Release all** on the computer ends the notes at once.
+- **The last hand has the control.** Move a fader on the phone, on the computer or on a second phone: every panel follows, and the
+  next move starts where the last one ended. New numbers on the page start a new panel, with every control at rest.
+- **Leave the tab open.** It can sit behind TouchDesigner. Open it once: two copies in one room send every move twice, and the page says so.
+- **The room** follows the rules above: random on openaudiovisual.com, `web-midi` on your own `node serve.js`, `?room=` to choose.
+- **Tried so far:** two browser tabs, a relay on the same computer and a stand-in MIDI port whose bytes were read. A real phone all
+  the way into a running TouchDesigner is still to be tried.
+
+Only that page does this. In a show, **Send MIDI** on the computer still forwards only what is played on that page's own
+panel. To send a show's params to TouchDesigner, use OSC ([OSC output](show-control.md#osc-output),
+[TouchDesigner as the receiver](show-control.md#touchdesigner-as-the-receiver)).
 
 ## iOS and HTTPS
 
@@ -285,6 +311,9 @@ const phone = new RelayClient({ role: 'controller', room: 'main' }).connect();
 phone.set('phone/me/tilt/x', 0.3);                 // continuous: batched at 30 Hz, re-sent every second
 phone.send('midi/note/on', { note: 60 }, true);    // pulse: immediate, never coalesced
 ```
+
+The once-a-second repeat below carries `"again":true`, and what a phone sends carries `"from":"<id>"`: a page that keeps its own state can
+tell a repeat from a move, and one phone from another.
 
 Continuous values are re-sent once a second so a phone that joins late, or a
 show page reloaded mid-performance, is never stuck on stale defaults. Pulses are

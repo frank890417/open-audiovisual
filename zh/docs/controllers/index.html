@@ -33,13 +33,13 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/home/home.css?v=a5f77483f">
-<script type="module" src="../../../assets/search/search.js?v=a5f77483f"></script>
+<link rel="stylesheet" href="../../../assets/home/home.css?v=a416b2240">
+<script type="module" src="../../../assets/search/search.js?v=a416b2240"></script>
 <script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
 <meta name="oav-page-type" content="docs_chapter" data-oav-id="controllers">
-<script defer src="../../../assets/track.js?v=a5f77483f"></script>
+<script defer src="../../../assets/track.js?v=a416b2240"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/controllers/#article","url":"https://openaudiovisual.com/zh/docs/controllers/","name":"MIDI 控制器與嵌入｜open-audiovisual","description":"open-audiovisual 把 MIDI 控制器寫成資料：每台裝置一個 JSON 檔，記下面板配置、每個控制項送出的 MIDI 訊息、LED 回饋、怎麼認出它的埠，以及每個數字出自哪一份文件。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"MIDI 控制器與嵌入","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["放進網頁","接收它的事件","不用自訂元素","用 iframe","用它彈你的 DAW","使用統計","SysEx：模式、模板、LED 顏色","在其他軟體使用","加入一台控制器"],"position":14,"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/controllers/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/controllers/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"MIDI 控制器與嵌入","item":"https://openaudiovisual.com/zh/docs/controllers/"}]}]}</script>
-<link rel="stylesheet" href="../../../assets/docs/docs.css?v=a5f77483f">
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=a416b2240">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="docs-page docs-chapter-page">
@@ -208,9 +208,9 @@ XY 板和打擊墊，編號可以自己改。</p>
 <tr><td><code>oav_copy</code></td><td>按下「複製」，或在程式碼區塊裡按 ⌘C、Ctrl+C</td><td><code>kind</code>（loader、code、import_map、other）、<code>page_type</code></td></tr>
 <tr><td><code>oav_outbound</code></td><td>點了連到別的網站的連結</td><td><code>kind</code>（github、vendor、work、course、openprocessing、other）、<code>host</code>、<code>page_type</code></td></tr>
 <tr><td><code>oav_controller_play</code></td><td>第一次動頁面上的螢幕控制器，每次瀏覽只記一次</td><td><code>controller</code>、<code>page_type</code></td></tr>
-<tr><td><code>oav_export_download</code></td><td>從控制器、燈具或設備頁下載 QLC+、Mixxx 或 JSON 檔，或把控制器的 p5.js 草圖下載成一個檔</td><td><code>format</code>（qlc、mixxx、json、p5）、<code>controller</code>（控制器、燈具或設備的 id）、<code>page_type</code></td></tr>
+<tr><td><code>oav_export_download</code></td><td>從控制器、燈具或設備頁下載 QLC+、Mixxx 或 JSON 檔，或把控制器、範例的 p5.js 草圖下載成一個檔</td><td><code>format</code>（qlc、mixxx、json、p5）、<code>controller</code>（控制器、燈具、設備或範例的 id）、<code>page_type</code></td></tr>
 <tr><td><code>oav_example_start</code></td><td>在範例裡第一次點擊或按鍵，每次瀏覽只記一次</td><td><code>example</code></td></tr>
-<tr><td><code>oav_next_step</code></td><td>點了頁面「下一步」區塊裡的連結，或控制器頁彈第一下之後那一列的連結</td><td><code>from</code>（頁面類型）、<code>to</code>（p5、example、docs、reference 等）</td></tr>
+<tr><td><code>oav_next_step</code></td><td>點了頁面「下一步」區塊裡、範例帶路卡上的連結，或控制器頁彈第一下之後那一列的連結</td><td><code>from</code>（頁面類型）、<code>to</code>（p5、example、docs、reference 等）</td></tr>
 <tr><td><code>oav_search</code></td><td>在搜尋框打下第一個字，每次瀏覽只記一次</td><td><code>page_type</code></td></tr>
 <tr><td><code>oav_lang_switch</code></td><td>按 EN 或中文</td><td><code>page_type</code>、<code>to</code>（en、zh）</td></tr>
 <tr><td><code>oav_send_to_desktop</code></td><td>在手機上按下那一條「把這一頁傳到電腦」的按鈕，或控制器頁上「把草圖傳到電腦」</td><td><code>method</code>（share、copy）、<code>page_type</code></td></tr>
@@ -273,7 +273,7 @@ pull request。</li>
 
 <p class="docs-toast" role="status" aria-live="polite"></p>
 <script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"目錄","tocClose":"關閉目錄"}</script>
-<script type="module" src="../../../assets/docs/docs.js?v=a5f77483f"></script>
+<script type="module" src="../../../assets/docs/docs.js?v=a416b2240"></script>
 <!--/email_off-->
 </body>
 </html>

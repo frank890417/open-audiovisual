@@ -30,27 +30,27 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <meta name="oav-page-type" content="example" data-oav-id="07-firework-festival">
-<script defer src="../../assets/track.js?v=a5f77483f"></script>
-<script defer src="../../assets/send-bar.js?v=a5f77483f" data-strings="{&quot;en&quot;:{&quot;send&quot;:&quot;Send this page to your computer&quot;,&quot;copied&quot;:&quot;Link copied. Open it on your computer.&quot;,&quot;close&quot;:&quot;Close&quot;},&quot;zh&quot;:{&quot;send&quot;:&quot;把這一頁傳到電腦&quot;,&quot;copied&quot;:&quot;已複製連結，到電腦上打開。&quot;,&quot;close&quot;:&quot;關閉&quot;}}"></script>
+<script defer src="../../assets/track.js?v=a416b2240"></script>
+<script defer src="../../assets/send-bar.js?v=a416b2240" data-strings="{&quot;en&quot;:{&quot;send&quot;:&quot;Send this page to your computer&quot;,&quot;copied&quot;:&quot;Link copied. Open it on your computer.&quot;,&quot;close&quot;:&quot;Close&quot;},&quot;zh&quot;:{&quot;send&quot;:&quot;把這一頁傳到電腦&quot;,&quot;copied&quot;:&quot;已複製連結，到電腦上打開。&quot;,&quot;close&quot;:&quot;關閉&quot;}}"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"WebPage","@id":"https://openaudiovisual.com/examples/07-firework-festival/#webpage","url":"https://openaudiovisual.com/examples/07-firework-festival/","name":"Firework festival · open-audiovisual example","description":"Close a finger pinch and a firework launches from that hand (2021). Plays with camera (hands) · on-screen piano.","inLanguage":["en","zh-Hant"],"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"about":{"@id":"https://openaudiovisual.com/#software"},"mainEntity":{"@id":"https://openaudiovisual.com/examples/07-firework-festival/#code"},"breadcrumb":{"@id":"https://openaudiovisual.com/examples/07-firework-festival/#breadcrumb"},"significantLink":"https://openaudiovisual.com/examples/14-timeline/"},{"@type":"SoftwareSourceCode","@id":"https://openaudiovisual.com/examples/07-firework-festival/#code","name":"Firework festival (open-audiovisual example 07)","url":"https://github.com/frank890417/open-audiovisual/tree/main/examples/07-firework-festival","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","isPartOf":{"@id":"https://openaudiovisual.com/#software"},"author":{"@id":"https://cheyuwu.com/#person"},"copyrightNotice":"Che-Yu Wu, 210807 Firework 花火大會, 2021. Artwork © Che-Yu Wu, used here as a demo, all rights reserved. The framework is MIT."},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/examples/07-firework-festival/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://openaudiovisual.com/examples/"},{"@type":"ListItem","position":3,"name":"Firework festival","item":"https://openaudiovisual.com/examples/07-firework-festival/"}]}]}</script>
-<link rel="stylesheet" href="../../assets/examples/guide.css?v=a5f77483f">
+<link rel="stylesheet" href="../../assets/examples/guide.css?v=a416b2240">
 <!-- /oav:head -->
 <script type="importmap">
 {
   "imports": {
-    "@openav/core": "../../packages/core/index.js?v=a5f77483f",
-    "@openav/midi": "../../packages/midi/index.js?v=a5f77483f",
-    "@openav/keys": "../../packages/keys/index.js?v=a5f77483f",
-    "@openav/chord": "../../packages/chord/index.js?v=a5f77483f",
-    "@openav/audio": "../../packages/audio/index.js?v=a5f77483f",
-    "@openav/pose": "../../packages/pose/index.js?v=a5f77483f",
-    "@openav/sound": "../../packages/sound/index.js?v=a5f77483f",
-    "@openav/mapping": "../../packages/mapping/index.js?v=a5f77483f",
-    "@openav/timeline": "../../packages/timeline/index.js?v=a5f77483f",
-    "@openav/stage": "../../packages/stage/index.js?v=a5f77483f",
-    "@openav/console": "../../packages/console/index.js?v=a5f77483f",
-    "@openav/monitor": "../../packages/monitor/index.js?v=a5f77483f",
-    "@openav/show": "../../packages/show/index.js?v=a5f77483f"
+    "@openav/core": "../../packages/core/index.js?v=a416b2240",
+    "@openav/midi": "../../packages/midi/index.js?v=a416b2240",
+    "@openav/keys": "../../packages/keys/index.js?v=a416b2240",
+    "@openav/chord": "../../packages/chord/index.js?v=a416b2240",
+    "@openav/audio": "../../packages/audio/index.js?v=a416b2240",
+    "@openav/pose": "../../packages/pose/index.js?v=a416b2240",
+    "@openav/sound": "../../packages/sound/index.js?v=a416b2240",
+    "@openav/mapping": "../../packages/mapping/index.js?v=a416b2240",
+    "@openav/timeline": "../../packages/timeline/index.js?v=a416b2240",
+    "@openav/stage": "../../packages/stage/index.js?v=a416b2240",
+    "@openav/console": "../../packages/console/index.js?v=a416b2240",
+    "@openav/monitor": "../../packages/monitor/index.js?v=a416b2240",
+    "@openav/show": "../../packages/show/index.js?v=a416b2240"
   }
 }
 </script>
@@ -69,6 +69,7 @@
   <div class="g-body" id="g-body">
     <h1 id="g-title"><span lang="en">Firework festival</span><span lang="zh-Hant">花火大會</span></h1>
     <p class="g-teaches"><span lang="en">Close a finger pinch and a firework launches from that hand (2021).</span><span lang="zh-Hant">2021 年的作品。手指一捏合，煙火就從那隻手的位置升空。</span></p>
+    <p class="g-take"><a class="g-source" href="https://github.com/frank890417/open-audiovisual/tree/main/examples/07-firework-festival" rel="noopener" data-oav-link="github"><span lang="en">Source code of this example ↗</span><span lang="zh-Hant">這個範例的原始碼 ↗</span></a></p>
     <h2><span lang="en">Try these three things</span><span lang="zh-Hant">試試這三件事</span></h2>
         <ol class="g-try" lang="en"><li>Turn on 🖐 hands and close a pinch: a firework launches at that hand, and the pinch distance sets the shell size.</li><li>No camera? Press a piano key: it launches one too.</li><li>Drag Richness or Gravity in the params panel to change the shells.</li></ol>
         <ol class="g-try" lang="zh-Hant"><li>打開 🖐 hands，捏合手指：煙火從那隻手的位置升空，捏合的距離決定煙火大小。</li><li>沒有鏡頭？按一個鋼琴鍵，一樣會放煙火。</li><li>在參數面板拖動 Richness 或 Gravity，改變煙火的樣子。</li></ol>
@@ -77,15 +78,16 @@
     <h2><span lang="en">Read these lines</span><span lang="zh-Hant">讀這幾行</span></h2>
     <ul class="g-read"><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/07-firework-festival/main.js#L76-L78"><code>main.js:76–78</code></a> <span lang="en">A pinch closing is an edge: the launch happens at that hand.</span><span lang="zh-Hant">捏合是一個「邊緣」：煙火就在那隻手的位置發射。</span></li><li><a href="https://github.com/frank890417/open-audiovisual/blob/main/examples/07-firework-festival/main.js#L79-L80"><code>main.js:79–80</code></a> <span lang="en">The piano also launches, so the work needs no camera.</span><span lang="zh-Hant">鋼琴也能放煙火，所以作品不需要鏡頭。</span></li></ul>
     <h2><span lang="en">Next step</span><span lang="zh-Hant">下一步</span></h2>
-    
+    <p class="g-row"><span lang="en">Working in p5.js? <a href="../../p5/" data-oav-event="next_step" data-oav-to="p5">p5.js in one line →</a></span><span lang="zh-Hant">你用 p5.js？<a href="../../zh/p5/" data-oav-event="next_step" data-oav-to="p5">p5.js 一行接上 →</a></span></p>
     <p class="g-row"><span lang="en"><b>In the docs:</b> <a href="../../docs/inputs/#inputs-body-and-hands" data-oav-event="next_step" data-oav-to="docs">Body and hands</a></span><span lang="zh-Hant"><b>文件裡：</b><a href="../../zh/docs/inputs/#inputs-body-and-hands" data-oav-event="next_step" data-oav-to="docs">身體與手</a></span></p>
     <p class="g-next"><span lang="en"><b>Next route:</b> Run a show, <a href="../../examples/14-timeline/" data-oav-event="next_step" data-oav-to="example">14 Timeline →</a></span><span lang="zh-Hant"><b>下一條路線：</b>演出控制，<a href="../../examples/14-timeline/" data-oav-event="next_step" data-oav-to="example">14 時間軸 →</a></span>
-    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span></p>
+    <span lang="en"><a href="../../examples/" data-oav-event="next_step" data-oav-to="examples">All examples</a></span><span lang="zh-Hant"><a href="../../zh/examples/" data-oav-event="next_step" data-oav-to="examples">所有範例</a></span>
+    <span lang="en"><a href="../../docs/" data-oav-event="next_step" data-oav-to="docs">All handbook chapters</a></span><span lang="zh-Hant"><a href="../../zh/docs/" data-oav-event="next_step" data-oav-to="docs">手冊所有章節</a></span></p>
     <p class="g-credit"><span lang="en">Artwork credit: Che-Yu Wu, <cite>210807 Firework 花火大會</cite>, 2021. Artwork © Che-Yu Wu, used here as a demo, all rights reserved. The framework is MIT.</span><span lang="zh-Hant">作品版權：吳哲宇，<cite>210807 Firework 花火大會</cite>，2021。作品 © 吳哲宇，在這裡當作示範，版權所有。框架採 MIT 授權。</span></p>
   </div>
 </aside>
-<script src="../../assets/examples/guide.js?v=a5f77483f"></script>
+<script src="../../assets/examples/guide.js?v=a416b2240"></script>
 <!-- /oav:guide -->
-<script type="module" src="./main.js?v=a5f77483f"></script>
+<script type="module" src="./main.js?v=a416b2240"></script>
 </body>
 </html>

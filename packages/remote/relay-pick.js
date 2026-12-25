@@ -82,10 +82,11 @@ export function relayUrlFor(base, { role, room, id }) {
   return base + (base.includes('?') ? '&' : '?') + `role=${role}&room=${encodeURIComponent(room)}&id=${encodeURIComponent(id)}`;
 }
 
-/** The address a phone opens: the remote page of the same copy of the framework, in this room, on this relay. */
-export function phoneUrl({ base, room, relay = null }) {
+/** The address a phone opens: the remote page of the same copy of the framework, in this room, on this relay (and on this tab). */
+export function phoneUrl({ base, room, relay = null, tab = null }) {
   const u = new URL(base);
   u.searchParams.set('room', room);
   if (relay) u.searchParams.set('relay', relay);
+  if (tab) u.searchParams.set('tab', tab);
   return u.href;
 }

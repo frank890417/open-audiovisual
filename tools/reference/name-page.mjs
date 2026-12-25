@@ -1,6 +1,6 @@
 // One oav-p5 name, one page: /docs/reference/<slug>/ and /zh/docs/reference/<slug>/ (tools/build-reference.mjs writes them;
-// tools/reference/slug.mjs says where). The names of p5/oav-p5.js only, the ones with runnable sketches; the package exports stay
-// on the one reference page, which is the index of every name.
+// tools/reference/slug.mjs says where). The names of p5/oav-p5.js only, the ones with runnable sketches; the exports of
+// a package share a page (tools/reference/package-page.mjs), and /docs/reference/ is the index of every name.
 //
 // The page is the entry the index used to carry in full: summary, description, value / parameters / returns, what it needs first,
 // notes, every example with the same run / copy / edit behaviour (assets/reference/reference.js), related names, the source line.
@@ -9,7 +9,7 @@
 
 import { SITE, SOFTWARE_ID, esc, attr, headBasics, pageNode, breadcrumbNode, homeUrl, topBar, siteFooter, guardEmail } from '../site/chrome.mjs';
 import { CATEGORIES } from './categories.mjs';
-import { entryHtml, loaderAside, refRuntimeOf, showNameOf, hasPage } from './page.mjs';
+import { entryHtml, linksBelow, loaderAside, refRuntimeOf, showNameOf, hasPage } from './page.mjs';
 import { nameSlug } from './slug.mjs';
 import { describe, mdText } from '../site/describe.mjs';
 import { examplesUsing } from '../examples/uses.mjs';
@@ -40,17 +40,7 @@ export function renderNamePage(t, home, { c, r, records, byKey, version, assets 
   const description = nameDescription(r, L);
   const cat = CATEGORIES.find((x) => x.id === r.category);
   const index = SITE + (L === 'zh' ? 'zh/' : '') + 'docs/reference/';
-  // from one level down: a name with a page is ../<slug>/, anything else is its card on the index (../#id)
-  const anchorOwner = new Map();
-  for (const x of records) for (const id of [x.id, ...x.aliasIds]) anchorOwner.set(id, x);
-  const hrefOf = (x, anchor = x.id) => (hasPage(x) ? `../${nameSlug(x.id)}/${anchor === x.id ? '' : '#' + anchor}` : `../#${anchor}`);
-  const lk = {
-    resolveLink: (h) => {
-      if (!h || !h.startsWith('#')) return h;
-      const x = anchorOwner.get(h.slice(1));
-      return x ? (x === r ? h : hrefOf(x, h.slice(1))) : '../' + h;
-    },
-  };
+  const { hrefOf, lk } = linksBelow(records, (x) => x === r);
   // the loader line sits right above the examples, which leave it out ("Every sketch starts with one line")
   const examplesHead = `<div class="ref-sec"><h4>${esc(t.sec.examples)}</h4>`;
   const entry = entryHtml(r, L, t, byKey, { mode: 'page', lk, relHref: (x) => hrefOf(x) }).replace(examplesHead, `${loaderAside(t)}\n${examplesHead}`);

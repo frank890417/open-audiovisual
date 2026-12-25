@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/pattern｜套件參考｜open-audiovisual</title>
+<meta name="description" content="@openav/pattern 的 10 個公開名稱，附參數、範例與原始碼位置：compile()、euclid()、fromGrid()、fromStrudel()、parse()、SHORT、strudelUrl()、toGrid()、toStrudel()…">
+<link rel="canonical" href="https://openaudiovisual.com/zh/docs/reference/openav-pattern/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-pattern/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-pattern/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-pattern/">
+<link rel="describedby" href="../../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/pattern｜套件參考｜open-audiovisual">
+<meta property="og:description" content="@openav/pattern 的 10 個公開名稱，附參數、範例與原始碼位置：compile()、euclid()、fromGrid()、fromStrudel()、parse()、SHORT、strudelUrl()、toGrid()、toStrudel()…">
+<meta property="og:url" content="https://openaudiovisual.com/zh/docs/reference/openav-pattern/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/pattern｜套件參考｜open-audiovisual">
+<meta name="twitter:description" content="@openav/pattern 的 10 個公開名稱，附參數、範例與原始碼位置：compile()、euclid()、fromGrid()、fromStrudel()、parse()、SHORT、strudelUrl()、toGrid()、toStrudel()…">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual：網頁原生的影音表演框架。訊號、映射、參數、世界。MIDI、音訊、和弦、手勢、手機。字標旁有一團橘色的諧波圖。">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../../site.webmanifest">
+<link rel="preload" href="../../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/home/home.css?v=a416b2240">
+<script type="module" src="../../../../assets/search/search.js?v=a416b2240"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-pattern">
+<script defer src="../../../../assets/track.js?v=a416b2240"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/zh/docs/reference/openav-pattern/#article","url":"https://openaudiovisual.com/zh/docs/reference/openav-pattern/","name":"@openav/pattern｜套件參考｜open-audiovisual","description":"@openav/pattern 的 10 個公開名稱，附參數、範例與原始碼位置：compile()、euclid()、fromGrid()、fromStrudel()、parse()、SHORT、strudelUrl()、toGrid()、toStrudel()…","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/pattern","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["鼓機與節奏"],"breadcrumb":{"@id":"https://openaudiovisual.com/zh/docs/reference/openav-pattern/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/zh/docs/reference/openav-pattern/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/zh/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://openaudiovisual.com/zh/docs/"},{"@type":"ListItem","position":3,"name":"API 參考","item":"https://openaudiovisual.com/zh/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/pattern","item":"https://openaudiovisual.com/zh/docs/reference/openav-pattern/"}]}]}</script>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css?v=a416b2240">
+<link rel="stylesheet" href="../../../../assets/reference/reference.css?v=a416b2240">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <a class="brand" href="../../../../zh/" aria-label="open-audiovisual 首頁"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="頁面區塊">
+    <a href="../../../../zh/#play">彈奏</a>
+    <a href="../../../../zh/#how">運作方式</a>
+    <a href="../../../../zh/#works">作品</a>
+    <a href="../../../../zh/controllers/">控制器</a>
+    <a href="../../../../zh/docs/" aria-current="page">文件</a>
+    <a href="../../../../zh/webtoe/">WebToe</a>
+    <a href="../../../../zh/#agents">給 AI 代理</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../../zh/docs/reference/" data-search data-placeholder="搜尋 API 參考、手冊、範例…" data-loading="正在載入索引…" aria-label="搜尋整個網站" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">搜尋</span></a>
+    <div class="langs" role="group" aria-label="語言">
+      <a href="../../../../docs/reference/openav-pattern/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch">EN</a><span aria-hidden="true">|</span><a href="../../../../zh/docs/reference/openav-pattern/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch" aria-current="page">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">分類</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="參考分類">
+      <p class="toc-title">@openav/pattern</p>
+      <p class="toc-ref"><a href="../">所有名稱</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-drums"><a href="#cat-drums"><span class="t">鼓機與節奏</span></a>
+          <ol class="toc-secs">
+            <li><a href="#compile"><code>compile()</code></a></li>
+            <li><a href="#euclid"><code>euclid()</code></a></li>
+            <li><a href="#fromGrid"><code>fromGrid()</code></a></li>
+            <li><a href="#fromStrudel"><code>fromStrudel()</code></a></li>
+            <li><a href="#parse"><code>parse()</code></a></li>
+            <li><a href="#SHORT"><code>SHORT</code></a></li>
+            <li><a href="#strudelUrl"><code>strudelUrl()</code></a></li>
+            <li><a href="#toGrid"><code>toGrid()</code></a></li>
+            <li><a href="#toStrudel"><code>toStrudel()</code></a></li>
+            <li><a href="#WORDS"><code>WORDS</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">套件參考</a></p>
+      <h1>@openav/pattern</h1>
+      <p class="docs-lede">@openav/pattern 的每一個公開名稱（10 個），每次建置都從程式碼讀出來：做什麼、參數、可以複製的範例，以及定義在哪一行。</p>
+      <p class="docs-note"><a href="../../../../zh/docs/packages/#packages-openav-pattern">手冊裡的 @openav/pattern →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-drums" aria-labelledby="cat-drums">
+<h2 id="cat-drums">鼓機與節奏<a class="anchor" href="#cat-drums" aria-label="這一條的連結">#</a></h2>
+<article class="ref" data-name="compile" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="compile"><code>compile()</code><a class="anchor" href="#compile" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>compile(src, { words = WORDS } = {})</code></pre>
+<p class="ref-summary">把一行節奏文字，像 'bd*4, [~ sd]*2, hh*8'，讀成任何一個小節要打哪些鼓。它不會丟出錯誤。</p>
+<div class="ref-body"><p>要把一行節奏變成鼓點，用 <code>compile()</code> 就夠了。<code>compile('bd sd hh').eventsInBar(1)</code> 回答「第 1 小節發生什麼事」，給你一串按 <code>pos</code> 排好的鼓點。小節從 1 開始數，一個小節就是這一行的一個循環：字平分這個小節，所以 <code>bd sd hh</code> 是大鼓在 0、小鼓在 1/3、鈸在 2/3。</p><p><code>eventsInBar(bar, { seed })</code> 給的每個鼓點是 <code>{ word, voice, n, pos, dur, vel, layer, token }</code>。<code>word</code> 是寫的字，<code>voice</code> 是它打的鼓（<code>'kick'</code>），<code>pos</code> 是在小節的哪裡，從 0 到（不含）1。<code>dur</code> 是持續多久，單位是小節，可以超過這個小節（<code>bd/2</code> 長兩個小節）。<code>vel</code> 永遠是 1。<code>layer</code> 是它來自第幾個逗號層。<code>token</code> 是 <code>{ start, end }</code>，這個字在 <code>src</code> 裡的字元範圍，字在響的時候可以拿來點亮它。<code>n</code> 是 <code>bd:2</code> 的取樣編號，沒寫就是 <code>null</code>。<code>n</code> 會保留給你，但不會改變聲音。</p><p>它不會丟出錯誤。讀不懂的一行會回傳 <code>{ ok: false, error }</code>，而且每個小節的 <code>eventsInBar()</code> 都回傳 <code>[]</code>，所以相信鼓點之前先檢查 <code>ok</code>。<code>error.index</code> 和 <code>error.length</code> 標出錯的字元，<code>error.message</code> 和 <code>error.hint</code> 是英文句子，<code>error.code</code> 是 <code>empty</code>、<code>unclosed</code>、<code>unexpected</code>、<code>bad-number</code>、<code>bad-euclid</code>、<code>unknown-word</code>、<code>unsupported</code> 其中之一。<code>unknown-word</code> 錯誤還會帶 <code>suggestion</code>，也就是最接近的字，沒有就是 <code>null</code>。可以寫的字和符號列在下面。</p><div class="term" data-lang="text"><div class="term-bar"><span>text</span></div><pre><code class="language-text">bd sd hh      字平分一個小節
+~  或  -       休止
+[bd sd]        一組佔一格，再平分那一格
+bd*4           加快：在它那一格裡打 4 次（小數也行：bd*1.5）
+bd/2           放慢：每 2 個小節打一次
+&lt;bd sd&gt;        每小節輪一個
+bd, hh*8       逗號把幾層疊在一起
+bd(3,8)        歐幾里得節奏：3 下平均分在 8 格
+bd(3,8,2)      一樣，但晚 2 格開始
+bd!2  bd !     重複這一格（每個複本各佔一格）
+bd@3  bd _ _   這一格拉長成 3 倍
+hh*8?  hh*8?0.3   每一下用機率省略（1/2 或 0.3）
+bd:2           取樣編號，存在 n</code></pre></div><p>修飾符號照寫的順序一個接一個（<code>bd(3,8)*2</code>、<code>hh*8?</code>）。字的大小寫不影響（<code>BD</code> 就是 <code>bd</code>）。<code>?</code> 由 <code>seed</code> 和鼓點的時間決定，所以同一個 seed、同一個小節永遠打出一樣的鼓點，換一個小節或換一個 seed 就不同。不支援，並會用 <code>unsupported</code> 錯誤和提示拒絕的有：<code>.</code>（Strudel 的分組）、<code>|</code>、<code>{ }</code>、<code>%</code>、<code>..</code>、<code>^</code>。其中最重要的是點：像 <code>'x...x...'</code> 這種軌道字串不是一行節奏，休止要寫 <code>~</code>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String</code></td><td>一行節奏，例如 <code>'bd sd hh'</code>。不是字串的東西會被轉成字串（<code>null</code> 和 <code>undefined</code> 變成空的一行，那是錯誤）。 </td></tr><tr><td><code>words</code></td><td><code>Object</code></td><td>哪個字代表哪一種鼓：<code>{ 字: 鼓聲 }</code>。預設是 <a href="#WORDS"><code>WORDS</code></a>。要多加一個字，就把預設展開：<code>{ ...WORDS, boom: 'kick' }</code>。鼓聲要是鼓組會打的，見 <a href="../openav-drums/#GM"><code>GM</code></a>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>WORDS</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ ok, error, src, voices, layers, period, eventsInBar(bar, { seed }) }</code>。<code>ok</code> 是 true 表示這一行讀懂了。<code>error</code> 是 <code>null</code>，或 <code>{ code, index, length, message, hint }</code>。<code>voices</code> 列出這一行用到的鼓，依第一次出現的順序。<code>layers</code> 是逗號分出來的層數。<code>period</code> 是寫出來的節奏要幾個小節才會重複。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>內部的時間用精確的分數，每個小節各自計算。<code>[bd sd sn]*3</code> 的第 1 000 000 小節跟第 1 小節落在一模一樣的九分之幾，問第 500 小節跟問第 2 小節一樣便宜。</li><li>在 p5 草圖裡不用自己呼叫：<a href="../start-drums/"><code>startDrums()</code></a> 收下這一行，會替你編譯。想把鼓點當資料用，例如畫譜、畫圖或寫測試的時候，才自己呼叫 <code>compile()</code>。</li><li>這種寫法來自 TidalCycles 和 Strudel，這個套件是依他們的公開文件獨立實作的。刻意跟 strudel.cc 不同的地方（旋轉 <code>n</code> 格以上會繞回來、<code>*0</code> 和 <code>(9,8)</code> 是錯誤、不認識的字是錯誤），套件的 README 都有寫。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> p = compile(<span class="ts">'bd sd hh'</span>);
+<span class="tk">for</span> (<span class="tk">const</span> e <span class="tk">of</span> p.eventsInBar(1)) console.log(e.word, e.voice, e.pos.toFixed(2));
+<span class="tc">// bd kick 0.00</span>
+<span class="tc">// sd snare 0.33</span>
+<span class="tc">// hh hat 0.67</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出第 1 小節的三個鼓點：字、它打的鼓、在小節的哪裡。打開 console 就看得到。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> p = compile(<span class="ts">'&lt;bd sd&gt;, hh*4'</span>);
+console.log(p.period);                                   <span class="tc">// 2</span>
+<span class="tk">for</span> (<span class="tk">const</span> bar <span class="tk">of</span> [1, 2, 3]) {
+  <span class="tk">const</span> words = p.eventsInBar(bar).filter((e) =&gt; e.layer === 0).map((e) =&gt; e.word);
+  console.log(<span class="ts">'bar'</span>, bar, words.join(<span class="ts">' '</span>));
+}
+<span class="tc">// bar 1 bd</span>
+<span class="tc">// bar 2 sd</span>
+<span class="tc">// bar 3 bd</span>
+
+<span class="tk">const</span> bad = compile(<span class="ts">'bd [sd'</span>);
+console.log(bad.ok, bad.error.code, bad.error.index);   <span class="tc">// false unclosed 3</span>
+console.log(bad.eventsInBar(1));                         <span class="tc">// []</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 每個小節都不一樣的一行：<code>&lt;bd sd&gt;</code> 輪流出現，所以 <code>period</code> 是 2。有錯的一行會回傳 <code>ok: false</code>、錯誤代碼，和錯誤從哪個字元開始。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> p = compile(<span class="ts">'bd(3,8), [~ sd]*2, hh*8'</span>);
+<span class="tk">const</span> g = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+g.fillStyle = <span class="ts">'#111'</span>; g.fillRect(0, 0, 400, 300);
+<span class="tk">const</span> colors = [<span class="ts">'#ff7b54'</span>, <span class="ts">'#ffd166'</span>, <span class="ts">'#6f9bff'</span>];
+<span class="tk">for</span> (<span class="tk">const</span> e <span class="tk">of</span> p.eventsInBar(1)) {
+  g.fillStyle = colors[e.layer];
+  g.fillRect(20 + e.pos * 360, 40 + e.layer * 70, e.dur * 360 - 4, 40);   <span class="tc">// dur is in bars</span>
+}</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 把第 1 小節畫在畫布上，每個逗號層一排：每個鼓點是在它位置上的一塊，長度就是它持續的時間。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#parse"><code>parse()</code></a> <span>把一行節奏讀成一棵節點樹，每個節點都帶著它的字元範圍。它不會去查鼓組有沒有這個字。</span></li><li><a href="#WORDS"><code>WORDS</code></a> <span>一行節奏可以用的鼓的字，以及每個字打哪一種鼓：<code>bd</code> 是 <code>kick</code>，<code>sd</code> 是 <code>snare</code>，<code>hh</code> 是 <code>hat</code>。</span></li><li><a href="#euclid"><code>euclid()</code></a> <span>把一些鼓點盡量平均地分在一些格子上，也就是歐幾里得節奏。<code>euclid(3, 8)</code> 就是 tresillo。</span></li><li><a href="#toGrid"><code>toGrid()</code></a> <span>把一行節奏的某一個小節畫成格子圖，並告訴你格子放不下哪些東西。</span></li><li><a href="../openav-drums/#DrumScheduler"><code>DrumScheduler</code></a> <span>純粹的鼓的邏輯，沒有計時器也沒有聲音：放進一張格子圖或一行節奏，就提前吐出有時間的事件，時鐘由你傳進來。</span></li><li><a href="../start-drums/"><code>startDrums()</code></a> <span>啟動鼓機：頁面上出現一個 16 格的鼓機，播放預設節奏、你自己畫的格子或一行字寫的節奏，並替草圖數小節。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { compile } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L498">packages/pattern/index.js 第 498 行</a></p></article>
+<article class="ref" data-name="euclid" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="euclid"><code>euclid()</code><a class="anchor" href="#euclid" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>euclid(pulses, steps, rotate = 0)</code></pre>
+<p class="ref-summary">把一些鼓點盡量平均地分在一些格子上，也就是歐幾里得節奏。<code>euclid(3, 8)</code> 就是 tresillo。</p>
+<div class="ref-body"><p>一行節奏裡的 <code>bd(3,8)</code> 就是靠它：<a href="#compile"><code>compile()</code></a> 每遇到一個 <code>(k,n)</code> 就會呼叫它。想把這個節奏當資料用，例如畫圖或接到自己的音序器，就單獨呼叫它。<code>euclid(3, 8)</code> 是 <code>x..x..x.</code>，<code>euclid(5, 8)</code> 是 <code>x.xx.xx.</code>。</p><p>它照 Toussaint（2005）說明的 Bjorklund 方法做。<code>rotate</code> 把節奏往後移，方向跟 strudel.cc 一樣：<code>euclid(3, 8, 2)</code> 是 <code>x.x..x..</code>，也就是 <code>euclid(3, 8)</code> 的鼓點往右移兩格。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>pulses</code></td><td><code>Number</code></td><td>有幾下。負數會打空隙：<code>euclid(-3, 8)</code> 是 <code>euclid(3, 8)</code> 沒打的那五格。比格數多的話，每一格都會打。小數會被去掉。 </td></tr><tr><td><code>steps</code></td><td><code>Number</code></td><td>有幾格。小於 1 會得到空陣列。 </td></tr><tr><td><code>rotate</code></td><td><code>Number</code></td><td>讓節奏晚這麼多格開始。負數是提早，<code>steps</code> 以上的數字會繞回來。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Boolean[]</code> 一個長度 <code>steps</code> 的布林陣列，有鼓點的地方是 true。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { euclid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> show = (bits) =&gt; bits.map((b) =&gt; (b ? <span class="ts">'x'</span> : <span class="ts">'.'</span>)).join(<span class="ts">''</span>);
+console.log(show(euclid(3, 8)));      <span class="tc">// x..x..x.</span>
+console.log(show(euclid(5, 8)));      <span class="tc">// x.xx.xx.</span>
+console.log(show(euclid(3, 8, 2)));   <span class="tc">// x.x..x..</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 把三個節奏印成文字：<code>x</code> 是鼓點、<code>.</code> 是休止。第三個是第一個往後移兩格。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { euclid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> g = document.getElementById(<span class="ts">'c'</span>).getContext(<span class="ts">'2d'</span>);
+g.fillStyle = <span class="ts">'#111'</span>; g.fillRect(0, 0, 400, 300);
+g.fillStyle = <span class="ts">'#ffd166'</span>;
+euclid(5, 16).forEach((hit, i) =&gt; {          <span class="tc">// 5 hits on 16 steps</span>
+  g.globalAlpha = hit ? 1 : 0.2;
+  g.fillRect(12 + i * 23, 120, 18, 60);
+});
+console.log(euclid(5, 16).filter(Boolean).length);   <span class="tc">// 5</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 畫十六個方塊，點亮其中五個，分得跟十六格能做到的一樣平均。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#compile"><code>compile()</code></a> <span>把一行節奏文字，像 'bd*4, [~ sd]*2, hh*8'，讀成任何一個小節要打哪些鼓。它不會丟出錯誤。</span></li><li><a href="#toGrid"><code>toGrid()</code></a> <span>把一行節奏的某一個小節畫成格子圖，並告訴你格子放不下哪些東西。</span></li><li><a href="#fromGrid"><code>fromGrid()</code></a> <span>把一張格子圖，像鼓機卡上的那種，轉成一個人會為它寫的那一行節奏。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { euclid } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L69">packages/pattern/index.js 第 69 行</a></p></article>
+<article class="ref" data-name="fromGrid" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="fromGrid"><code>fromGrid()</code><a class="anchor" href="#fromGrid" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>fromGrid(grid, { steps = 16, words = <span class="tk">null</span>, order = <span class="tk">null</span> } = {})</code></pre>
+<p class="ref-summary">把一張格子圖，像鼓機卡上的那種，轉成一個人會為它寫的那一行節奏。</p>
+<div class="ref-body"><p>按下鼓機卡上的一個格子，就是在做這件事：格子圖要變回文字。每條軌道變成一層，用 <code>, </code> 接起來，並選最短又準確的寫法。平穩的鼓點寫成 <code>bd*4</code> 或 <code>hh*8</code>，每組一下寫成 <code>[~ sd]*2</code>，歐幾里得節奏寫成 <code>bd(3,8)</code>，其他的一拍一拍寫，像 <code>bd [~ ~ ~ bd] bd*2 ~</code>。它不會丟出錯誤。</p><p>這一行是精確的：把結果交給 <a href="#compile"><code>compile()</code></a>，每個小節都會落在同樣的格子上。規則寫在套件的 README，測試用一千張隨機的格子圖驗證過。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>grid</code></td><td><code>Object</code></td><td>格子：<code>{ 軌道: 'x...x...' }</code> 或 <code>{ 軌道: [1, 0, 0, 0, …] }</code>。軌道可以用鼓的名字（<code>kick</code>）或字（<code>bd</code>）命名。<code>x</code>、<code>X</code>、<code>1</code>、<code>true</code> 是鼓點，<code>|</code> 和空白會被忽略。名字不是鼓組認得的軌道會被丟掉。 </td></tr><tr><td><code>steps</code></td><td><code>Number</code></td><td>每條軌道有幾格。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>16</code></span></td></tr><tr><td><code>words</code></td><td><code>Object</code></td><td>保留你自己的寫法：<code>{ kick: 'kick' }</code> 會寫成 <code>kick*4</code> 而不是 <code>bd*4</code>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>order</code></td><td><code>String[]</code></td><td>要放在最前面的鼓，照這個順序，例如 <code>['kick', 'snare']</code>。其他的接在後面，照格子圖的鍵的順序。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>String</code> 一行剛好打出這張格子圖的節奏。完全沒有鼓點的格子圖會得到 <code>'~'</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromGrid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(fromGrid({
+  kick: <span class="ts">'x...x...x...x...'</span>,
+  snare: <span class="ts">'....x.......x...'</span>,
+  hat: <span class="ts">'x.x.x.x.x.x.x.x.'</span>,
+}));
+<span class="tc">// bd*4, [~ sd]*2, hh*8</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出經典四四拍格子圖的那一行：每一拍大鼓、第 2 和第 4 拍小鼓、八下鈸。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromGrid, compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> grid = { kick: [1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0], hat: <span class="ts">'x.x.x.x.x.x.x.x.'</span> };
+<span class="tk">const</span> line = fromGrid(grid, { order: [<span class="ts">'kick'</span>] });
+console.log(line);                          <span class="tc">// bd(3,8), hh*8</span>
+console.log(compile(line).ok);              <span class="tc">// true</span>
+console.log(fromGrid(grid, { words: { kick: <span class="ts">'kick'</span> } }));   <span class="tc">// kick(3,8), hh*8</span>
+console.log(fromGrid({}));                  <span class="tc">// ~</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一條軌道也可以是 0 和 1 的陣列。第 0、6、12 格的鼓點被認成歐幾里得節奏。<code>words</code> 保留你自己的寫法，空的格子圖就是一個休止。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#toGrid"><code>toGrid()</code></a> <span>把一行節奏的某一個小節畫成格子圖，並告訴你格子放不下哪些東西。</span></li><li><a href="#compile"><code>compile()</code></a> <span>把一行節奏文字，像 'bd*4, [~ sd]*2, hh*8'，讀成任何一個小節要打哪些鼓。它不會丟出錯誤。</span></li><li><a href="#euclid"><code>euclid()</code></a> <span>把一些鼓點盡量平均地分在一些格子上，也就是歐幾里得節奏。<code>euclid(3, 8)</code> 就是 tresillo。</span></li><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>把一行節奏轉成 Strudel 程式碼：OAV 的鼓的字換成 Strudel 的字，有給的話還會加上速度那行和註解。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { fromGrid } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L628">packages/pattern/index.js 第 628 行</a></p></article>
+<article class="ref" data-name="fromStrudel" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="fromStrudel"><code>fromStrudel()</code><a class="anchor" href="#fromStrudel" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>fromStrudel(code)</code></pre>
+<p class="ref-summary">把從 strudel.cc 複製來的程式碼，像 <code>s("bd*4").fast(2)</code>，讀成 OAV 會打的那一行節奏，並附上找到的速度。</p>
+<div class="ref-body"><p>它讓人可以貼上自己在 Strudel 做的東西。它讀 <code>s("…")</code> 和 <code>sound("…")</code>，引號可以是 <code>"</code>、<code>'</code> 或反引號。好幾個（前面也可以有 <code>$:</code> 或 <code>name:</code> 這種標籤）會變成好幾層。<code>.fast(n)</code> 或 <code>.slow(n)</code> 會折進那一行，變成 <code>[…]*n</code> 或 <code>[…]/n</code>。<code>setcpm(x)</code> 的 <code>bpm</code> 是 x 乘 4，<code>setcps(x)</code> 是 x 乘 240。<code>.bank(…)</code> 進 <code>ignored</code>，因為 OAV 打的是自己的鼓組。其他的呼叫或敘述都進 <code>unsupported</code>，剩下的照樣會打。它不會丟出錯誤。</p><p>它只是把文字重新整理，不會檢查字。<code>fromStrudel('s("bd kik")')</code> 會回 <code>ok: true</code> 和 <code>src: 'bd kik'</code>，所以要把 <code>src</code> 交給 <a href="#compile"><code>compile()</code></a>，看它的 <code>ok</code>。<a href="../start-drums/"><code>startDrums()</code></a> 可以直接收 Strudel 程式碼，這些事都替你做了。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>code</code></td><td><code>String</code></td><td>從 strudel.cc 編輯器複製來的 Strudel 程式碼。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ strudel, ok, src, bpm, ignored, unsupported }</code>。文字裡沒有 <code>s(…)</code> 或 <code>sound(…)</code> 的話，<code>strudel</code> 是 false。<code>src</code> 裡有一行節奏的話，<code>ok</code> 是 true。<code>bpm</code> 是 <code>setcpm()</code> 或 <code>setcps()</code> 給的速度，沒有就是 <code>null</code>。<code>ignored</code> 列出刻意略過的（<code>.bank(…)</code>），<code>unsupported</code> 列出 OAV 不做的（<code>.jux(rev)</code>、<code>.gain(…)</code>）。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromStrudel, compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> r = fromStrudel(<span class="ts">'setcpm(110/4)\ns("bd*4, [~ sd]*2").bank("RolandTR909").fast(2).jux(rev)'</span>);
+console.log(r.src);            <span class="tc">// [bd*4, [~ sd]*2]*2</span>
+console.log(r.bpm);            <span class="tc">// 110</span>
+console.log(r.ignored);        <span class="tc">// ['.bank("RolandTR909")']</span>
+console.log(r.unsupported);    <span class="tc">// ['.jux(rev)']</span>
+console.log(compile(r.src).ok); <span class="tc">// true</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 讀一段常見的 Strudel 程式：<code>.fast(2)</code> 折進那一行，找到速度，<code>.bank()</code> 被略過，<code>.jux()</code> 被回報為不支援。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { fromStrudel } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(fromStrudel(<span class="ts">'note("c e g")'</span>).strudel);   <span class="tc">// false, no s("…") in it</span>
+console.log(fromStrudel(<span class="ts">'s("bd kik")'</span>).ok);          <span class="tc">// true: the words are not checked</span>
+console.log(fromStrudel(<span class="ts">'setcps(0.5)\ns("bd")'</span>).bpm); <span class="tc">// 120</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 邊界情況：沒有 <code>s(…)</code> 的文字對 OAV 來說不是 Strudel，拼錯的字還是會通過，<code>setcps(0.5)</code> 是 120 bpm。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>把一行節奏轉成 Strudel 程式碼：OAV 的鼓的字換成 Strudel 的字，有給的話還會加上速度那行和註解。</span></li><li><a href="#strudelUrl"><code>strudelUrl()</code></a> <span>做出一個 strudel.cc 的連結，打開後 Strudel 編輯器裡就是這一行節奏。</span></li><li><a href="#compile"><code>compile()</code></a> <span>把一行節奏文字，像 'bd*4, [~ sd]*2, hh*8'，讀成任何一個小節要打哪些鼓。它不會丟出錯誤。</span></li><li><a href="../start-drums/"><code>startDrums()</code></a> <span>啟動鼓機：頁面上出現一個 16 格的鼓機，播放預設節奏、你自己畫的格子或一行字寫的節奏，並替草圖數小節。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { fromStrudel } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L727">packages/pattern/index.js 第 727 行</a></p></article>
+<article class="ref" data-name="parse" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="parse"><code>parse()</code><a class="anchor" href="#parse" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>parse(src)</code></pre>
+<p class="ref-summary">把一行節奏讀成一棵節點樹，每個節點都帶著它的字元範圍。它不會去查鼓組有沒有這個字。</p>
+<div class="ref-body"><p><code>parse()</code> 是 <a href="#compile"><code>compile()</code></a> 的前半段：只檢查文法、建出樹，到此為止。想看一行的結構，例如幫字上色或找錯誤的時候用它。要鼓點的話，呼叫 <code>compile()</code>。</p><p>樹根永遠是 <code>layer</code>，它的 <code>layers</code> 是最上層用逗號分開的幾部分，每一部分是一個 <code>seq</code>。節點的種類有 <code>step</code> <code>{ word, n }</code>、<code>rest</code>、<code>seq</code> <code>{ steps: [{ node, weight }] }</code>、<code>layer</code> <code>{ layers }</code>、<code>alt</code> <code>{ steps }</code>（每小節一個）、<code>fast</code> 和 <code>slow</code> <code>{ factor, node }</code>、<code>euclid</code> <code>{ pulses, slots, rotate, node }</code>、<code>maybe</code> <code>{ chance, id, node }</code>。每個節點都有 <code>start</code> 和 <code>end</code>，也就是它在 <code>src</code> 裡的字元範圍。權重和倍數是分數 <code>[分子, 分母]</code>，所以 <code>bd*1.5</code> 的倍數是 <code>[3, 2]</code>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String</code></td><td>一行節奏，例如 <code>'bd [sd sd]'</code>。 </td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ ok: true, tree, error: null }</code>，或 <code>{ ok: false, tree: null, error }</code>，<code>error</code> 跟 <a href="#compile"><code>compile()</code></a> 的一樣，是 <code>{ code, index, length, message, hint }</code>。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>因為 <code>parse()</code> 不看鼓組，<code>parse('kik')</code> 會成功，<code>compile('kik')</code> 卻會失敗，錯誤是 <code>unknown-word</code>。其他的錯（括號沒關、<code>*0</code>、<code>(9,8)</code>）兩個都會失敗。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { parse } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> r = parse(<span class="ts">'bd [sd hh]*2'</span>);
+console.log(r.ok);                                          <span class="tc">// true</span>
+console.log(r.tree.layers[0].steps.map((s) =&gt; s.node.type)); <span class="tc">// ['step', 'fast']</span>
+console.log(parse(<span class="ts">'bd [sd'</span>).error.code);                    <span class="tc">// unclosed</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出第一層每一格的種類（一個普通的字，接著一組被加快的），以及括號沒關的那一行的錯誤代碼。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { parse } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tc">// light every word of the line: each step node knows its characters</span>
+<span class="tk">const</span> src = <span class="ts">'bd*4, [~ sd]*2, hh*8'</span>;
+<span class="tk">const</span> words = [];
+<span class="tk">const</span> walk = (node) =&gt; {
+  <span class="tk">if</span> (node.type === <span class="ts">'step'</span>) words.push(src.slice(node.start, node.end) + <span class="ts">'@'</span> + node.start);
+  <span class="tk">for</span> (<span class="tk">const</span> s <span class="tk">of</span> node.steps || []) walk(s.node);
+  <span class="tk">for</span> (<span class="tk">const</span> l <span class="tk">of</span> node.layers || []) walk(l);
+  <span class="tk">if</span> (node.node) walk(node.node);
+};
+walk(parse(src).tree);
+console.log(words.join(<span class="ts">' '</span>));   <span class="tc">// bd@0 sd@9 hh@16</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 走過整棵樹，印出每個字和它開始的字元位置，在編輯器裡幫字上色就需要這份資料。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#compile"><code>compile()</code></a> <span>把一行節奏文字，像 'bd*4, [~ sd]*2, hh*8'，讀成任何一個小節要打哪些鼓。它不會丟出錯誤。</span></li><li><a href="#toGrid"><code>toGrid()</code></a> <span>把一行節奏的某一個小節畫成格子圖，並告訴你格子放不下哪些東西。</span></li><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>把一行節奏轉成 Strudel 程式碼：OAV 的鼓的字換成 Strudel 的字，有給的話還會加上速度那行和註解。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { parse } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L123">packages/pattern/index.js 第 123 行</a></p></article>
+<article class="ref" data-name="SHORT" data-kind="constant" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="SHORT"><code>SHORT</code><a class="anchor" href="#SHORT" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>SHORT = object, 13 keys</code></pre>
+<p class="ref-summary">Tidal 和 Strudel 為每種鼓寫的短字：<code>kick</code> 是 <code>bd</code>，<code>snare</code> 是 <code>sd</code>。跟 <code>WORDS</code> 方向相反。</p>
+<div class="ref-body"><p><a href="#fromGrid"><code>fromGrid()</code></a> 沒給你自己的寫法時，就是用這些字寫。<a href="#toStrudel"><code>toStrudel()</code></a> 也用它們（<code>pedalhat</code> 用 <code>hh</code>）來說 Strudel 的話。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p>一個凍結的物件，有 13 組 <code>{ 鼓聲: 字 }</code>，鼓組每種鼓一組。<code>pedalhat</code> 沒有短字，所以對到 OAV 自己的 <code>'pedalhat'</code>。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { SHORT } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(SHORT.kick, SHORT.snare, SHORT.hat, SHORT.hightom);   <span class="tc">// bd sd hh ht</span>
+console.log(SHORT.pedalhat);                                       <span class="tc">// pedalhat</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出幾種鼓的短字，以及唯一沒有短字的那一種。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#WORDS"><code>WORDS</code></a> <span>一行節奏可以用的鼓的字，以及每個字打哪一種鼓：<code>bd</code> 是 <code>kick</code>，<code>sd</code> 是 <code>snare</code>，<code>hh</code> 是 <code>hat</code>。</span></li><li><a href="#fromGrid"><code>fromGrid()</code></a> <span>把一張格子圖，像鼓機卡上的那種，轉成一個人會為它寫的那一行節奏。</span></li><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>把一行節奏轉成 Strudel 程式碼：OAV 的鼓的字換成 Strudel 的字，有給的話還會加上速度那行和註解。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { SHORT } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L548">packages/pattern/index.js 第 548 行</a></p></article>
+<article class="ref" data-name="strudelUrl" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="strudelUrl"><code>strudelUrl()</code><a class="anchor" href="#strudelUrl" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>strudelUrl(src, opts = {})</code></pre>
+<p class="ref-summary">做出一個 strudel.cc 的連結，打開後 Strudel 編輯器裡就是這一行節奏。</p>
+<div class="ref-body"><p>格式就是 strudel.cc 自己的網址列顯示的那種，鼓機卡上的 <strong>在 Strudel 打開</strong> 連結用的就是它。要在<strong>新分頁</strong>打開：已經開著的 strudel.cc 分頁不會重讀改變過的 <code>#</code>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String</code></td><td>一行節奏。 </td></tr><tr><td><code>opts</code></td><td><code>Object</code></td><td><a href="#toStrudel"><code>toStrudel()</code></a> 的選項：<code>{ bpm, comment, words }</code>。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>{}</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>String</code> 一個網址：<code>'https://strudel.cc/#'</code> 加上 <a href="#toStrudel"><code>toStrudel()</code></a> 的程式碼，轉成 UTF-8 的 base64，再做網址編碼。</p></div><div class="ref-sec"><h4>注意</h4><ul><li>OAV 只是做出連結，沒有任何 Strudel 的程式碼在 OAV 裡執行，也沒有隨 OAV 一起發佈。</li></ul></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { strudelUrl } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> url = strudelUrl(<span class="ts">'bd*4, [~ sd]*2, hh*8'</span>, { bpm: 110 });
+console.log(url.startsWith(<span class="ts">'https://strudel.cc/#'</span>));            <span class="tc">// true</span>
+<span class="tk">const</span> code = atob(decodeURIComponent(url.split(<span class="ts">'#'</span>)[1]));
+console.log(code);                                              <span class="tc">// setcpm(110/4)</span>
+                                                                <span class="tc">// s("bd*4, [~ sd]*2, hh*8")</span>
+
+<span class="tk">const</span> a = document.getElementById(<span class="ts">'app'</span>).appendChild(document.createElement(<span class="ts">'a'</span>));
+a.href = url; a.target = <span class="ts">'_blank'</span>; a.textContent = <span class="ts">'Open in Strudel'</span>;</code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 做出連結，再解碼一次讓你看到裡面的程式碼，並放在頁面上，做成會在新分頁打開的連結。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="callout callout-warning"><p class="callout-title">待確認</p><p>這個版本沒有實際在 strudel.cc 打開過：連結格式是 2026-10-15 從 strudel.cc 的網址列讀出來的（見 README），strudel.cc 改版的話可能會失效。</p></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#toStrudel"><code>toStrudel()</code></a> <span>把一行節奏轉成 Strudel 程式碼：OAV 的鼓的字換成 Strudel 的字，有給的話還會加上速度那行和註解。</span></li><li><a href="#fromStrudel"><code>fromStrudel()</code></a> <span>把從 strudel.cc 複製來的程式碼，像 <code>s("bd*4").fast(2)</code>，讀成 OAV 會打的那一行節奏，並附上找到的速度。</span></li><li><a href="../openav-drums/#mountDrums"><code>mountDrums()</code></a> <span>在頁面上放一台鼓機：步進格子、播放控制，和一行可以直接打字修改的節奏。它把每一下鼓發布成 <code>drum/*</code> 訊號。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { strudelUrl } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L872">packages/pattern/index.js 第 872 行</a></p></article>
+<article class="ref" data-name="toGrid" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="toGrid"><code>toGrid()</code><a class="anchor" href="#toGrid" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>toGrid(p, { bar = 1, steps = 16, seed = 0, bars = 16, words = WORDS } = {})</code></pre>
+<p class="ref-summary">把一行節奏的某一個小節畫成格子圖，並告訴你格子放不下哪些東西。</p>
+<div class="ref-body"><p>它是 <a href="#fromGrid"><code>fromGrid()</code></a> 的反方向，鼓機卡就是用它畫出一行節奏的格子。每個鼓點會放到離它最近的那一格。<code>lost</code> 的欄位告訴你這樣損失了什麼：<code>offGrid</code> 是落在格子之間（三連音）而被移到最近一格的鼓點數量。<code>stacked</code> 是同一種鼓在同一格有兩下。<code>varies</code> 為 true 表示其他小節不一樣（<code>&lt; &gt;</code>、<code>/2</code>）。<code>random</code> 為 true 表示這一行有 <code>?</code>。<code>samples</code> 為 true 表示有像 <code>bd:2</code> 的取樣編號。只有這些都沒發生，<code>exact</code> 才是 true。</p><p>編譯失敗的一行不會丟出錯誤，你會得到 <code>ok: false</code>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>p</code></td><td><code>String | Object</code></td><td>一行節奏，或 <a href="#compile"><code>compile()</code></a> 的結果。 </td></tr><tr><td><code>bar</code></td><td><code>Number</code></td><td>要看哪個小節，從 1 開始數。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>1</code></span></td></tr><tr><td><code>steps</code></td><td><code>Number</code></td><td>格子有幾格。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>16</code></span></td></tr><tr><td><code>seed</code></td><td><code>Number</code></td><td>決定每一個 <code>?</code>，跟 <code>eventsInBar()</code> 裡的用法一樣。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>0</code></span></td></tr><tr><td><code>bars</code></td><td><code>Number</code></td><td>要看幾個小節，用來判斷其他小節有沒有不同（<code>lost.varies</code>）。最多看到這一行的 <code>period</code>，而且不會超過 64。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>16</code></span></td></tr><tr><td><code>words</code></td><td><code>Object</code></td><td>哪個字代表哪一種鼓，跟 <a href="#compile"><code>compile()</code></a> 一樣。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>WORDS</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>Object</code> <code>{ ok, grid, words, voices, exact, lost }</code>。<code>grid</code> 是 <code>{ 鼓聲: [0 或 1，共 steps 個] }</code>。<code>words</code> 是這一行為每種鼓用的字。<code>voices</code> 列出鼓。<code>exact</code> 是 true 表示格子完整放得下這個小節。<code>lost</code> 數出放不下的東西：<code>{ offGrid, stacked, varies, random, samples }</code>。這一行讀不懂的話，<code>ok</code> 是 false，其他都是空的。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toGrid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+<span class="tk">const</span> g = toGrid(<span class="ts">'bd*4, [~ sd]*2, hh*8'</span>);
+console.log(g.exact);                        <span class="tc">// true</span>
+console.log(g.grid.snare.join(<span class="ts">''</span>));          <span class="tc">// 0000100000001000</span>
+console.log(g.words);                        <span class="tc">// { kick: 'bd', snare: 'sd', hat: 'hh' }</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 一行放得進十六格：<code>exact</code> 是 true，每種鼓有它那一排 0 和 1。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toGrid } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(toGrid(<span class="ts">'bd [sd sd sd]'</span>).lost.offGrid);      <span class="tc">// 2, the triplet sits between steps</span>
+console.log(toGrid(<span class="ts">'&lt;bd sd&gt;'</span>, { bar: 2 }).lost.varies); <span class="tc">// true</span>
+console.log(toGrid(<span class="ts">'hh*8?'</span>).lost.random);               <span class="tc">// true</span>
+console.log(toGrid(<span class="ts">'bd:2'</span>).exact);                      <span class="tc">// false, the sample number is lost</span>
+console.log(toGrid(<span class="ts">'bd . sd'</span>).ok);                      <span class="tc">// false, not a line of rhythm</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 五行節奏，以及各自放進格子要付出的代價：三連音會移位，輪流的小節和機率顯示不出來，編譯失敗的一行根本沒有格子。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#fromGrid"><code>fromGrid()</code></a> <span>把一張格子圖，像鼓機卡上的那種，轉成一個人會為它寫的那一行節奏。</span></li><li><a href="#compile"><code>compile()</code></a> <span>把一行節奏文字，像 'bd*4, [~ sd]*2, hh*8'，讀成任何一個小節要打哪些鼓。它不會丟出錯誤。</span></li><li><a href="../openav-drums/#DrumScheduler"><code>DrumScheduler</code></a> <span>純粹的鼓的邏輯，沒有計時器也沒有聲音：放進一張格子圖或一行節奏，就提前吐出有時間的事件，時鐘由你傳進來。</span></li><li><a href="../openav-drums/#mountDrums"><code>mountDrums()</code></a> <span>在頁面上放一台鼓機：步進格子、播放控制，和一行可以直接打字修改的節奏。它把每一下鼓發布成 <code>drum/*</code> 訊號。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { toGrid } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L656">packages/pattern/index.js 第 656 行</a></p></article>
+<article class="ref" data-name="toStrudel" data-kind="function" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="toStrudel"><code>toStrudel()</code><a class="anchor" href="#toStrudel" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="function" title="呼叫它。">函式</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>toStrudel(src, { bpm = <span class="tk">null</span>, comment = <span class="ts">''</span>, words = WORDS } = {})</code></pre>
+<p class="ref-summary">把一行節奏轉成 Strudel 程式碼：OAV 的鼓的字換成 Strudel 的字，有給的話還會加上速度那行和註解。</p>
+<div class="ref-body"><p>字會換成 Strudel 的鼓的名字：<code>kick</code> 變 <code>bd</code>，<code>pedalhat</code> 變 <code>hh</code>。歐幾里得的旋轉在 <code>n</code> 格以上的，像 <code>bd(3,8,10)</code>，會寫成 OAV 實際打的旋轉（<code>bd(3,8,2)</code>），因為 strudel.cc 會把它當作沒旋轉。讀不懂的一行會原樣放過去，所以結果在 Strudel 裡可能打不出來，先用 <a href="#compile"><code>compile()</code></a> 檢查。它不會丟出錯誤。</p><p>要在 Strudel 編輯器裡打開結果，用 <a href="#strudelUrl"><code>strudelUrl()</code></a>。</p></div>
+<div class="ref-sec"><h4>參數</h4><div class="table-wrap"><table><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>String</code></td><td>一行節奏。 </td></tr><tr><td><code>bpm</code></td><td><code>Number</code></td><td>速度。大於 0 的話會寫一行 <code>setcpm(bpm/4)</code>，因為 OAV 的一個小節就是 Strudel 的一個四拍的循環。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>null</code></span></td></tr><tr><td><code>comment</code></td><td><code>String</code></td><td>要放在最前面的一行 <code>//</code> 註解。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>''</code></span></td></tr><tr><td><code>words</code></td><td><code>Object</code></td><td>哪個字代表哪一種鼓，跟 <a href="#compile"><code>compile()</code></a> 一樣。 <span class="ref-tag">可省略</span> <span class="ref-tag">預設 <code>WORDS</code></span></td></tr></tbody></table></div></div><div class="ref-sec"><h4>回傳</h4><p><code>String</code> Strudel 程式碼，一到三行，最後一行是 <code>s("…")</code>。</p></div><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toStrudel } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(toStrudel(<span class="ts">'kick*4, pedalhat*8'</span>, { bpm: 110, comment: <span class="ts">'from OAV'</span> }));
+<span class="tc">// // from OAV</span>
+<span class="tc">// setcpm(110/4)</span>
+<span class="tc">// s("bd*4, hh*8")</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 印出三行 Strudel 程式碼：註解、速度，和用 Strudel 的鼓名寫的節奏。</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { toStrudel } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(toStrudel(<span class="ts">'bd(3,8,10)'</span>));   <span class="tc">// s("bd(3,8,2)")</span>
+console.log(toStrudel(<span class="ts">'bd . sd'</span>));      <span class="tc">// s("bd . sd"), a line that does not read passes through</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 超過格數的旋轉，會寫成 OAV 實際打的樣子，有錯的一行則不會被動到。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#strudelUrl"><code>strudelUrl()</code></a> <span>做出一個 strudel.cc 的連結，打開後 Strudel 編輯器裡就是這一行節奏。</span></li><li><a href="#fromStrudel"><code>fromStrudel()</code></a> <span>把從 strudel.cc 複製來的程式碼，像 <code>s("bd*4").fast(2)</code>，讀成 OAV 會打的那一行節奏，並附上找到的速度。</span></li><li><a href="#compile"><code>compile()</code></a> <span>把一行節奏文字，像 'bd*4, [~ sd]*2, hh*8'，讀成任何一個小節要打哪些鼓。它不會丟出錯誤。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { toStrudel } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L832">packages/pattern/index.js 第 832 行</a></p></article>
+<article class="ref" data-name="WORDS" data-kind="constant" data-pkg="@openav/pattern" data-cat="drums"><header class="ref-head"><h3 id="WORDS"><code>WORDS</code><a class="anchor" href="#WORDS" aria-label="這一條的連結">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="套件匯出的一個值。">常數</span><span class="badge badge-pkg">@openav/pattern</span></span></header><pre class="ref-sig"><code>WORDS = object, 26 keys</code></pre>
+<p class="ref-summary">一行節奏可以用的鼓的字，以及每個字打哪一種鼓：<code>bd</code> 是 <code>kick</code>，<code>sd</code> 是 <code>snare</code>，<code>hh</code> 是 <code>hat</code>。</p>
+<div class="ref-body"><p>短的字是 TidalCycles 和 Strudel 用的：<code>bd</code> 大鼓、<code>sd</code> 和 <code>sn</code> 小鼓、<code>hh</code> 鈸、<code>oh</code> 開鈸、<code>cp</code> 拍手、<code>rim</code> 和 <code>rs</code> 鼓邊、<code>lt</code> 落地鼓、<code>mt</code> 中鼓、<code>ht</code> 高音中鼓、<code>cr</code> 碎音鈸、<code>rd</code> 疊音鈸、<code>cb</code> 牛鈴。每種鼓自己的名字也能用：<code>kick</code>、<code>snare</code>、<code>hat</code>、<code>openhat</code>、<code>pedalhat</code>、<code>clap</code>、<code>lowtom</code>、<code>tom</code>、<code>hightom</code>、<code>crash</code>、<code>ride</code>、<code>cowbell</code>。值就是 <a href="../openav-drums/#GM"><code>GM</code></a> 裡的鼓的名字。</p><p>它是 <a href="#compile"><code>compile()</code></a>、<a href="#toGrid"><code>toGrid()</code></a>、<a href="#toStrudel"><code>toStrudel()</code></a> 的 <code>words</code> 選項的預設值。要讓一行節奏認得新的字，就傳一份加了你的字的複本。</p></div>
+<dl class="ref-value"><div><dt>型別</dt><dd><code>Object</code></dd></div></dl><p>一個凍結的物件，有 26 組 <code>{ 字: 鼓聲 }</code>。鍵是小寫，<a href="#compile"><code>compile()</code></a> 不管你寫的大小寫。</p><div class="ref-sec"><h4>範例</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="複製">複製</button></span></div><pre><code class="language-js"><span class="tk">import</span> { WORDS, compile } <span class="tk">from</span> <span class="ts">'@openav/pattern'</span>;
+
+console.log(WORDS.bd, WORDS.sn, WORDS.rs, WORDS.mt);   <span class="tc">// kick snare rim tom</span>
+console.log(Object.keys(WORDS).length);                 <span class="tc">// 26</span>
+
+<span class="tk">const</span> mine = compile(<span class="ts">'boom tss boom tss'</span>, { words: { ...WORDS, boom: <span class="ts">'kick'</span>, tss: <span class="ts">'hat'</span> } });
+console.log(mine.ok, mine.voices.join(<span class="ts">' '</span>));            <span class="tc">// true kick hat</span></code></pre></div>
+<figcaption><span class="ref-tag" title="這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。">module</span> 查幾個字、數有幾個，再把 <code>WORDS</code> 展開到新物件裡，讓一行節奏認得兩個你自己的字。</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><div class="ref-sec ref-rel"><h4>相關</h4><ul><li><a href="#SHORT"><code>SHORT</code></a> <span>Tidal 和 Strudel 為每種鼓寫的短字：<code>kick</code> 是 <code>bd</code>，<code>snare</code> 是 <code>sd</code>。跟 <code>WORDS</code> 方向相反。</span></li><li><a href="#compile"><code>compile()</code></a> <span>把一行節奏文字，像 'bd*4, [~ sd]*2, hh*8'，讀成任何一個小節要打哪些鼓。它不會丟出錯誤。</span></li><li><a href="../openav-drums/#GM"><code>GM</code></a> <span>鼓組裡每種鼓對應的 General MIDI 鼓音符：<code>GM.kick</code> 是 36，<code>GM.snare</code> 是 38。</span></li><li><a href="../openav-drums/#voiceForNote"><code>voiceForNote()</code></a> <span>告訴你一個 General MIDI 鼓音符會打鼓組裡的哪一種鼓，不打的音符回傳 <code>null</code>。</span></li></ul></div><p class="ref-source"><code class="ref-import">import { WORDS } from '@openav/pattern';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/pattern/index.js#L31">packages/pattern/index.js 第 31 行</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">其他套件</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-hw/"><code>@openav/hw</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">下一步</p>
+      <h2 id="next-step-title">用到 @openav/pattern 的範例</h2>
+      
+      <p class="next-made"><a class="more" href="../../../../zh/made-with/" data-oav-event="next_step" data-oav-to="made_with">用它做的 →</a> <span>跑在 open-audiovisual 上的作品、工具與課程，還有怎麼把你的加進來。</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ 回到頂端</a> · <a href="../">所有名稱</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT 授權。<a href="https://cheyuwu.com/zh/">吳哲宇 Che-Yu Wu</a> 製作。</p>
+      <p class="note">範例 05 到 07 收錄吳哲宇的作品，著作權屬藝術家，保留一切權利。</p>
+    </div>
+    <nav aria-label="頁面">
+      <a href="../../../../zh/">首頁</a>
+      <a href="../../../../zh/examples/">範例</a>
+      <a href="../../../../zh/controllers/">控制器</a>
+      <a href="../../../../zh/docs/">文件</a>
+      <a href="../../../../zh/p5/">p5.js 一行接上</a>
+      <a href="../../../../zh/webtoe/">WebToe</a>
+      <a href="../../../../zh/made-with/">用它做的</a>
+      <a href="../../../../zh/changelog/">更新紀錄</a>
+    </nav>
+    <nav aria-label="給機器讀的">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../../llms.txt">llms.txt</a>
+      <a href="../../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"複製","copied":"已複製","linkCopied":"已複製連結","tocButton":"分類","tocClose":"關閉分類"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ 執行","stop":"■ 停止","copy":"複製","copied":"已複製","copyTitle":"複製範例，最上面會加上載入 oav-p5 的那一行","open":"OpenProcessing ↗","frameTitle":"活範例","notRun":"這一頁不執行（這是模組）：在你自己的頁面跑，或看範例頁。","needsMic":"會要求麥克風","reset":"↺ 還原","auto":"捲到範例就自動執行","editHint":"可以直接改程式碼，改完範例會自己重跑","micOn":"🎤 點一下開麥克風"},"searchNone":"沒有符合「{q}」的條目。換短一點的字，或從左邊的分類找。","searchCount":"{total} 條裡的 {n} 條","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../../p5/oav-p5.js","lang":"zh"}</script>
+<script type="module" src="../../../../assets/docs/docs.js?v=a416b2240"></script>
+<script type="module" src="../../../../assets/reference/reference.js?v=a416b2240"></script>
+<!--/email_off-->
+</body>
+</html>

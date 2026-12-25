@@ -14,18 +14,19 @@
 //      the timeline and other controllers, and meters show the work breathing
 // Wire it into a show with `createShow({ modules: { remote: true } })`.
 
-import { RelayClient, bindSignals } from '../relay/index.js?v=a5f77483f';
-import { autoSurface, feedbackFor, normalizeLayout, routesFromLayout } from '../surface/index.js?v=a5f77483f';
-import { linkControllers } from '../midi/link.js?v=a5f77483f';
-import { relayUrlFor, phoneUrl, PUBLIC_RELAY } from './relay-pick.js?v=a5f77483f';
-import { qrSvg } from './qr.js?v=a5f77483f';
-import { STACK_QUERY } from '../show/layout.js?v=a5f77483f';
+import { RelayClient, bindSignals } from '../relay/index.js?v=a416b2240';
+import { autoSurface, feedbackFor, normalizeLayout, routesFromLayout } from '../surface/index.js?v=a416b2240';
+import { linkControllers } from '../midi/link.js?v=a416b2240';
+import { relayUrlFor, PUBLIC_RELAY } from './relay-pick.js?v=a416b2240';
+import { joinUrl } from './join.js?v=a416b2240';
+import { qrSvg } from './qr.js?v=a416b2240';
+import { STACK_QUERY } from '../show/layout.js?v=a416b2240';
 
 /**
  * @param {object} o
- * @param {import('../core/src/signals.js?v=a5f77483f').Signals} o.signals
- * @param {import('../core/src/params.js?v=a5f77483f').Params} o.params
- * @param {import('../mapping/index.js?v=a5f77483f').Mapper} o.mapper
+ * @param {import('../core/src/signals.js?v=a416b2240').Signals} o.signals
+ * @param {import('../core/src/params.js?v=a416b2240').Params} o.params
+ * @param {import('../mapping/index.js?v=a416b2240').Mapper} o.mapper
  * @param {{name?:string, params?:object[], surface?:object}} [o.world]
  * @param {string} [o.room='default']
  * @param {object} [o.auto]     autoSurface options (pairs, meters, style, perPage…)
@@ -34,7 +35,7 @@ import { STACK_QUERY } from '../show/layout.js?v=a5f77483f';
  * @param {string} [o.url]      relay to use instead of this page's own /relay: 'wss://host/relay' (role, room and id are appended). createShow
  *        fills it from pickRelay(): the public relay on a static host, ?relay=… when given, null on `node serve.js`
  * @param {'local'|'public'|'custom'} [o.mode]  what pickRelay() decided; the join card words its status by it
- * @param {import('../midi/manager.js?v=a5f77483f').MidiControllers} [o.controllers]  on-screen MIDI controllers: the phone's
+ * @param {import('../midi/manager.js?v=a416b2240').MidiControllers} [o.controllers]  on-screen MIDI controllers: the phone's
  *        MIDI tab shows the same device (config "midi"), mirrors this machine's hardware (feedback), and its
  *        plays are mirrored on this screen
  */
@@ -98,17 +99,9 @@ export function mountJoinCard(parent, host) {
     '<div class="s" style="color:#8691a8"></div>';
   parent.appendChild(el);
   const $ = (c) => el.querySelector('.' + c);
-  const dir = new URL('../remote/', import.meta.url);
   const shared = host.relayMode === 'public' || host.relayMode === 'custom';
   const paint = async () => {
-    let u = new URL(dir.pathname.replace(/\/+$/, '/'), location.origin);
-    try {
-      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-        const info = await (await fetch('/__info')).json();
-        if (info.lan?.[0]) u = new URL(`${location.protocol}//${info.lan[0]}:${info.port}${u.pathname}`);
-      }
-    } catch {}
-    const href = phoneUrl({ base: u.href, room: host.room, relay: shared ? host.relayUrl : null });
+    const href = await joinUrl({ room: host.room, relay: shared ? host.relayUrl : null });
     $('u').textContent = href;
     try { $('q').innerHTML = qrSvg(href, { ecc: 'M', margin: 2, scale: 3 }); } catch { $('q').style.display = 'none'; }   // too long for the encoder: the URL is still there
   };

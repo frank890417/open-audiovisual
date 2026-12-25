@@ -367,6 +367,7 @@ export default {
       title: 'Use {name} in p5.js',
       lede: 'Paste it into a p5.js sketch, on OpenProcessing or your own page. The first line opens the 🎹 panel with {name} on screen, the second loads oav-p5.',
       example: 'Example {num}: {title}',
+      chapter: 'Handbook: {title}', docs: 'All handbook chapters',
     },
     more: { eyebrow: 'Around this controller', title: 'Related controllers', prev: 'Previous', next: 'Next', back: 'Back to all controllers', relatedLabel: 'Related controllers', stepLabel: 'Neighbouring controllers', compare: 'Compare {name} with the rest, by keys, pads, knobs, faders and LED feedback' },
     sysex: {
@@ -449,6 +450,7 @@ export default {
   webMidi: {
     meta: { title: 'Web MIDI controller: drive TouchDesigner without a controller | open-audiovisual', description: 'A MIDI controller in the browser: faders, knobs, an XY pad and pads send real MIDI through the IAC Driver or loopMIDI into TouchDesigner, Ableton or Resolume.' },
     eyebrow: 'Web MIDI controller',
+    toc: 'On this page',
     h1: 'No controller? Use this page',
     lede: 'This page is a MIDI controller. Its faders, knobs, XY pad and pads send real MIDI messages through a virtual MIDI cable on your computer (the IAC Driver on a Mac, loopMIDI on Windows) into TouchDesigner or anything else that listens to MIDI. Every move shows what was sent and the channel name TouchDesigner will show for it.',
     how: ['Mac: turn the IAC Driver on (Audio MIDI Setup → Window → Show MIDI Studio → IAC Driver → Device is online). Windows: install loopMIDI and add a port.', 'Open this page in Chrome or Edge on that computer and press Connect MIDI output. The first time, the browser asks to use MIDI devices: allow it.', 'Pick the output, the same port TouchDesigner\'s MIDI In listens to.', 'Move a fader, hit a pad: TouchDesigner\'s MIDI In CHOP shows ch1ctrl20 and ch1n36.'],
@@ -459,6 +461,17 @@ export default {
       numbersNote: 'Your numbers stay in this browser. A link can carry them too: ?ch=1&amp;cc=20,21,22,23&amp;xy=74,71&amp;note=36.',
     },
     play: { label: 'Controller', sent: 'Sent', td: 'In TouchDesigner', log: 'Last messages' },
+    phone: {
+      title: 'Play it from a phone',
+      lede: 'A phone cannot send MIDI into TouchDesigner by itself. It can send what your fingers do to this page, and this page sends the MIDI.',
+      steps: [
+        'On the computer, connect the MIDI output above, then press Use a phone.',
+        'Scan the QR code with the phone\'s camera. The phone opens the same panel: faders, knobs, XY pad and pads, with the same numbers.',
+        'Move a fader on the phone. The fader here follows, and TouchDesigner\'s MIDI In CHOP shows ch1ctrl20.',
+      ],
+      go: 'Use a phone', stop: 'Disconnect the phone', qr: 'QR code of the address the phone opens', open: 'Or open this address on the phone',
+      note: 'Leave this tab open; it can sit behind TouchDesigner. The phone\'s 琴鍵 (keys) tab plays on the channel set above, its MIDI tab sends what the device shown there sends, and its motion sensors are not sent as MIDI. Whoever has the QR code can play, so keep it to the people in the room. More in {phones}.',
+    },
     table: {
       title: 'What each control sends',
       note: 'TouchDesigner\'s MIDI In CHOP opens a channel with this name. The names assume 1 Based Index is off (it is off in the lesson files that go with this page). With it on, the number in the name is off by one.',
@@ -481,11 +494,11 @@ export default {
         ['Mac', 'The IAC Driver is built in. In Audio MIDI Setup open the MIDI Studio, double-click IAC Driver, tick Device is online, and add ports if you need more than one. Chrome lists the device and port names run together, for example IAC DriverPort2 (the port is Bus 1 unless you renamed it).'],
         ['Windows', 'Install loopMIDI (free, by Tobias Erichsen) and press + to add a port. This page sends into it; TouchDesigner listens to the same port.'],
         ['Browsers', 'Chrome and Edge have Web MIDI. Safari (Mac, iPhone, iPad) has none: the controls move but no MIDI leaves. Firefox has it behind a site permission add-on (not tested here). The page must come from https or localhost, and the browser asks once.'],
-        ['Phones', 'A phone has no virtual MIDI cable, so this page cannot send MIDI from one. For a phone as a controller, see {phones}: the phone sends over a relay to a page on the computer.'],
+        ['Phones', 'A phone has no virtual MIDI cable, so this page cannot send MIDI from one. A phone can still be the hands: open this page on the computer and use <a href="#wm-phone">Play it from a phone</a>. More in {phones}.'],
       ],
       phones: 'Phones and iPads as controllers',
     },
-    words: { on: 'Note on', off: 'Note off', vel: 'vel', ch: 'ch', held: 'on', released: 'off (0)' },
+    words: { on: 'Note on', off: 'Note off', vel: 'vel', ch: 'ch', held: 'on', released: 'off (0)', phone: 'phone' },
     names: { fader: 'Fader', knob: 'Knob', xyX: 'XY across', xyY: 'XY up', pad: 'Pad', padsLabel: 'Notes' },
     run: {
       idle: 'Not connected yet. Try the controls: the messages appear beside them, and leave once you connect.',
@@ -494,6 +507,11 @@ export default {
       noPorts: 'No MIDI output found. Mac: turn the IAC Driver on. Windows: add a port in loopMIDI. It appears here as soon as it exists.',
       pick: 'Pick an output port. Nothing is sent until you do.', pickOption: 'Pick an output…',
       ready: 'Sending to {port} · channel {ch}', notSent: '(not connected, not sent)', released: 'Released {n} notes', portGone: '{port} is gone. Pick another port or plug it back in.',
+      phoneIdle: 'No phone yet. Nothing connects until you press the button.', phoneConnecting: 'Connecting to the relay…', phoneWait: 'Waiting for a phone: scan the QR code.',
+      phoneOn: 'Phones connected: {n} · sending to {port}', phoneNoPort: 'Phones connected: {n}. No MIDI output yet: press Connect MIDI output above.',
+      phoneTwice: 'This page is open twice in the same room, so every move is sent twice. Close one of them.',
+      phoneDown: 'Cannot reach the relay, trying again. On your own computer, open this page through node serve.js.',
+      phoneOff: 'This address says relay=off, so a phone cannot join.', phoneFailed: 'The phone part did not load. Reload the page and try again.',
     },
   },
 };

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@openav/hw · package reference · open-audiovisual</title>
+<meta name="description" content="@openav/hw: 2 public names with parameters, examples and source lines: Hw, HW_PARTS.">
+<link rel="canonical" href="https://openaudiovisual.com/docs/reference/openav-hw/">
+<link rel="alternate" hreflang="en" href="https://openaudiovisual.com/docs/reference/openav-hw/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openaudiovisual.com/zh/docs/reference/openav-hw/">
+<link rel="alternate" hreflang="x-default" href="https://openaudiovisual.com/docs/reference/openav-hw/">
+<link rel="describedby" href="../../../llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="open-audiovisual">
+<meta property="og:title" content="@openav/hw · package reference · open-audiovisual">
+<meta property="og:description" content="@openav/hw: 2 public names with parameters, examples and source lines: Hw, HW_PARTS.">
+<meta property="og:url" content="https://openaudiovisual.com/docs/reference/openav-hw/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@openav/hw · package reference · open-audiovisual">
+<meta name="twitter:description" content="@openav/hw: 2 public names with parameters, examples and source lines: Hw, HW_PARTS.">
+<meta name="twitter:image" content="https://openaudiovisual.com/assets/home/og.png">
+<meta name="twitter:image:alt" content="open-audiovisual: a web-native framework for audiovisual performance. signals, mapping, params, world. MIDI, audio, chords, hands, phones. An orange harmonograph glows beside the wordmark.">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/home/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/home/home.css?v=a416b2240">
+<script type="module" src="../../../assets/search/search.js?v=a416b2240"></script>
+<script>if(/(^|\.)openaudiovisual\.com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1YG2JHK2WT');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1YG2JHK2WT';document.head.appendChild(s)}</script>
+<meta name="oav-page-type" content="reference_name" data-oav-id="openav-hw">
+<script defer src="../../../assets/track.js?v=a416b2240"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openaudiovisual.com/#website","url":"https://openaudiovisual.com/","name":"open-audiovisual","inLanguage":["en","zh-Hant"],"publisher":{"@id":"https://cheyuwu.com/#person"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://openaudiovisual.com/docs/reference/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://cheyuwu.com/#person","name":"Che-Yu Wu","alternateName":"吳哲宇","url":"https://cheyuwu.com/","sameAs":["https://github.com/frank890417","https://www.wikidata.org/wiki/Q138836579"]},{"@type":["SoftwareSourceCode","SoftwareApplication"],"@id":"https://openaudiovisual.com/#software","name":"open-audiovisual","alternateName":"OAV","url":"https://openaudiovisual.com/","description":"A web-native, zero-build, zero-dependency JavaScript framework for audiovisual performance: MIDI, microphones, chords, hand tracking and phones publish named signals, a mapping layer routes them to parameters, and algorithmic worlds (p5.js, WebGL, WebToe) render and sound them.","codeRepository":"https://github.com/frank890417/open-audiovisual","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chromium for Web MIDI)","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"version":"0.14.0","keywords":["audiovisual performance","creative coding","Web MIDI","generative art","live visuals","OSC","show control","MCP"],"author":{"@id":"https://cheyuwu.com/#person"},"isPartOf":{"@id":"https://openaudiovisual.com/#website"},"sameAs":["https://github.com/frank890417/open-audiovisual"]},{"@type":"TechArticle","@id":"https://openaudiovisual.com/docs/reference/openav-hw/#article","url":"https://openaudiovisual.com/docs/reference/openav-hw/","name":"@openav/hw · package reference · open-audiovisual","description":"@openav/hw: 2 public names with parameters, examples and source lines: Hw, HW_PARTS.","inLanguage":"en","isPartOf":{"@id":"https://openaudiovisual.com/#website"},"author":{"@id":"https://cheyuwu.com/#person"},"publisher":{"@id":"https://cheyuwu.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://openaudiovisual.com/assets/home/og.png","width":1200,"height":630},"headline":"@openav/hw","version":"0.14.0","license":"https://opensource.org/licenses/MIT","about":{"@id":"https://openaudiovisual.com/#software"},"articleSection":["Hardware design (@openav/hw)"],"breadcrumb":{"@id":"https://openaudiovisual.com/docs/reference/openav-hw/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openaudiovisual.com/docs/reference/openav-hw/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"open-audiovisual","item":"https://openaudiovisual.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://openaudiovisual.com/docs/"},{"@type":"ListItem","position":3,"name":"API reference","item":"https://openaudiovisual.com/docs/reference/"},{"@type":"ListItem","position":4,"name":"@openav/hw","item":"https://openaudiovisual.com/docs/reference/openav-hw/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/docs/docs.css?v=a416b2240">
+<link rel="stylesheet" href="../../../assets/reference/reference.css?v=a416b2240">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="docs-page ref-page ref-package-page">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../../../" aria-label="open-audiovisual home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="6.5" cy="16" r="3.6"/><path d="M11 16c2.6 0 2.9-9 6-9s3.2 18 6.2 18 3-9 5.8-9"/></svg><span>open-audiovisual</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../../../#play">Play</a>
+    <a href="../../../#how">How it works</a>
+    <a href="../../../#works">Works</a>
+    <a href="../../../controllers/">Controllers</a>
+    <a href="../../../docs/" aria-current="page">Docs</a>
+    <a href="../../../webtoe/">WebToe</a>
+    <a href="../../../#agents">For agents</a>
+  </nav>
+  <div class="top-end">
+    <a class="nav-search" href="../../../docs/reference/" data-search data-placeholder="Search the API reference, handbook, examples…" data-loading="Loading the index…" aria-label="Search the whole site" aria-keyshortcuts="Control+K Meta+K /"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="nav-search-label">Search</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <a href="../../../docs/reference/openav-hw/" hreflang="en" lang="en" data-lang="en" data-oav-event="lang_switch" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../../../zh/docs/reference/openav-hw/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh" data-oav-event="lang_switch">中文</a>
+    </div>
+    <a class="gh" href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+  </div>
+</header>
+
+<div class="docs-bar">
+  <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc"><span class="toc-icon" aria-hidden="true"></span><span class="toc-toggle-label">Categories</span></button>
+  <span class="docs-bar-where" aria-hidden="true"></span>
+</div>
+
+<div class="docs-layout">
+  <aside class="docs-side" id="toc">
+    <nav class="toc" aria-label="Reference categories">
+      <p class="toc-title">@openav/hw</p>
+      <p class="toc-ref"><a href="../">All names</a></p>
+      <ol class="toc-chapters toc-names">
+        <li class="toc-ch is-here" data-ch="cat-hw"><a href="#cat-hw"><span class="t">Hardware design (@openav/hw)</span></a>
+          <ol class="toc-secs">
+            <li><a href="#Hw"><code>Hw</code></a></li>
+            <li><a href="#HW_PARTS"><code>HW_PARTS</code></a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <header class="docs-head" id="top">
+      <p class="eyebrow"><a href="../">Package reference</a></p>
+      <h1>@openav/hw</h1>
+      <p class="docs-lede">Every public name of @openav/hw (2), read from the code on each build: what it does, its parameters, an example to copy and the line it is defined on.</p>
+      <p class="docs-note"><a href="../../../docs/packages/#packages-openav-hw">@openav/hw in the handbook →</a></p>
+    </header>
+
+<section class="chapter ref-cat" data-chapter="cat-hw" aria-labelledby="cat-hw">
+<h2 id="cat-hw">Hardware design (@openav/hw)<a class="anchor" href="#cat-hw" aria-label="Link to this entry">#</a></h2>
+<article class="ref" data-name="Hw" data-kind="constant" data-pkg="@openav/hw" data-cat="hw"><header class="ref-head"><h3 id="Hw"><code>Hw</code><a class="anchor" href="#Hw" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="A value the package exports.">constant</span><span class="badge badge-pkg">@openav/hw</span></span></header><pre class="ref-sig"><code>Hw = object, 7 keys</code></pre>
+<p class="ref-summary">Checks how the electronics of a physical work are wired (logic levels, boot pins, I²C addresses, current, battery hours) and draws the wiring diagram and the parts list.</p>
+<div class="ref-body"><p>A spec says which parts a work uses and how they are wired: <code>{ board, parts: { id: { part, have? } }, wires: [['mcu.4', 'acc.SDA'], …] }</code>. A pin is written <code>part.pin</code>, by its name or an alias (<code>mcu.SDA</code> is <code>mcu.4</code> on a Feather HUZZAH). <code>part</code> is a key of the parts library, <a href="#HW_PARTS"><code>HW_PARTS</code></a>. Wires that touch are one net: the board pin and every part on it.</p><p><code>Hw.check(spec)</code> returns <code>{ ok, board, nets, power: { rails, battery }, i2c, issues, warnings, notes }</code>. Each issue is <code>{ level, code, text, at }</code>: <code>error</code> (it will not work or it breaks something), <code>warn</code> (it may not work), <code>note</code> (worth knowing) or <code>unknown</code> (a datasheet value is missing, so the check cannot tell). It looks for: a 3.3 V signal into a part that needs more (a 5 V LED strip), a voltage above what a pin takes, a supply out of a part's range or one that is only there on the charger, ESP8266 boot pins (GPIO0, 2, 15) and the serial pins, one pin wired to two jobs, SDA and SCL swapped, two I²C devices at one address, current beyond a regulator or a wireless receiver, and how many hours the battery lasts. <code>warnings</code> is the <code>error</code> and <code>warn</code> sentences, <code>notes</code> the rest.</p><p><code>Hw.diagram(spec)</code> returns an SVG string: the board in the middle, power parts on the left, the rest on the right, power red, ground grey, I²C blue, data green, SPI purple, analog orange, and a wire the check complains about dashed. <code>Hw.bom(spec)</code> returns <code>{ have, buy, unknown, count }</code>, the parts split by <code>have: true</code>, with sizes, connectors and the notes to read before buying. It has no prices and no shop links.</p></div>
+<div class="ref-sec"><h4>Notes</h4><ul><li>The check is as good as the library. A value the datasheets did not settle is <code>null</code> and listed in the part's <code>tbd</code>, and a check that needs it reports <code>unknown</code> instead of passing.</li></ul></div><div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Hw } <span class="tk">from</span> <span class="ts">'@openav/hw'</span>;
+
+<span class="tk">const</span> spec = {
+  board: <span class="ts">'mcu'</span>,
+  parts: {
+    mcu: { part: <span class="ts">'feather-huzzah-esp8266'</span>, have: <span class="tk">true</span> },
+    acc: { part: <span class="ts">'lis3dh-breakout'</span> },
+    ring: { part: <span class="ts">'neopixel-ring-12'</span> },
+  },
+  wires: [
+    [<span class="ts">'mcu.3V'</span>, <span class="ts">'acc.VIN'</span>], [<span class="ts">'mcu.GND'</span>, <span class="ts">'acc.GND'</span>], [<span class="ts">'mcu.SDA'</span>, <span class="ts">'acc.SDA'</span>], [<span class="ts">'mcu.SCL'</span>, <span class="ts">'acc.SCL'</span>],
+    [<span class="ts">'mcu.USB'</span>, <span class="ts">'ring.5V'</span>], [<span class="ts">'mcu.GND'</span>, <span class="ts">'ring.GND'</span>], [<span class="ts">'mcu.2'</span>, <span class="ts">'ring.DIN'</span>],
+  ],
+};
+<span class="tk">const</span> r = Hw.check(spec);
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  <span class="ts">'ok: '</span> + r.ok,
+  <span class="ts">'issues: '</span> + r.issues.map((i) =&gt; i.level + <span class="ts">' '</span> + i.code).join(<span class="ts">', '</span>),
+  <span class="ts">'I²C: '</span> + r.i2c[0].devices.map((d) =&gt; d.id + <span class="ts">' '</span> + d.addr).join(<span class="ts">', '</span>),
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints ok: true, then four issues: warn conditional-rail (the ring sits on the USB pin, dark without USB), warn level-low (3.3 V data into the ring at 5 V), unknown limit-tbd (how much the USB pin can give is not in the datasheet) and note boot-pin (GPIO2), then I²C: acc 0x18.</figcaption>
+<div class="ref-live" hidden></div>
+</figure>
+<figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { Hw } <span class="tk">from</span> <span class="ts">'@openav/hw'</span>;
+
+<span class="tk">const</span> spec = {
+  board: <span class="ts">'mcu'</span>,
+  parts: {
+    mcu: { part: <span class="ts">'feather-huzzah-esp8266'</span>, have: <span class="tk">true</span> },
+    acc: { part: <span class="ts">'lis3dh-breakout'</span> },
+    ring: { part: <span class="ts">'neopixel-ring-12'</span> },
+  },
+  wires: [
+    [<span class="ts">'mcu.3V'</span>, <span class="ts">'acc.VIN'</span>], [<span class="ts">'mcu.GND'</span>, <span class="ts">'acc.GND'</span>], [<span class="ts">'mcu.SDA'</span>, <span class="ts">'acc.SDA'</span>], [<span class="ts">'mcu.SCL'</span>, <span class="ts">'acc.SCL'</span>],
+    [<span class="ts">'mcu.USB'</span>, <span class="ts">'ring.5V'</span>], [<span class="ts">'mcu.GND'</span>, <span class="ts">'ring.GND'</span>], [<span class="ts">'mcu.2'</span>, <span class="ts">'ring.DIN'</span>],
+  ],
+};
+document.getElementById(<span class="ts">'app'</span>).innerHTML = Hw.diagram(spec);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Draws the wiring diagram: the Feather in the middle, the accelerometer and the ring on the right, the data wire to the ring dashed.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><p class="ref-source"><code class="ref-import">import { Hw } from '@openav/hw';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/hw/index.js#L16">packages/hw/index.js, line 16</a></p></article>
+<article class="ref" data-name="HW_PARTS" data-kind="constant" data-pkg="@openav/hw" data-cat="hw"><header class="ref-head"><h3 id="HW_PARTS"><code>HW_PARTS</code><a class="anchor" href="#HW_PARTS" aria-label="Link to this entry">#</a></h3>
+<span class="ref-badges"><span class="badge badge-kind" data-kind="constant" title="A value the package exports.">constant</span><span class="badge badge-pkg">@openav/hw</span></span></header><pre class="ref-sig"><code>HW_PARTS = object, 16 keys</code></pre>
+<p class="ref-summary">The parts library of @openav/hw: boards, sensors, LEDs and power parts, with pins, voltages, currents, I²C addresses and sizes taken from their datasheets.</p>
+<div class="ref-body"><p>An object keyed by part id: <code>feather-huzzah-esp8266</code>, <code>arduino-leonardo</code>, <code>arduino-uno-r3</code>, <code>rc522</code>, <code>pir-hc-sr501</code>, <code>pot-10k</code>, <code>lis3dh-breakout</code>, <code>mpu6050-gy521</code>, <code>ws2812b</code>, <code>sk6812</code>, <code>neopixel-ring-12</code>, <code>neopixel-ring-16</code>, <code>lipo-1s</code>, <code>tp4056-usbc</code>, <code>microlipo-usbc</code> and <code>qi-receiver</code>. A part has <code>name</code>, <code>zh</code>, <code>kind</code>, <code>sources</code> (the datasheets and maker pages it was read from), <code>supply</code>, <code>logic</code>, <code>current</code> or <code>perLed</code>, <code>pins</code>, <code>i2c</code>, <code>size</code>, <code>connector</code>, <code>notes</code> and <code>tbd</code>.</p><p>Where two revisions of a datasheet disagree (the WS2812B input threshold is 0.7 × VDD in one and 2.7 V in the other), the stricter value is used and <code>notes</code> says so. A value nobody could confirm is <code>null</code> and named in <code>tbd</code>.</p></div>
+<div class="ref-sec"><h4>Examples</h4><figure class="ref-ex" data-run="module">
+<div class="term" data-lang="js"><div class="term-bar"><span>js</span><span class="ref-ex-tools"><button type="button" class="ref-copy" hidden title="Copy">Copy</button></span></div><pre><code class="language-js"><span class="tk">import</span> { HW_PARTS } <span class="tk">from</span> <span class="ts">'@openav/hw'</span>;
+
+<span class="tk">const</span> f = HW_PARTS[<span class="ts">'feather-huzzah-esp8266'</span>];
+document.getElementById(<span class="ts">'app'</span>).innerHTML = [
+  f.name,
+  <span class="ts">'logic: '</span> + f.logic.v + <span class="ts">' V, 5 V safe: '</span> + f.logic.fiveVoltSafe,
+  <span class="ts">'A0 max: '</span> + f.pins.A0.vmax + <span class="ts">' V'</span>,
+  <span class="ts">'parts in the library: '</span> + Object.keys(HW_PARTS).length,
+].join(<span class="ts">'&lt;br&gt;'</span>);</code></pre></div>
+<figcaption><span class="ref-tag" title="Not run on this page (a module): run it in your own page, or see the examples.">module</span> Prints the Feather HUZZAH: 3.3 V logic, not 5 V safe, A0 up to 1 V, and the number of parts in the library.</figcaption>
+<div class="ref-live" hidden></div>
+</figure></div><p class="ref-source"><code class="ref-import">import { HW_PARTS } from '@openav/hw';</code> <a href="https://github.com/frank890417/open-audiovisual/blob/main/packages/hw/index.js#L14">packages/hw/index.js, line 14</a></p></article>
+</section>
+
+    <div class="ref-sec ref-packages"><h2 id="packages">The other packages</h2>
+      <p><a href="../openav-align/"><code>@openav/align</code></a> <a href="../openav-audio/"><code>@openav/audio</code></a> <a href="../openav-chop/"><code>@openav/chop</code></a> <a href="../openav-chord/"><code>@openav/chord</code></a> <a href="../openav-console/"><code>@openav/console</code></a> <a href="../openav-core/"><code>@openav/core</code></a> <a href="../openav-devices/"><code>@openav/devices</code></a> <a href="../openav-dmx/"><code>@openav/dmx</code></a> <a href="../openav-drums/"><code>@openav/drums</code></a> <a href="../openav-fab/"><code>@openav/fab</code></a> <a href="../openav-keys/"><code>@openav/keys</code></a> <a href="../openav-leap/"><code>@openav/leap</code></a> <a href="../openav-mapping/"><code>@openav/mapping</code></a> <a href="../openav-mcp/"><code>@openav/mcp</code></a> <a href="../openav-midi/"><code>@openav/midi</code></a> <a href="../openav-monitor/"><code>@openav/monitor</code></a> <a href="../openav-osc/"><code>@openav/osc</code></a> <a href="../openav-out/"><code>@openav/out</code></a> <a href="../openav-output/"><code>@openav/output</code></a> <a href="../openav-pattern/"><code>@openav/pattern</code></a> <a href="../openav-pose/"><code>@openav/pose</code></a> <a href="../openav-record/"><code>@openav/record</code></a> <a href="../openav-relay/"><code>@openav/relay</code></a> <a href="../openav-remote/"><code>@openav/remote</code></a> <a href="../openav-score/"><code>@openav/score</code></a> <a href="../openav-show/"><code>@openav/show</code></a> <a href="../openav-sound/"><code>@openav/sound</code></a> <a href="../openav-stage/"><code>@openav/stage</code></a> <a href="../openav-surface/"><code>@openav/surface</code></a> <a href="../openav-sync/"><code>@openav/sync</code></a> <a href="../openav-tile/"><code>@openav/tile</code></a> <a href="../openav-timeline/"><code>@openav/timeline</code></a> <a href="../openav-world-webtoe/"><code>@openav/world-webtoe</code></a></p></div>
+
+    <nav class="next-step" aria-labelledby="next-step-title">
+      <p class="eyebrow">Next step</p>
+      <h2 id="next-step-title">Examples that use @openav/hw</h2>
+      
+      <p class="next-made"><a class="more" href="../../../made-with/" data-oav-event="next_step" data-oav-to="made_with">Made with →</a> <span>Works, tools and classes that run on open-audiovisual, and how to add yours.</span></p>
+    </nav>
+
+    <p class="docs-end"><a href="#top">↑ Back to top</a> · <a href="../">All names</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">open-audiovisual</p>
+  <div class="foot-grid">
+    <div>
+      <p>MIT license. Made by <a href="https://cheyuwu.com">Che-Yu Wu 吳哲宇</a>.</p>
+      <p class="note">Examples 05 to 07 integrate artworks © Che-Yu Wu, all rights reserved.</p>
+    </div>
+    <nav aria-label="Pages">
+      <a href="../../../">Home</a>
+      <a href="../../../examples/">Examples</a>
+      <a href="../../../controllers/">Controllers</a>
+      <a href="../../../docs/">Docs</a>
+      <a href="../../../p5/">p5.js in one line</a>
+      <a href="../../../webtoe/">WebToe</a>
+      <a href="../../../made-with/">Made with</a>
+      <a href="../../../changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="For machines">
+      <a href="https://github.com/frank890417/open-audiovisual">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/frank890417/open-audiovisual/blob/main/AGENTS.md">AGENTS.md</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="docs-toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="oav-docs-i18n">{"copy":"Copy","copied":"Copied","linkCopied":"Link copied","tocButton":"Categories","tocClose":"Close categories"}</script>
+<script type="application/json" id="oav-ref">{"loader":"document.head.prepend(Object.assign(document.createElement('script'), { src: 'https://openaudiovisual.com/p5/oav-p5.js' }));","ex":{"run":"▶ Run","stop":"■ Stop","copy":"Copy","copied":"Copied","copyTitle":"Copies the example with the line that loads oav-p5 on top","open":"OpenProcessing ↗","frameTitle":"Live example","notRun":"Not run on this page (a module): run it in your own page, or see the examples.","needsMic":"Asks for the microphone","reset":"↺ Reset","auto":"Run the examples as they scroll into view","editHint":"Edit the code: the example reruns as you type","micOn":"🎤 Click to use the microphone"},"searchNone":"Nothing matches “{q}”. Try a shorter word, or browse the categories on the left.","searchCount":"{n} of {total}","p5":{"default":"1.11.11","list":["1.11.11","2.3.4"]},"oav":"../../../p5/oav-p5.js","lang":"en"}</script>
+<script type="module" src="../../../assets/docs/docs.js?v=a416b2240"></script>
+<script type="module" src="../../../assets/reference/reference.js?v=a416b2240"></script>
+<!--/email_off-->
+</body>
+</html>
