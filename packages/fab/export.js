@@ -1,6 +1,6 @@
 // TriMesh → STL / OBJ / minimal GLB bytes, and the format router (step / dxf / glb of smlibwasm Parts go through the kernel).
-import { weldMesh, checkMesh } from './checks.js?v=9dcf21a3a';
-import { meshOfAsync, isKernelShape } from './mesh.js?v=9dcf21a3a';
+import { weldMesh, checkMesh } from './checks.js?v=bac705389';
+import { meshOfAsync, isKernelShape } from './mesh.js?v=bac705389';
 
 export const MIME = { stl: 'model/stl', obj: 'model/obj', step: 'model/step', dxf: 'image/vnd.dxf', glb: 'model/gltf-binary' };
 const ALIAS = { stp: 'step', gltf: 'glb' };

@@ -15,9 +15,9 @@
 // port, or bytes you ingest()). The profile's own words are kept: `id`, `type`,
 // `signal` are what the rest of open-audiovisual calls the same control.
 
-import { importedUrlOf } from './profiles/imported-list.js?v=9dcf21a3a';
-import { encodeMessage, relativeDelta } from './parse.js?v=9dcf21a3a';
-import { validateProfile } from './profiles.js?v=9dcf21a3a';
+import { importedUrlOf } from './profiles/imported-list.js?v=bac705389';
+import { encodeMessage, relativeDelta } from './parse.js?v=bac705389';
+import { validateProfile } from './profiles.js?v=bac705389';
 
 /** Attributes <oav-controller> reads (also the query params of /embed/controller/). `out` is a short name for `midi-out`. */
 export const EMBED_ATTRS = ['profile', 'layout', 'hardware', 'midi-out', 'out', 'channel', 'learn', 'picker', 'readout', 'follow', 'sysex', 'theme', 'telemetry'];
