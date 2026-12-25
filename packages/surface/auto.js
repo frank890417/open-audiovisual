@@ -22,7 +22,7 @@
 //   everything else               → fader (≤ 6 continuous params) or knob (more)
 //   pairs: [['cx','cy']]          → one xy pad driving both
 
-import { DEFAULT_SIZE } from './layout.js?v=e485d57c5';
+import { DEFAULT_SIZE } from './layout.js?v=ec41e332f';
 
 const COLORS = ['cyan', 'amber', 'magenta', 'lime', 'violet', 'coral'];
 const safeId = (key) => String(key).replace(/[^\w-]/g, '_');

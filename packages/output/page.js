@@ -3,9 +3,9 @@
 // shape the address asks for, the output's blackout and brightness params, and the same keys as an output window
 // (E corners, G test pattern, F fullscreen, B blackout, I help). The console was never shown: createShow hid it.
 
-import { mountOutputView } from './view.js?v=e485d57c5';
-import { outputParams, outputKeys, paramReader } from './params.js?v=e485d57c5';
-import { loadRoom, saveRoom, defaultStorage } from './layout.js?v=e485d57c5';
+import { mountOutputView } from './view.js?v=ec41e332f';
+import { outputParams, outputKeys, paramReader } from './params.js?v=ec41e332f';
+import { loadRoom, saveRoom, defaultStorage } from './layout.js?v=ec41e332f';
 
 /**
  * @param {object} show  what createShow() built

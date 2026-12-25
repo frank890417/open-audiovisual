@@ -23,11 +23,11 @@
 //
 // Into a show's Signals: tile/markers (0 | 1, the camera page's mode), tile/synced (0 | 1), tile/layout (pulse).
 
-import { RelayClient } from '../relay/index.js?v=e485d57c5';
-import { ClockSync } from './clock.js?v=e485d57c5';
-import { tileView, soloView } from './view.js?v=e485d57c5';
-import { validateLayout } from './solve.js?v=e485d57c5';
-import { drawMarkers, GRID_DEFAULTS } from './marker.js?v=e485d57c5';
+import { RelayClient } from '../relay/index.js?v=ec41e332f';
+import { ClockSync } from './clock.js?v=ec41e332f';
+import { tileView, soloView } from './view.js?v=ec41e332f';
+import { validateLayout } from './solve.js?v=ec41e332f';
+import { drawMarkers, GRID_DEFAULTS } from './marker.js?v=ec41e332f';
 
 export const TILE_KEYS = Object.freeze({ roster: 'tile/roster', mode: 'tile/mode', layout: 'tile/layout', show: 'tile/show' });
 export const helloName = (id) => `tile/${id}/hello`;

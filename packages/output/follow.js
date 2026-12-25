@@ -12,7 +12,7 @@ const leaders = new WeakMap();                                 // show → its o
 /**
  * Hold on this page what the leader holds: every key of `snap` the page knows is held as `{ kind: 'route', label: 'leader' }`;
  * a key this function held before and the leader no longer holds is released. `mine` remembers which keys it holds.
- * @param {import('../core/src/params.js?v=e485d57c5').Params} params
+ * @param {import('../core/src/params.js?v=ec41e332f').Params} params
  * @param {Object<string,number>|undefined} snap
  * @param {Set<string>} mine
  */
@@ -38,7 +38,7 @@ export async function leadOutputs(show, { channel = 'oav-output', via = null } =
   if (!byChannel) leaders.set(show, (byChannel = new Map()));
   if (byChannel.has(channel)) return byChannel.get(channel);
   const pending = (async () => {
-    const { createSync } = await import('../sync/index.js?v=e485d57c5');
+    const { createSync } = await import('../sync/index.js?v=ec41e332f');
     const leader = createSync({
       role: 'leader', channel, url: via ?? null, timeline: show.timeline, score: show.score,
       extra: () => ({ [PARAMS_EXTRA]: { ...show.params.overrides } }),

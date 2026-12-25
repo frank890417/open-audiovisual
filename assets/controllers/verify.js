@@ -4,10 +4,10 @@
 // The run is saved in this browser after every step, so a reload or a closed tab loses nothing.
 // window.oavVerify is there for devtools and scripted checks, like window.openav in the examples.
 
-import '../../packages/midi/element.js?v=e485d57c5';
-import { PROFILES } from '../../packages/midi/profiles/index.js?v=e485d57c5';
-import { Midi, matchProfile, pickPort, loadProfile, DEVICE_INQUIRY, parseDeviceInquiry } from '../../packages/midi/index.js?v=e485d57c5';
-import { VerifySession, applyVerification, verificationReport, messageText, portMethod, ledTestBytes, ledTestSysex } from '../../packages/midi/verify-session.js?v=e485d57c5';
+import '../../packages/midi/element.js?v=ec41e332f';
+import { PROFILES } from '../../packages/midi/profiles/index.js?v=ec41e332f';
+import { Midi, matchProfile, pickPort, loadProfile, DEVICE_INQUIRY, parseDeviceInquiry } from '../../packages/midi/index.js?v=ec41e332f';
+import { VerifySession, applyVerification, verificationReport, messageText, portMethod, ledTestBytes, ledTestSysex } from '../../packages/midi/verify-session.js?v=ec41e332f';
 
 const T = JSON.parse(document.getElementById('ctl-i18n').textContent);
 const S = T.s, E = T.end, U = T.setup, G = T.lights;
